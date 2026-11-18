@@ -1,0 +1,13 @@
+# Store and check out text with LF everywhere, including Windows: Biome's formatter expects LF,
+# and content hashes must not depend on the machine that checked the repo out.
+* text=auto eol=lf
+
+# Binary files: never touch their bytes.
+*.png binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+
+# Diagram bytes are content-addressed (sha256 in the problem YAML, check C06). fixtures/*/.gitattributes
+# also mark their SVGs -text; keep any SVG elsewhere byte-exact too.
+*.svg -text
