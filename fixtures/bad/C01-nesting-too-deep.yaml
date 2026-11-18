@@ -1,0 +1,22 @@
+kind: tier_o
+note: "65 nested square roots exceed the nesting cap of 64 (REN-B-08, REN-B-14)."
+problem:
+  id: o-9212
+  tier: O
+  format: int_0_999
+  status: approved
+  published: true
+  rights: own
+  statement: 'Let \(y = \sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{x}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}\). What is \(30 + 7\)?'
+  choices: null
+  answer: 37
+  hints:
+    - { level: 1, src: "Add." }
+    - { level: 2, src: "Thirty plus seven." }
+  solution: { src: 'We get \(30 + 7 = 37\).' }
+  topics: [alg.linear]
+  intended_band: { contest: amc10, n: 1 }
+  program: on_ramp
+  author: fixture-author
+  blind_solve: { solver: fixture-solver, answer: 37, at: 2026-11-18 }
+  created_at: 2026-11-18

@@ -1,0 +1,828 @@
+{
+  "format": "trainer-textlayer",
+  "v": 1,
+  "source": "synthetic-aime.pdf",
+  "n_pages": 2,
+  "pages": [
+    {
+      "page": 1,
+      "view": [0, 0, 612, 792],
+      "items": [
+        {
+          "str": "2099 AIME I | synthetic layout fixture, not an MAA publication",
+          "transform": [8, 0, 0, 8, 54, 760],
+          "width": 220.856,
+          "height": 8,
+          "hasEOL": true,
+          "fontName": "g_d2_f1"
+        },
+        {
+          "str": "Page 1",
+          "transform": [8, 0, 0, 8, 292, 30],
+          "width": 25.352,
+          "height": 8,
+          "hasEOL": false,
+          "fontName": "g_d2_f1"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 730],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "1.",
+          "transform": [11, 0, 0, 11, 54, 730],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 730],
+          "width": 4,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "The sum of the digits of a certain three-digit number is 12 and its last digit is even. A recipe uses flour and",
+          "transform": [11, 0, 0, 11, 66.25, 730],
+          "width": 468.358,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "sugar in the ratio 5 to 2 and makes a batch of a fixed weight. Each of the integers from 1 to 50 is written on a",
+          "transform": [11, 0, 0, 11, 54, 716],
+          "width": 479.336,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "separate card, and the cards are shuffled. A square of side 6 is cut into smaller congruent squares along lines",
+          "transform": [11, 0, 0, 11, 54, 702],
+          "width": 476.245,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "parallel to its sides. How many such arrangements are possible?",
+          "transform": [11, 0, 0, 11, 54, 688],
+          "width": 281.061,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 658],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "2.",
+          "transform": [11, 0, 0, 11, 54, 658],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 658],
+          "width": 4,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "A square of side 6 is cut into smaller congruent squares along lines parallel to its sides. An integer is called",
+          "transform": [11, 0, 0, 11, 66.25, 658],
+          "width": 470.8,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "balanced if the product of its digits equals the sum of its digits. A bag holds some red marbles and some blue",
+          "transform": [11, 0, 0, 11, 54, 644],
+          "width": 479.072,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "marbles, and one marble is drawn at random. What is the smallest possible value of the sum?",
+          "transform": [11, 0, 0, 11, 54, 630],
+          "width": 409.387,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 600],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "3.",
+          "transform": [11, 0, 0, 11, 54, 600],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 600],
+          "width": 4,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "A clock gains the same number of seconds every hour for an entire week. Two runners start together on a",
+          "transform": [11, 0, 0, 11, 66.25, 600],
+          "width": 463.716,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "circular track and run at different constant speeds. Which of the following is closest to the requested ratio?",
+          "transform": [11, 0, 0, 11, 54, 586],
+          "width": 468.622,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 556],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "4.",
+          "transform": [11, 0, 0, 11, 54, 556],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 556],
+          "width": 4,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "A number is chosen so that four times it is",
+          "transform": [11, 0, 0, 11, 66.25, 556],
+          "width": 186.076,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "9 more than twice the number, and the result is then squared. What is the result?",
+          "transform": [11, 0, 0, 11, 54, 542],
+          "width": 352.858,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 512],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "5.",
+          "transform": [11, 0, 0, 11, 54, 512],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 512],
+          "width": 4,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "The sum of the digits of a certain three-digit number is 12 and its last digit is even. A recipe uses flour and",
+          "transform": [11, 0, 0, 11, 66.25, 512],
+          "width": 468.358,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "sugar in the ratio 5 to 2 and makes a batch of a fixed weight. Each of the integers from 1 to 50 is written on a",
+          "transform": [11, 0, 0, 11, 54, 498],
+          "width": 479.336,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "separate card, and the cards are shuffled. A square of side 6 is cut into smaller congruent squares along lines",
+          "transform": [11, 0, 0, 11, 54, 484],
+          "width": 476.245,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "parallel to its sides. An integer is called balanced if the product of its digits equals the sum of its digits. A bag",
+          "transform": [11, 0, 0, 11, 54, 470],
+          "width": 482.13,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "holds some red marbles and some blue marbles, and one marble is drawn at random. How many positive integers",
+          "transform": [11, 0, 0, 11, 54, 456],
+          "width": 497.981,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "satisfy both conditions?",
+          "transform": [11, 0, 0, 11, 54, 442],
+          "width": 104.5,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 412],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "6.",
+          "transform": [11, 0, 0, 11, 54, 412],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 412],
+          "width": 4,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "A square of side 6 is cut into smaller congruent squares along lines parallel to its sides. An integer is called",
+          "transform": [11, 0, 0, 11, 66.25, 412],
+          "width": 470.8,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "balanced if the product of its digits equals the sum of its digits. A bag holds some red marbles and some blue",
+          "transform": [11, 0, 0, 11, 54, 398],
+          "width": 479.072,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "marbles, and one marble is drawn at random. What is the value of the quantity described above?",
+          "transform": [11, 0, 0, 11, 54, 384],
+          "width": 423.412,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 354],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "7.",
+          "transform": [11, 0, 0, 11, 54, 354],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 354],
+          "width": 4,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "A clock gains the same number of seconds every hour for an entire week. Two runners start together on a",
+          "transform": [11, 0, 0, 11, 66.25, 354],
+          "width": 463.716,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "circular track and run at different constant speeds. How many such arrangements are possible?",
+          "transform": [11, 0, 0, 11, 54, 340],
+          "width": 416.053,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "",
+          "transform": [9, 0, 0, 9, 64, 316],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "A",
+          "transform": [9, 0, 0, 9, 64, 316],
+          "width": 6.498,
+          "height": 9,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "4",
+          "transform": [9, 0, 0, 9, 126, 245],
+          "width": 4.5,
+          "height": 9,
+          "hasEOL": false,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 224],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "8.",
+          "transform": [11, 0, 0, 11, 54, 224],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 224],
+          "width": 4,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "A rectangle has width w and length 2w + 3, and its perimeter is a whole number of units. What is the smallest",
+          "transform": [11, 0, 0, 11, 66.25, 224],
+          "width": 482.812,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "possible value of the sum?",
+          "transform": [11, 0, 0, 11, 54, 210],
+          "width": 116.71,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 180],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "9.",
+          "transform": [11, 0, 0, 11, 54, 180],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 180],
+          "width": 4,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "The sum of the digits of a certain three-digit number is 12 and its last digit is even. A recipe uses flour and",
+          "transform": [11, 0, 0, 11, 66.25, 180],
+          "width": 468.358,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "sugar in the ratio 5 to 2 and makes a batch of a fixed weight. Each of the integers from 1 to 50 is written on a",
+          "transform": [11, 0, 0, 11, 54, 166],
+          "width": 479.336,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "separate card, and the cards are shuffled. A square of side 6 is cut into smaller congruent squares along lines",
+          "transform": [11, 0, 0, 11, 54, 152],
+          "width": 476.245,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "parallel to its sides. Which of the following is closest to the requested ratio?",
+          "transform": [11, 0, 0, 11, 54, 138],
+          "width": 333.63,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 108],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "10.",
+          "transform": [11, 0, 0, 11, 54, 108],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 108],
+          "width": 4,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "A square of side 6 is cut into smaller congruent squares along lines parallel to its sides. An integer is called",
+          "transform": [11, 0, 0, 11, 71.75, 108],
+          "width": 470.8,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "balanced if the product of its digits equals the sum of its digits. A bag holds some red marbles and some blue",
+          "transform": [11, 0, 0, 11, 54, 94],
+          "width": 479.072,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "marbles, and one marble is drawn at random. A clock gains the same number of seconds every hour for an entire",
+          "transform": [11, 0, 0, 11, 54, 80],
+          "width": 495.495,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f3"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "view": [0, 0, 612, 792],
+      "items": [
+        {
+          "str": "2099 AIME I | synthetic layout fixture, not an MAA publication",
+          "transform": [8, 0, 0, 8, 54, 760],
+          "width": 220.856,
+          "height": 8,
+          "hasEOL": true,
+          "fontName": "g_d2_f1"
+        },
+        {
+          "str": "Page 2",
+          "transform": [8, 0, 0, 8, 292, 30],
+          "width": 25.352,
+          "height": 8,
+          "hasEOL": false,
+          "fontName": "g_d2_f1"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 730],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "week. Two runners start together on a circular track and run at different constant speeds. What is the probability",
+          "transform": [11, 0, 0, 11, 54, 730],
+          "width": 493.053,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "that the stated condition holds?",
+          "transform": [11, 0, 0, 11, 54, 716],
+          "width": 136.884,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 686],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "11.",
+          "transform": [11, 0, 0, 11, 54, 686],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 686],
+          "width": 4,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "A clock gains the same number of seconds every hour for an entire week. Two runners start together on a",
+          "transform": [11, 0, 0, 11, 71.75, 686],
+          "width": 463.716,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "circular track and run at different constant speeds. How many positive integers satisfy both conditions?",
+          "transform": [11, 0, 0, 11, 54, 672],
+          "width": 453.673,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 642],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "12.",
+          "transform": [11, 0, 0, 11, 54, 642],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 642],
+          "width": 4,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "A rectangle has width w and length 2w + 3, and its perimeter is a whole number of units. What is the value of",
+          "transform": [11, 0, 0, 11, 71.75, 642],
+          "width": 482.493,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "the quantity described above?",
+          "transform": [11, 0, 0, 11, 54, 628],
+          "width": 131.054,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 598],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "13.",
+          "transform": [11, 0, 0, 11, 54, 598],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 598],
+          "width": 4,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "The sum of the digits of a certain three-digit number is 12 and its last digit is even. A recipe uses flour and",
+          "transform": [11, 0, 0, 11, 71.75, 598],
+          "width": 468.358,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "sugar in the ratio 5 to 2 and makes a batch of a fixed weight. Each of the integers from 1 to 50 is written on a",
+          "transform": [11, 0, 0, 11, 54, 584],
+          "width": 479.336,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "separate card, and the cards are shuffled. A square of side 6 is cut into smaller congruent squares along lines",
+          "transform": [11, 0, 0, 11, 54, 570],
+          "width": 476.245,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "parallel to its sides. How many such arrangements are possible?",
+          "transform": [11, 0, 0, 11, 54, 556],
+          "width": 281.061,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 526],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "14.",
+          "transform": [11, 0, 0, 11, 54, 526],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 526],
+          "width": 4,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "A square of side 6 is cut into smaller congruent squares along lines parallel to its sides. An integer is called",
+          "transform": [11, 0, 0, 11, 71.75, 526],
+          "width": 470.8,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "balanced if the product of its digits equals the sum of its digits. A bag holds some red marbles and some blue",
+          "transform": [11, 0, 0, 11, 54, 512],
+          "width": 479.072,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "marbles, and one marble is drawn at random. What is the smallest possible value of the sum?",
+          "transform": [11, 0, 0, 11, 54, 498],
+          "width": 409.387,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 468],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "15.",
+          "transform": [11, 0, 0, 11, 54, 468],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 468],
+          "width": 4,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d2_f2"
+        },
+        {
+          "str": "A clock gains the same number of seconds every hour for an entire week. Two runners start together on a",
+          "transform": [11, 0, 0, 11, 71.75, 468],
+          "width": 463.716,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "circular track and run at different constant speeds. Points P and Q lie on a line, and point R is chosen so that",
+          "transform": [11, 0, 0, 11, 54, 454],
+          "width": 474.771,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "triangle PQR is isosceles. A rectangle has width w and length 2w + 3, and its perimeter is a whole number of",
+          "transform": [11, 0, 0, 11, 54, 440],
+          "width": 479.446,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d2_f3"
+        },
+        {
+          "str": "units. Which of the following is closest to the requested ratio?",
+          "transform": [11, 0, 0, 11, 54, 426],
+          "width": 272.833,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d2_f3"
+        }
+      ]
+    }
+  ]
+}

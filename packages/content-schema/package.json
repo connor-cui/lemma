@@ -1,0 +1,15 @@
+{
+  "name": "@trainer/content-schema",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.7",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {}
+}

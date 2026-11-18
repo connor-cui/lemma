@@ -1,0 +1,259 @@
+---
+// DifficultyCurve (§7.11): SVG rendered at build time. x = D from 0 to 10 with a secondary row of
+// position equivalents; bars use the cividis ramp with a --rule outline; bars made mostly of rough
+// guesses or early ratings are hatched. Contest view = small multiples on a shared axis, never stacked
+// colours. Items are binned by their displayed D (`displayForState`, round-A rule 1).
+//
+// Linked bars are targets (§9.9 item 6, UI-A-06): each link carries a transparent hit rectangle the
+// full height of the plot, and the curve is drawn twice. The wide layout (0.5-D bins, 560 px drawn
+// 1:1, so each column is 27 px) shows when its container is at least 560 px wide; below that the
+// narrow layout (1-D bands, at most 343 px, columns of 30-33 px) shows. CSS hides the other layout
+// with display:none, so only one is ever in the accessibility tree. The table alternative carries
+// the same links, one per 0.5-D band.
+import { displayForState } from '@trainer/core/difficulty/scale';
+import type { RatingState } from '@trainer/core/types';
+import {
+  type Bin,
+  bandHref,
+  barName,
+  bins,
+  type CurveItem,
+  equivRange,
+  fmtD,
+  mergePairs,
+} from '../lib/curve';
+import { tableFor } from '../lib/data';
+import { CONTEST_LABEL, CONTEST_ORDER, type ContestId } from '../lib/routes';
+import { rampStep } from './DifficultyBadge';
+
+interface Props {
+  items: CurveItem[];
+  uid: string;
+  /** 'multiples': total + one row per contest; 'single': the total row only (sparkline). */
+  variant?: 'multiples' | 'single';
+  linkBars?: boolean;
+  /** The current problem (unrounded D and its state), drawn as a marker at the displayed D. */
+  marker?: { d: number; state: RatingState };
+  /** Contest whose positions label the secondary tick row. */
+  equivContest?: ContestId;
+  caption?: string;
+}
+
+const {
+  items,
+  uid,
+  variant = 'multiples',
+  linkBars = true,
+  marker,
+  equivContest = 'amc10',
+  caption,
+} = Astro.props;
+
+const markerD = marker ? displayForState(marker.d, marker.state) : undefined;
+const eqTable = tableFor(equivContest);
+
+const rows: { id: string; label: string; contest?: ContestId; items: CurveItem[] }[] = [
+  { id: 'total', label: 'All problems', items },
+];
+if (variant === 'multiples') {
+  for (const c of CONTEST_ORDER)
+    rows.push({ id: c, label: CONTEST_LABEL[c], contest: c, items: items.filter((i) => i.contest === c) });
+}
+const fineRows = rows.map((r) => ({ ...r, bins: bins(r.items), total: r.items.length }));
+
+// Linked curves get both layouts; the unlinked sparkline only needs the fine one.
+const layouts = (
+  linkBars
+    ? [
+        { key: 'wide', W: 560, merge: false },
+        { key: 'narrow', W: 343, merge: true },
+      ]
+    : [{ key: 'single', W: 343, merge: false }]
+).map((l) => {
+  const ROW_H = markerD !== undefined ? 86 : 72;
+  const PLOT_X0 = 8;
+  const PLOT_X1 = l.W - 8;
+  // With a marker, its label gets its own row between the title and the bars (UI-A-10).
+  const PLOT_TOP = markerD !== undefined ? 36 : 22;
+  const PLOT_BOTTOM = ROW_H - 6;
+  const rowsHere = fineRows.map((r) => {
+    const b: Bin[] = l.merge ? mergePairs(r.bins) : r.bins;
+    return { ...r, bins: b, max: Math.max(1, ...b.map((x) => x.count)) };
+  });
+  const nBins = rowsHere[0]?.bins.length ?? 20;
+  const binW = (PLOT_X1 - PLOT_X0) / nBins;
+  const xOf = (d: number) => PLOT_X0 + (d / 10) * (PLOT_X1 - PLOT_X0);
+  return { ...l, ROW_H, PLOT_X0, PLOT_X1, PLOT_TOP, PLOT_BOTTOM, rows: rowsHere, binW, xOf };
+});
+
+const ticks = [0, 2, 4, 6, 8, 10];
+// Secondary tick rows (§7.11): where chosen problem numbers of a contest sit on the D axis.
+const secondaryContests: ContestId[] = equivContest === 'aime' ? ['aime'] : [equivContest, 'aime'];
+const secondary = secondaryContests.flatMap((c) => {
+  const t = tableFor(c);
+  if (!t) return [];
+  const last = t.n[t.n.length - 1] ?? 1;
+  const picks = c === 'aime' ? [1, 8, last] : [1, 15, last];
+  return [
+    {
+      label: CONTEST_LABEL[c],
+      marks: picks.map((n) => ({ n, d: t.d[t.n.indexOf(n)] ?? 0 })),
+    },
+  ];
+});
+const tableBins = fineRows[0]?.bins ?? [];
+---
+
+<figure class={`curve curve-${variant}${linkBars ? ' curve-linked' : ''}`} data-testid="difficulty-curve">
+  {caption && <figcaption class="curve-caption">{caption}</figcaption>}
+  {
+    layouts.map((L) => (
+      <div class={`curve-layout curve-layout-${L.key}`} data-layout={L.key}>
+        {L.rows.map((row) => (
+          <svg
+            class="curve-row"
+            viewBox={`0 0 ${L.W} ${L.ROW_H}`}
+            role={linkBars ? 'group' : 'img'}
+            aria-label={`${row.label}: ${row.total} ${row.total === 1 ? 'problem' : 'problems'}`}
+            data-row={row.id}
+          >
+            <defs>
+              <pattern
+                id={`${uid}-${L.key}-hatch-${row.id}`}
+                width="4"
+                height="4"
+                patternUnits="userSpaceOnUse"
+                patternTransform="rotate(45)"
+              >
+                <line x1="0" y1="0" x2="0" y2="4" class="curve-hatch-line" />
+              </pattern>
+            </defs>
+            <text x={L.PLOT_X0} y="14" class="curve-label">
+              {row.label} · {row.total}
+            </text>
+            <line x1={L.PLOT_X0} x2={L.PLOT_X1} y1={L.PLOT_BOTTOM} y2={L.PLOT_BOTTOM} class="curve-base" />
+            {row.bins.map((bin, i) => {
+              if (bin.count === 0) return null;
+              const h = Math.max(2, ((L.PLOT_BOTTOM - L.PLOT_TOP) * bin.count) / row.max);
+              const x = L.PLOT_X0 + i * L.binW + 1;
+              const y = L.PLOT_BOTTOM - h;
+              const name = barName(bin, equivRange(bin.lo, bin.hi, row.contest ? tableFor(row.contest) : eqTable));
+              const hatched = bin.unsure * 2 > bin.count;
+              const bar = (
+                <g class="curve-bar">
+                  <title>{name}</title>
+                  <rect
+                    x={x}
+                    y={y}
+                    width={L.binW - 2}
+                    height={h}
+                    class={`ramp-fill-${rampStep((bin.lo + bin.hi) / 2)} curve-rect`}
+                  />
+                  {hatched && (
+                    <rect
+                      x={x}
+                      y={y}
+                      width={L.binW - 2}
+                      height={h}
+                      fill={`url(#${uid}-${L.key}-hatch-${row.id})`}
+                      class="curve-hatch"
+                    />
+                  )}
+                </g>
+              );
+              return linkBars ? (
+                <a href={bandHref(bin.lo, bin.hi, row.contest)} aria-label={name} class="curve-link">
+                  <rect
+                    x={L.PLOT_X0 + i * L.binW}
+                    y={L.PLOT_TOP - 2}
+                    width={L.binW}
+                    height={L.PLOT_BOTTOM - L.PLOT_TOP + 4}
+                    class="curve-hit"
+                    data-testid="curve-hit"
+                  />
+                  {bar}
+                </a>
+              ) : (
+                bar
+              );
+            })}
+            {markerD !== undefined && (
+              <g class="curve-marker" aria-hidden="true">
+                <line x1={L.xOf(markerD)} x2={L.xOf(markerD)} y1={L.PLOT_TOP - 6} y2={L.PLOT_BOTTOM} />
+                <text
+                  x={markerD > 6 ? L.xOf(markerD) - 4 : L.xOf(markerD) + 4}
+                  y={L.PLOT_TOP - 8}
+                  text-anchor={markerD > 6 ? 'end' : 'start'}
+                >
+                  This problem
+                </text>
+              </g>
+            )}
+          </svg>
+        ))}
+        <svg class="curve-axis" viewBox={`0 0 ${L.W} 52`} aria-hidden="true">
+          {ticks.map((t) => (
+            <g>
+              <line x1={L.xOf(t)} x2={L.xOf(t)} y1="0" y2="4" class="curve-base" />
+              <text x={L.xOf(t)} y="16" text-anchor={t === 0 ? 'start' : t === 10 ? 'end' : 'middle'} class="curve-tick">
+                {t}
+              </text>
+            </g>
+          ))}
+          {secondary.map((s, k) => (
+            <g>
+              <text x={L.PLOT_X1} y={32 + k * 15} text-anchor="end" class="curve-tick2">
+                {s.label}
+              </text>
+              {s.marks.map((m) => (
+                <text x={L.xOf(m.d)} y={32 + k * 15} text-anchor="middle" class="curve-tick2">
+                  #{m.n}
+                </text>
+              ))}
+            </g>
+          ))}
+        </svg>
+      </div>
+    ))
+  }
+  <p class="curve-legend label muted">
+    D from 0 to 10. The lower rows show where typical problem numbers sit. Hatched bars are mostly rough guesses
+    or early ratings.
+  </p>
+  <details class="curve-table">
+    <summary>Curve as a table</summary>
+    <table>
+      <caption class="visually-hidden">Problems by difficulty</caption>
+      <thead>
+        <tr>
+          <th scope="col">Difficulty</th>
+          <th scope="col">About</th>
+          {fineRows.map((r) => <th scope="col" class="num">{r.label}</th>)}
+          {linkBars && <th scope="col">Problems</th>}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          tableBins.map((bin, i) =>
+            fineRows.some((r) => (r.bins[i]?.count ?? 0) > 0) ? (
+              <tr>
+                <th scope="row">
+                  {fmtD(bin.lo)}–{fmtD(bin.hi)}
+                </th>
+                <td>{equivRange(bin.lo, bin.hi, eqTable)}</td>
+                {fineRows.map((r) => <td class="num">{r.bins[i]?.count ?? 0}</td>)}
+                {linkBars && (
+                  <td>
+                    <a class="table-link" href={bandHref(bin.lo, bin.hi)} data-testid="curve-table-link">
+                      Open<span class="visually-hidden"> problems rated {fmtD(bin.lo)} to {fmtD(bin.hi)}</span>
+                    </a>
+                  </td>
+                )}
+              </tr>
+            ) : null,
+          )
+        }
+      </tbody>
+    </table>
+  </details>
+</figure>

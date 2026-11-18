@@ -1,0 +1,23 @@
+kind: tier_o
+note: An opening \( is never closed.
+problem:
+  id: o-9003
+  tier: O
+  format: int_0_999
+  status: approved
+  published: true
+  rights: own
+  statement: >-
+    What is \(7 + 5? Give your answer as an integer.
+  choices: null
+  answer: 12
+  hints:
+    - { level: 1, src: "Add the two numbers." }
+    - { level: 2, src: "Seven plus five." }
+  solution: { src: 'The sum is \(7 + 5 = 12\).' }
+  topics: [alg.linear]
+  intended_band: { contest: amc10, n: 1 }
+  program: on_ramp
+  author: fixture-author
+  blind_solve: { solver: fixture-solver, answer: 12, at: 2026-11-17 }
+  created_at: 2026-11-17

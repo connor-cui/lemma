@@ -1,0 +1,7 @@
+{
+  "rule": "crlf",
+  "why": "A backslash followed by the letter r is a control word (\\rho, \\rangle), not a carriage return.",
+  "input": "Let \\(\\rho = \\langle a \\rangle\\).",
+  "expected": "Let \\(\\rho = \\langle a \\rangle\\).",
+  "logged": false
+}

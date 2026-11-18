@@ -1,0 +1,147 @@
+# Original problem (Tier O), CC BY-SA 4.0. Every answer choice is a figure (roles choice_A …
+# choice_E): exercises choice diagrams in problems.json diagrams[] and their rendering inside the
+# choice labels (CONTRACTS round-A rule 4; review finding DIA-A-05). The figures have no text labels.
+id: o-0005
+tier: O
+format: mc5
+version: 1
+status: approved
+published: true
+rights: own
+statement: >-
+  Which of the following figures has exactly four lines of symmetry?
+choices:
+  - { label: A, src: "", diagram_role: choice_A }
+  - { label: B, src: "", diagram_role: choice_B }
+  - { label: C, src: "", diagram_role: choice_C }
+  - { label: D, src: "", diagram_role: choice_D }
+  - { label: E, src: "", diagram_role: choice_E }
+answer: B
+hints:
+  - level: 1
+    src: >-
+      A line of symmetry folds the figure onto itself. For a regular polygon, count the lines
+      through a vertex or through the midpoint of a side.
+  - level: 2
+    src: A regular polygon with \(n\) sides has exactly \(n\) lines of symmetry.
+solution:
+  src: >-
+    A regular polygon with \(n\) sides has exactly \(n\) lines of symmetry, so the equilateral
+    triangle has \(3\), the square \(4\), the regular pentagon \(5\) and the regular hexagon \(6\).
+    A rectangle that is not a square has only \(2\): the lines through the midpoints of opposite
+    sides. The answer is \(\textbf{(B)}\).
+diagrams:
+  - n: 1
+    role: choice_A
+    file: diagrams/o-0005-a-triangle.svg
+    sha256: de56e373254d7aec179c5d8d3fd83ab85a993aa089faccfbc701105c4e913ae0
+    mime: image/svg+xml
+    width: 120
+    height: 120
+    source: svg
+    method: original
+    labels: []
+    not_to_scale: false
+    not_to_scale_reviewed: true
+    not_to_scale_evidence: Drawn to scale from exact coordinates; equilateral triangle with sides of 99.6 px (all three measured equal).
+    alt: An equilateral triangle.
+    long_desc: []
+    alt_author: fixture-author
+    alt_reviewed_by: fixture-reviewer
+    alt_gives_away_answer: false
+    validation_status: human_approved
+    reviewed_by: [fixture-reviewer]
+  - n: 2
+    role: choice_B
+    file: diagrams/o-0005-b-square.svg
+    sha256: dcdca5cf3d5bf59725659f7167b2095e08787f5f25e8ee87f407e67e0113764c
+    mime: image/svg+xml
+    width: 120
+    height: 120
+    source: svg
+    method: original
+    labels: []
+    not_to_scale: false
+    not_to_scale_reviewed: true
+    not_to_scale_evidence: Drawn to scale from exact coordinates; square 80 x 80 px.
+    alt: A square drawn upright.
+    long_desc: []
+    alt_author: fixture-author
+    alt_reviewed_by: fixture-reviewer
+    alt_gives_away_answer: false
+    validation_status: human_approved
+    reviewed_by: [fixture-reviewer]
+  - n: 3
+    role: choice_C
+    file: diagrams/o-0005-c-pentagon.svg
+    sha256: f8f4084a0b4b440a68f787ca97a9d27732ebc8293a33291236226dc3656f983a
+    mime: image/svg+xml
+    width: 120
+    height: 120
+    source: svg
+    method: original
+    labels: []
+    not_to_scale: false
+    not_to_scale_reviewed: true
+    not_to_scale_evidence: Drawn to scale from exact coordinates; regular pentagon with circumradius 48 px.
+    alt: A regular pentagon.
+    long_desc: []
+    alt_author: fixture-author
+    alt_reviewed_by: fixture-reviewer
+    alt_gives_away_answer: false
+    validation_status: human_approved
+    reviewed_by: [fixture-reviewer]
+  - n: 4
+    role: choice_D
+    file: diagrams/o-0005-d-rectangle.svg
+    sha256: 43ae8aa8d35c1e1ab95d9d898faa45051d076b0209ec995a6dc541e6bd50fec6
+    mime: image/svg+xml
+    width: 120
+    height: 120
+    source: svg
+    method: original
+    labels: []
+    not_to_scale: false
+    not_to_scale_reviewed: true
+    not_to_scale_evidence: Drawn to scale from exact coordinates; rectangle 100 x 50 px (exactly 2:1).
+    alt: A rectangle twice as wide as it is tall.
+    long_desc: []
+    alt_author: fixture-author
+    alt_reviewed_by: fixture-reviewer
+    alt_gives_away_answer: false
+    validation_status: human_approved
+    reviewed_by: [fixture-reviewer]
+  - n: 5
+    role: choice_E
+    file: diagrams/o-0005-e-hexagon.svg
+    sha256: 300c44387f5fba5dee5314ca6c833051baa596764f413a461b86a998e87ddfcb
+    mime: image/svg+xml
+    width: 120
+    height: 120
+    source: svg
+    method: original
+    labels: []
+    not_to_scale: false
+    not_to_scale_reviewed: true
+    not_to_scale_evidence: Drawn to scale from exact coordinates; regular hexagon with circumradius 48 px.
+    alt: A regular hexagon.
+    long_desc: []
+    alt_author: fixture-author
+    alt_reviewed_by: fixture-reviewer
+    alt_gives_away_answer: false
+    validation_status: human_approved
+    reviewed_by: [fixture-reviewer]
+topics: [geo.polygons]
+techniques: [tech.symmetry]
+intended_band: { contest: amc8, n: 4 }
+program: on_ramp
+author: fixture-author
+drafted_by: human
+blind_solve: null
+authoring_minutes: 10
+acks:
+  - check: C11
+    result_id: "6ac9cbac05f4"
+    by: fixture-reviewer
+    note: M1 fixture, solved and checked by its author only; a blind second solve is still owed (§5.4).
+created_at: 2026-11-18

@@ -1,0 +1,23 @@
+kind: tier_o
+note: 'KaTeX 0.19.1 emits malformed MathML for \overset, which the sanitizer drops: "sanitizer changed rendered markup" (REN-A-11).'
+problem:
+  id: o-9108
+  tier: O
+  format: int_0_999
+  status: approved
+  published: true
+  rights: own
+  statement: >-
+    Suppose \(x \overset{?}{=} 3\). What is \(4x\) when \(x = 3\)?
+  choices: null
+  answer: 12
+  hints:
+    - { level: 1, src: "Substitute three." }
+    - { level: 2, src: "Four times three." }
+  solution: { src: 'We get \(4 \cdot 3 = 12\).' }
+  topics: [alg.linear]
+  intended_band: { contest: amc10, n: 1 }
+  program: on_ramp
+  author: fixture-author
+  blind_solve: { solver: fixture-solver, answer: 12, at: 2026-11-18 }
+  created_at: 2026-11-18

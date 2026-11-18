@@ -1,0 +1,5744 @@
+{
+  "format": "trainer-textlayer",
+  "v": 1,
+  "source": "synthetic-two-column.pdf",
+  "n_pages": 4,
+  "pages": [
+    {
+      "page": 1,
+      "view": [0, 0, 612, 792],
+      "items": [
+        {
+          "str": "2099 AMC 12B | synthetic layout fixture, not an MAA publication",
+          "transform": [8, 0, 0, 8, 54, 760],
+          "width": 231.08,
+          "height": 8,
+          "hasEOL": true,
+          "fontName": "g_d1_f1"
+        },
+        {
+          "str": "Page 1",
+          "transform": [8, 0, 0, 8, 292, 30],
+          "width": 25.352,
+          "height": 8,
+          "hasEOL": false,
+          "fontName": "g_d1_f1"
+        },
+        {
+          "str": "",
+          "transform": [20, 0, 0, 20, 54, 690],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "2099 AMC 12B",
+          "transform": [20, 0, 0, 20, 54, 690],
+          "width": 131.1,
+          "height": 20,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "",
+          "transform": [12, 0, 0, 12, 54, 650],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "Synthetic instructions (placeholder text)",
+          "transform": [12, 0, 0, 12, 54, 650],
+          "width": 204.984,
+          "height": 12,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 620],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "1.",
+          "transform": [11, 0, 0, 11, 54, 620],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 620],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "Do not open this synthetic booklet until told to do so.",
+          "transform": [11, 0, 0, 11, 72, 620],
+          "width": 234.377,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "2.",
+          "transform": [11, 0, 0, 11, 54, 602],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 602],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "This is a placeholder test with numbered questions and five answer choices each.",
+          "transform": [11, 0, 0, 11, 72, 602],
+          "width": 356.51,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "3.",
+          "transform": [11, 0, 0, 11, 54, 584],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 584],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "Mark your placeholder answer on the separate placeholder sheet.",
+          "transform": [11, 0, 0, 11, 72, 584],
+          "width": 285.604,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "4.",
+          "transform": [11, 0, 0, 11, 54, 566],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 566],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "Scratch paper and drawing tools are allowed in this imaginary sitting.",
+          "transform": [11, 0, 0, 11, 72, 566],
+          "width": 305.822,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "5.",
+          "transform": [11, 0, 0, 11, 54, 548],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 548],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "Figures are not necessarily drawn to scale.",
+          "transform": [11, 0, 0, 11, 72, 548],
+          "width": 186.648,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "6.",
+          "transform": [11, 0, 0, 11, 54, 530],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 530],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "You will have an imaginary 75 minutes to complete the fixture.",
+          "transform": [11, 0, 0, 11, 72, 530],
+          "width": 279.554,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "view": [0, 0, 612, 792],
+      "items": [
+        {
+          "str": "2099 AMC 12B | synthetic layout fixture, not an MAA publication",
+          "transform": [8, 0, 0, 8, 54, 760],
+          "width": 231.08,
+          "height": 8,
+          "hasEOL": true,
+          "fontName": "g_d1_f1"
+        },
+        {
+          "str": "Page 2",
+          "transform": [8, 0, 0, 8, 292, 30],
+          "width": 25.352,
+          "height": 8,
+          "hasEOL": false,
+          "fontName": "g_d1_f1"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 730],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "1.",
+          "transform": [11, 0, 0, 11, 54, 730],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 730],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "The sum of the digits of a certain three-digit",
+          "transform": [11, 0, 0, 11, 72, 730],
+          "width": 194.304,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "number is 12 and its last digit is even. A recipe",
+          "transform": [11, 0, 0, 11, 72, 716],
+          "width": 206.844,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "uses flour and sugar in the ratio 5 to 2 and makes",
+          "transform": [11, 0, 0, 11, 72, 702],
+          "width": 215.996,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "a batch of a fixed weight. Each of the integers",
+          "transform": [11, 0, 0, 11, 72, 688],
+          "width": 202.224,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "from 1 to 50 is written on a separate card, and the",
+          "transform": [11, 0, 0, 11, 72, 674],
+          "width": 218.119,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "cards are shuffled. A square of side 6 is cut into",
+          "transform": [11, 0, 0, 11, 72, 660],
+          "width": 209.869,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "smaller congruent squares along lines parallel to",
+          "transform": [11, 0, 0, 11, 72, 646],
+          "width": 212.63,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "its sides. How many such arrangements are",
+          "transform": [11, 0, 0, 11, 72, 632],
+          "width": 190.322,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "possible?",
+          "transform": [11, 0, 0, 11, 72, 618],
+          "width": 40.942,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 602],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 602],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "3",
+          "transform": [11, 0, 0, 11, 88, 602],
+          "width": 5.5,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 93.5, 602],
+          "width": 23.1,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 116.6, 602],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 131.263, 602],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "5",
+          "transform": [11, 0, 0, 11, 132.6, 602],
+          "width": 5.5,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 138.1, 602],
+          "width": 23.1,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 161.2, 602],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "7",
+          "transform": [11, 0, 0, 11, 177.2, 602],
+          "width": 5.5,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 182.7, 602],
+          "width": 23.1,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 205.8, 602],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "9",
+          "transform": [11, 0, 0, 11, 221.8, 602],
+          "width": 5.5,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 227.3, 602],
+          "width": 23.1,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 250.4, 602],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 265.063, 602],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "11",
+          "transform": [11, 0, 0, 11, 266.4, 602],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 572],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "2.",
+          "transform": [11, 0, 0, 11, 54, 572],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 572],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "A square of side 6 is cut into smaller congruent",
+          "transform": [11, 0, 0, 11, 72, 572],
+          "width": 208.054,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "squares along lines parallel to its sides. An integer",
+          "transform": [11, 0, 0, 11, 72, 558],
+          "width": 220.891,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "is called balanced if the product of its digits",
+          "transform": [11, 0, 0, 11, 72, 544],
+          "width": 192.478,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "equals the sum of its digits. A bag holds some red",
+          "transform": [11, 0, 0, 11, 72, 530],
+          "width": 219.076,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "marbles and some blue marbles, and one marble is",
+          "transform": [11, 0, 0, 11, 72, 516],
+          "width": 222.101,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "drawn at random. What is the smallest possible",
+          "transform": [11, 0, 0, 11, 72, 502],
+          "width": 207.757,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "value of the sum?",
+          "transform": [11, 0, 0, 11, 72, 488],
+          "width": 77.902,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 472],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 472],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "6",
+          "transform": [11, 0, 0, 11, 88, 472],
+          "width": 5.5,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 93.5, 472],
+          "width": 23.1,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 116.6, 472],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 131.263, 472],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "9",
+          "transform": [11, 0, 0, 11, 132.6, 472],
+          "width": 5.5,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 138.1, 472],
+          "width": 23.1,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 161.2, 472],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "12",
+          "transform": [11, 0, 0, 11, 177.2, 472],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 188.2, 472],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 205.8, 472],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "15",
+          "transform": [11, 0, 0, 11, 221.8, 472],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 232.8, 472],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 250.4, 472],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 265.063, 472],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "18",
+          "transform": [11, 0, 0, 11, 266.4, 472],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 442],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "3.",
+          "transform": [11, 0, 0, 11, 54, 442],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 442],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "A clock gains the same number of seconds every",
+          "transform": [11, 0, 0, 11, 72, 442],
+          "width": 215.061,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "hour for an entire week. Two runners start",
+          "transform": [11, 0, 0, 11, 72, 428],
+          "width": 185.724,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "together on a circular track and run at different",
+          "transform": [11, 0, 0, 11, 72, 414],
+          "width": 205.876,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "constant speeds. Which of the following is closest",
+          "transform": [11, 0, 0, 11, 72, 400],
+          "width": 219.978,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "to the requested ratio?",
+          "transform": [11, 0, 0, 11, 72, 386],
+          "width": 97.449,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [9, 0, 0, 9, 82, 362],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "A",
+          "transform": [9, 0, 0, 9, 82, 362],
+          "width": 6.498,
+          "height": 9,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "4",
+          "transform": [9, 0, 0, 9, 144, 291],
+          "width": 4.5,
+          "height": 9,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 284],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 284],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "9",
+          "transform": [11, 0, 0, 11, 88, 284],
+          "width": 5.5,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 93.5, 284],
+          "width": 23.1,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 116.6, 284],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 131.263, 284],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "10",
+          "transform": [11, 0, 0, 11, 132.6, 284],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 143.6, 284],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 161.2, 284],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "11",
+          "transform": [11, 0, 0, 11, 177.2, 284],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 188.2, 284],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 205.8, 284],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "12",
+          "transform": [11, 0, 0, 11, 221.8, 284],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 232.8, 284],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 250.4, 284],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 265.063, 284],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "13",
+          "transform": [11, 0, 0, 11, 266.4, 284],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 254],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "4.",
+          "transform": [11, 0, 0, 11, 54, 254],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 254],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "A rectangle has width w and length 2w + 3, and",
+          "transform": [11, 0, 0, 11, 72, 254],
+          "width": 210.584,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "its perimeter is a whole number of units. What is",
+          "transform": [11, 0, 0, 11, 72, 240],
+          "width": 214.478,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "the probability that the stated condition holds?",
+          "transform": [11, 0, 0, 11, 72, 226],
+          "width": 204.105,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 210],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 210],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "12",
+          "transform": [11, 0, 0, 11, 88, 210],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 210],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 116.6, 210],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 131.263, 210],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "14",
+          "transform": [11, 0, 0, 11, 132.6, 210],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 143.6, 210],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 161.2, 210],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "16",
+          "transform": [11, 0, 0, 11, 177.2, 210],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 188.2, 210],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 205.8, 210],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "18",
+          "transform": [11, 0, 0, 11, 221.8, 210],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 232.8, 210],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 250.4, 210],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 265.063, 210],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "20",
+          "transform": [11, 0, 0, 11, 266.4, 210],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 180],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "5.",
+          "transform": [11, 0, 0, 11, 54, 180],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 180],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "The sum of the digits of a certain three-digit",
+          "transform": [11, 0, 0, 11, 72, 180],
+          "width": 194.304,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "number is 12 and its last digit is even. A recipe",
+          "transform": [11, 0, 0, 11, 72, 166],
+          "width": 206.844,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "uses flour and sugar in the ratio 5 to 2 and makes",
+          "transform": [11, 0, 0, 11, 72, 152],
+          "width": 215.996,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "a batch of a fixed weight. Each of the integers",
+          "transform": [11, 0, 0, 11, 72, 138],
+          "width": 202.224,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "from 1 to 50 is written on a separate card, and the",
+          "transform": [11, 0, 0, 11, 72, 124],
+          "width": 218.119,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "cards are shuffled. A square of side 6 is cut into",
+          "transform": [11, 0, 0, 11, 72, 110],
+          "width": 209.869,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "smaller congruent squares along lines parallel to",
+          "transform": [11, 0, 0, 11, 72, 96],
+          "width": 212.63,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "its sides. An integer is called balanced if the",
+          "transform": [11, 0, 0, 11, 72, 82],
+          "width": 193.996,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "product of its digits equals the sum of its digits. A",
+          "transform": [11, 0, 0, 11, 335, 730],
+          "width": 219.703,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "bag holds some red marbles and some blue",
+          "transform": [11, 0, 0, 11, 335, 716],
+          "width": 189.112,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "marbles, and one marble is drawn at random. How",
+          "transform": [11, 0, 0, 11, 335, 702],
+          "width": 222.398,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "many positive integers satisfy both conditions?",
+          "transform": [11, 0, 0, 11, 335, 688],
+          "width": 206.855,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 335, 672],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 335, 672],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "15",
+          "transform": [11, 0, 0, 11, 351, 672],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 362, 672],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 379.6, 672],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 394.263, 672],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "18",
+          "transform": [11, 0, 0, 11, 395.6, 672],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 406.6, 672],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 424.2, 672],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "21",
+          "transform": [11, 0, 0, 11, 440.2, 672],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 451.2, 672],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 468.8, 672],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "24",
+          "transform": [11, 0, 0, 11, 484.8, 672],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 495.8, 672],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 513.4, 672],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 528.063, 672],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "27",
+          "transform": [11, 0, 0, 11, 529.4, 672],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 317, 642],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "6.",
+          "transform": [11, 0, 0, 11, 317, 642],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 325.25, 642],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "A square of side 6 is cut into smaller congruent",
+          "transform": [11, 0, 0, 11, 335, 642],
+          "width": 208.054,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "squares along lines parallel to its sides. An integer",
+          "transform": [11, 0, 0, 11, 335, 628],
+          "width": 220.891,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "is called balanced if the product of its digits",
+          "transform": [11, 0, 0, 11, 335, 614],
+          "width": 192.478,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "equals the sum of its digits. A bag holds some red",
+          "transform": [11, 0, 0, 11, 335, 600],
+          "width": 219.076,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "marbles and some blue marbles, and one marble is",
+          "transform": [11, 0, 0, 11, 335, 586],
+          "width": 222.101,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "drawn at random. What is the value of the quantity",
+          "transform": [11, 0, 0, 11, 335, 572],
+          "width": 223.63,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "described above?",
+          "transform": [11, 0, 0, 11, 335, 558],
+          "width": 76.054,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 335, 542],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 335, 542],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "18",
+          "transform": [11, 0, 0, 11, 351, 542],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 362, 542],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 379.6, 542],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 394.263, 542],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "19",
+          "transform": [11, 0, 0, 11, 395.6, 542],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 406.6, 542],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 424.2, 542],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "20",
+          "transform": [11, 0, 0, 11, 440.2, 542],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 451.2, 542],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 468.8, 542],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "21",
+          "transform": [11, 0, 0, 11, 484.8, 542],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 495.8, 542],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 513.4, 542],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 528.063, 542],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "22",
+          "transform": [11, 0, 0, 11, 529.4, 542],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 317, 512],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "7.",
+          "transform": [11, 0, 0, 11, 317, 512],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 325.25, 512],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "A clock gains the same number of seconds every",
+          "transform": [11, 0, 0, 11, 335, 512],
+          "width": 215.061,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "hour for an entire week. Two runners start",
+          "transform": [11, 0, 0, 11, 335, 498],
+          "width": 185.724,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "together on a circular track and run at different",
+          "transform": [11, 0, 0, 11, 335, 484],
+          "width": 205.876,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "constant speeds. How many such arrangements",
+          "transform": [11, 0, 0, 11, 335, 470],
+          "width": 207.735,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "are possible?",
+          "transform": [11, 0, 0, 11, 335, 456],
+          "width": 57.123,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 335, 440],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 335, 440],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "21",
+          "transform": [11, 0, 0, 11, 351, 440],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 362, 440],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 379.6, 440],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 394.263, 440],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "23",
+          "transform": [11, 0, 0, 11, 395.6, 440],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 406.6, 440],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 424.2, 440],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "25",
+          "transform": [11, 0, 0, 11, 440.2, 440],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 451.2, 440],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 468.8, 440],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "27",
+          "transform": [11, 0, 0, 11, 484.8, 440],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 495.8, 440],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 513.4, 440],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 528.063, 440],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "29",
+          "transform": [11, 0, 0, 11, 529.4, 440],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 317, 410],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "8.",
+          "transform": [11, 0, 0, 11, 317, 410],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 325.25, 410],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "A rectangle has width w and length 2w + 3, and",
+          "transform": [11, 0, 0, 11, 335, 410],
+          "width": 210.584,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "its perimeter is a whole number of units. What is",
+          "transform": [11, 0, 0, 11, 335, 396],
+          "width": 214.478,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "the smallest possible value of the sum?",
+          "transform": [11, 0, 0, 11, 335, 382],
+          "width": 171.71,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 335, 366],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 335, 366],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "24",
+          "transform": [11, 0, 0, 11, 351, 366],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 362, 366],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 379.6, 366],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 394.263, 366],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "27",
+          "transform": [11, 0, 0, 11, 395.6, 366],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 406.6, 366],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 424.2, 366],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "30",
+          "transform": [11, 0, 0, 11, 440.2, 366],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 451.2, 366],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 468.8, 366],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "33",
+          "transform": [11, 0, 0, 11, 484.8, 366],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 495.8, 366],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 513.4, 366],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 528.063, 366],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "36",
+          "transform": [11, 0, 0, 11, 529.4, 366],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 317, 336],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "9.",
+          "transform": [11, 0, 0, 11, 317, 336],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 325.25, 336],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "The sum of the digits of a certain three-digit",
+          "transform": [11, 0, 0, 11, 335, 336],
+          "width": 194.304,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "number is 12 and its last digit is even. A recipe",
+          "transform": [11, 0, 0, 11, 335, 322],
+          "width": 206.844,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "uses flour and sugar in the ratio 5 to 2 and makes",
+          "transform": [11, 0, 0, 11, 335, 308],
+          "width": 215.996,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "a batch of a fixed weight. Each of the integers",
+          "transform": [11, 0, 0, 11, 335, 294],
+          "width": 202.224,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "from 1 to 50 is written on a separate card, and the",
+          "transform": [11, 0, 0, 11, 335, 280],
+          "width": 218.119,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "cards are shuffled. A square of side 6 is cut into",
+          "transform": [11, 0, 0, 11, 335, 266],
+          "width": 209.869,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "smaller congruent squares along lines parallel to",
+          "transform": [11, 0, 0, 11, 335, 252],
+          "width": 212.63,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "its sides. Which of the following is closest to the",
+          "transform": [11, 0, 0, 11, 335, 238],
+          "width": 213.884,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "requested ratio?",
+          "transform": [11, 0, 0, 11, 335, 224],
+          "width": 69.949,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [9, 0, 0, 9, 345, 200],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "A",
+          "transform": [9, 0, 0, 9, 345, 200],
+          "width": 6.498,
+          "height": 9,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "4",
+          "transform": [9, 0, 0, 9, 407, 129],
+          "width": 4.5,
+          "height": 9,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 335, 122],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 335, 122],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "27",
+          "transform": [11, 0, 0, 11, 351, 122],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 362, 122],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 379.6, 122],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 394.263, 122],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "28",
+          "transform": [11, 0, 0, 11, 395.6, 122],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 406.6, 122],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 424.2, 122],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "29",
+          "transform": [11, 0, 0, 11, 440.2, 122],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 451.2, 122],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 468.8, 122],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "30",
+          "transform": [11, 0, 0, 11, 484.8, 122],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 495.8, 122],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 513.4, 122],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 528.063, 122],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "31",
+          "transform": [11, 0, 0, 11, 529.4, 122],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 317, 92],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "10.",
+          "transform": [11, 0, 0, 11, 317, 92],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 330.75, 92],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "A square of side 6 is cut into smaller congruent",
+          "transform": [11, 0, 0, 11, 335, 92],
+          "width": 208.054,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "squares along lines parallel to its sides. An integer",
+          "transform": [11, 0, 0, 11, 335, 78],
+          "width": 220.891,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "view": [0, 0, 612, 792],
+      "items": [
+        {
+          "str": "2099 AMC 12B | synthetic layout fixture, not an MAA publication",
+          "transform": [8, 0, 0, 8, 54, 760],
+          "width": 231.08,
+          "height": 8,
+          "hasEOL": true,
+          "fontName": "g_d1_f1"
+        },
+        {
+          "str": "Page 3",
+          "transform": [8, 0, 0, 8, 292, 30],
+          "width": 25.352,
+          "height": 8,
+          "hasEOL": false,
+          "fontName": "g_d1_f1"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 730],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "is called balanced if the product of its digits",
+          "transform": [11, 0, 0, 11, 72, 730],
+          "width": 192.478,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "equals the sum of its digits. A bag holds some red",
+          "transform": [11, 0, 0, 11, 72, 716],
+          "width": 219.076,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "marbles and some blue marbles, and one marble is",
+          "transform": [11, 0, 0, 11, 72, 702],
+          "width": 222.101,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "drawn at random. A clock gains the same number",
+          "transform": [11, 0, 0, 11, 72, 688],
+          "width": 218.427,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "of seconds every hour for an entire week. Two",
+          "transform": [11, 0, 0, 11, 72, 674],
+          "width": 204.963,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "runners start together on a circular track and run at",
+          "transform": [11, 0, 0, 11, 72, 660],
+          "width": 222.684,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "different constant speeds. What is the probability",
+          "transform": [11, 0, 0, 11, 72, 646],
+          "width": 215.996,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "that the stated condition holds?",
+          "transform": [11, 0, 0, 11, 72, 632],
+          "width": 136.884,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 616],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 616],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "30",
+          "transform": [11, 0, 0, 11, 88, 616],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 616],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 116.6, 616],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 131.263, 616],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "32",
+          "transform": [11, 0, 0, 11, 132.6, 616],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 143.6, 616],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 161.2, 616],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "34",
+          "transform": [11, 0, 0, 11, 177.2, 616],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 188.2, 616],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 205.8, 616],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "36",
+          "transform": [11, 0, 0, 11, 221.8, 616],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 232.8, 616],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 250.4, 616],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 265.063, 616],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "38",
+          "transform": [11, 0, 0, 11, 266.4, 616],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 586],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "11.",
+          "transform": [11, 0, 0, 11, 54, 586],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 586],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "A clock gains the same number of seconds every",
+          "transform": [11, 0, 0, 11, 72, 586],
+          "width": 215.061,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "hour for an entire week. Two runners start",
+          "transform": [11, 0, 0, 11, 72, 572],
+          "width": 185.724,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "together on a circular track and run at different",
+          "transform": [11, 0, 0, 11, 72, 558],
+          "width": 205.876,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "constant speeds. How many positive integers",
+          "transform": [11, 0, 0, 11, 72, 544],
+          "width": 197.978,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "satisfy both conditions?",
+          "transform": [11, 0, 0, 11, 72, 530],
+          "width": 104.5,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 514],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 514],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "33",
+          "transform": [11, 0, 0, 11, 88, 514],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 514],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 116.6, 514],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 131.263, 514],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "36",
+          "transform": [11, 0, 0, 11, 132.6, 514],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 143.6, 514],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 161.2, 514],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "39",
+          "transform": [11, 0, 0, 11, 177.2, 514],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 188.2, 514],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 205.8, 514],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "42",
+          "transform": [11, 0, 0, 11, 221.8, 514],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 232.8, 514],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 250.4, 514],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 265.063, 514],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "45",
+          "transform": [11, 0, 0, 11, 266.4, 514],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 484],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "12.",
+          "transform": [11, 0, 0, 11, 54, 484],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 484],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "A rectangle has width w and length 2w + 3, and",
+          "transform": [11, 0, 0, 11, 72, 484],
+          "width": 210.584,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "its perimeter is a whole number of units. What is",
+          "transform": [11, 0, 0, 11, 72, 470],
+          "width": 214.478,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "the value of the quantity described above?",
+          "transform": [11, 0, 0, 11, 72, 456],
+          "width": 185.735,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 440],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 440],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "36",
+          "transform": [11, 0, 0, 11, 88, 440],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 440],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 116.6, 440],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 131.263, 440],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "37",
+          "transform": [11, 0, 0, 11, 132.6, 440],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 143.6, 440],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 161.2, 440],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "38",
+          "transform": [11, 0, 0, 11, 177.2, 440],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 188.2, 440],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 205.8, 440],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "39",
+          "transform": [11, 0, 0, 11, 221.8, 440],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 232.8, 440],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 250.4, 440],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 265.063, 440],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "40",
+          "transform": [11, 0, 0, 11, 266.4, 440],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 410],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "13.",
+          "transform": [11, 0, 0, 11, 54, 410],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 410],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "The sum of the digits of a certain three-digit",
+          "transform": [11, 0, 0, 11, 72, 410],
+          "width": 194.304,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "number is 12 and its last digit is even. A recipe",
+          "transform": [11, 0, 0, 11, 72, 396],
+          "width": 206.844,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "uses flour and sugar in the ratio 5 to 2 and makes",
+          "transform": [11, 0, 0, 11, 72, 382],
+          "width": 215.996,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "a batch of a fixed weight. Each of the integers",
+          "transform": [11, 0, 0, 11, 72, 368],
+          "width": 202.224,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "from 1 to 50 is written on a separate card, and the",
+          "transform": [11, 0, 0, 11, 72, 354],
+          "width": 218.119,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "cards are shuffled. A square of side 6 is cut into",
+          "transform": [11, 0, 0, 11, 72, 340],
+          "width": 209.869,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "smaller congruent squares along lines parallel to",
+          "transform": [11, 0, 0, 11, 72, 326],
+          "width": 212.63,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "its sides. How many such arrangements are",
+          "transform": [11, 0, 0, 11, 72, 312],
+          "width": 190.322,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "possible?",
+          "transform": [11, 0, 0, 11, 72, 298],
+          "width": 40.942,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 282],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 282],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "39",
+          "transform": [11, 0, 0, 11, 88, 282],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 282],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 116.6, 282],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 131.263, 282],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "41",
+          "transform": [11, 0, 0, 11, 132.6, 282],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 143.6, 282],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 161.2, 282],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "43",
+          "transform": [11, 0, 0, 11, 177.2, 282],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 188.2, 282],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 205.8, 282],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "45",
+          "transform": [11, 0, 0, 11, 221.8, 282],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 232.8, 282],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 250.4, 282],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 265.063, 282],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "47",
+          "transform": [11, 0, 0, 11, 266.4, 282],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 252],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "14.",
+          "transform": [11, 0, 0, 11, 54, 252],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 252],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "A square of side 6 is cut into smaller congruent",
+          "transform": [11, 0, 0, 11, 72, 252],
+          "width": 208.054,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "squares along lines parallel to its sides. An integer",
+          "transform": [11, 0, 0, 11, 72, 238],
+          "width": 220.891,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "is called balanced if the product of its digits",
+          "transform": [11, 0, 0, 11, 72, 224],
+          "width": 192.478,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "equals the sum of its digits. A bag holds some red",
+          "transform": [11, 0, 0, 11, 72, 210],
+          "width": 219.076,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "marbles and some blue marbles, and one marble is",
+          "transform": [11, 0, 0, 11, 72, 196],
+          "width": 222.101,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "drawn at random. What is the smallest possible",
+          "transform": [11, 0, 0, 11, 72, 182],
+          "width": 207.757,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "value of the sum?",
+          "transform": [11, 0, 0, 11, 72, 168],
+          "width": 77.902,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 152],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 152],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "42",
+          "transform": [11, 0, 0, 11, 88, 152],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 152],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 116.6, 152],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 131.263, 152],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "45",
+          "transform": [11, 0, 0, 11, 132.6, 152],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 143.6, 152],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 161.2, 152],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "48",
+          "transform": [11, 0, 0, 11, 177.2, 152],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 188.2, 152],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 205.8, 152],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "51",
+          "transform": [11, 0, 0, 11, 221.8, 152],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 232.8, 152],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 250.4, 152],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 265.063, 152],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "54",
+          "transform": [11, 0, 0, 11, 266.4, 152],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 122],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "15.",
+          "transform": [11, 0, 0, 11, 54, 122],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 122],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "A clock gains the same number of seconds every",
+          "transform": [11, 0, 0, 11, 72, 122],
+          "width": 215.061,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "hour for an entire week. Two runners start",
+          "transform": [11, 0, 0, 11, 72, 108],
+          "width": 185.724,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "together on a circular track and run at different",
+          "transform": [11, 0, 0, 11, 72, 94],
+          "width": 205.876,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "constant speeds. Points P and Q lie on a line, and",
+          "transform": [11, 0, 0, 11, 72, 80],
+          "width": 215.71,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "point R is chosen so that triangle PQR is",
+          "transform": [11, 0, 0, 11, 335, 730],
+          "width": 178.453,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "isosceles. A rectangle has width w and length 2w",
+          "transform": [11, 0, 0, 11, 335, 716],
+          "width": 216.601,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "+ 3, and its perimeter is a whole number of units.",
+          "transform": [11, 0, 0, 11, 335, 702],
+          "width": 216.403,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "Which of the following is closest to the requested",
+          "transform": [11, 0, 0, 11, 335, 688],
+          "width": 218.141,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "ratio?",
+          "transform": [11, 0, 0, 11, 335, 674],
+          "width": 25.047,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 335, 658],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 335, 658],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "45",
+          "transform": [11, 0, 0, 11, 351, 658],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 362, 658],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 379.6, 658],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 394.263, 658],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "46",
+          "transform": [11, 0, 0, 11, 395.6, 658],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 406.6, 658],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 424.2, 658],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "47",
+          "transform": [11, 0, 0, 11, 440.2, 658],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 451.2, 658],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 468.8, 658],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "48",
+          "transform": [11, 0, 0, 11, 484.8, 658],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 495.8, 658],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 513.4, 658],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 528.063, 658],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "49",
+          "transform": [11, 0, 0, 11, 529.4, 658],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 317, 628],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "16.",
+          "transform": [11, 0, 0, 11, 317, 628],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 330.75, 628],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "A rectangle has width w and length 2w + 3, and",
+          "transform": [11, 0, 0, 11, 335, 628],
+          "width": 210.584,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "its perimeter is a whole number of units. What is",
+          "transform": [11, 0, 0, 11, 335, 614],
+          "width": 214.478,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "the probability that the stated condition holds?",
+          "transform": [11, 0, 0, 11, 335, 600],
+          "width": 204.105,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 335, 584],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 335, 584],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "48",
+          "transform": [11, 0, 0, 11, 351, 584],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 362, 584],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 379.6, 584],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 394.263, 584],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "50",
+          "transform": [11, 0, 0, 11, 395.6, 584],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 406.6, 584],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 424.2, 584],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "52",
+          "transform": [11, 0, 0, 11, 440.2, 584],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 451.2, 584],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 468.8, 584],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "54",
+          "transform": [11, 0, 0, 11, 484.8, 584],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 495.8, 584],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 513.4, 584],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 528.063, 584],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "56",
+          "transform": [11, 0, 0, 11, 529.4, 584],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 317, 554],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "17.",
+          "transform": [11, 0, 0, 11, 317, 554],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 330.75, 554],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "The sum of the digits of a certain three-digit",
+          "transform": [11, 0, 0, 11, 335, 554],
+          "width": 194.304,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "number is 12 and its last digit is even. A recipe",
+          "transform": [11, 0, 0, 11, 335, 540],
+          "width": 206.844,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "uses flour and sugar in the ratio 5 to 2 and makes",
+          "transform": [11, 0, 0, 11, 335, 526],
+          "width": 215.996,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "a batch of a fixed weight. Each of the integers",
+          "transform": [11, 0, 0, 11, 335, 512],
+          "width": 202.224,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "from 1 to 50 is written on a separate card, and the",
+          "transform": [11, 0, 0, 11, 335, 498],
+          "width": 218.119,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "cards are shuffled. A square of side 6 is cut into",
+          "transform": [11, 0, 0, 11, 335, 484],
+          "width": 209.869,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "smaller congruent squares along lines parallel to",
+          "transform": [11, 0, 0, 11, 335, 470],
+          "width": 212.63,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "its sides. How many positive integers satisfy both",
+          "transform": [11, 0, 0, 11, 335, 456],
+          "width": 218.163,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "conditions?",
+          "transform": [11, 0, 0, 11, 335, 442],
+          "width": 50.721,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [9, 0, 0, 9, 345, 418],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "A",
+          "transform": [9, 0, 0, 9, 345, 418],
+          "width": 6.498,
+          "height": 9,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "4",
+          "transform": [9, 0, 0, 9, 407, 347],
+          "width": 4.5,
+          "height": 9,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 335, 340],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 335, 340],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "51",
+          "transform": [11, 0, 0, 11, 351, 340],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 362, 340],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 379.6, 340],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 394.263, 340],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "54",
+          "transform": [11, 0, 0, 11, 395.6, 340],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 406.6, 340],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 424.2, 340],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "57",
+          "transform": [11, 0, 0, 11, 440.2, 340],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 451.2, 340],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 468.8, 340],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "60",
+          "transform": [11, 0, 0, 11, 484.8, 340],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 495.8, 340],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 513.4, 340],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 528.063, 340],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "63",
+          "transform": [11, 0, 0, 11, 529.4, 340],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 317, 310],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "18.",
+          "transform": [11, 0, 0, 11, 317, 310],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 330.75, 310],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "A square of side 6 is cut into smaller congruent",
+          "transform": [11, 0, 0, 11, 335, 310],
+          "width": 208.054,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "squares along lines parallel to its sides. An integer",
+          "transform": [11, 0, 0, 11, 335, 296],
+          "width": 220.891,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "is called balanced if the product of its digits",
+          "transform": [11, 0, 0, 11, 335, 282],
+          "width": 192.478,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "equals the sum of its digits. A bag holds some red",
+          "transform": [11, 0, 0, 11, 335, 268],
+          "width": 219.076,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "marbles and some blue marbles, and one marble is",
+          "transform": [11, 0, 0, 11, 335, 254],
+          "width": 222.101,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "drawn at random. What is the value of the quantity",
+          "transform": [11, 0, 0, 11, 335, 240],
+          "width": 223.63,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "described above?",
+          "transform": [11, 0, 0, 11, 335, 226],
+          "width": 76.054,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 335, 210],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 335, 210],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "54",
+          "transform": [11, 0, 0, 11, 351, 210],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 362, 210],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 379.6, 210],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 394.263, 210],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "55",
+          "transform": [11, 0, 0, 11, 395.6, 210],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 406.6, 210],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 424.2, 210],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "56",
+          "transform": [11, 0, 0, 11, 440.2, 210],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 451.2, 210],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 468.8, 210],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "57",
+          "transform": [11, 0, 0, 11, 484.8, 210],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 495.8, 210],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 513.4, 210],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 528.063, 210],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "58",
+          "transform": [11, 0, 0, 11, 529.4, 210],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 317, 180],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "19.",
+          "transform": [11, 0, 0, 11, 317, 180],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 330.75, 180],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "A clock gains the same number of seconds every",
+          "transform": [11, 0, 0, 11, 335, 180],
+          "width": 215.061,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "hour for an entire week. Two runners start",
+          "transform": [11, 0, 0, 11, 335, 166],
+          "width": 185.724,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "together on a circular track and run at different",
+          "transform": [11, 0, 0, 11, 335, 152],
+          "width": 205.876,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "constant speeds. How many such arrangements",
+          "transform": [11, 0, 0, 11, 335, 138],
+          "width": 207.735,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "are possible?",
+          "transform": [11, 0, 0, 11, 335, 124],
+          "width": 57.123,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 335, 108],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 335, 108],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "57",
+          "transform": [11, 0, 0, 11, 351, 108],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 362, 108],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 379.6, 108],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 394.263, 108],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "59",
+          "transform": [11, 0, 0, 11, 395.6, 108],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 406.6, 108],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 424.2, 108],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "61",
+          "transform": [11, 0, 0, 11, 440.2, 108],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 451.2, 108],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 468.8, 108],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "63",
+          "transform": [11, 0, 0, 11, 484.8, 108],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 495.8, 108],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 513.4, 108],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 528.063, 108],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "65",
+          "transform": [11, 0, 0, 11, 529.4, 108],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "view": [0, 0, 612, 792],
+      "items": [
+        {
+          "str": "2099 AMC 12B | synthetic layout fixture, not an MAA publication",
+          "transform": [8, 0, 0, 8, 54, 760],
+          "width": 231.08,
+          "height": 8,
+          "hasEOL": true,
+          "fontName": "g_d1_f1"
+        },
+        {
+          "str": "Page 4",
+          "transform": [8, 0, 0, 8, 292, 30],
+          "width": 25.352,
+          "height": 8,
+          "hasEOL": false,
+          "fontName": "g_d1_f1"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 730],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "20.",
+          "transform": [11, 0, 0, 11, 54, 730],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 730],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "A rectangle has width w and length 2w + 3, and",
+          "transform": [11, 0, 0, 11, 72, 730],
+          "width": 210.584,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "its perimeter is a whole number of units. A",
+          "transform": [11, 0, 0, 11, 72, 716],
+          "width": 188.507,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "sequence begins with 3 and each later term is",
+          "transform": [11, 0, 0, 11, 72, 702],
+          "width": 199.177,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "twice the previous term minus one. This is",
+          "transform": [11, 0, 0, 11, 72, 688],
+          "width": 186.989,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "synthetic placeholder text for testing",
+          "transform": [11, 0, 0, 11, 72, 674],
+          "width": 160.699,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "problem-boundary detection only. What is the",
+          "transform": [11, 0, 0, 11, 72, 660],
+          "width": 202.862,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "smallest possible value of the sum?",
+          "transform": [11, 0, 0, 11, 72, 646],
+          "width": 155.518,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 630],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 630],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "60",
+          "transform": [11, 0, 0, 11, 88, 630],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 630],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 116.6, 630],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 131.263, 630],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "63",
+          "transform": [11, 0, 0, 11, 132.6, 630],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 143.6, 630],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 161.2, 630],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "66",
+          "transform": [11, 0, 0, 11, 177.2, 630],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 188.2, 630],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 205.8, 630],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "69",
+          "transform": [11, 0, 0, 11, 221.8, 630],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 232.8, 630],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 250.4, 630],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 265.063, 630],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "72",
+          "transform": [11, 0, 0, 11, 266.4, 630],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 600],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "21.",
+          "transform": [11, 0, 0, 11, 54, 600],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 600],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "The sum of the digits of a certain three-digit",
+          "transform": [11, 0, 0, 11, 72, 600],
+          "width": 194.304,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "number is 12 and its last digit is even. A recipe",
+          "transform": [11, 0, 0, 11, 72, 586],
+          "width": 206.844,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "uses flour and sugar in the ratio 5 to 2 and makes",
+          "transform": [11, 0, 0, 11, 72, 572],
+          "width": 215.996,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "a batch of a fixed weight. Each of the integers",
+          "transform": [11, 0, 0, 11, 72, 558],
+          "width": 202.224,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "from 1 to 50 is written on a separate card, and the",
+          "transform": [11, 0, 0, 11, 72, 544],
+          "width": 218.119,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "cards are shuffled. A square of side 6 is cut into",
+          "transform": [11, 0, 0, 11, 72, 530],
+          "width": 209.869,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "smaller congruent squares along lines parallel to",
+          "transform": [11, 0, 0, 11, 72, 516],
+          "width": 212.63,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "its sides. Which of the following is closest to the",
+          "transform": [11, 0, 0, 11, 72, 502],
+          "width": 213.884,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "requested ratio?",
+          "transform": [11, 0, 0, 11, 72, 488],
+          "width": 69.949,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 472],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 472],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "63",
+          "transform": [11, 0, 0, 11, 88, 472],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 472],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 116.6, 472],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 131.263, 472],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "64",
+          "transform": [11, 0, 0, 11, 132.6, 472],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 143.6, 472],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 161.2, 472],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "65",
+          "transform": [11, 0, 0, 11, 177.2, 472],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 188.2, 472],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 205.8, 472],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "66",
+          "transform": [11, 0, 0, 11, 221.8, 472],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 232.8, 472],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 250.4, 472],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 265.063, 472],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "67",
+          "transform": [11, 0, 0, 11, 266.4, 472],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 442],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "22.",
+          "transform": [11, 0, 0, 11, 54, 442],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 442],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "A square of side 6 is cut into smaller congruent",
+          "transform": [11, 0, 0, 11, 72, 442],
+          "width": 208.054,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "squares along lines parallel to its sides. An integer",
+          "transform": [11, 0, 0, 11, 72, 428],
+          "width": 220.891,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "is called balanced if the product of its digits",
+          "transform": [11, 0, 0, 11, 72, 414],
+          "width": 192.478,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "equals the sum of its digits. A bag holds some red",
+          "transform": [11, 0, 0, 11, 72, 400],
+          "width": 219.076,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "marbles and some blue marbles, and one marble is",
+          "transform": [11, 0, 0, 11, 72, 386],
+          "width": 222.101,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "drawn at random. What is the probability that the",
+          "transform": [11, 0, 0, 11, 72, 372],
+          "width": 216.612,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "stated condition holds?",
+          "transform": [11, 0, 0, 11, 72, 358],
+          "width": 101.442,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [9, 0, 0, 9, 82, 334],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "A",
+          "transform": [9, 0, 0, 9, 82, 334],
+          "width": 6.498,
+          "height": 9,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "4",
+          "transform": [9, 0, 0, 9, 144, 263],
+          "width": 4.5,
+          "height": 9,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 256],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 256],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "66",
+          "transform": [11, 0, 0, 11, 88, 256],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 256],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 116.6, 256],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 131.263, 256],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "68",
+          "transform": [11, 0, 0, 11, 132.6, 256],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 143.6, 256],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 161.2, 256],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "70",
+          "transform": [11, 0, 0, 11, 177.2, 256],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 188.2, 256],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 205.8, 256],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "72",
+          "transform": [11, 0, 0, 11, 221.8, 256],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 232.8, 256],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 250.4, 256],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 265.063, 256],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "74",
+          "transform": [11, 0, 0, 11, 266.4, 256],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 226],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "23.",
+          "transform": [11, 0, 0, 11, 54, 226],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 226],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "A clock gains the same number of seconds every",
+          "transform": [11, 0, 0, 11, 72, 226],
+          "width": 215.061,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "hour for an entire week. Two runners start",
+          "transform": [11, 0, 0, 11, 72, 212],
+          "width": 185.724,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "together on a circular track and run at different",
+          "transform": [11, 0, 0, 11, 72, 198],
+          "width": 205.876,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "constant speeds. How many positive integers",
+          "transform": [11, 0, 0, 11, 72, 184],
+          "width": 197.978,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "satisfy both conditions?",
+          "transform": [11, 0, 0, 11, 72, 170],
+          "width": 104.5,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 154],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 154],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "69",
+          "transform": [11, 0, 0, 11, 88, 154],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 154],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 116.6, 154],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 131.263, 154],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "72",
+          "transform": [11, 0, 0, 11, 132.6, 154],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 143.6, 154],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 161.2, 154],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "75",
+          "transform": [11, 0, 0, 11, 177.2, 154],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 188.2, 154],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 205.8, 154],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "78",
+          "transform": [11, 0, 0, 11, 221.8, 154],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 232.8, 154],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 250.4, 154],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 265.063, 154],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "81",
+          "transform": [11, 0, 0, 11, 266.4, 154],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 124],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "24.",
+          "transform": [11, 0, 0, 11, 54, 124],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 124],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "A rectangle has width w and length 2w + 3, and",
+          "transform": [11, 0, 0, 11, 72, 124],
+          "width": 210.584,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "its perimeter is a whole number of units. What is",
+          "transform": [11, 0, 0, 11, 72, 110],
+          "width": 214.478,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "the value of the quantity described above?",
+          "transform": [11, 0, 0, 11, 72, 96],
+          "width": 185.735,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 80],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 80],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "72",
+          "transform": [11, 0, 0, 11, 88, 80],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 80],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 116.6, 80],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 131.263, 80],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "73",
+          "transform": [11, 0, 0, 11, 132.6, 80],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 143.6, 80],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 161.2, 80],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "74",
+          "transform": [11, 0, 0, 11, 177.2, 80],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 188.2, 80],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 205.8, 80],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "75",
+          "transform": [11, 0, 0, 11, 221.8, 80],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 232.8, 80],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 250.4, 80],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 265.063, 80],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "76",
+          "transform": [11, 0, 0, 11, 266.4, 80],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 317, 730],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "25.",
+          "transform": [11, 0, 0, 11, 317, 730],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 330.75, 730],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "The sum of the digits of a certain three-digit",
+          "transform": [11, 0, 0, 11, 335, 730],
+          "width": 194.304,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "number is 12 and its last digit is even. A recipe",
+          "transform": [11, 0, 0, 11, 335, 716],
+          "width": 206.844,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "uses flour and sugar in the ratio 5 to 2 and makes",
+          "transform": [11, 0, 0, 11, 335, 702],
+          "width": 215.996,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "a batch of a fixed weight. Each of the integers",
+          "transform": [11, 0, 0, 11, 335, 688],
+          "width": 202.224,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "from 1 to 50 is written on a separate card, and the",
+          "transform": [11, 0, 0, 11, 335, 674],
+          "width": 218.119,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "cards are shuffled. A square of side 6 is cut into",
+          "transform": [11, 0, 0, 11, 335, 660],
+          "width": 209.869,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "smaller congruent squares along lines parallel to",
+          "transform": [11, 0, 0, 11, 335, 646],
+          "width": 212.63,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "its sides. An integer is called balanced if the",
+          "transform": [11, 0, 0, 11, 335, 632],
+          "width": 193.996,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "product of its digits equals the sum of its digits. A",
+          "transform": [11, 0, 0, 11, 335, 618],
+          "width": 219.703,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "bag holds some red marbles and some blue",
+          "transform": [11, 0, 0, 11, 335, 604],
+          "width": 189.112,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "marbles, and one marble is drawn at random. How",
+          "transform": [11, 0, 0, 11, 335, 590],
+          "width": 222.398,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "many such arrangements are possible?",
+          "transform": [11, 0, 0, 11, 335, 576],
+          "width": 169.235,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 335, 560],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 335, 560],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "75",
+          "transform": [11, 0, 0, 11, 351, 560],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 362, 560],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 379.6, 560],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 394.263, 560],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "77",
+          "transform": [11, 0, 0, 11, 395.6, 560],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 406.6, 560],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 424.2, 560],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "79",
+          "transform": [11, 0, 0, 11, 440.2, 560],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 451.2, 560],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 468.8, 560],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "81",
+          "transform": [11, 0, 0, 11, 484.8, 560],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 495.8, 560],
+          "width": 17.6,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 513.4, 560],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 528.063, 560],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d1_f2"
+        },
+        {
+          "str": "83",
+          "transform": [11, 0, 0, 11, 529.4, 560],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d1_f3"
+        }
+      ]
+    }
+  ]
+}

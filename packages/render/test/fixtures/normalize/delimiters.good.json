@@ -1,0 +1,7 @@
+{
+  "rule": "delimiters",
+  "why": "$...$ and $$...$$ are unified to \\( \\) and \\[ \\]; a short numeric span like $6$ is math.",
+  "input": "Let $x+1$ equal $6$, so $$y^2 = x$$ holds.",
+  "expected": "Let \\(x+1\\) equal \\(6\\), so \\[y^2 = x\\] holds.",
+  "logged": true
+}

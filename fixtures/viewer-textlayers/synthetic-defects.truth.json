@@ -1,0 +1,1359 @@
+{
+  "source": "synthetic-defects.pdf",
+  "title": "2099 Fall AMC 10B",
+  "description": "Two columns; number 9 drawn as a shape (not text); problem 14 has only (A)-(C)",
+  "n": 25,
+  "format": "mc5",
+  "expected": {
+    "status": "partial",
+    "warnings": ["missing_number:9", "may_include_next:8", "missing_choices:14"],
+    "has_solution_markers": false
+  },
+  "problems": [
+    {
+      "n": 1,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 1,
+          "x": 54,
+          "y": 730,
+          "kind": "number"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 716,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 702,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 688,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 674,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 660,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 646,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 632,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 618,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 602,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 1,
+          "x": 54,
+          "y": 572,
+          "kind": "number"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 558,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 544,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 530,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 516,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 502,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 488,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 472,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 1,
+          "x": 54,
+          "y": 442,
+          "kind": "number"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 428,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 414,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 400,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 386,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 370,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 1,
+          "x": 54,
+          "y": 340,
+          "kind": "number"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 326,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 312,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 296,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 1,
+          "x": 54,
+          "y": 266,
+          "kind": "number"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 252,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 238,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 224,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 210,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 196,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 182,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 168,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 154,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 140,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 126,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 112,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 96,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 1,
+          "x": 317,
+          "y": 730,
+          "kind": "number"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 716,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 702,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 688,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 674,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 660,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 646,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 630,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 1,
+          "x": 317,
+          "y": 600,
+          "kind": "number"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 586,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 572,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 558,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 544,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 528,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 1,
+          "x": 317,
+          "y": 498,
+          "kind": "number"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 484,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 470,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 454,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "number_in_text": false,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 1,
+          "x": 317,
+          "y": 424,
+          "kind": "number"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 410,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 396,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 382,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 368,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 354,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 340,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 326,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 312,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 296,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 1,
+          "x": 317,
+          "y": 266,
+          "kind": "number"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 252,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 238,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 224,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 210,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 196,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 182,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 168,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 154,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 140,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 124,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 1,
+          "x": 317,
+          "y": 94,
+          "kind": "number"
+        },
+        {
+          "page": 1,
+          "x": 335,
+          "y": 80,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 730,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 716,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 702,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 686,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 2,
+          "x": 54,
+          "y": 656,
+          "kind": "number"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 642,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 628,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 612,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 2,
+          "x": 54,
+          "y": 582,
+          "kind": "number"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 568,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 554,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 540,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 526,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 512,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 498,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 484,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 470,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 454,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "number_in_text": true,
+      "choices": ["A", "B", "C"],
+      "lines": [
+        {
+          "page": 2,
+          "x": 54,
+          "y": 424,
+          "kind": "number"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 410,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 396,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 382,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 368,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 354,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 340,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 324,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 2,
+          "x": 54,
+          "y": 294,
+          "kind": "number"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 280,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 266,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 252,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 238,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 224,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 210,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 196,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 182,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 166,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 2,
+          "x": 54,
+          "y": 136,
+          "kind": "number"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 122,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 108,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 92,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 2,
+          "x": 317,
+          "y": 730,
+          "kind": "number"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 716,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 702,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 688,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 674,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 660,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 646,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 632,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 618,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 602,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 2,
+          "x": 317,
+          "y": 572,
+          "kind": "number"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 558,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 544,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 530,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 516,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 502,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 488,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 472,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 2,
+          "x": 317,
+          "y": 442,
+          "kind": "number"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 428,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 414,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 400,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 386,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 370,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 2,
+          "x": 317,
+          "y": 340,
+          "kind": "number"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 326,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 312,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 298,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 284,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 270,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 256,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 240,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 2,
+          "x": 317,
+          "y": 210,
+          "kind": "number"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 196,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 182,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 168,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 154,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 140,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 126,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 112,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 98,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 335,
+          "y": 82,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 3,
+          "x": 54,
+          "y": 730,
+          "kind": "number"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 716,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 702,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 688,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 674,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 660,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 646,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 630,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 3,
+          "x": 54,
+          "y": 600,
+          "kind": "number"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 586,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 572,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 558,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 544,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 528,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 3,
+          "x": 54,
+          "y": 498,
+          "kind": "number"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 484,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 470,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 454,
+          "kind": "choices"
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 3,
+          "x": 54,
+          "y": 424,
+          "kind": "number"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 410,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 396,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 382,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 368,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 354,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 340,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 326,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 312,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 298,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 284,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 270,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 254,
+          "kind": "choices"
+        }
+      ]
+    }
+  ]
+}

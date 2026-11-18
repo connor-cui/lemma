@@ -1,0 +1,25 @@
+kind: tier_o
+note: The stored processed source dropped the braces in x^{10} (x^10 means x^1 followed by 0), so the canonical MathML differs from the author source.
+problem:
+  id: o-9016
+  tier: O
+  format: int_0_999
+  status: approved
+  published: true
+  rights: own
+  statement: >-
+    What is \(x^{10}\) when \(x = 1\)?
+  processed_statement: >-
+    What is \(x^10\) when \(x = 1\)?
+  choices: null
+  answer: 1
+  hints:
+    - { level: 1, src: "Any power of one is one." }
+    - { level: 2, src: "Multiply one by itself ten times." }
+  solution: { src: 'Since \(1^{10} = 1\), the value is \(1\).' }
+  topics: [alg.logs]
+  intended_band: { contest: amc10, n: 1 }
+  program: on_ramp
+  author: fixture-author
+  blind_solve: { solver: fixture-solver, answer: 1, at: 2026-11-17 }
+  created_at: 2026-11-17

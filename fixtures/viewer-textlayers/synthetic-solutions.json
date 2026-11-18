@@ -1,0 +1,5350 @@
+{
+  "format": "trainer-textlayer",
+  "v": 1,
+  "source": "synthetic-solutions.pdf",
+  "n_pages": 5,
+  "pages": [
+    {
+      "page": 1,
+      "view": [0, 0, 612, 792],
+      "items": [
+        {
+          "str": "2099 AMC 8 | synthetic layout fixture, not an MAA publication",
+          "transform": [8, 0, 0, 8, 54, 760],
+          "width": 221.296,
+          "height": 8,
+          "hasEOL": true,
+          "fontName": "g_d3_f1"
+        },
+        {
+          "str": "Page 1",
+          "transform": [8, 0, 0, 8, 292, 30],
+          "width": 25.352,
+          "height": 8,
+          "hasEOL": false,
+          "fontName": "g_d3_f1"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 730],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "1.",
+          "transform": [11, 0, 0, 11, 54, 730],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 730],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "The sum of the digits of a certain three-digit number is 12 and its last digit is even. A recipe uses flour and",
+          "transform": [11, 0, 0, 11, 72, 730],
+          "width": 468.358,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "sugar in the ratio 5 to 2 and makes a batch of a fixed weight. Each of the integers from 1 to 50 is written on a",
+          "transform": [11, 0, 0, 11, 72, 716],
+          "width": 479.336,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "separate card, and the cards are shuffled. A square of side 6 is cut into smaller congruent squares along lines",
+          "transform": [11, 0, 0, 11, 72, 702],
+          "width": 476.245,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "parallel to its sides. How many such arrangements are possible?",
+          "transform": [11, 0, 0, 11, 72, 688],
+          "width": 281.061,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 672],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 672],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "3",
+          "transform": [11, 0, 0, 11, 88, 672],
+          "width": 5.5,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 93.5, 672],
+          "width": 75.7,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 672],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 672],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "5",
+          "transform": [11, 0, 0, 11, 185.2, 672],
+          "width": 5.5,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 190.7, 672],
+          "width": 75.7,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 672],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "7",
+          "transform": [11, 0, 0, 11, 282.4, 672],
+          "width": 5.5,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 287.9, 672],
+          "width": 75.7,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 672],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "9",
+          "transform": [11, 0, 0, 11, 379.6, 672],
+          "width": 5.5,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 385.1, 672],
+          "width": 75.7,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 672],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 672],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "11",
+          "transform": [11, 0, 0, 11, 476.8, 672],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 1 was written so that (C)",
+          "transform": [11, 0, 0, 11, 72, 654],
+          "width": 485.452,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "is correct.",
+          "transform": [11, 0, 0, 11, 72, 640],
+          "width": 43.373,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 626],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 596],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "2.",
+          "transform": [11, 0, 0, 11, 54, 596],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 596],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "A square of side 6 is cut into smaller congruent squares along lines parallel to its sides. An integer is called",
+          "transform": [11, 0, 0, 11, 72, 596],
+          "width": 470.8,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "balanced if the product of its digits equals the sum of its digits. A bag holds some red marbles and some blue",
+          "transform": [11, 0, 0, 11, 72, 582],
+          "width": 479.072,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "marbles, and one marble is drawn at random. What is the smallest possible value of the sum?",
+          "transform": [11, 0, 0, 11, 72, 568],
+          "width": 409.387,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 552],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 552],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "6",
+          "transform": [11, 0, 0, 11, 88, 552],
+          "width": 5.5,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 93.5, 552],
+          "width": 75.7,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 552],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 552],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "9",
+          "transform": [11, 0, 0, 11, 185.2, 552],
+          "width": 5.5,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 190.7, 552],
+          "width": 75.7,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 552],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "12",
+          "transform": [11, 0, 0, 11, 282.4, 552],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 552],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 552],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "15",
+          "transform": [11, 0, 0, 11, 379.6, 552],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 552],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 552],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 552],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "18",
+          "transform": [11, 0, 0, 11, 476.8, 552],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 2 was written so that (C)",
+          "transform": [11, 0, 0, 11, 72, 534],
+          "width": 485.452,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "is correct.",
+          "transform": [11, 0, 0, 11, 72, 520],
+          "width": 43.373,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 506],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 476],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "3.",
+          "transform": [11, 0, 0, 11, 54, 476],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 476],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "A clock gains the same number of seconds every hour for an entire week. Two runners start together on a",
+          "transform": [11, 0, 0, 11, 72, 476],
+          "width": 463.716,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "circular track and run at different constant speeds. Which of the following is closest to the requested ratio?",
+          "transform": [11, 0, 0, 11, 72, 462],
+          "width": 468.622,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 446],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 446],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "9",
+          "transform": [11, 0, 0, 11, 88, 446],
+          "width": 5.5,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 93.5, 446],
+          "width": 75.7,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 446],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 446],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "10",
+          "transform": [11, 0, 0, 11, 185.2, 446],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 446],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 446],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "11",
+          "transform": [11, 0, 0, 11, 282.4, 446],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 446],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 446],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "12",
+          "transform": [11, 0, 0, 11, 379.6, 446],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 446],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 446],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 446],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "13",
+          "transform": [11, 0, 0, 11, 476.8, 446],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 3 was written so that (C)",
+          "transform": [11, 0, 0, 11, 72, 428],
+          "width": 485.452,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "is correct.",
+          "transform": [11, 0, 0, 11, 72, 414],
+          "width": 43.373,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 400],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 370],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "4.",
+          "transform": [11, 0, 0, 11, 54, 370],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 370],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "A rectangle has width w and length 2w + 3, and its perimeter is a whole number of units. What is the",
+          "transform": [11, 0, 0, 11, 72, 370],
+          "width": 444.004,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "probability that the stated condition holds?",
+          "transform": [11, 0, 0, 11, 72, 356],
+          "width": 187.913,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 340],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 340],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "12",
+          "transform": [11, 0, 0, 11, 88, 340],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 340],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 340],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 340],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "14",
+          "transform": [11, 0, 0, 11, 185.2, 340],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 340],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 340],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "16",
+          "transform": [11, 0, 0, 11, 282.4, 340],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 340],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 340],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "18",
+          "transform": [11, 0, 0, 11, 379.6, 340],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 340],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 340],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 340],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "20",
+          "transform": [11, 0, 0, 11, 476.8, 340],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 4 was written so that (C)",
+          "transform": [11, 0, 0, 11, 72, 322],
+          "width": 485.452,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "is correct.",
+          "transform": [11, 0, 0, 11, 72, 308],
+          "width": 43.373,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 294],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 264],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "5.",
+          "transform": [11, 0, 0, 11, 54, 264],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 264],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "The sum of the digits of a certain three-digit number is 12 and its last digit is even. A recipe uses flour and",
+          "transform": [11, 0, 0, 11, 72, 264],
+          "width": 468.358,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "sugar in the ratio 5 to 2 and makes a batch of a fixed weight. Each of the integers from 1 to 50 is written on a",
+          "transform": [11, 0, 0, 11, 72, 250],
+          "width": 479.336,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "separate card, and the cards are shuffled. A square of side 6 is cut into smaller congruent squares along lines",
+          "transform": [11, 0, 0, 11, 72, 236],
+          "width": 476.245,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "parallel to its sides. An integer is called balanced if the product of its digits equals the sum of its digits. A bag",
+          "transform": [11, 0, 0, 11, 72, 222],
+          "width": 482.13,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "holds some red marbles and some blue marbles, and one marble is drawn at random. How many positive",
+          "transform": [11, 0, 0, 11, 72, 208],
+          "width": 460.405,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "integers satisfy both conditions?",
+          "transform": [11, 0, 0, 11, 72, 194],
+          "width": 142.076,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 178],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 178],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "15",
+          "transform": [11, 0, 0, 11, 88, 178],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 178],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 178],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 178],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "18",
+          "transform": [11, 0, 0, 11, 185.2, 178],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 178],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 178],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "21",
+          "transform": [11, 0, 0, 11, 282.4, 178],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 178],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 178],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "24",
+          "transform": [11, 0, 0, 11, 379.6, 178],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 178],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 178],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 178],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "27",
+          "transform": [11, 0, 0, 11, 476.8, 178],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 5 was written so that (C)",
+          "transform": [11, 0, 0, 11, 72, 160],
+          "width": 485.452,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "is correct.",
+          "transform": [11, 0, 0, 11, 72, 146],
+          "width": 43.373,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 132],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 102],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "6.",
+          "transform": [11, 0, 0, 11, 54, 102],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 102],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "A square of side 6 is cut into smaller congruent squares along lines parallel to its sides. An integer is called",
+          "transform": [11, 0, 0, 11, 72, 102],
+          "width": 470.8,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "balanced if the product of its digits equals the sum of its digits. A bag holds some red marbles and some blue",
+          "transform": [11, 0, 0, 11, 72, 88],
+          "width": 479.072,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "marbles, and one marble is drawn at random. What is the value of the quantity described above?",
+          "transform": [11, 0, 0, 11, 72, 74],
+          "width": 423.412,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "view": [0, 0, 612, 792],
+      "items": [
+        {
+          "str": "2099 AMC 8 | synthetic layout fixture, not an MAA publication",
+          "transform": [8, 0, 0, 8, 54, 760],
+          "width": 221.296,
+          "height": 8,
+          "hasEOL": true,
+          "fontName": "g_d3_f1"
+        },
+        {
+          "str": "Page 2",
+          "transform": [8, 0, 0, 8, 292, 30],
+          "width": 25.352,
+          "height": 8,
+          "hasEOL": false,
+          "fontName": "g_d3_f1"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 730],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 730],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "18",
+          "transform": [11, 0, 0, 11, 88, 730],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 730],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 730],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 730],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "19",
+          "transform": [11, 0, 0, 11, 185.2, 730],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 730],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 730],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "20",
+          "transform": [11, 0, 0, 11, 282.4, 730],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 730],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 730],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "21",
+          "transform": [11, 0, 0, 11, 379.6, 730],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 730],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 730],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 730],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "22",
+          "transform": [11, 0, 0, 11, 476.8, 730],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 6 was written so that (C)",
+          "transform": [11, 0, 0, 11, 72, 712],
+          "width": 485.452,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "is correct.",
+          "transform": [11, 0, 0, 11, 72, 698],
+          "width": 43.373,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 684],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 654],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "7.",
+          "transform": [11, 0, 0, 11, 54, 654],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 654],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "A clock gains the same number of seconds every hour for an entire week. Two runners start together on a",
+          "transform": [11, 0, 0, 11, 72, 654],
+          "width": 463.716,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "circular track and run at different constant speeds. How many such arrangements are possible?",
+          "transform": [11, 0, 0, 11, 72, 640],
+          "width": 416.053,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 624],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 624],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "21",
+          "transform": [11, 0, 0, 11, 88, 624],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 624],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 624],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 624],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "23",
+          "transform": [11, 0, 0, 11, 185.2, 624],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 624],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 624],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "25",
+          "transform": [11, 0, 0, 11, 282.4, 624],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 624],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 624],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "27",
+          "transform": [11, 0, 0, 11, 379.6, 624],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 624],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 624],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 624],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "29",
+          "transform": [11, 0, 0, 11, 476.8, 624],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 7 was written so that (C)",
+          "transform": [11, 0, 0, 11, 72, 606],
+          "width": 485.452,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "is correct.",
+          "transform": [11, 0, 0, 11, 72, 592],
+          "width": 43.373,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 578],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 548],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "8.",
+          "transform": [11, 0, 0, 11, 54, 548],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 548],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "A rectangle has width w and length 2w + 3, and its perimeter is a whole number of units. What is the smallest",
+          "transform": [11, 0, 0, 11, 72, 548],
+          "width": 482.812,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "possible value of the sum?",
+          "transform": [11, 0, 0, 11, 72, 534],
+          "width": 116.71,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 518],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 518],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "24",
+          "transform": [11, 0, 0, 11, 88, 518],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 518],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 518],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 518],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "27",
+          "transform": [11, 0, 0, 11, 185.2, 518],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 518],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 518],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "30",
+          "transform": [11, 0, 0, 11, 282.4, 518],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 518],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 518],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "33",
+          "transform": [11, 0, 0, 11, 379.6, 518],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 518],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 518],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 518],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "36",
+          "transform": [11, 0, 0, 11, 476.8, 518],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 8 was written so that (C)",
+          "transform": [11, 0, 0, 11, 72, 500],
+          "width": 485.452,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "is correct.",
+          "transform": [11, 0, 0, 11, 72, 486],
+          "width": 43.373,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 472],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 442],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "9.",
+          "transform": [11, 0, 0, 11, 54, 442],
+          "width": 8.25,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 62.25, 442],
+          "width": 9.75,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "The sum of the digits of a certain three-digit number is 12 and its last digit is even. A recipe uses flour and",
+          "transform": [11, 0, 0, 11, 72, 442],
+          "width": 468.358,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "sugar in the ratio 5 to 2 and makes a batch of a fixed weight. Each of the integers from 1 to 50 is written on a",
+          "transform": [11, 0, 0, 11, 72, 428],
+          "width": 479.336,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "separate card, and the cards are shuffled. A square of side 6 is cut into smaller congruent squares along lines",
+          "transform": [11, 0, 0, 11, 72, 414],
+          "width": 476.245,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "parallel to its sides. Which of the following is closest to the requested ratio?",
+          "transform": [11, 0, 0, 11, 72, 400],
+          "width": 333.63,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 384],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 384],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "27",
+          "transform": [11, 0, 0, 11, 88, 384],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 384],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 384],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 384],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "28",
+          "transform": [11, 0, 0, 11, 185.2, 384],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 384],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 384],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "29",
+          "transform": [11, 0, 0, 11, 282.4, 384],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 384],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 384],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "30",
+          "transform": [11, 0, 0, 11, 379.6, 384],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 384],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 384],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 384],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "31",
+          "transform": [11, 0, 0, 11, 476.8, 384],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 9 was written so that (C)",
+          "transform": [11, 0, 0, 11, 72, 366],
+          "width": 485.452,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "is correct.",
+          "transform": [11, 0, 0, 11, 72, 352],
+          "width": 43.373,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 338],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 308],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "10.",
+          "transform": [11, 0, 0, 11, 54, 308],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 308],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "A square of side 6 is cut into smaller congruent squares along lines parallel to its sides. An integer is called",
+          "transform": [11, 0, 0, 11, 72, 308],
+          "width": 470.8,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "balanced if the product of its digits equals the sum of its digits. A bag holds some red marbles and some blue",
+          "transform": [11, 0, 0, 11, 72, 294],
+          "width": 479.072,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "marbles, and one marble is drawn at random. A clock gains the same number of seconds every hour for an",
+          "transform": [11, 0, 0, 11, 72, 280],
+          "width": 467.698,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "entire week. Two runners start together on a circular track and run at different constant speeds. What is the",
+          "transform": [11, 0, 0, 11, 72, 266],
+          "width": 469.821,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "probability that the stated condition holds?",
+          "transform": [11, 0, 0, 11, 72, 252],
+          "width": 187.913,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 236],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 236],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "30",
+          "transform": [11, 0, 0, 11, 88, 236],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 236],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 236],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 236],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "32",
+          "transform": [11, 0, 0, 11, 185.2, 236],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 236],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 236],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "34",
+          "transform": [11, 0, 0, 11, 282.4, 236],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 236],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 236],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "36",
+          "transform": [11, 0, 0, 11, 379.6, 236],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 236],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 236],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 236],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "38",
+          "transform": [11, 0, 0, 11, 476.8, 236],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 10 was written so that",
+          "transform": [11, 0, 0, 11, 72, 218],
+          "width": 473.539,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C) is correct.",
+          "transform": [11, 0, 0, 11, 72, 204],
+          "width": 60.786,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 190],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 160],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "11.",
+          "transform": [11, 0, 0, 11, 54, 160],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 160],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "A clock gains the same number of seconds every hour for an entire week. Two runners start together on a",
+          "transform": [11, 0, 0, 11, 72, 160],
+          "width": 463.716,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "circular track and run at different constant speeds. How many positive integers satisfy both conditions?",
+          "transform": [11, 0, 0, 11, 72, 146],
+          "width": 453.673,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 130],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 130],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "33",
+          "transform": [11, 0, 0, 11, 88, 130],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 130],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 130],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 130],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "36",
+          "transform": [11, 0, 0, 11, 185.2, 130],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 130],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 130],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "39",
+          "transform": [11, 0, 0, 11, 282.4, 130],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 130],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 130],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "42",
+          "transform": [11, 0, 0, 11, 379.6, 130],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 130],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 130],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 130],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "45",
+          "transform": [11, 0, 0, 11, 476.8, 130],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 11 was written so that",
+          "transform": [11, 0, 0, 11, 72, 112],
+          "width": 473.539,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C) is correct.",
+          "transform": [11, 0, 0, 11, 72, 98],
+          "width": 60.786,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 84],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "view": [0, 0, 612, 792],
+      "items": [
+        {
+          "str": "2099 AMC 8 | synthetic layout fixture, not an MAA publication",
+          "transform": [8, 0, 0, 8, 54, 760],
+          "width": 221.296,
+          "height": 8,
+          "hasEOL": true,
+          "fontName": "g_d3_f1"
+        },
+        {
+          "str": "Page 3",
+          "transform": [8, 0, 0, 8, 292, 30],
+          "width": 25.352,
+          "height": 8,
+          "hasEOL": false,
+          "fontName": "g_d3_f1"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 730],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "12.",
+          "transform": [11, 0, 0, 11, 54, 730],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 730],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "A rectangle has width w and length 2w + 3, and its perimeter is a whole number of units. What is the value of",
+          "transform": [11, 0, 0, 11, 72, 730],
+          "width": 482.493,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "the quantity described above?",
+          "transform": [11, 0, 0, 11, 72, 716],
+          "width": 131.054,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 700],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 700],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "36",
+          "transform": [11, 0, 0, 11, 88, 700],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 700],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 700],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 700],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "37",
+          "transform": [11, 0, 0, 11, 185.2, 700],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 700],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 700],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "38",
+          "transform": [11, 0, 0, 11, 282.4, 700],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 700],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 700],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "39",
+          "transform": [11, 0, 0, 11, 379.6, 700],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 700],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 700],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 700],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "40",
+          "transform": [11, 0, 0, 11, 476.8, 700],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 12 was written so that",
+          "transform": [11, 0, 0, 11, 72, 682],
+          "width": 473.539,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C) is correct.",
+          "transform": [11, 0, 0, 11, 72, 668],
+          "width": 60.786,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 654],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 624],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "13.",
+          "transform": [11, 0, 0, 11, 54, 624],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 624],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "The sum of the digits of a certain three-digit number is 12 and its last digit is even. A recipe uses flour and",
+          "transform": [11, 0, 0, 11, 72, 624],
+          "width": 468.358,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "sugar in the ratio 5 to 2 and makes a batch of a fixed weight. Each of the integers from 1 to 50 is written on a",
+          "transform": [11, 0, 0, 11, 72, 610],
+          "width": 479.336,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "separate card, and the cards are shuffled. A square of side 6 is cut into smaller congruent squares along lines",
+          "transform": [11, 0, 0, 11, 72, 596],
+          "width": 476.245,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "parallel to its sides. How many such arrangements are possible?",
+          "transform": [11, 0, 0, 11, 72, 582],
+          "width": 281.061,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 566],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 566],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "39",
+          "transform": [11, 0, 0, 11, 88, 566],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 566],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 566],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 566],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "41",
+          "transform": [11, 0, 0, 11, 185.2, 566],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 566],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 566],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "43",
+          "transform": [11, 0, 0, 11, 282.4, 566],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 566],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 566],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "45",
+          "transform": [11, 0, 0, 11, 379.6, 566],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 566],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 566],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 566],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "47",
+          "transform": [11, 0, 0, 11, 476.8, 566],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 13 was written so that",
+          "transform": [11, 0, 0, 11, 72, 548],
+          "width": 473.539,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C) is correct.",
+          "transform": [11, 0, 0, 11, 72, 534],
+          "width": 60.786,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 520],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 490],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "14.",
+          "transform": [11, 0, 0, 11, 54, 490],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 490],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "A square of side 6 is cut into smaller congruent squares along lines parallel to its sides. An integer is called",
+          "transform": [11, 0, 0, 11, 72, 490],
+          "width": 470.8,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "balanced if the product of its digits equals the sum of its digits. A bag holds some red marbles and some blue",
+          "transform": [11, 0, 0, 11, 72, 476],
+          "width": 479.072,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "marbles, and one marble is drawn at random. What is the smallest possible value of the sum?",
+          "transform": [11, 0, 0, 11, 72, 462],
+          "width": 409.387,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 446],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 446],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "42",
+          "transform": [11, 0, 0, 11, 88, 446],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 446],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 446],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 446],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "45",
+          "transform": [11, 0, 0, 11, 185.2, 446],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 446],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 446],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "48",
+          "transform": [11, 0, 0, 11, 282.4, 446],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 446],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 446],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "51",
+          "transform": [11, 0, 0, 11, 379.6, 446],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 446],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 446],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 446],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "54",
+          "transform": [11, 0, 0, 11, 476.8, 446],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 14 was written so that",
+          "transform": [11, 0, 0, 11, 72, 428],
+          "width": 473.539,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C) is correct.",
+          "transform": [11, 0, 0, 11, 72, 414],
+          "width": 60.786,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 400],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 370],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "15.",
+          "transform": [11, 0, 0, 11, 54, 370],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 370],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "A clock gains the same number of seconds every hour for an entire week. Two runners start together on a",
+          "transform": [11, 0, 0, 11, 72, 370],
+          "width": 463.716,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "circular track and run at different constant speeds. Points P and Q lie on a line, and point R is chosen so that",
+          "transform": [11, 0, 0, 11, 72, 356],
+          "width": 474.771,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "triangle PQR is isosceles. A rectangle has width w and length 2w + 3, and its perimeter is a whole number of",
+          "transform": [11, 0, 0, 11, 72, 342],
+          "width": 479.446,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "units. Which of the following is closest to the requested ratio?",
+          "transform": [11, 0, 0, 11, 72, 328],
+          "width": 272.833,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 312],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 312],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "45",
+          "transform": [11, 0, 0, 11, 88, 312],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 312],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 312],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 312],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "46",
+          "transform": [11, 0, 0, 11, 185.2, 312],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 312],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 312],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "47",
+          "transform": [11, 0, 0, 11, 282.4, 312],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 312],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 312],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "48",
+          "transform": [11, 0, 0, 11, 379.6, 312],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 312],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 312],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 312],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "49",
+          "transform": [11, 0, 0, 11, 476.8, 312],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 15 was written so that",
+          "transform": [11, 0, 0, 11, 72, 294],
+          "width": 473.539,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C) is correct.",
+          "transform": [11, 0, 0, 11, 72, 280],
+          "width": 60.786,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 266],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 236],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "16.",
+          "transform": [11, 0, 0, 11, 54, 236],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 236],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "A rectangle has width w and length 2w + 3, and its perimeter is a whole number of units. What is the",
+          "transform": [11, 0, 0, 11, 72, 236],
+          "width": 444.004,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "probability that the stated condition holds?",
+          "transform": [11, 0, 0, 11, 72, 222],
+          "width": 187.913,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 206],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 206],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "48",
+          "transform": [11, 0, 0, 11, 88, 206],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 206],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 206],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 206],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "50",
+          "transform": [11, 0, 0, 11, 185.2, 206],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 206],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 206],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "52",
+          "transform": [11, 0, 0, 11, 282.4, 206],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 206],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 206],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "54",
+          "transform": [11, 0, 0, 11, 379.6, 206],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 206],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 206],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 206],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "56",
+          "transform": [11, 0, 0, 11, 476.8, 206],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 16 was written so that",
+          "transform": [11, 0, 0, 11, 72, 188],
+          "width": 473.539,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C) is correct.",
+          "transform": [11, 0, 0, 11, 72, 174],
+          "width": 60.786,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 160],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 130],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "17.",
+          "transform": [11, 0, 0, 11, 54, 130],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 130],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "The sum of the digits of a certain three-digit number is 12 and its last digit is even. A recipe uses flour and",
+          "transform": [11, 0, 0, 11, 72, 130],
+          "width": 468.358,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "sugar in the ratio 5 to 2 and makes a batch of a fixed weight. Each of the integers from 1 to 50 is written on a",
+          "transform": [11, 0, 0, 11, 72, 116],
+          "width": 479.336,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "separate card, and the cards are shuffled. A square of side 6 is cut into smaller congruent squares along lines",
+          "transform": [11, 0, 0, 11, 72, 102],
+          "width": 476.245,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "parallel to its sides. How many positive integers satisfy both conditions?",
+          "transform": [11, 0, 0, 11, 72, 88],
+          "width": 318.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "view": [0, 0, 612, 792],
+      "items": [
+        {
+          "str": "2099 AMC 8 | synthetic layout fixture, not an MAA publication",
+          "transform": [8, 0, 0, 8, 54, 760],
+          "width": 221.296,
+          "height": 8,
+          "hasEOL": true,
+          "fontName": "g_d3_f1"
+        },
+        {
+          "str": "Page 4",
+          "transform": [8, 0, 0, 8, 292, 30],
+          "width": 25.352,
+          "height": 8,
+          "hasEOL": false,
+          "fontName": "g_d3_f1"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 730],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 730],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "51",
+          "transform": [11, 0, 0, 11, 88, 730],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 730],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 730],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 730],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "54",
+          "transform": [11, 0, 0, 11, 185.2, 730],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 730],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 730],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "57",
+          "transform": [11, 0, 0, 11, 282.4, 730],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 730],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 730],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "60",
+          "transform": [11, 0, 0, 11, 379.6, 730],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 730],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 730],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 730],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "63",
+          "transform": [11, 0, 0, 11, 476.8, 730],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 17 was written so that",
+          "transform": [11, 0, 0, 11, 72, 712],
+          "width": 473.539,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C) is correct.",
+          "transform": [11, 0, 0, 11, 72, 698],
+          "width": 60.786,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 684],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 654],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "18.",
+          "transform": [11, 0, 0, 11, 54, 654],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 654],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "A square of side 6 is cut into smaller congruent squares along lines parallel to its sides. An integer is called",
+          "transform": [11, 0, 0, 11, 72, 654],
+          "width": 470.8,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "balanced if the product of its digits equals the sum of its digits. A bag holds some red marbles and some blue",
+          "transform": [11, 0, 0, 11, 72, 640],
+          "width": 479.072,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "marbles, and one marble is drawn at random. What is the value of the quantity described above?",
+          "transform": [11, 0, 0, 11, 72, 626],
+          "width": 423.412,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 610],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 610],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "54",
+          "transform": [11, 0, 0, 11, 88, 610],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 610],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 610],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 610],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "55",
+          "transform": [11, 0, 0, 11, 185.2, 610],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 610],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 610],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "56",
+          "transform": [11, 0, 0, 11, 282.4, 610],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 610],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 610],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "57",
+          "transform": [11, 0, 0, 11, 379.6, 610],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 610],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 610],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 610],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "58",
+          "transform": [11, 0, 0, 11, 476.8, 610],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 18 was written so that",
+          "transform": [11, 0, 0, 11, 72, 592],
+          "width": 473.539,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C) is correct.",
+          "transform": [11, 0, 0, 11, 72, 578],
+          "width": 60.786,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 564],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 534],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "19.",
+          "transform": [11, 0, 0, 11, 54, 534],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 534],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "A clock gains the same number of seconds every hour for an entire week. Two runners start together on a",
+          "transform": [11, 0, 0, 11, 72, 534],
+          "width": 463.716,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "circular track and run at different constant speeds. How many such arrangements are possible?",
+          "transform": [11, 0, 0, 11, 72, 520],
+          "width": 416.053,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 504],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 504],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "57",
+          "transform": [11, 0, 0, 11, 88, 504],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 504],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 504],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 504],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "59",
+          "transform": [11, 0, 0, 11, 185.2, 504],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 504],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 504],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "61",
+          "transform": [11, 0, 0, 11, 282.4, 504],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 504],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 504],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "63",
+          "transform": [11, 0, 0, 11, 379.6, 504],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 504],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 504],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 504],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "65",
+          "transform": [11, 0, 0, 11, 476.8, 504],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 19 was written so that",
+          "transform": [11, 0, 0, 11, 72, 486],
+          "width": 473.539,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C) is correct.",
+          "transform": [11, 0, 0, 11, 72, 472],
+          "width": 60.786,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 458],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 428],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "20.",
+          "transform": [11, 0, 0, 11, 54, 428],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 428],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "A rectangle has width w and length 2w + 3, and its perimeter is a whole number of units. A sequence begins",
+          "transform": [11, 0, 0, 11, 72, 428],
+          "width": 476.377,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "with 3 and each later term is twice the previous term minus one. This is synthetic placeholder text for testing",
+          "transform": [11, 0, 0, 11, 72, 414],
+          "width": 477.829,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "problem-boundary detection only. What is the smallest possible value of the sum?",
+          "transform": [11, 0, 0, 11, 72, 400],
+          "width": 361.13,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 384],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 384],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "60",
+          "transform": [11, 0, 0, 11, 88, 384],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 384],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 384],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 384],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "63",
+          "transform": [11, 0, 0, 11, 185.2, 384],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 384],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 384],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "66",
+          "transform": [11, 0, 0, 11, 282.4, 384],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 384],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 384],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "69",
+          "transform": [11, 0, 0, 11, 379.6, 384],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 384],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 384],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 384],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "72",
+          "transform": [11, 0, 0, 11, 476.8, 384],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 20 was written so that",
+          "transform": [11, 0, 0, 11, 72, 366],
+          "width": 473.539,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C) is correct.",
+          "transform": [11, 0, 0, 11, 72, 352],
+          "width": 60.786,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 338],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 308],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "21.",
+          "transform": [11, 0, 0, 11, 54, 308],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 308],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "The sum of the digits of a certain three-digit number is 12 and its last digit is even. A recipe uses flour and",
+          "transform": [11, 0, 0, 11, 72, 308],
+          "width": 468.358,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "sugar in the ratio 5 to 2 and makes a batch of a fixed weight. Each of the integers from 1 to 50 is written on a",
+          "transform": [11, 0, 0, 11, 72, 294],
+          "width": 479.336,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "separate card, and the cards are shuffled. A square of side 6 is cut into smaller congruent squares along lines",
+          "transform": [11, 0, 0, 11, 72, 280],
+          "width": 476.245,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "parallel to its sides. Which of the following is closest to the requested ratio?",
+          "transform": [11, 0, 0, 11, 72, 266],
+          "width": 333.63,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 250],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 250],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "63",
+          "transform": [11, 0, 0, 11, 88, 250],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 250],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 250],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 250],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "64",
+          "transform": [11, 0, 0, 11, 185.2, 250],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 250],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 250],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "65",
+          "transform": [11, 0, 0, 11, 282.4, 250],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 250],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 250],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "66",
+          "transform": [11, 0, 0, 11, 379.6, 250],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 250],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 250],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 250],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "67",
+          "transform": [11, 0, 0, 11, 476.8, 250],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 21 was written so that",
+          "transform": [11, 0, 0, 11, 72, 232],
+          "width": 473.539,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C) is correct.",
+          "transform": [11, 0, 0, 11, 72, 218],
+          "width": 60.786,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 204],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 174],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "22.",
+          "transform": [11, 0, 0, 11, 54, 174],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 174],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "A square of side 6 is cut into smaller congruent squares along lines parallel to its sides. An integer is called",
+          "transform": [11, 0, 0, 11, 72, 174],
+          "width": 470.8,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "balanced if the product of its digits equals the sum of its digits. A bag holds some red marbles and some blue",
+          "transform": [11, 0, 0, 11, 72, 160],
+          "width": 479.072,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "marbles, and one marble is drawn at random. What is the probability that the stated condition holds?",
+          "transform": [11, 0, 0, 11, 72, 146],
+          "width": 441.782,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 130],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 130],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "66",
+          "transform": [11, 0, 0, 11, 88, 130],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 130],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 130],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 130],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "68",
+          "transform": [11, 0, 0, 11, 185.2, 130],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 130],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 130],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "70",
+          "transform": [11, 0, 0, 11, 282.4, 130],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 130],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 130],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "72",
+          "transform": [11, 0, 0, 11, 379.6, 130],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 130],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 130],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 130],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "74",
+          "transform": [11, 0, 0, 11, 476.8, 130],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 22 was written so that",
+          "transform": [11, 0, 0, 11, 72, 112],
+          "width": 473.539,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C) is correct.",
+          "transform": [11, 0, 0, 11, 72, 98],
+          "width": 60.786,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 84],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "view": [0, 0, 612, 792],
+      "items": [
+        {
+          "str": "2099 AMC 8 | synthetic layout fixture, not an MAA publication",
+          "transform": [8, 0, 0, 8, 54, 760],
+          "width": 221.296,
+          "height": 8,
+          "hasEOL": true,
+          "fontName": "g_d3_f1"
+        },
+        {
+          "str": "Page 5",
+          "transform": [8, 0, 0, 8, 292, 30],
+          "width": 25.352,
+          "height": 8,
+          "hasEOL": false,
+          "fontName": "g_d3_f1"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 730],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "23.",
+          "transform": [11, 0, 0, 11, 54, 730],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 730],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "A clock gains the same number of seconds every hour for an entire week. Two runners start together on a",
+          "transform": [11, 0, 0, 11, 72, 730],
+          "width": 463.716,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "circular track and run at different constant speeds. How many positive integers satisfy both conditions?",
+          "transform": [11, 0, 0, 11, 72, 716],
+          "width": 453.673,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 700],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 700],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "69",
+          "transform": [11, 0, 0, 11, 88, 700],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 700],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 700],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 700],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "72",
+          "transform": [11, 0, 0, 11, 185.2, 700],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 700],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 700],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "75",
+          "transform": [11, 0, 0, 11, 282.4, 700],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 700],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 700],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "78",
+          "transform": [11, 0, 0, 11, 379.6, 700],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 700],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 700],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 700],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "81",
+          "transform": [11, 0, 0, 11, 476.8, 700],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 23 was written so that",
+          "transform": [11, 0, 0, 11, 72, 682],
+          "width": 473.539,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C) is correct.",
+          "transform": [11, 0, 0, 11, 72, 668],
+          "width": 60.786,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 654],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 624],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "24.",
+          "transform": [11, 0, 0, 11, 54, 624],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 624],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "A rectangle has width w and length 2w + 3, and its perimeter is a whole number of units. What is the value of",
+          "transform": [11, 0, 0, 11, 72, 624],
+          "width": 482.493,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "the quantity described above?",
+          "transform": [11, 0, 0, 11, 72, 610],
+          "width": 131.054,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 594],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 594],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "72",
+          "transform": [11, 0, 0, 11, 88, 594],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 594],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 594],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 594],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "73",
+          "transform": [11, 0, 0, 11, 185.2, 594],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 594],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 594],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "74",
+          "transform": [11, 0, 0, 11, 282.4, 594],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 594],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 594],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "75",
+          "transform": [11, 0, 0, 11, 379.6, 594],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 594],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 594],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 594],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "76",
+          "transform": [11, 0, 0, 11, 476.8, 594],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 24 was written so that",
+          "transform": [11, 0, 0, 11, 72, 576],
+          "width": 473.539,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C) is correct.",
+          "transform": [11, 0, 0, 11, 72, 562],
+          "width": 60.786,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 548],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 54, 518],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "25.",
+          "transform": [11, 0, 0, 11, 54, 518],
+          "width": 13.75,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 67.75, 518],
+          "width": 4.25,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "The sum of the digits of a certain three-digit number is 12 and its last digit is even. A recipe uses flour and",
+          "transform": [11, 0, 0, 11, 72, 518],
+          "width": 468.358,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "sugar in the ratio 5 to 2 and makes a batch of a fixed weight. Each of the integers from 1 to 50 is written on a",
+          "transform": [11, 0, 0, 11, 72, 504],
+          "width": 479.336,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "separate card, and the cards are shuffled. A square of side 6 is cut into smaller congruent squares along lines",
+          "transform": [11, 0, 0, 11, 72, 490],
+          "width": 476.245,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "parallel to its sides. An integer is called balanced if the product of its digits equals the sum of its digits. A bag",
+          "transform": [11, 0, 0, 11, 72, 476],
+          "width": 482.13,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "holds some red marbles and some blue marbles, and one marble is drawn at random. How many such",
+          "transform": [11, 0, 0, 11, 72, 462],
+          "width": 445.731,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "arrangements are possible?",
+          "transform": [11, 0, 0, 11, 72, 448],
+          "width": 119.13,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "",
+          "transform": [11, 0, 0, 11, 72, 432],
+          "width": 0,
+          "height": 0,
+          "hasEOL": true,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "(A)",
+          "transform": [11, 0, 0, 11, 72, 432],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "75",
+          "transform": [11, 0, 0, 11, 88, 432],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 99, 432],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(B)",
+          "transform": [11, 0, 0, 11, 169.2, 432],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 183.863, 432],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "77",
+          "transform": [11, 0, 0, 11, 185.2, 432],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 196.2, 432],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C)",
+          "transform": [11, 0, 0, 11, 266.4, 432],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "79",
+          "transform": [11, 0, 0, 11, 282.4, 432],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 293.4, 432],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(D)",
+          "transform": [11, 0, 0, 11, 363.6, 432],
+          "width": 15.268,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "81",
+          "transform": [11, 0, 0, 11, 379.6, 432],
+          "width": 11,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 390.6, 432],
+          "width": 70.2,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(E)",
+          "transform": [11, 0, 0, 11, 460.8, 432],
+          "width": 14.663,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": " ",
+          "transform": [11, 0, 0, 11, 475.463, 432],
+          "width": 1.337,
+          "height": 0,
+          "hasEOL": false,
+          "fontName": "g_d3_f2"
+        },
+        {
+          "str": "83",
+          "transform": [11, 0, 0, 11, 476.8, 432],
+          "width": 11,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Solution. The placeholder answer is (C), because the synthetic statement for problem 25 was written so that",
+          "transform": [11, 0, 0, 11, 72, 414],
+          "width": 473.539,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "(C) is correct.",
+          "transform": [11, 0, 0, 11, 72, 400],
+          "width": 60.786,
+          "height": 11,
+          "hasEOL": true,
+          "fontName": "g_d3_f3"
+        },
+        {
+          "str": "Answer: (C)",
+          "transform": [11, 0, 0, 11, 72, 386],
+          "width": 54.681,
+          "height": 11,
+          "hasEOL": false,
+          "fontName": "g_d3_f3"
+        }
+      ]
+    }
+  ]
+}

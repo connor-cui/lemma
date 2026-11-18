@@ -1,0 +1,107 @@
+---
+// Global chrome (§9.2): skip link, top bar, main, footer. Every page is static HTML; islands hydrate
+// only where they act. The CSP <meta> is emitted by Astro's security.csp (astro.config.mjs).
+// §9.6 OFL faces, self-hosted from @fontsource (latin subset only; files are same-origin, never fetched
+// from a font CDN). font-display: swap; tokens.css keeps system fallbacks.
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/source-serif-4/latin-400.css';
+import '@fontsource/source-serif-4/latin-400-italic.css';
+import '@fontsource/source-serif-4/latin-600.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Which top-level section is current, for aria-current in the nav. */
+  section?: 'home' | 'exams' | 'problems' | 'about' | 'settings';
+  /** Show the CONTRACTS fixture-key banner. */
+  fixtureKeys?: boolean;
+}
+
+const {
+  title,
+  description = 'Practice past AMC and AIME exams from your own copy. We grade it, time it and show your pacing.',
+  section,
+  fixtureKeys = false,
+} = Astro.props;
+
+const nav = [
+  { href: '/exams', label: 'Exams', id: 'exams' },
+  { href: '/problems', label: 'Problems', id: 'problems' },
+  { href: '/about/difficulty', label: 'About', id: 'about' },
+] as const;
+const fullTitle = title === 'Trainer' ? title : `${title} · Trainer`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15161A" media="(prefers-color-scheme: dark)" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="container">
+        <a class="wordmark" href="/">Trainer</a>
+        <nav aria-label="Main">
+          <ul class="topnav">
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={section === item.id ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="container">
+        {
+          fixtureKeys && (
+            <p class="notice notice-fixture" data-testid="fixture-banner">
+              <strong>Fixture data: answer key not verified.</strong> These answers are placeholders for
+              testing, not the official key.
+            </p>
+          )
+        }
+        <slot />
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <ul>
+          <li><a href="/about/difficulty">How difficulty works</a></li>
+          <li><a href="/about/sources">Where to get the problems</a></li>
+          <li><a href="/settings">Settings</a></li>
+        </ul>
+        <p>AMC and AIME are competitions of the Mathematical Association of America. This site hosts no MAA problem text.</p>
+      </div>
+    </footer>
+    <script>
+      // Minimal service worker, production only (§10.11). Never caches /api/*.
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+        });
+      }
+    </script>
+  </body>
+</html>

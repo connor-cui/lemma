@@ -1,0 +1,23 @@
+kind: tier_o
+note: "A negative kern of 18 em moves a black rule back over the sentence (REN-A-05); KaTeX maxSize does not bound negative sizes."
+problem:
+  id: o-9107
+  tier: O
+  format: int_0_999
+  status: approved
+  published: true
+  rights: own
+  statement: >-
+    What is \(3 \cdot 4\)? \(\kern-18em\rule{9em}{1em}\kern9em\)
+  choices: null
+  answer: 12
+  hints:
+    - { level: 1, src: "Multiply the two numbers." }
+    - { level: 2, src: "Three groups of four." }
+  solution: { src: 'The product is \(3 \cdot 4 = 12\).' }
+  topics: [alg.linear]
+  intended_band: { contest: amc10, n: 1 }
+  program: on_ramp
+  author: fixture-author
+  blind_solve: { solver: fixture-solver, answer: 12, at: 2026-11-18 }
+  created_at: 2026-11-18

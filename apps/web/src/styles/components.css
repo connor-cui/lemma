@@ -1,0 +1,1288 @@
+/* Component and island styles. Global (not scoped) so Astro components and Preact islands share them. */
+
+/* ---------------------------------------------------------------- difficulty ---- */
+.ramp-0 {
+  background: var(--ramp-0);
+}
+.ramp-1 {
+  background: var(--ramp-1);
+}
+.ramp-2 {
+  background: var(--ramp-2);
+}
+.ramp-3 {
+  background: var(--ramp-3);
+}
+.ramp-4 {
+  background: var(--ramp-4);
+}
+.ramp-5 {
+  background: var(--ramp-5);
+}
+.ramp-6 {
+  background: var(--ramp-6);
+}
+.ramp-7 {
+  background: var(--ramp-7);
+}
+.ramp-fill-0 {
+  fill: var(--ramp-0);
+}
+.ramp-fill-1 {
+  fill: var(--ramp-1);
+}
+.ramp-fill-2 {
+  fill: var(--ramp-2);
+}
+.ramp-fill-3 {
+  fill: var(--ramp-3);
+}
+.ramp-fill-4 {
+  fill: var(--ramp-4);
+}
+.ramp-fill-5 {
+  fill: var(--ramp-5);
+}
+.ramp-fill-6 {
+  fill: var(--ramp-6);
+}
+.ramp-fill-7 {
+  fill: var(--ramp-7);
+}
+
+.dbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.dbadge-glyph {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.dbadge-seg {
+  display: inline-block;
+  width: 6px;
+  height: 12px;
+  border: 1px solid var(--rule);
+}
+
+.dbadge-rough .dbadge-seg {
+  border-style: dotted;
+}
+
+.ctag,
+.pequiv {
+  color: var(--ink-2);
+}
+
+.ctag-detail {
+  display: block;
+  font-size: var(--fs-13);
+  line-height: 18px;
+}
+
+.difficulty-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-3);
+}
+
+/* ------------------------------------------------------------------- curve ---- */
+.curve {
+  margin: 0;
+  max-width: 560px;
+  /* The bar layout depends on the space the curve gets, not the viewport (UI-A-06). */
+  container-type: inline-size;
+}
+
+.curve-caption {
+  color: var(--ink-2);
+  margin-bottom: var(--sp-2);
+}
+
+.curve svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Wide layout: 560 user units drawn 1:1. Narrow layout: at most 343 px. Exactly one is displayed. */
+.curve-layout-wide {
+  display: none;
+}
+
+.curve-layout-narrow,
+.curve-layout-single {
+  max-width: 343px;
+}
+
+@container (min-width: 560px) {
+  .curve-layout-wide {
+    display: block;
+  }
+
+  .curve-layout-narrow {
+    display: none;
+  }
+}
+
+/* The /p sparkline: capped so its 12-unit text stays near the 13 px step (UI-A-10). */
+.curve-single {
+  max-width: 400px;
+}
+
+.curve-single .curve-layout-single {
+  max-width: none;
+}
+
+.curve-label,
+.curve-tick,
+.curve-marker text {
+  fill: var(--ink-2);
+  font-size: 13px;
+  font-family: var(--font-ui);
+}
+
+.curve-layout-narrow .curve-label,
+.curve-layout-narrow .curve-tick,
+.curve-layout-single .curve-label,
+.curve-layout-single .curve-tick,
+.curve-layout-single .curve-marker text {
+  font-size: 12px;
+}
+
+.curve-tick2 {
+  fill: var(--ink-3);
+  font-size: 12px;
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.curve-layout-narrow .curve-tick2,
+.curve-layout-single .curve-tick2 {
+  font-size: 11px;
+}
+
+/* A transparent full-height target behind each linked bar. */
+.curve-hit {
+  fill: transparent;
+}
+
+.curve-link:focus-visible .curve-hit {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.curve-base {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.curve-rect {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.curve-hatch {
+  pointer-events: none;
+}
+
+.curve-hatch-line {
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: 0.45;
+}
+
+.curve-link:focus-visible {
+  outline: none;
+}
+
+.curve-link:focus-visible .curve-rect,
+.curve-link:hover .curve-rect {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.curve-marker line {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.curve-legend {
+  margin-top: var(--sp-2);
+}
+
+.curve-table table {
+  margin-top: var(--sp-2);
+}
+
+/* --------------------------------------------------------------- statement ---- */
+.statement {
+  font-family: var(--font-statement);
+  font-size: 18px;
+  line-height: 28px;
+  max-width: var(--measure);
+}
+
+@media (min-width: 1024px) {
+  .statement {
+    font-size: 19px;
+    line-height: 30px;
+  }
+}
+
+.statement p {
+  margin: 0 0 var(--sp-4);
+}
+
+.katex {
+  font-size: 1.1em;
+}
+
+.math-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 0 0 var(--sp-4);
+  padding: var(--sp-1) 0;
+}
+
+.math-display:focus-visible {
+  outline-offset: 0;
+}
+
+.attribution {
+  color: var(--ink-2);
+  font-size: var(--fs-13);
+}
+
+/* ------------------------------------------------------------ diagram plate ---- */
+.plate-figure {
+  margin: var(--sp-2) 0 var(--sp-5);
+}
+
+.plate {
+  background: var(--plate);
+  /* Chrome = 2 × 8 px padding + 2 × 1 px border = 18 px = PLATE_CHROME_PX (packages/render,
+     CONTRACTS round-A rule 3). The inline width min(100%, 2W + 18 px) makes the image
+     min(column − 18, 2W) wide. */
+  padding: 8px;
+  border: 1px solid var(--rule);
+  display: block;
+  max-width: 100%;
+  line-height: 0;
+  /* Forced-colors modes must not repaint the plate or the figure (§6.5 rule 1, C20). */
+  forced-color-adjust: none;
+}
+
+.plate img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  cursor: zoom-in;
+}
+
+.plate-choice {
+  margin-top: var(--sp-2);
+}
+
+.plate-choice img {
+  cursor: inherit;
+}
+
+.plate-controls {
+  margin: var(--sp-1) 0 var(--sp-2);
+}
+
+.plate-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  margin-top: var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-13);
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+/* "Labels are small" matters only on a phone column (C19 measures at 343 px); hidden from 640 px (DIA-B-06). */
+@media (min-width: 640px) {
+  .plate-hint {
+    display: none;
+  }
+}
+
+.plate-desc {
+  font-family: var(--font-ui);
+  font-size: var(--fs-13);
+  line-height: 18px;
+  margin-top: var(--sp-1);
+}
+
+.plate-desc ul {
+  margin: var(--sp-2) 0 0;
+  padding-left: 20px;
+}
+
+.zoom-dialog {
+  /* One font for the control on every page: statement figures would otherwise inherit the serif (DIA-B-10). */
+  font-family: var(--font-ui);
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: auto;
+}
+
+.zoom-bar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  gap: var(--sp-3);
+  justify-content: flex-end;
+  padding: var(--sp-2) var(--gutter);
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.zoom-body {
+  padding: var(--sp-4) var(--gutter);
+  font-family: var(--font-ui);
+}
+
+.zoom-bar .label {
+  margin-right: auto;
+  align-self: center;
+}
+
+/* The zoom view shows the figure at 2 × its natural width (inline style) inside a pan region, so a
+   phone gets a real enlargement (DIA-A-09). */
+.zoom-plate {
+  width: fit-content;
+  max-width: 100%;
+  max-height: calc(100dvh - 120px);
+  overflow: auto;
+  touch-action: pinch-zoom pan-x pan-y;
+}
+
+.zoom-plate img {
+  max-width: none;
+  height: auto;
+  cursor: default;
+}
+
+/* ------------------------------------------------------------- answer box ---- */
+.answer-form {
+  max-width: var(--measure);
+  margin-top: var(--sp-5);
+}
+
+.choices {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 44px;
+  padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-1);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-tile);
+  cursor: pointer;
+  font-family: var(--font-statement);
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  left: 0;
+  top: 0;
+}
+
+.choice-letter {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-tile);
+  font-family: var(--font-ui);
+  font-weight: 600;
+}
+
+.choice:has(input:checked) {
+  background: var(--accent-wash);
+  border-color: var(--accent);
+}
+
+.choice:has(input:checked) .choice-letter {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.choice:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.choice:has(input:disabled) {
+  cursor: default;
+}
+
+.int-answer label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--sp-2);
+}
+
+.int-answer input {
+  width: 6.5em;
+  font-size: var(--fs-19);
+  font-variant-numeric: tabular-nums;
+}
+
+.field-hint {
+  display: block;
+  color: var(--ink-2);
+  font-size: var(--fs-13);
+  margin-top: var(--sp-1);
+}
+
+.field-error {
+  display: block;
+  color: var(--wrong);
+  margin-top: var(--sp-1);
+}
+
+.result-panel {
+  border-top: 1px solid var(--rule-soft);
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-3);
+}
+
+.result-line {
+  font-weight: 600;
+  font-size: var(--fs-17);
+}
+
+.result-line:empty {
+  margin: 0;
+}
+
+.transfer-code {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-mono);
+  font-size: var(--fs-13);
+  word-break: break-all;
+}
+
+/* The file picker is a phone target too (§9.9 item 6). */
+.move-progress input[type="file"] {
+  display: block;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 0;
+}
+
+.move-progress label {
+  display: block;
+  font-weight: 600;
+  margin: var(--sp-3) 0 var(--sp-1);
+}
+
+.solution-body {
+  font-family: var(--font-statement);
+  font-size: 18px;
+  line-height: 28px;
+  border-left: 2px solid var(--rule-soft);
+  padding-left: var(--sp-3);
+  margin-top: var(--sp-3);
+}
+
+/* ----------------------------------------------------------- answer sheet ---- */
+.sheet {
+  max-width: 560px;
+}
+
+.sheet-header {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  /* 48 px with a 44 px button inside (§9.4.3, UI-B-12). */
+  box-sizing: border-box;
+  min-height: var(--sheet-header-h);
+  padding: 1px 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.sheet-timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: var(--fs-17);
+  min-width: 3.6em;
+}
+
+.sheet-count {
+  color: var(--ink-2);
+  margin-right: auto;
+}
+
+.sheet-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sheet-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 52px;
+  padding-left: 2px;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+@media (min-width: 640px) {
+  .sheet-row {
+    min-height: 44px;
+  }
+}
+
+.sheet-row.is-last {
+  border-left-color: var(--accent);
+}
+
+.row-num {
+  flex: none;
+  width: 32px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  padding-right: 4px;
+}
+
+.tile {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.tile input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.tiles {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tile > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-tile);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.tile input:checked + span {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.tile input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tile input:disabled {
+  cursor: default;
+}
+
+.tile-blank > span {
+  color: var(--ink-2);
+}
+
+/* A chosen blank is quiet (UI-B-06): a fresh sheet is a column of selected blanks, which must not be
+   the loudest thing on the page. The accent fill stays for chosen letters; AT still hears
+   "Blank, selected". */
+.tile-blank input:checked + span {
+  background: var(--paper-2);
+  border-color: var(--ink-3);
+  color: var(--ink-3);
+}
+
+.aime-field {
+  width: 5em;
+  font-size: var(--fs-17);
+}
+
+.sheet-start {
+  border-top: 1px solid var(--rule-soft);
+  padding-top: var(--sp-3);
+}
+
+.sheet-dialog {
+  max-width: 420px;
+}
+
+/* ---------------------------------------------------------------- results ---- */
+.score {
+  font-size: var(--fs-29);
+  line-height: 36px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.results-rows {
+  list-style: none;
+  margin: var(--sp-3) 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.results-row {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 0 var(--sp-3);
+  align-items: center;
+  min-height: 52px;
+  padding: var(--sp-1) 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.results-row .row-num {
+  width: auto;
+}
+
+.results-mark {
+  font-weight: 600;
+}
+
+.results-detail {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  color: var(--ink-2);
+  font-size: var(--fs-13);
+}
+
+.rework-field {
+  grid-column: 2;
+  margin: var(--sp-1) 0;
+}
+
+/* ----------------------------------------------------------------- pacing ---- */
+.pacing {
+  margin: var(--sp-5) 0;
+  max-width: 560px;
+}
+
+.pacing svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pacing-axis {
+  stroke: var(--rule);
+}
+
+.pacing-even {
+  stroke: var(--ink-2);
+  stroke-dasharray: 4 3;
+  fill: none;
+}
+
+.pacing-line {
+  stroke: var(--accent);
+  stroke-width: 2;
+  fill: none;
+}
+
+.pacing-dot {
+  fill: var(--accent);
+}
+
+.pacing text {
+  fill: var(--ink-2);
+  /* 13 user units: 13 px at the 343 px phone chart, the floor of the §9.6 type scale (UI-A-13). The
+     chart is capped at 343 px wide (below), so its text never scales below 13 px except at 320. */
+  font-size: 13px;
+  font-family: var(--font-ui);
+}
+
+/* ------------------------------------------------------------------- bank ---- */
+.bank {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+@media (min-width: 1024px) {
+  .bank {
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .facet-rail {
+    position: sticky;
+    top: calc(var(--topbar-h) + 16px);
+    max-height: calc(100vh - var(--topbar-h) - 32px);
+    overflow: auto;
+  }
+
+  .bank .filters-toggle,
+  .bank .facet-sheet-bar {
+    display: none;
+  }
+}
+
+.facet-rail fieldset {
+  border-bottom: 1px solid var(--rule-soft);
+  padding: var(--sp-3) 0;
+}
+
+.facet-option {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 32px;
+}
+
+.facet-option input[type="checkbox"],
+.facet-option input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.range-inputs {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.range-inputs input {
+  width: 5.5em;
+}
+
+@media (max-width: 1023px) {
+  .facet-rail {
+    display: none;
+  }
+
+  .facet-rail.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    overflow: auto;
+    background: var(--paper);
+    padding: 0 var(--gutter) var(--sp-8);
+  }
+}
+
+.facet-sheet-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.result-count {
+  font-weight: 600;
+}
+
+.chips {
+  display: flex;
+  gap: var(--sp-2);
+  overflow-x: auto;
+  padding: var(--sp-1) 0;
+  margin: var(--sp-2) 0;
+  list-style: none;
+}
+
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: 32px;
+  padding: 0 var(--sp-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-input);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.problem-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.problem-row a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px var(--sp-3);
+  padding: var(--sp-3) 0;
+  min-height: 52px;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.pr-id {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.problem-row a:hover .pr-id {
+  text-decoration: underline;
+}
+
+.pr-surface {
+  color: var(--ink-2);
+  font-size: var(--fs-13);
+  text-align: right;
+}
+
+.pr-meta {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--sp-3);
+  color: var(--ink-2);
+  font-size: var(--fs-13);
+}
+
+.mini-curve {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 40px;
+  margin: var(--sp-2) 0;
+}
+
+.mini-bar {
+  flex: 1;
+  min-width: 24px;
+  min-height: 24px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: flex;
+  align-items: flex-end;
+  cursor: pointer;
+}
+
+.mini-bar span {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--rule);
+}
+
+.mini-bar[aria-pressed="true"] span {
+  border-color: var(--accent);
+  border-width: 2px;
+}
+
+.pager {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: center;
+  margin-top: var(--sp-4);
+}
+
+/* ----------------------------------------------------------------- exams ---- */
+.contest-cols {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+@media (min-width: 1024px) {
+  .contest-cols {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.year-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  min-height: 52px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.year-row .year {
+  font-weight: 600;
+  min-width: 3em;
+}
+
+/* Variant links are tiles: 44 x 44 at least, the primary phone target (§9.4.2, §9.9 item 6, UI-A-05). */
+.variant-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-tile);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.variant-link:hover {
+  border-color: var(--accent);
+}
+
+.exam-status {
+  font-size: var(--fs-13);
+  color: var(--ink-2);
+}
+
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--sp-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-input);
+  width: fit-content;
+}
+
+.segmented a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  text-decoration: none;
+}
+
+.segmented li + li a {
+  border-left: 1px solid var(--rule);
+}
+
+@media (min-width: 1024px) {
+  .segmented-phone {
+    display: none;
+  }
+}
+
+.exam-layout {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+@media (min-width: 1024px) {
+  .exam-layout {
+    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.reading-source {
+  margin: var(--sp-4) 0;
+}
+
+.reading-source .options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+}
+
+/* ---------------------------------------------------------------- landing ---- */
+.landing {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+@media (min-width: 1024px) {
+  .landing {
+    grid-template-columns: 7fr 5fr;
+    align-items: start;
+  }
+}
+
+.lede {
+  font-size: var(--fs-17);
+  line-height: 26px;
+  max-width: 36em;
+}
+
+.install-card,
+.storage-status {
+  border-left: 2px solid var(--rule);
+  padding: var(--sp-2) var(--sp-3);
+  margin: var(--sp-4) 0;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--sp-2) var(--sp-4);
+  margin: 0 0 var(--sp-4);
+}
+
+.facts dt {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.hints {
+  font-family: var(--font-statement);
+  padding-left: 20px;
+}
+
+.overflow {
+  position: relative;
+}
+
+.overflow > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-input);
+  color: var(--ink);
+}
+
+.overflow > summary::-webkit-details-marker {
+  display: none;
+}
+
+.overflow-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 15;
+  min-width: 220px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: var(--sp-2);
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.overflow-menu .link-btn {
+  min-height: 44px;
+  text-align: left;
+}
+
+/* The destructive item sits apart from *Jump to first blank*, below a rule (UI-A-01). */
+.overflow-menu .menu-danger {
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--rule);
+  color: var(--wrong);
+}
+
+.btn-danger {
+  color: var(--wrong);
+  border-color: var(--wrong);
+}
+
+.undo-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+}
+
+/* At < 360 px "Submit sheet" shows as "Submit" (its accessible name stays "Submit sheet"), so the
+   sticky header keeps one line (UI-A-19). */
+.btn-label-short {
+  display: none;
+}
+
+@media (max-width: 359px) {
+  .sheet-header .btn-label-long {
+    display: none;
+  }
+
+  .sheet-header .btn-label-short {
+    display: inline;
+  }
+}
+.block {
+  display: block;
+}
+
+/* Very narrow phones (320 px): 8 px gutters and 2 px tile gaps keep a full A–E + blank row
+   (32 + 6 x 44 px) inside the column without sideways scrolling (AT-M1-10). */
+@media (max-width: 359px) {
+  :root {
+    --gutter: 8px;
+  }
+
+  .tiles,
+  .sheet-row {
+    gap: 2px;
+  }
+
+  .row-num {
+    width: 26px;
+  }
+}
+
+/* Stand-alone small links keep a 24 px target (§9.9 item 6, WCAG 2.5.8). */
+.label > a:only-child,
+p.label > a,
+main p > a:only-child {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+
+/* ------------------------------------------------------------ round-A additions ---- */
+.choice-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.choice-mark:empty {
+  display: none;
+}
+
+.choice-mark {
+  flex: none;
+  font-family: var(--font-ui);
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+li.is-answer .choice {
+  border-color: var(--correct);
+  border-width: 2px;
+}
+
+li.is-answer .choice-mark {
+  color: var(--correct);
+}
+
+li.is-answer .choice-mark::before {
+  content: "✓ ";
+}
+
+li.is-yours .choice-mark {
+  color: var(--wrong);
+}
+
+li.is-yours .choice-mark::before {
+  content: "✕ ";
+}
+
+/* Wide display math: a right-edge shadow appears only while more of the equation is off to the side
+   (background-attachment: local/scroll, no script), the §9.4.5 fade cue (UI-A-09). */
+.math-display {
+  background:
+    linear-gradient(to left, var(--paper) 30%, transparent) right center / 24px 100% no-repeat local,
+    radial-gradient(farthest-side at 100% 50%, var(--rule), transparent) right center / 12px 100% no-repeat
+    scroll;
+}
+
+.table-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+}
+
+.pacing svg {
+  max-width: 343px;
+}
+
+.problem-rows.skeleton .problem-row {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3) 0;
+  min-height: 52px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.skeleton-line {
+  display: block;
+  height: 14px;
+  width: 60%;
+  border-radius: 4px;
+  background: var(--rule-soft);
+}
+
+.skeleton-short {
+  width: 35%;
+}
+
+.sheet-h {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-17);
+}
+
+/* Breadcrumb links keep a 24 px target (§9.9 item 6). */
+.breadcrumb a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}

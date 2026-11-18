@@ -1,0 +1,96 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf7;
+  --fg: #1d1d1b;
+  --muted: #5d5b55;
+  --line: #d9d6ce;
+  --warn: #8a4b00;
+  --ok: #1f6b3a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161614;
+    --fg: #ecebe6;
+    --muted: #a7a49b;
+    --line: #3a3934;
+    --warn: #f0b35c;
+    --ok: #7fd19b;
+  }
+}
+body {
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    15px / 1.45 system-ui,
+    sans-serif;
+}
+.note {
+  color: var(--muted);
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+#summary table {
+  border-collapse: collapse;
+  margin: 12px 0;
+}
+#summary td,
+#summary th {
+  border-bottom: 1px solid var(--line);
+  padding: 4px 10px;
+  text-align: left;
+}
+#crops {
+  display: grid;
+  gap: 16px;
+}
+.problem {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  overflow-x: auto;
+}
+.problem h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.problem .badge {
+  color: var(--warn);
+  margin-left: 8px;
+  font-weight: normal;
+}
+.crop canvas {
+  display: block;
+  background: #fff;
+}
+.crop-segment + .crop-segment {
+  margin-top: 4px;
+  border-top: 1px dashed var(--line);
+}
+.textLayer span {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  transform-origin: 0 0;
+}
+#manual-page {
+  position: relative;
+  display: inline-block;
+  cursor: crosshair;
+  user-select: none;
+}
+#manual-page .box {
+  position: absolute;
+  border: 2px solid var(--ok);
+  pointer-events: none;
+}
+pre {
+  white-space: pre-wrap;
+  font-size: 12px;
+}

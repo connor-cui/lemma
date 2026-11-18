@@ -1,0 +1,4 @@
+# Link kill switch (blueprint §5.7). Flipping one and rebuilding removes those links everywhere.
+# LIVE links are off in the M1 fixtures: no LIVE slug has been verified by a human yet.
+aops_enabled: true
+live_enabled: false

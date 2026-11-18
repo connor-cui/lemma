@@ -1,0 +1,2568 @@
+{
+  "generated_at": "2026-11-18T04:40:41.184Z",
+  "chromium": "159.0.8154.6",
+  "base": "http://localhost:4179/",
+  "runs": [
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-single",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4.7,
+      "result": {
+        "file": "synthetic-single.pdf",
+        "bytes": 24003,
+        "sha256": "3af4648706c0427a69d80e969aa96db4441f548e4a88945f1379576eaa4365b1",
+        "n_pages": 4,
+        "exam_guess": "amc10-2099a",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1, 1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 8,
+          "pdfjs_import": 60,
+          "open": 183,
+          "text": 73,
+          "detect": 11.1,
+          "first_crop_from_start": 453,
+          "all_crops_from_start": 858
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.5,
+          "js_heap_end_mb": 5.1
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 1,
+      "fixture": "synthetic-single",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4.3,
+      "result": {
+        "file": "synthetic-single.pdf",
+        "bytes": 24003,
+        "sha256": "3af4648706c0427a69d80e969aa96db4441f548e4a88945f1379576eaa4365b1",
+        "n_pages": 4,
+        "exam_guess": "amc10-2099a",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1, 1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 7,
+          "pdfjs_import": 46,
+          "open": 157,
+          "text": 68,
+          "detect": 9.8,
+          "first_crop_from_start": 417,
+          "all_crops_from_start": 822
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.7,
+          "js_heap_end_mb": 4.8
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 2,
+      "fixture": "synthetic-single",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4.3,
+      "result": {
+        "file": "synthetic-single.pdf",
+        "bytes": 24003,
+        "sha256": "3af4648706c0427a69d80e969aa96db4441f548e4a88945f1379576eaa4365b1",
+        "n_pages": 4,
+        "exam_guess": "amc10-2099a",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1, 1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 7,
+          "pdfjs_import": 48,
+          "open": 139,
+          "text": 49,
+          "detect": 6.6,
+          "first_crop_from_start": 308,
+          "all_crops_from_start": 711
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.3,
+          "js_heap_end_mb": 4.8
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-two-column",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: Failed to compile PostScript function to wasm, falling back to JS"
+      ],
+      "cdp_js_heap_used_mb": 5.3,
+      "result": {
+        "file": "synthetic-two-column.pdf",
+        "bytes": 27778,
+        "sha256": "35c611572599ba40bc2e15cb9559b26712932d74730741fbb64a0a0c0f9d61cb",
+        "n_pages": 4,
+        "exam_guess": "amc12-2099b",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 2, 2, 2],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 7,
+          "pdfjs_import": 74,
+          "open": 232,
+          "text": 108,
+          "detect": 16,
+          "first_crop_from_start": 578,
+          "all_crops_from_start": 1029
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.5,
+          "js_heap_end_mb": 5.8
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 1,
+      "fixture": "synthetic-two-column",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: Failed to compile PostScript function to wasm, falling back to JS"
+      ],
+      "cdp_js_heap_used_mb": 5,
+      "result": {
+        "file": "synthetic-two-column.pdf",
+        "bytes": 27778,
+        "sha256": "35c611572599ba40bc2e15cb9559b26712932d74730741fbb64a0a0c0f9d61cb",
+        "n_pages": 4,
+        "exam_guess": "amc12-2099b",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 2, 2, 2],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 9,
+          "pdfjs_import": 69,
+          "open": 230,
+          "text": 108,
+          "detect": 14.6,
+          "first_crop_from_start": 505,
+          "all_crops_from_start": 948
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 6,
+          "js_heap_end_mb": 5.4
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 2,
+      "fixture": "synthetic-two-column",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: Failed to compile PostScript function to wasm, falling back to JS"
+      ],
+      "cdp_js_heap_used_mb": 5.3,
+      "result": {
+        "file": "synthetic-two-column.pdf",
+        "bytes": 27778,
+        "sha256": "35c611572599ba40bc2e15cb9559b26712932d74730741fbb64a0a0c0f9d61cb",
+        "n_pages": 4,
+        "exam_guess": "amc12-2099b",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 2, 2, 2],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 10,
+          "pdfjs_import": 66,
+          "open": 205,
+          "text": 90,
+          "detect": 14.6,
+          "first_crop_from_start": 456,
+          "all_crops_from_start": 903
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.9,
+          "js_heap_end_mb": 5.8
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-aime",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 3.9,
+      "result": {
+        "file": "synthetic-aime.pdf",
+        "bytes": 6996,
+        "sha256": "3f27a7b5f51aea02b3fd3c37e603694a95414bad8aed6829e022df3edffa9b44",
+        "n_pages": 2,
+        "exam_guess": "aime-2099i",
+        "status": "accepted",
+        "found": 15,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 6,
+          "pdfjs_import": 60,
+          "open": 186,
+          "text": 58,
+          "detect": 8.3,
+          "first_crop_from_start": 418,
+          "all_crops_from_start": 651
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.2,
+          "js_heap_end_mb": 4.3
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 1,
+      "fixture": "synthetic-aime",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4,
+      "result": {
+        "file": "synthetic-aime.pdf",
+        "bytes": 6996,
+        "sha256": "3f27a7b5f51aea02b3fd3c37e603694a95414bad8aed6829e022df3edffa9b44",
+        "n_pages": 2,
+        "exam_guess": "aime-2099i",
+        "status": "accepted",
+        "found": 15,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 12,
+          "pdfjs_import": 74,
+          "open": 241,
+          "text": 64,
+          "detect": 8.1,
+          "first_crop_from_start": 528,
+          "all_crops_from_start": 774
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.1,
+          "js_heap_end_mb": 4.5
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 2,
+      "fixture": "synthetic-aime",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4.1,
+      "result": {
+        "file": "synthetic-aime.pdf",
+        "bytes": 6996,
+        "sha256": "3f27a7b5f51aea02b3fd3c37e603694a95414bad8aed6829e022df3edffa9b44",
+        "n_pages": 2,
+        "exam_guess": "aime-2099i",
+        "status": "accepted",
+        "found": 15,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 9,
+          "pdfjs_import": 67,
+          "open": 215,
+          "text": 61,
+          "detect": 8.4,
+          "first_crop_from_start": 434,
+          "all_crops_from_start": 669
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5,
+          "js_heap_end_mb": 4.5
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-solutions",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4.1,
+      "result": {
+        "file": "synthetic-solutions.pdf",
+        "bytes": 27346,
+        "sha256": "07bfabd4c806bd1d90c2e8d33ddd616d093f9d5733495036a375b38d802b0f1d",
+        "n_pages": 5,
+        "exam_guess": "amc8-2099",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": true,
+        "columns": [1, 1, 1, 1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 13,
+          "pdfjs_import": 64,
+          "open": 219,
+          "text": 93,
+          "detect": 15.1,
+          "first_crop_from_start": 473,
+          "all_crops_from_start": 888
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.4,
+          "js_heap_end_mb": 4.6
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 1,
+      "fixture": "synthetic-solutions",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4.3,
+      "result": {
+        "file": "synthetic-solutions.pdf",
+        "bytes": 27346,
+        "sha256": "07bfabd4c806bd1d90c2e8d33ddd616d093f9d5733495036a375b38d802b0f1d",
+        "n_pages": 5,
+        "exam_guess": "amc8-2099",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": true,
+        "columns": [1, 1, 1, 1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 10,
+          "pdfjs_import": 72,
+          "open": 236,
+          "text": 102,
+          "detect": 12.9,
+          "first_crop_from_start": 579,
+          "all_crops_from_start": 1012
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.8,
+          "js_heap_end_mb": 4.8
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 2,
+      "fixture": "synthetic-solutions",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4.5,
+      "result": {
+        "file": "synthetic-solutions.pdf",
+        "bytes": 27346,
+        "sha256": "07bfabd4c806bd1d90c2e8d33ddd616d093f9d5733495036a375b38d802b0f1d",
+        "n_pages": 5,
+        "exam_guess": "amc8-2099",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": true,
+        "columns": [1, 1, 1, 1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 10,
+          "pdfjs_import": 69,
+          "open": 221,
+          "text": 89,
+          "detect": 12.7,
+          "first_crop_from_start": 477,
+          "all_crops_from_start": 908
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.7,
+          "js_heap_end_mb": 5
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-defects",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4.6,
+      "result": {
+        "file": "synthetic-defects.pdf",
+        "bytes": 24967,
+        "sha256": "141874ff7795545ecd033ba1470b06795ee0eb25c44f0fbf827ea80f58a5f3cf",
+        "n_pages": 3,
+        "exam_guess": "amc10-2099b",
+        "status": "partial",
+        "found": 24,
+        "missing": [9],
+        "warnings": ["may_include_next:8", "missing_number:9", "missing_choices:14"],
+        "has_solution_markers": false,
+        "columns": [2, 2, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 9,
+          "pdfjs_import": 61,
+          "open": 202,
+          "text": 87,
+          "detect": 13.9,
+          "first_crop_from_start": 448,
+          "all_crops_from_start": 842
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.5,
+          "js_heap_end_mb": 5.1
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 1,
+      "fixture": "synthetic-defects",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4.3,
+      "result": {
+        "file": "synthetic-defects.pdf",
+        "bytes": 24967,
+        "sha256": "141874ff7795545ecd033ba1470b06795ee0eb25c44f0fbf827ea80f58a5f3cf",
+        "n_pages": 3,
+        "exam_guess": "amc10-2099b",
+        "status": "partial",
+        "found": 24,
+        "missing": [9],
+        "warnings": ["may_include_next:8", "missing_number:9", "missing_choices:14"],
+        "has_solution_markers": false,
+        "columns": [2, 2, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 8,
+          "pdfjs_import": 70,
+          "open": 238,
+          "text": 100,
+          "detect": 14.2,
+          "first_crop_from_start": 519,
+          "all_crops_from_start": 926
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.7,
+          "js_heap_end_mb": 4.8
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 2,
+      "fixture": "synthetic-defects",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4.2,
+      "result": {
+        "file": "synthetic-defects.pdf",
+        "bytes": 24967,
+        "sha256": "141874ff7795545ecd033ba1470b06795ee0eb25c44f0fbf827ea80f58a5f3cf",
+        "n_pages": 3,
+        "exam_guess": "amc10-2099b",
+        "status": "partial",
+        "found": 24,
+        "missing": [9],
+        "warnings": ["may_include_next:8", "missing_number:9", "missing_choices:14"],
+        "has_solution_markers": false,
+        "columns": [2, 2, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 8,
+          "pdfjs_import": 66,
+          "open": 222,
+          "text": 87,
+          "detect": 13.9,
+          "first_crop_from_start": 470,
+          "all_crops_from_start": 867
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.8,
+          "js_heap_end_mb": 4.7
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-scanned",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [],
+      "cdp_js_heap_used_mb": 3.6,
+      "result": {
+        "file": "synthetic-scanned.pdf",
+        "bytes": 25692,
+        "sha256": "cd81adcf522e9aaa44f8595249e19cdb67359b9afe50529214c0dd95eec03d55",
+        "n_pages": 2,
+        "exam_guess": null,
+        "status": "failed",
+        "found": 0,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 10,
+          "pdfjs_import": 59,
+          "open": 199,
+          "text": 11,
+          "detect": 1.9,
+          "first_crop_from_start": null,
+          "all_crops_from_start": 282
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 3.2,
+          "js_heap_end_mb": 3.1
+        },
+        "manual_boxes": [
+          {
+            "n": 1,
+            "ms": 13,
+            "segment": {
+              "page": 1,
+              "x0": 20,
+              "x1": 300,
+              "y1": 742,
+              "y0": 602
+            }
+          },
+          {
+            "n": 2,
+            "ms": 8,
+            "segment": {
+              "page": 1,
+              "x0": 40,
+              "x1": 560,
+              "y1": 592,
+              "y0": 462
+            }
+          }
+        ],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 1,
+      "fixture": "synthetic-scanned",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [],
+      "cdp_js_heap_used_mb": 3.6,
+      "result": {
+        "file": "synthetic-scanned.pdf",
+        "bytes": 25692,
+        "sha256": "cd81adcf522e9aaa44f8595249e19cdb67359b9afe50529214c0dd95eec03d55",
+        "n_pages": 2,
+        "exam_guess": null,
+        "status": "failed",
+        "found": 0,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 8,
+          "pdfjs_import": 69,
+          "open": 231,
+          "text": 11,
+          "detect": 2.1,
+          "first_crop_from_start": null,
+          "all_crops_from_start": 321
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 3.9,
+          "js_heap_end_mb": 3.1
+        },
+        "manual_boxes": [
+          {
+            "n": 1,
+            "ms": 7,
+            "segment": {
+              "page": 1,
+              "x0": 20,
+              "x1": 300,
+              "y1": 742,
+              "y0": 602
+            }
+          },
+          {
+            "n": 2,
+            "ms": 3,
+            "segment": {
+              "page": 1,
+              "x0": 40,
+              "x1": 560,
+              "y1": 592,
+              "y0": 462
+            }
+          }
+        ],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 2,
+      "fixture": "synthetic-scanned",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [],
+      "cdp_js_heap_used_mb": 3.6,
+      "result": {
+        "file": "synthetic-scanned.pdf",
+        "bytes": 25692,
+        "sha256": "cd81adcf522e9aaa44f8595249e19cdb67359b9afe50529214c0dd95eec03d55",
+        "n_pages": 2,
+        "exam_guess": null,
+        "status": "failed",
+        "found": 0,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 9,
+          "pdfjs_import": 70,
+          "open": 255,
+          "text": 11,
+          "detect": 1.8,
+          "first_crop_from_start": null,
+          "all_crops_from_start": 346
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 3.2,
+          "js_heap_end_mb": 3.1
+        },
+        "manual_boxes": [
+          {
+            "n": 1,
+            "ms": 14,
+            "segment": {
+              "page": 1,
+              "x0": 20,
+              "x1": 300,
+              "y1": 742,
+              "y0": 602
+            }
+          },
+          {
+            "n": 2,
+            "ms": 4,
+            "segment": {
+              "page": 1,
+              "x0": 40,
+              "x1": 560,
+              "y1": 592,
+              "y0": 462
+            }
+          }
+        ],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "phone-emulated",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-single",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 3.1,
+      "result": {
+        "file": "synthetic-single.pdf",
+        "bytes": 24003,
+        "sha256": "3af4648706c0427a69d80e969aa96db4441f548e4a88945f1379576eaa4365b1",
+        "n_pages": 4,
+        "exam_guess": "amc10-2099a",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1, 1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 15,
+          "pdfjs_import": 186,
+          "open": 251,
+          "text": 153,
+          "detect": 73.2,
+          "first_crop_from_start": 1129,
+          "all_crops_from_start": 5697
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.6,
+          "js_heap_end_mb": 3.5
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "phone-emulated",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 1,
+      "fixture": "synthetic-single",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 3.3,
+      "result": {
+        "file": "synthetic-single.pdf",
+        "bytes": 24003,
+        "sha256": "3af4648706c0427a69d80e969aa96db4441f548e4a88945f1379576eaa4365b1",
+        "n_pages": 4,
+        "exam_guess": "amc10-2099a",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1, 1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 18,
+          "pdfjs_import": 201,
+          "open": 257,
+          "text": 130,
+          "detect": 69.5,
+          "first_crop_from_start": 1182,
+          "all_crops_from_start": 6528
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.6,
+          "js_heap_end_mb": 3.8
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "phone-emulated",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 2,
+      "fixture": "synthetic-single",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 3.3,
+      "result": {
+        "file": "synthetic-single.pdf",
+        "bytes": 24003,
+        "sha256": "3af4648706c0427a69d80e969aa96db4441f548e4a88945f1379576eaa4365b1",
+        "n_pages": 4,
+        "exam_guess": "amc10-2099a",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1, 1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 64,
+          "pdfjs_import": 198,
+          "open": 243,
+          "text": 164,
+          "detect": 59.7,
+          "first_crop_from_start": 1252,
+          "all_crops_from_start": 6028
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.6,
+          "js_heap_end_mb": 3.8
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "phone-emulated",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-two-column",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: Failed to compile PostScript function to wasm, falling back to JS"
+      ],
+      "cdp_js_heap_used_mb": 3.1,
+      "result": {
+        "file": "synthetic-two-column.pdf",
+        "bytes": 27778,
+        "sha256": "35c611572599ba40bc2e15cb9559b26712932d74730741fbb64a0a0c0f9d61cb",
+        "n_pages": 4,
+        "exam_guess": "amc12-2099b",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 2, 2, 2],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 22,
+          "pdfjs_import": 211,
+          "open": 359,
+          "text": 171,
+          "detect": 87.7,
+          "first_crop_from_start": 1348,
+          "all_crops_from_start": 5296
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 6,
+          "js_heap_end_mb": 5.3
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "phone-emulated",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 1,
+      "fixture": "synthetic-two-column",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: Failed to compile PostScript function to wasm, falling back to JS"
+      ],
+      "cdp_js_heap_used_mb": 3.1,
+      "result": {
+        "file": "synthetic-two-column.pdf",
+        "bytes": 27778,
+        "sha256": "35c611572599ba40bc2e15cb9559b26712932d74730741fbb64a0a0c0f9d61cb",
+        "n_pages": 4,
+        "exam_guess": "amc12-2099b",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 2, 2, 2],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 18,
+          "pdfjs_import": 184,
+          "open": 275,
+          "text": 155,
+          "detect": 77.5,
+          "first_crop_from_start": 1159,
+          "all_crops_from_start": 5444
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 6.1,
+          "js_heap_end_mb": 5.1
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "phone-emulated",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 2,
+      "fixture": "synthetic-two-column",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: Failed to compile PostScript function to wasm, falling back to JS"
+      ],
+      "cdp_js_heap_used_mb": 3,
+      "result": {
+        "file": "synthetic-two-column.pdf",
+        "bytes": 27778,
+        "sha256": "35c611572599ba40bc2e15cb9559b26712932d74730741fbb64a0a0c0f9d61cb",
+        "n_pages": 4,
+        "exam_guess": "amc12-2099b",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 2, 2, 2],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 17,
+          "pdfjs_import": 174,
+          "open": 280,
+          "text": 166,
+          "detect": 57.5,
+          "first_crop_from_start": 1263,
+          "all_crops_from_start": 5628
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 6,
+          "js_heap_end_mb": 5.2
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "phone-emulated",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-aime",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 3.5,
+      "result": {
+        "file": "synthetic-aime.pdf",
+        "bytes": 6996,
+        "sha256": "3f27a7b5f51aea02b3fd3c37e603694a95414bad8aed6829e022df3edffa9b44",
+        "n_pages": 2,
+        "exam_guess": "aime-2099i",
+        "status": "accepted",
+        "found": 15,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 10,
+          "pdfjs_import": 113,
+          "open": 322,
+          "text": 116,
+          "detect": 52.7,
+          "first_crop_from_start": 1144,
+          "all_crops_from_start": 2834
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.5,
+          "js_heap_end_mb": 3.9
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "phone-emulated",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 1,
+      "fixture": "synthetic-aime",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 3.5,
+      "result": {
+        "file": "synthetic-aime.pdf",
+        "bytes": 6996,
+        "sha256": "3f27a7b5f51aea02b3fd3c37e603694a95414bad8aed6829e022df3edffa9b44",
+        "n_pages": 2,
+        "exam_guess": "aime-2099i",
+        "status": "accepted",
+        "found": 15,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 35,
+          "pdfjs_import": 361,
+          "open": 321,
+          "text": 459,
+          "detect": 85.6,
+          "first_crop_from_start": 2220,
+          "all_crops_from_start": 4217
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.4,
+          "js_heap_end_mb": 4
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "phone-emulated",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 2,
+      "fixture": "synthetic-aime",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 3.4,
+      "result": {
+        "file": "synthetic-aime.pdf",
+        "bytes": 6996,
+        "sha256": "3f27a7b5f51aea02b3fd3c37e603694a95414bad8aed6829e022df3edffa9b44",
+        "n_pages": 2,
+        "exam_guess": "aime-2099i",
+        "status": "accepted",
+        "found": 15,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 21,
+          "pdfjs_import": 171,
+          "open": 406,
+          "text": 92,
+          "detect": 87.4,
+          "first_crop_from_start": 1518,
+          "all_crops_from_start": 4430
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.4,
+          "js_heap_end_mb": 3.9
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "phone-emulated",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-solutions",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 3.3,
+      "result": {
+        "file": "synthetic-solutions.pdf",
+        "bytes": 27346,
+        "sha256": "07bfabd4c806bd1d90c2e8d33ddd616d093f9d5733495036a375b38d802b0f1d",
+        "n_pages": 5,
+        "exam_guess": "amc8-2099",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": true,
+        "columns": [1, 1, 1, 1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 34,
+          "pdfjs_import": 235,
+          "open": 324,
+          "text": 202,
+          "detect": 88.4,
+          "first_crop_from_start": 1639,
+          "all_crops_from_start": 15523
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.6,
+          "js_heap_end_mb": 3.8
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "phone-emulated",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 1,
+      "fixture": "synthetic-solutions",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 3.3,
+      "result": {
+        "file": "synthetic-solutions.pdf",
+        "bytes": 27346,
+        "sha256": "07bfabd4c806bd1d90c2e8d33ddd616d093f9d5733495036a375b38d802b0f1d",
+        "n_pages": 5,
+        "exam_guess": "amc8-2099",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": true,
+        "columns": [1, 1, 1, 1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 29,
+          "pdfjs_import": 332,
+          "open": 446,
+          "text": 218,
+          "detect": 88.6,
+          "first_crop_from_start": 2139,
+          "all_crops_from_start": 12033
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.5,
+          "js_heap_end_mb": 3.8
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "phone-emulated",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 2,
+      "fixture": "synthetic-solutions",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 3.4,
+      "result": {
+        "file": "synthetic-solutions.pdf",
+        "bytes": 27346,
+        "sha256": "07bfabd4c806bd1d90c2e8d33ddd616d093f9d5733495036a375b38d802b0f1d",
+        "n_pages": 5,
+        "exam_guess": "amc8-2099",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": true,
+        "columns": [1, 1, 1, 1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 29,
+          "pdfjs_import": 284,
+          "open": 1518,
+          "text": 1695,
+          "detect": 181.1,
+          "first_crop_from_start": 4810,
+          "all_crops_from_start": 17153
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.4,
+          "js_heap_end_mb": 3.9
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "phone-emulated",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-defects",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4,
+      "result": {
+        "file": "synthetic-defects.pdf",
+        "bytes": 24967,
+        "sha256": "141874ff7795545ecd033ba1470b06795ee0eb25c44f0fbf827ea80f58a5f3cf",
+        "n_pages": 3,
+        "exam_guess": "amc10-2099b",
+        "status": "partial",
+        "found": 24,
+        "missing": [9],
+        "warnings": ["may_include_next:8", "missing_number:9", "missing_choices:14"],
+        "has_solution_markers": false,
+        "columns": [2, 2, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 80,
+          "pdfjs_import": 410,
+          "open": 713,
+          "text": 294,
+          "detect": 138.8,
+          "first_crop_from_start": 3075,
+          "all_crops_from_start": 10206
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 6,
+          "js_heap_end_mb": 4.5
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "phone-emulated",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 1,
+      "fixture": "synthetic-defects",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4.1,
+      "result": {
+        "file": "synthetic-defects.pdf",
+        "bytes": 24967,
+        "sha256": "141874ff7795545ecd033ba1470b06795ee0eb25c44f0fbf827ea80f58a5f3cf",
+        "n_pages": 3,
+        "exam_guess": "amc10-2099b",
+        "status": "partial",
+        "found": 24,
+        "missing": [9],
+        "warnings": ["may_include_next:8", "missing_number:9", "missing_choices:14"],
+        "has_solution_markers": false,
+        "columns": [2, 2, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 40,
+          "pdfjs_import": 532,
+          "open": 3083,
+          "text": 864,
+          "detect": 148.7,
+          "first_crop_from_start": 7091,
+          "all_crops_from_start": 15590
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 6,
+          "js_heap_end_mb": 4.6
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "phone-emulated",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 2,
+      "fixture": "synthetic-defects",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4.1,
+      "result": {
+        "file": "synthetic-defects.pdf",
+        "bytes": 24967,
+        "sha256": "141874ff7795545ecd033ba1470b06795ee0eb25c44f0fbf827ea80f58a5f3cf",
+        "n_pages": 3,
+        "exam_guess": "amc10-2099b",
+        "status": "partial",
+        "found": 24,
+        "missing": [9],
+        "warnings": ["may_include_next:8", "missing_number:9", "missing_choices:14"],
+        "has_solution_markers": false,
+        "columns": [2, 2, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 19,
+          "pdfjs_import": 126,
+          "open": 712,
+          "text": 463,
+          "detect": 197,
+          "first_crop_from_start": 3973,
+          "all_crops_from_start": 11192
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.9,
+          "js_heap_end_mb": 4.5
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "phone-emulated",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-scanned",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [],
+      "cdp_js_heap_used_mb": 3.6,
+      "result": {
+        "file": "synthetic-scanned.pdf",
+        "bytes": 25692,
+        "sha256": "cd81adcf522e9aaa44f8595249e19cdb67359b9afe50529214c0dd95eec03d55",
+        "n_pages": 2,
+        "exam_guess": null,
+        "status": "failed",
+        "found": 0,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 30,
+          "pdfjs_import": 365,
+          "open": 387,
+          "text": 30,
+          "detect": 16.5,
+          "first_crop_from_start": null,
+          "all_crops_from_start": 828
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 3.2,
+          "js_heap_end_mb": 3.1
+        },
+        "manual_boxes": [
+          {
+            "n": 1,
+            "ms": 36,
+            "segment": {
+              "page": 1,
+              "x0": 20,
+              "x1": 300,
+              "y1": 742,
+              "y0": 602
+            }
+          },
+          {
+            "n": 2,
+            "ms": 35,
+            "segment": {
+              "page": 1,
+              "x0": 40,
+              "x1": 560,
+              "y1": 592,
+              "y0": 462
+            }
+          }
+        ],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "phone-emulated",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 1,
+      "fixture": "synthetic-scanned",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [],
+      "cdp_js_heap_used_mb": 2.9,
+      "result": {
+        "file": "synthetic-scanned.pdf",
+        "bytes": 25692,
+        "sha256": "cd81adcf522e9aaa44f8595249e19cdb67359b9afe50529214c0dd95eec03d55",
+        "n_pages": 2,
+        "exam_guess": null,
+        "status": "failed",
+        "found": 0,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 35,
+          "pdfjs_import": 496,
+          "open": 276,
+          "text": 37,
+          "detect": 16.7,
+          "first_crop_from_start": null,
+          "all_crops_from_start": 861
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 3.2,
+          "js_heap_end_mb": 3.1
+        },
+        "manual_boxes": [
+          {
+            "n": 1,
+            "ms": 33,
+            "segment": {
+              "page": 1,
+              "x0": 20,
+              "x1": 300,
+              "y1": 742,
+              "y0": 602
+            }
+          },
+          {
+            "n": 2,
+            "ms": 54,
+            "segment": {
+              "page": 1,
+              "x0": 40,
+              "x1": 560,
+              "y1": 592,
+              "y0": 462
+            }
+          }
+        ],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "phone-emulated",
+      "use_wasm": false,
+      "text_layer": false,
+      "csp": true,
+      "rep": 2,
+      "fixture": "synthetic-scanned",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [],
+      "cdp_js_heap_used_mb": 2.8,
+      "result": {
+        "file": "synthetic-scanned.pdf",
+        "bytes": 25692,
+        "sha256": "cd81adcf522e9aaa44f8595249e19cdb67359b9afe50529214c0dd95eec03d55",
+        "n_pages": 2,
+        "exam_guess": null,
+        "status": "failed",
+        "found": 0,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1],
+        "use_wasm": false,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 29,
+          "pdfjs_import": 251,
+          "open": 256,
+          "text": 25,
+          "detect": 12.9,
+          "first_crop_from_start": null,
+          "all_crops_from_start": 575
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 3.2,
+          "js_heap_end_mb": 3.1
+        },
+        "manual_boxes": [
+          {
+            "n": 1,
+            "ms": 23,
+            "segment": {
+              "page": 1,
+              "x0": 20,
+              "x1": 300,
+              "y1": 742,
+              "y0": 602
+            }
+          },
+          {
+            "n": 2,
+            "ms": 32,
+            "segment": {
+              "page": 1,
+              "x0": 40,
+              "x1": 560,
+              "y1": 592,
+              "y0": 462
+            }
+          }
+        ],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": true,
+      "text_layer": false,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-single",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4.8,
+      "result": {
+        "file": "synthetic-single.pdf",
+        "bytes": 24003,
+        "sha256": "3af4648706c0427a69d80e969aa96db4441f548e4a88945f1379576eaa4365b1",
+        "n_pages": 4,
+        "exam_guess": "amc10-2099a",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1, 1, 1],
+        "use_wasm": true,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 7,
+          "pdfjs_import": 64,
+          "open": 198,
+          "text": 98,
+          "detect": 14,
+          "first_crop_from_start": 633,
+          "all_crops_from_start": 1071
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.3,
+          "js_heap_end_mb": 5.2
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": true,
+      "text_layer": false,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-two-column",
+      "worker_csp_violations": ["script-src wasm-eval"],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: Failed to compile PostScript function to wasm, falling back to JS"
+      ],
+      "cdp_js_heap_used_mb": 5.2,
+      "result": {
+        "file": "synthetic-two-column.pdf",
+        "bytes": 27778,
+        "sha256": "35c611572599ba40bc2e15cb9559b26712932d74730741fbb64a0a0c0f9d61cb",
+        "n_pages": 4,
+        "exam_guess": "amc12-2099b",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 2, 2, 2],
+        "use_wasm": true,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 43,
+          "pdfjs_import": 95,
+          "open": 234,
+          "text": 104,
+          "detect": 19.2,
+          "first_crop_from_start": 712,
+          "all_crops_from_start": 1612
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.7,
+          "js_heap_end_mb": 5.7
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": true,
+      "text_layer": false,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-aime",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4.2,
+      "result": {
+        "file": "synthetic-aime.pdf",
+        "bytes": 6996,
+        "sha256": "3f27a7b5f51aea02b3fd3c37e603694a95414bad8aed6829e022df3edffa9b44",
+        "n_pages": 2,
+        "exam_guess": "aime-2099i",
+        "status": "accepted",
+        "found": 15,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1],
+        "use_wasm": true,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 18,
+          "pdfjs_import": 79,
+          "open": 215,
+          "text": 89,
+          "detect": 12.8,
+          "first_crop_from_start": 761,
+          "all_crops_from_start": 1176
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.2,
+          "js_heap_end_mb": 4.7
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": true,
+      "text_layer": false,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-solutions",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4.8,
+      "result": {
+        "file": "synthetic-solutions.pdf",
+        "bytes": 27346,
+        "sha256": "07bfabd4c806bd1d90c2e8d33ddd616d093f9d5733495036a375b38d802b0f1d",
+        "n_pages": 5,
+        "exam_guess": "amc8-2099",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": true,
+        "columns": [1, 1, 1, 1, 1],
+        "use_wasm": true,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 11,
+          "pdfjs_import": 67,
+          "open": 239,
+          "text": 105,
+          "detect": 16.7,
+          "first_crop_from_start": 588,
+          "all_crops_from_start": 1032
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.4,
+          "js_heap_end_mb": 5.3
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": true,
+      "text_layer": false,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-defects",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4.1,
+      "result": {
+        "file": "synthetic-defects.pdf",
+        "bytes": 24967,
+        "sha256": "141874ff7795545ecd033ba1470b06795ee0eb25c44f0fbf827ea80f58a5f3cf",
+        "n_pages": 3,
+        "exam_guess": "amc10-2099b",
+        "status": "partial",
+        "found": 24,
+        "missing": [9],
+        "warnings": ["may_include_next:8", "missing_number:9", "missing_choices:14"],
+        "has_solution_markers": false,
+        "columns": [2, 2, 1],
+        "use_wasm": true,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 17,
+          "pdfjs_import": 65,
+          "open": 244,
+          "text": 113,
+          "detect": 13.1,
+          "first_crop_from_start": 814,
+          "all_crops_from_start": 1367
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.8,
+          "js_heap_end_mb": 4.6
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": true,
+      "text_layer": false,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-scanned",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [],
+      "cdp_js_heap_used_mb": 3.6,
+      "result": {
+        "file": "synthetic-scanned.pdf",
+        "bytes": 25692,
+        "sha256": "cd81adcf522e9aaa44f8595249e19cdb67359b9afe50529214c0dd95eec03d55",
+        "n_pages": 2,
+        "exam_guess": null,
+        "status": "failed",
+        "found": 0,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1],
+        "use_wasm": true,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 63,
+          "pdfjs_import": 74,
+          "open": 334,
+          "text": 12,
+          "detect": 1.9,
+          "first_crop_from_start": null,
+          "all_crops_from_start": 485
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 3.2,
+          "js_heap_end_mb": 3.1
+        },
+        "manual_boxes": [
+          {
+            "n": 1,
+            "ms": 8,
+            "segment": {
+              "page": 1,
+              "x0": 20,
+              "x1": 300,
+              "y1": 742,
+              "y0": 602
+            }
+          },
+          {
+            "n": 2,
+            "ms": 7,
+            "segment": {
+              "page": 1,
+              "x0": 40,
+              "x1": 560,
+              "y1": 592,
+              "y0": 462
+            }
+          }
+        ],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": true,
+      "text_layer": false,
+      "csp": false,
+      "rep": 0,
+      "fixture": "synthetic-two-column",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4.8,
+      "result": {
+        "file": "synthetic-two-column.pdf",
+        "bytes": 27778,
+        "sha256": "35c611572599ba40bc2e15cb9559b26712932d74730741fbb64a0a0c0f9d61cb",
+        "n_pages": 4,
+        "exam_guess": "amc12-2099b",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 2, 2, 2],
+        "use_wasm": true,
+        "text_layer": false,
+        "timings_ms": {
+          "read": 44,
+          "pdfjs_import": 123,
+          "open": 332,
+          "text": 101,
+          "detect": 12.5,
+          "first_crop_from_start": 901,
+          "all_crops_from_start": 1382
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.7,
+          "js_heap_end_mb": 5.3
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": true,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-single",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 5.5,
+      "result": {
+        "file": "synthetic-single.pdf",
+        "bytes": 24003,
+        "sha256": "3af4648706c0427a69d80e969aa96db4441f548e4a88945f1379576eaa4365b1",
+        "n_pages": 4,
+        "exam_guess": "amc10-2099a",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1, 1, 1],
+        "use_wasm": false,
+        "text_layer": true,
+        "timings_ms": {
+          "read": 75,
+          "pdfjs_import": 120,
+          "open": 239,
+          "text": 85,
+          "detect": 15.1,
+          "first_crop_from_start": 1126,
+          "all_crops_from_start": 1995
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 6.1,
+          "js_heap_end_mb": 6
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": true,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-two-column",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: Failed to compile PostScript function to wasm, falling back to JS"
+      ],
+      "cdp_js_heap_used_mb": 3.6,
+      "result": {
+        "file": "synthetic-two-column.pdf",
+        "bytes": 27778,
+        "sha256": "35c611572599ba40bc2e15cb9559b26712932d74730741fbb64a0a0c0f9d61cb",
+        "n_pages": 4,
+        "exam_guess": "amc12-2099b",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 2, 2, 2],
+        "use_wasm": false,
+        "text_layer": true,
+        "timings_ms": {
+          "read": 9,
+          "pdfjs_import": 72,
+          "open": 225,
+          "text": 108,
+          "detect": 16.5,
+          "first_crop_from_start": 539,
+          "all_crops_from_start": 1819
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 8.3,
+          "js_heap_end_mb": 4.1
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": true,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-aime",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 3.7,
+      "result": {
+        "file": "synthetic-aime.pdf",
+        "bytes": 6996,
+        "sha256": "3f27a7b5f51aea02b3fd3c37e603694a95414bad8aed6829e022df3edffa9b44",
+        "n_pages": 2,
+        "exam_guess": "aime-2099i",
+        "status": "accepted",
+        "found": 15,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1],
+        "use_wasm": false,
+        "text_layer": true,
+        "timings_ms": {
+          "read": 8,
+          "pdfjs_import": 53,
+          "open": 156,
+          "text": 45,
+          "detect": 7.5,
+          "first_crop_from_start": 353,
+          "all_crops_from_start": 612
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 5.1,
+          "js_heap_end_mb": 4.2
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": true,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-solutions",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 4.7,
+      "result": {
+        "file": "synthetic-solutions.pdf",
+        "bytes": 27346,
+        "sha256": "07bfabd4c806bd1d90c2e8d33ddd616d093f9d5733495036a375b38d802b0f1d",
+        "n_pages": 5,
+        "exam_guess": "amc8-2099",
+        "status": "accepted",
+        "found": 25,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": true,
+        "columns": [1, 1, 1, 1, 1],
+        "use_wasm": false,
+        "text_layer": true,
+        "timings_ms": {
+          "read": 10,
+          "pdfjs_import": 51,
+          "open": 166,
+          "text": 73,
+          "detect": 13.6,
+          "first_crop_from_start": 388,
+          "all_crops_from_start": 1231
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 6.5,
+          "js_heap_end_mb": 6.6
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": true,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-defects",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.",
+        "warning: Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      ],
+      "cdp_js_heap_used_mb": 2.9,
+      "result": {
+        "file": "synthetic-defects.pdf",
+        "bytes": 24967,
+        "sha256": "141874ff7795545ecd033ba1470b06795ee0eb25c44f0fbf827ea80f58a5f3cf",
+        "n_pages": 3,
+        "exam_guess": "amc10-2099b",
+        "status": "partial",
+        "found": 24,
+        "missing": [9],
+        "warnings": ["may_include_next:8", "missing_number:9", "missing_choices:14"],
+        "has_solution_markers": false,
+        "columns": [2, 2, 1],
+        "use_wasm": false,
+        "text_layer": true,
+        "timings_ms": {
+          "read": 8,
+          "pdfjs_import": 60,
+          "open": 206,
+          "text": 76,
+          "detect": 12.5,
+          "first_crop_from_start": 449,
+          "all_crops_from_start": 1470
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 8.1,
+          "js_heap_end_mb": 6.1
+        },
+        "manual_boxes": [],
+        "csp_violations": [],
+        "errors": []
+      }
+    },
+    {
+      "profile": "laptop",
+      "use_wasm": false,
+      "text_layer": true,
+      "csp": true,
+      "rep": 0,
+      "fixture": "synthetic-scanned",
+      "worker_csp_violations": [],
+      "pdfjs_requested_before_use": [],
+      "off_origin_requests": [],
+      "console": [],
+      "cdp_js_heap_used_mb": 3.6,
+      "result": {
+        "file": "synthetic-scanned.pdf",
+        "bytes": 25692,
+        "sha256": "cd81adcf522e9aaa44f8595249e19cdb67359b9afe50529214c0dd95eec03d55",
+        "n_pages": 2,
+        "exam_guess": null,
+        "status": "failed",
+        "found": 0,
+        "missing": [],
+        "warnings": [],
+        "has_solution_markers": false,
+        "columns": [1, 1],
+        "use_wasm": false,
+        "text_layer": true,
+        "timings_ms": {
+          "read": 18,
+          "pdfjs_import": 42,
+          "open": 126,
+          "text": 6,
+          "detect": 1.1,
+          "first_crop_from_start": null,
+          "all_crops_from_start": 192
+        },
+        "memory": {
+          "js_heap_start_mb": 1.8,
+          "js_heap_peak_mb": 3.2,
+          "js_heap_end_mb": 3
+        },
+        "manual_boxes": [
+          {
+            "n": 1,
+            "ms": 9,
+            "segment": {
+              "page": 1,
+              "x0": 20,
+              "x1": 300,
+              "y1": 742,
+              "y0": 602
+            }
+          },
+          {
+            "n": 2,
+            "ms": 7,
+            "segment": {
+              "page": 1,
+              "x0": 40,
+              "x1": 560,
+              "y1": 592,
+              "y0": 462
+            }
+          }
+        ],
+        "csp_violations": [],
+        "errors": []
+      }
+    }
+  ]
+}

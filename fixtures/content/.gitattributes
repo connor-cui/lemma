@@ -1,0 +1,4 @@
+# Diagram bytes are content-addressed (sha256 in the problem YAML, check C06): never let git
+# rewrite their line endings.
+*.svg -text
+*.png binary

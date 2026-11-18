@@ -1,0 +1,70 @@
+---
+// /about/difficulty (§9.4.12, §7.3, §7.7, §7.8): the scale, the labels, position equivalents, coverage.
+import { positionEquivalents } from '@trainer/core/difficulty/equivalents';
+import ConfidenceTag from '../../components/ConfidenceTag';
+import DifficultyBadge from '../../components/DifficultyBadge';
+import DifficultyCurve from '../../components/DifficultyCurve.astro';
+import Base from '../../layouts/Base.astro';
+import { allCurveItems } from '../../lib/catalog';
+import { EQUIVALENTS } from '../../lib/data';
+
+const items = allCurveItems();
+const counts = { rough: 0, early: 0, solid: 0 };
+for (const i of items) counts[i.state]++;
+const samples = [1, 2.5, 4, 6];
+---
+
+<Base title="How difficulty works" section="about">
+  <div class="measure">
+    <h1>How difficulty works</h1>
+    <p class="lede">
+      Every problem gets a difficulty D from 0 to 10, on one scale across AMC 8, AMC 10, AMC 12 and AIME.
+    </p>
+
+    <h2>The scale</h2>
+    <p>
+      D is fixed by two anchors: the first five problems of an AMC 10 sit near 1.25, and the last five of an AMC 12 sit
+      near 4. Everything else is placed by how often real students solve it. A higher D means fewer students solve it.
+    </p>
+
+    <h2>How sure we are</h2>
+    <ul class="rule-list">
+      <li>
+        <ConfidenceTag state="rough" detail /> Shown with ≈ and rounded to 0.5, for example
+        <DifficultyBadge d={2.5} state="rough" />.
+      </li>
+      <li><ConfidenceTag state="early" tries={23} detail /> Rounded to 0.5.</li>
+      <li><ConfidenceTag state="solid" tries={214} detail /> Rounded to 0.25.</li>
+    </ul>
+    <p>
+      Right now {counts.rough} of {items.length} problems are rough guesses, {counts.early} have early ratings and{' '}
+      {counts.solid} have solid ratings. Ratings for recent exams are early estimates. They firm up as students practice
+      here.
+    </p>
+
+    <h2>Position equivalents</h2>
+    <p>Each D also reads as a typical problem number, the median over years, so it always says "about".</p>
+    <table>
+      <thead>
+        <tr><th scope="col">D</th><th scope="col">About</th></tr>
+      </thead>
+      <tbody>
+        {
+          samples.map((d) => (
+            <tr>
+              <th scope="row">{d.toFixed(1)}</th>
+              <td>{positionEquivalents(d, EQUIVALENTS)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+
+    <h2>The curve</h2>
+    <DifficultyCurve
+      items={items}
+      uid="about"
+      caption="Published problems by difficulty. Each bar opens those problems in the bank."
+    />
+  </div>
+</Base>

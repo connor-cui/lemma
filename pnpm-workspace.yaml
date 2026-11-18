@@ -1,0 +1,12 @@
+packages:
+  - apps/*
+  - packages/*
+  - tools/*
+onlyBuiltDependencies:
+  - esbuild
+  - workerd
+  - sharp
+packageExtensions:
+  "@paulirish/trace_engine":
+    dependencies:
+      tslib: "^2.6.0"

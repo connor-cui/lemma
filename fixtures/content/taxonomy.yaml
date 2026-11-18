@@ -1,0 +1,44 @@
+# Topic and technique vocabulary for the M1 fixtures. APPEND-ONLY: a tag's position is its bit in
+# the bank index masks (topicMask / techMask), and at most 31 tags fit in each list.
+version: 1
+topics:
+  - { id: alg.linear, name: Linear equations }
+  - { id: alg.quadratics, name: Quadratics }
+  - { id: alg.functions, name: Functions }
+  - { id: alg.sequences, name: Sequences and series }
+  - { id: alg.inequalities, name: Inequalities }
+  - { id: alg.polynomials, name: Polynomials }
+  - { id: alg.logs, name: Exponents and logarithms }
+  - { id: alg.complex, name: Complex numbers }
+  - { id: nt.divisibility, name: Divisibility }
+  - { id: nt.modular, name: Modular arithmetic }
+  - { id: nt.primes, name: Primes and factorization }
+  - { id: nt.digits, name: Digits and bases }
+  - { id: comb.counting, name: Counting }
+  - { id: comb.probability, name: Probability }
+  - { id: geo.triangles, name: Triangles }
+  - { id: geo.circles, name: Circles }
+  - { id: geo.polygons, name: Polygons }
+  - { id: geo.area, name: Area }
+  - { id: geo.coordinate, name: Coordinate geometry }
+  - { id: geo.solid, name: Solid geometry }
+  - { id: geo.trig, name: Trigonometry }
+techniques:
+  - { id: tech.casework, name: Casework }
+  - { id: tech.complementary, name: Complementary counting }
+  - { id: tech.symmetry, name: Symmetry }
+  - { id: tech.pie, name: Inclusion-exclusion }
+  - { id: tech.sfft, name: "Simon's favourite factoring trick" }
+  - { id: tech.telescoping, name: Telescoping }
+  - { id: tech.similar-triangles, name: Similar triangles }
+  - { id: tech.coordinates, name: Coordinates }
+  - { id: tech.invariants, name: Invariants }
+  - { id: tech.extremal, name: Extremal principle }
+  - { id: tech.recursion, name: Recursion }
+  - { id: tech.bijection, name: Bijection }
+  - { id: tech.vieta, name: "Vieta's formulas" }
+  - { id: tech.angle-chasing, name: Angle chasing }
+  - { id: tech.mod-arithmetic, name: Working mod n }
+  - { id: tech.area-subtraction, name: Area by subtraction }
+  - { id: tech.power-of-point, name: Power of a point }
+  - { id: tech.stars-bars, name: Stars and bars }

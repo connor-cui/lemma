@@ -1,0 +1,179 @@
+---
+// DiagramPlate (§6.5): every statement and choice diagram sits on a #FBFAF7 plate (8 px padding, 1 px
+// --rule border) in both themes, never inverted. Layout constant (round-A rule 3): plate chrome is
+// PLATE_CHROME_PX = 18 (2 × 8 padding + 2 × 1 border), mirrored from packages/render, and the image is
+// min(column − 18, 2 × natural width) wide. The plate's own width carries the rule, so the image
+// (width:100%) fills it. Tap or click opens a full-screen view inside a pan region, with the alt text
+// and long description; Escape closes it and focus returns.
+//
+// Zoom size (DIA-B-02): max(2W, 1.5 × the width on the page, the width where the smallest label reaches
+// 11 px when the build publishes it), set when the view opens, so it always enlarges. The bar states the
+// real factor and mentions scrolling only when there is more to see.
+//
+// Long description (§6.4 rule 5, DIA-B-01): the image's aria-describedby points at an always-rendered
+// `hidden` copy, which Chromium exposes (it does not expose content inside a closed <details>). The
+// <details> disclosure is a visible copy without the id.
+//
+// Names (DIA-B-05): a statement <figure> is named "Figure n", not by its caption row; the zoom image has
+// alt="" because the alt text is printed right below it; a choice image has alt="" because the radio's
+// name already carries "Figure: <alt>" (and its description, via the radio's aria-describedby).
+//
+// part = 'all': a statement figure (plate, caption, enlarge button, description, zoom dialog).
+// part = 'image': the plate alone, as phrasing content for inside a choice <label> (DIA-A-05). Clicking
+//   it selects the choice, so it does not open the zoom view.
+// part = 'controls': the caption, enlarge button, description and dialog for a choice figure, placed
+//   after the label (a button inside a label would be invalid and would fight the radio).
+import type { DiagramRef } from '../lib/data';
+
+/** Mirrors PLATE_CHROME_PX in packages/render (CONTRACTS round-A rule 3). */
+const PLATE_CHROME_PX = 18;
+
+interface Props {
+  diagram: DiagramRef;
+  /** Unique per page, for ids. */
+  uid: string;
+  part?: 'all' | 'image' | 'controls';
+  /** Visible name for the enlarge button, e.g. "figure 1" or "the figure for choice B". */
+  name?: string;
+}
+const { diagram: d, uid, part = 'all', name = `figure ${d.n}` } = Astro.props;
+// No long description → no description copy and no aria-describedby (DIA-A-15).
+const hasDesc = d.long_desc_html.trim() !== '';
+const descId = hasDesc ? `fig-${uid}-desc` : undefined;
+const dlgId = `fig-${uid}-zoom`;
+const plateWidth = `width:min(100%, ${2 * d.width + PLATE_CHROME_PX}px)`;
+// Before the script runs (or without it) the zoom image is 2 × natural.
+const zoomWidth = `width:${2 * d.width}px`;
+const label = typeof d.label_px_natural === 'number' && d.label_px_natural > 0 ? d.label_px_natural : '';
+const cap = name.charAt(0).toUpperCase() + name.slice(1);
+// A statement figure is a <figure> with a <figcaption>; a choice figure's controls are plain blocks.
+const Wrap = part === 'all' ? 'figure' : 'div';
+const Caption = part === 'all' ? 'figcaption' : 'div';
+---
+
+{
+  part === 'image' ? (
+    <span
+      class="plate plate-choice"
+      data-testid="diagram-plate"
+      data-natural-width={d.width}
+      data-fig-inline={uid}
+      style={plateWidth}
+    >
+      <img src={d.url} alt="" width={d.width} height={d.height} decoding="async" />
+    </span>
+  ) : (
+    <Wrap
+      class={part === 'controls' ? 'plate-figure plate-controls' : 'plate-figure'}
+      data-diagram-n={d.n}
+      aria-label={part === 'all' ? cap : undefined}
+    >
+      {part === 'all' && (
+        <div
+          class="plate"
+          data-testid="diagram-plate"
+          data-natural-width={d.width}
+          data-fig-inline={uid}
+          style={plateWidth}
+        >
+          <img
+            src={d.url}
+            alt={d.alt}
+            width={d.width}
+            height={d.height}
+            aria-describedby={descId}
+            decoding="async"
+            data-zoom-open={dlgId}
+          />
+        </div>
+      )}
+      <Caption class="plate-caption">
+        {d.not_to_scale && <span class="plate-nts">Figure not drawn to scale.</span>}
+        {d.tap_to_enlarge && <span class="plate-hint">Labels are small: enlarge the figure to read them.</span>}
+        <button type="button" class="link-btn plate-zoom" data-zoom-open={dlgId} aria-haspopup="dialog">
+          Enlarge {name}
+        </button>
+      </Caption>
+      {hasDesc && <div id={descId} hidden set:html={d.long_desc_html} data-testid="long-desc-source" />}
+      {hasDesc && (
+        <details class="plate-desc">
+          <summary>Description of {name}</summary>
+          <div set:html={d.long_desc_html} />
+        </details>
+      )}
+      <dialog id={dlgId} class="zoom-dialog" aria-label={`${cap}, enlarged`} data-fig={uid}>
+        <div class="zoom-bar">
+          <span class="label muted" data-zoom-text>Shown at twice its natural size.</span>
+          <button type="button" class="btn" data-zoom-close>
+            Close
+          </button>
+        </div>
+        <div class="zoom-body">
+          <div class="plate zoom-plate" data-testid="zoom-plate" tabindex="0" role="group" aria-label={`${cap}, scrollable`}>
+            <img
+              src={d.url}
+              alt=""
+              width={d.width}
+              height={d.height}
+              style={zoomWidth}
+              decoding="async"
+              data-zoom-img
+              data-natural={d.width}
+              data-label-px={label}
+            />
+          </div>
+          <p>{d.alt}</p>
+          {hasDesc && <div set:html={d.long_desc_html} />}
+        </div>
+      </dialog>
+    </Wrap>
+  )
+}
+
+<script>
+  import { zoomBarText, zoomWidth } from '../lib/figure';
+
+  /** Sizes the zoom image from the figure's width on the page (DIA-B-02) and words the bar. */
+  function size(dlg: HTMLDialogElement) {
+    const img = dlg.querySelector<HTMLImageElement>('img[data-zoom-img]');
+    const pan = dlg.querySelector<HTMLElement>('.zoom-plate');
+    const text = dlg.querySelector<HTMLElement>('[data-zoom-text]');
+    if (!img || !pan) return;
+    const natural = Number(img.dataset.natural);
+    const labelPx = img.dataset.labelPx ? Number(img.dataset.labelPx) : null;
+    const inlineImg = document.querySelector<HTMLImageElement>(`[data-fig-inline="${dlg.dataset.fig ?? ''}"] img`);
+    const inline = inlineImg?.getBoundingClientRect().width || natural;
+    const w = zoomWidth(natural, inline, labelPx);
+    img.style.width = `${w}px`;
+    const scrolls = pan.scrollWidth > pan.clientWidth + 1 || pan.scrollHeight > pan.clientHeight + 1;
+    if (text) text.textContent = zoomBarText(w, inline, scrolls);
+    // Start centred, so a wide figure's middle (not its left edge) is in view (DIA-B-10).
+    pan.scrollLeft = Math.max(0, (pan.scrollWidth - pan.clientWidth) / 2);
+  }
+
+  // Opens the zoom dialog and returns focus to the control that opened it (AT-M1-18).
+  const openers = document.querySelectorAll<HTMLElement>('[data-zoom-open]');
+  for (const el of openers) {
+    el.addEventListener('click', () => {
+      const dlg = document.getElementById(el.dataset.zoomOpen ?? '') as HTMLDialogElement | null;
+      if (!dlg || dlg.open) return;
+      const returnTo =
+        el instanceof HTMLButtonElement
+          ? el
+          : (el.closest('.plate-figure')?.querySelector<HTMLButtonElement>('button[data-zoom-open]') ?? null);
+      dlg.addEventListener(
+        'close',
+        () => {
+          returnTo?.focus();
+        },
+        { once: true },
+      );
+      dlg.showModal();
+      size(dlg);
+      dlg.querySelector<HTMLButtonElement>('[data-zoom-close]')?.focus();
+    });
+  }
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-zoom-close]')) {
+    btn.addEventListener('click', () => btn.closest('dialog')?.close());
+  }
+</script>

@@ -1,0 +1,7 @@
+{
+  "rule": "entity_unescape",
+  "why": "Decoding happens exactly once (no double decoding of &amp;lt;), and unknown or out-of-range entities stay as written.",
+  "input": "Write &amp;lt; for less-than; &foo; and &#xD800; are left alone.",
+  "expected": "Write &lt; for less-than; &foo; and &#xD800; are left alone.",
+  "logged": true
+}

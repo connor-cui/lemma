@@ -1,0 +1,44 @@
+// Cloudflare Workers config (§10.1, §11, §18.1). Static assets plus one Worker for /api/*.
+// The adapter writes the deployable config to dist/server/wrangler.json at build time.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "amc-problem-trainer",
+  "compatibility_date": "2026-11-01",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "assets": {
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // D1 user store (Appendix A.2). M1 has no accounts and never queries it; the id is a placeholder
+  // until `wrangler d1 create` runs on the user's account.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "trainer",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../packages/db/migrations"
+    }
+  ],
+  // §10.8: Worker logs stay off for /api/grade and /api/beacon (and everything else in M1).
+  "observability": { "enabled": false, "logs": { "enabled": false } },
+  // §13.1 rate limit: 30 requests a minute per client on /api/grade and /api/solution (keys
+  // "grade:<ip>" / "solution:<ip>"). namespace_id is an account-chosen integer; verify the limit on
+  // first deploy. Not inherited by named environments, so env.preview repeats it.
+  "ratelimits": [{ "name": "API_RL", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } }],
+  "env": {
+    "preview": {
+      "name": "amc-problem-trainer-preview",
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "trainer-preview",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "../../packages/db/migrations"
+        }
+      ],
+      "observability": { "enabled": false, "logs": { "enabled": false } },
+      "ratelimits": [{ "name": "API_RL", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } }]
+    }
+  }
+}

@@ -1,0 +1,145 @@
+# M1 CI (§18.1): install, lint, typecheck, unit, check:content, build, e2e, Lighthouse.
+# Never publishes keys.generated.ts, dist/server (the Worker bundle holds the keys) or source maps
+# (§10.5, R1-30): uploaded artifacts are limited to test reports.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+  CI: "true"
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Enable corepack (pnpm 10.20.0)
+        run: corepack enable
+
+      - name: Install
+        run: corepack pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: corepack pnpm lint
+
+      - name: Typecheck
+        run: |
+          for p in packages/* tools/* apps/web e2e; do
+            if [ -f "$p/tsconfig.json" ]; then echo "tsc -p $p"; npx tsc -p "$p"; fi
+          done
+
+      - name: Unit tests
+        run: corepack pnpm test
+
+      - name: Content checks
+        run: corepack pnpm check:content
+
+      - name: Bad fixtures fail their own check
+        run: corepack pnpm check:fixtures-bad
+
+      - name: problem_idx is append-only against main
+        if: github.event_name == 'pull_request'
+        run: |
+          git show origin/main:fixtures/content/problem_idx.json > /tmp/idx-main.json 2>/dev/null || exit 0
+          node -e '
+            const a = require("/tmp/idx-main.json"), b = require("./fixtures/content/problem_idx.json");
+            const changed = Object.keys(a).filter((k) => b[k] !== a[k]);
+            if (changed.length) { console.error("problem_idx changed:", changed); process.exit(1); }'
+
+      # content:build + astro build + the AT-M1-03 static scan + the < 18,000-file assertion.
+      - name: Build
+        run: corepack pnpm build
+
+      - name: JS budget (AT-M1-15)
+        run: node apps/web/scripts/js-budget.ts
+
+      - name: CPU benchmark (AT-M1-14)
+        run: corepack pnpm bench:worker
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium webkit firefox
+
+      - name: E2E (Chromium, WebKit, Firefox)
+        run: corepack pnpm e2e
+
+      - name: Lighthouse CI (AT-M1-15)
+        run: |
+          export CHROME_PATH="$(node -e 'console.log(require("@playwright/test").chromium.executablePath())')"
+          corepack pnpm lhci
+
+      - name: Upload test reports (no build output, no keys, no maps)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          if-no-files-found: ignore
+          retention-days: 14
+          path: |
+            playwright-report/
+            .lighthouseci/*.json
+            .lighthouseci/*.html
+            !**/*.map
+            !**/keys.generated.*
+            !apps/web/dist/**
+
+  # §6.2 diagram sandbox (DIA-A-07): build the Asymptote image and run the sandbox's own tests and
+  # the documented render inside it, with the isolation flags from tools/asy-sandbox/Dockerfile.
+  # A separate job so the main build doesn't wait on the TeX image.
+  asy-sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Enable corepack (pnpm 10.20.0)
+        run: corepack enable
+
+      # node_modules is mounted read-only into the container (the image has no package manager run).
+      - name: Install
+        run: corepack pnpm install --frozen-lockfile
+
+      - name: Build the sandbox image
+        run: docker build -t trainer-asy-sandbox -f tools/asy-sandbox/Dockerfile tools/asy-sandbox
+
+      - name: Sandbox tests inside the container (no network, read-only root, 512 MB, 2 CPUs)
+        run: |
+          docker run --rm \
+            --network none --read-only --tmpfs /tmp:rw,nosuid,size=256m \
+            --memory 512m --memory-swap 512m --cpus 2 --pids-limit 256 \
+            --cap-drop ALL --security-opt no-new-privileges \
+            -e VITEST_CACHE_DIR=/tmp/vitest -v "$PWD:/work:ro" \
+            --entrypoint node trainer-asy-sandbox \
+            node_modules/vitest/vitest.mjs run --root /work --dir tools/asy-sandbox/test
+
+      - name: Documented render run (its self-check must pass; exit 0)
+        run: |
+          mkdir -p build/asy
+          docker run --rm \
+            --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m \
+            --memory 512m --memory-swap 512m --cpus 2 --pids-limit 128 \
+            --cap-drop ALL --security-opt no-new-privileges \
+            -v "$PWD:/work:ro" -v "$PWD/build/asy:/work/build/asy:rw" \
+            trainer-asy-sandbox

@@ -1,0 +1,52 @@
+kind: tier_b
+note: The two key entries disagree on problem 7, which blocks the exam. Synthetic placeholder answers.
+exam:
+  exam_id: amc10-2023b
+  contest: amc10
+  year: 2023
+  variant: b
+  label: 2023 AMC 10B
+  n_problems: 25
+  answer_format: mc5
+  rights: facts
+  tagged_by: fixture
+  tagged_at: 2026-11-17
+  links: null
+  problems:
+    [
+      { n: 1 },
+      { n: 2 },
+      { n: 3 },
+      { n: 4 },
+      { n: 5 },
+      { n: 6 },
+      { n: 7 },
+      { n: 8 },
+      { n: 9 },
+      { n: 10 },
+      { n: 11 },
+      { n: 12 },
+      { n: 13 },
+      { n: 14 },
+      { n: 15 },
+      { n: 16 },
+      { n: 17 },
+      { n: 18 },
+      { n: 19 },
+      { n: 20 },
+      { n: 21 },
+      { n: 22 },
+      { n: 23 },
+      { n: 24 },
+      { n: 25 },
+    ]
+key:
+  exam_id: amc10-2023b
+  grade: placeholder
+  entries:
+    - entered_by: fixture-entry-1
+      booklet_sha256: null
+      answers: [A, B, C, D, E, A, B, C, D, E, A, B, C, D, E, A, B, C, D, E, A, B, C, D, E]
+    - entered_by: fixture-entry-2
+      booklet_sha256: null
+      answers: [A, B, C, D, E, A, C, C, D, E, A, B, C, D, E, A, B, C, D, E, A, B, C, D, E]

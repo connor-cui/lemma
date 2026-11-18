@@ -1,0 +1,7 @@
+{
+  "rule": "macro_map",
+  "why": "Versioned macro mapping (macro-map.v1.json): \\overarc{AB} becomes \\overgroup{AB}.",
+  "input": "Arcs \\(\\overarc{AB} = \\overarc{CD}\\) measure \\(40\\degrees\\).",
+  "expected": "Arcs \\(\\overgroup{AB} = \\overgroup{CD}\\) measure \\(40^{\\circ}\\).",
+  "logged": true
+}

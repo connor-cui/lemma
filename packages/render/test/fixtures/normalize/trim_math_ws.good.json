@@ -1,0 +1,7 @@
+{
+  "rule": "trim_math_ws",
+  "why": "Whitespace just inside delimiters is trimmed; braces are never touched (x^{10} keeps them).",
+  "input": "\\( x^{10} + 1 \\) and \\[  y  \\]",
+  "expected": "\\(x^{10} + 1\\) and \\[y\\]",
+  "logged": true
+}

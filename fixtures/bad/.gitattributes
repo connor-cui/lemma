@@ -1,0 +1,3 @@
+# Diagram and screenshot bytes are hashed by the checks (C06, C20): keep them byte-exact.
+*.svg -text
+*.png binary

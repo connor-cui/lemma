@@ -1,0 +1,14 @@
+# SYNTHETIC PLACEHOLDER KEY (grade: placeholder). These are NOT the official answers.
+# C11 accepts `placeholder` only when CONTENT_DIR resolves under fixtures/; every UI that shows
+# this exam must show "Fixture data: answer key not verified".
+exam_id: amc10-2023a
+grade: placeholder
+entries:
+  - entered_by: fixture-entry-1
+    entered_at: 2026-11-17
+    booklet_sha256: null
+    answers: [C, A, B, E, D, B, D, A, C, E, E, B, C, A, D, D, B, A, E, C, B, E, D, C, A]
+  - entered_by: fixture-entry-2
+    entered_at: 2026-11-17
+    booklet_sha256: null
+    answers: [C, A, B, E, D, B, D, A, C, E, E, B, C, A, D, D, B, A, E, C, B, E, D, C, A]

@@ -1,0 +1,9 @@
+{
+  "version": "v1",
+  "note": "Source-level macro mapping applied by the macro_map normalization transform (blueprint 6.3). Each entry rewrites \\from{arg} to `to`, with #1 replaced by the brace-group argument. Every `from` must be unknown to KaTeX (unit-tested), so the pre-normalization render used by C16 can define it as a macro without shadowing a builtin. \\overarc maps to \\overgroup, not \\overset{\\frown}: KaTeX 0.19.1 emits malformed MathML for \\overset (token elements containing <mover>), which DOMPurify drops (see docs/m1/deviations-content.md).",
+  "entries": [
+    { "from": "\\overarc", "arity": 1, "to": "\\overgroup{#1}" },
+    { "from": "\\arc", "arity": 1, "to": "\\overgroup{#1}" },
+    { "from": "\\degrees", "arity": 0, "to": "^{\\circ}" }
+  ]
+}

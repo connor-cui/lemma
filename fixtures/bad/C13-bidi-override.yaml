@@ -1,0 +1,22 @@
+kind: tier_o
+note: "A right-to-left override (&#x202E;) makes 2026 display as 6202 while every check reads 2026 (REN-B-01)."
+problem:
+  id: o-9201
+  tier: O
+  format: int_0_999
+  status: approved
+  published: true
+  rights: own
+  statement: 'Find the remainder when &#x202E;2026&#x202C; is divided by \(7\).'
+  choices: null
+  answer: 3
+  hints:
+    - { level: 1, src: "Divide by seven." }
+    - { level: 2, src: "Subtract a multiple of seven." }
+  solution: { src: 'We have \(2026 = 7 \cdot 289 + 3\).' }
+  topics: [alg.linear]
+  intended_band: { contest: amc10, n: 1 }
+  program: on_ramp
+  author: fixture-author
+  blind_solve: { solver: fixture-solver, answer: 3, at: 2026-11-18 }
+  created_at: 2026-11-18

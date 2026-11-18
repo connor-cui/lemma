@@ -1,0 +1,13 @@
+{
+  "source": "synthetic-scanned.pdf",
+  "title": null,
+  "description": "Two image-only pages, no text layer",
+  "n": 25,
+  "format": "mc5",
+  "expected": {
+    "status": "failed",
+    "warnings": [],
+    "has_solution_markers": false
+  },
+  "problems": []
+}

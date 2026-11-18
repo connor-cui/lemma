@@ -1,0 +1,41 @@
+---
+// Landing (§9.4.1). Work first: the H1, one sentence and both primary buttons sit above the fold at
+// 375 x 812. The static difficulty curve follows as stacked small multiples.
+import DifficultyCurve from '../components/DifficultyCurve.astro';
+import InstallPrompt from '../islands/InstallPrompt';
+import StorageStatus from '../islands/StorageStatus';
+import Base from '../layouts/Base.astro';
+import { allCurveItems } from '../lib/catalog';
+import { PROBLEMS } from '../lib/data';
+import { problemPath } from '../lib/routes';
+
+const onRamp = PROBLEMS[0];
+---
+
+<Base title="Trainer" section="home">
+  <div class="landing">
+    <div>
+      <h1>Your AMC practice, organized</h1>
+      <p class="lede">
+        Take any past AMC or AIME from paper, a PDF or another site. We grade it, time it and show your pacing.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/exams">Start with a past exam</a>
+        {onRamp && <a class="btn" href={problemPath(onRamp.slug)}>Try a problem now</a>}
+      </div>
+      <ul class="rule-list">
+        <li>Every exam gets its official score and a list of what to rework; timed exams also get a pacing chart.</li>
+        <li>Misses come back: rework them before you see the answer, then read the solutions.</li>
+        <li>Your answers stay on this device. There is no account and nothing to sign up for.</li>
+      </ul>
+      <StorageStatus client:idle variant="compact" />
+      <InstallPrompt client:idle />
+      <p><a href="/about/sources">How it works with your own copy</a></p>
+    </div>
+    <div>
+      <h2 class="visually-hidden">Difficulty curve</h2>
+      <DifficultyCurve items={allCurveItems()} uid="landing" caption="How hard the problems are, on a 0–10 scale." />
+      <p class="label muted">Ratings for recent exams are early estimates. They firm up as students practice here.</p>
+    </div>
+  </div>
+</Base>

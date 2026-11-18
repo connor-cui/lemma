@@ -1,0 +1,1263 @@
+{
+  "source": "synthetic-solutions.pdf",
+  "title": "2099 AMC 8",
+  "description": "Every problem followed by \"Solution.\" and \"Answer:\" lines",
+  "n": 25,
+  "format": "mc5",
+  "expected": {
+    "status": "accepted",
+    "warnings": [],
+    "has_solution_markers": true
+  },
+  "problems": [
+    {
+      "n": 1,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 1,
+          "x": 54,
+          "y": 730,
+          "kind": "number"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 716,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 702,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 688,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 672,
+          "kind": "choices"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 654,
+          "kind": "solution"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 640,
+          "kind": "solution"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 626,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 1,
+          "x": 54,
+          "y": 596,
+          "kind": "number"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 582,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 568,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 552,
+          "kind": "choices"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 534,
+          "kind": "solution"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 520,
+          "kind": "solution"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 506,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 1,
+          "x": 54,
+          "y": 476,
+          "kind": "number"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 462,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 446,
+          "kind": "choices"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 428,
+          "kind": "solution"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 414,
+          "kind": "solution"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 400,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 1,
+          "x": 54,
+          "y": 370,
+          "kind": "number"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 356,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 340,
+          "kind": "choices"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 322,
+          "kind": "solution"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 308,
+          "kind": "solution"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 294,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 1,
+          "x": 54,
+          "y": 264,
+          "kind": "number"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 250,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 236,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 222,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 208,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 194,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 178,
+          "kind": "choices"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 160,
+          "kind": "solution"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 146,
+          "kind": "solution"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 132,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 1,
+          "x": 54,
+          "y": 102,
+          "kind": "number"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 88,
+          "kind": "text"
+        },
+        {
+          "page": 1,
+          "x": 72,
+          "y": 74,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 730,
+          "kind": "choices"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 712,
+          "kind": "solution"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 698,
+          "kind": "solution"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 684,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 2,
+          "x": 54,
+          "y": 654,
+          "kind": "number"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 640,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 624,
+          "kind": "choices"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 606,
+          "kind": "solution"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 592,
+          "kind": "solution"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 578,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 2,
+          "x": 54,
+          "y": 548,
+          "kind": "number"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 534,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 518,
+          "kind": "choices"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 500,
+          "kind": "solution"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 486,
+          "kind": "solution"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 472,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 2,
+          "x": 54,
+          "y": 442,
+          "kind": "number"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 428,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 414,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 400,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 384,
+          "kind": "choices"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 366,
+          "kind": "solution"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 352,
+          "kind": "solution"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 338,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 2,
+          "x": 54,
+          "y": 308,
+          "kind": "number"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 294,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 280,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 266,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 252,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 236,
+          "kind": "choices"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 218,
+          "kind": "solution"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 204,
+          "kind": "solution"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 190,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 2,
+          "x": 54,
+          "y": 160,
+          "kind": "number"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 146,
+          "kind": "text"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 130,
+          "kind": "choices"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 112,
+          "kind": "solution"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 98,
+          "kind": "solution"
+        },
+        {
+          "page": 2,
+          "x": 72,
+          "y": 84,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 3,
+          "x": 54,
+          "y": 730,
+          "kind": "number"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 716,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 700,
+          "kind": "choices"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 682,
+          "kind": "solution"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 668,
+          "kind": "solution"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 654,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 3,
+          "x": 54,
+          "y": 624,
+          "kind": "number"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 610,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 596,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 582,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 566,
+          "kind": "choices"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 548,
+          "kind": "solution"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 534,
+          "kind": "solution"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 520,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 3,
+          "x": 54,
+          "y": 490,
+          "kind": "number"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 476,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 462,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 446,
+          "kind": "choices"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 428,
+          "kind": "solution"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 414,
+          "kind": "solution"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 400,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 3,
+          "x": 54,
+          "y": 370,
+          "kind": "number"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 356,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 342,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 328,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 312,
+          "kind": "choices"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 294,
+          "kind": "solution"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 280,
+          "kind": "solution"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 266,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 3,
+          "x": 54,
+          "y": 236,
+          "kind": "number"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 222,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 206,
+          "kind": "choices"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 188,
+          "kind": "solution"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 174,
+          "kind": "solution"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 160,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 3,
+          "x": 54,
+          "y": 130,
+          "kind": "number"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 116,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 102,
+          "kind": "text"
+        },
+        {
+          "page": 3,
+          "x": 72,
+          "y": 88,
+          "kind": "text"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 730,
+          "kind": "choices"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 712,
+          "kind": "solution"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 698,
+          "kind": "solution"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 684,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 4,
+          "x": 54,
+          "y": 654,
+          "kind": "number"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 640,
+          "kind": "text"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 626,
+          "kind": "text"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 610,
+          "kind": "choices"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 592,
+          "kind": "solution"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 578,
+          "kind": "solution"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 564,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 4,
+          "x": 54,
+          "y": 534,
+          "kind": "number"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 520,
+          "kind": "text"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 504,
+          "kind": "choices"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 486,
+          "kind": "solution"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 472,
+          "kind": "solution"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 458,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 4,
+          "x": 54,
+          "y": 428,
+          "kind": "number"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 414,
+          "kind": "text"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 400,
+          "kind": "text"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 384,
+          "kind": "choices"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 366,
+          "kind": "solution"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 352,
+          "kind": "solution"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 338,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 4,
+          "x": 54,
+          "y": 308,
+          "kind": "number"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 294,
+          "kind": "text"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 280,
+          "kind": "text"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 266,
+          "kind": "text"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 250,
+          "kind": "choices"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 232,
+          "kind": "solution"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 218,
+          "kind": "solution"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 204,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 4,
+          "x": 54,
+          "y": 174,
+          "kind": "number"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 160,
+          "kind": "text"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 146,
+          "kind": "text"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 130,
+          "kind": "choices"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 112,
+          "kind": "solution"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 98,
+          "kind": "solution"
+        },
+        {
+          "page": 4,
+          "x": 72,
+          "y": 84,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 5,
+          "x": 54,
+          "y": 730,
+          "kind": "number"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 716,
+          "kind": "text"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 700,
+          "kind": "choices"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 682,
+          "kind": "solution"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 668,
+          "kind": "solution"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 654,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 5,
+          "x": 54,
+          "y": 624,
+          "kind": "number"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 610,
+          "kind": "text"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 594,
+          "kind": "choices"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 576,
+          "kind": "solution"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 562,
+          "kind": "solution"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 548,
+          "kind": "solution"
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "number_in_text": true,
+      "choices": ["A", "B", "C", "D", "E"],
+      "lines": [
+        {
+          "page": 5,
+          "x": 54,
+          "y": 518,
+          "kind": "number"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 504,
+          "kind": "text"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 490,
+          "kind": "text"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 476,
+          "kind": "text"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 462,
+          "kind": "text"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 448,
+          "kind": "text"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 432,
+          "kind": "choices"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 414,
+          "kind": "solution"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 400,
+          "kind": "solution"
+        },
+        {
+          "page": 5,
+          "x": 72,
+          "y": 386,
+          "kind": "solution"
+        }
+      ]
+    }
+  ]
+}

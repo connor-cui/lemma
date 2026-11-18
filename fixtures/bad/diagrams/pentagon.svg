@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" font-family="serif">
+  <title>Pentagon ABCDE</title>
+  <polygon points="100,20 176,75 147,165 53,165 24,75" fill="none" stroke="#000" stroke-width="2"/>
+  <text x="95" y="14" font-size="14" font-style="italic">A</text>
+  <text x="182" y="78" font-size="14" font-style="italic">B</text>
+  <text x="150" y="184" font-size="14" font-style="italic">C</text>
+  <text x="40" y="184" font-size="14" font-style="italic">D</text>
+  <text x="8" y="78" font-size="14" font-style="italic">E</text>
+</svg>

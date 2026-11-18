@@ -1,0 +1,7 @@
+{
+  "rule": "nfc_text",
+  "why": "Prose is NFC-normalized (e + combining acute becomes a single precomposed letter).",
+  "input": "Café prices: \\(x\\).",
+  "expected": "Café prices: \\(x\\).",
+  "logged": true
+}

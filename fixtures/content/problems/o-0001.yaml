@@ -1,0 +1,78 @@
+# Original problem (Tier O), CC BY-SA 4.0. mc5 with a hand-authored SVG diagram whose <text>
+# labels are declared below, so C07 can compare label sets.
+id: o-0001
+tier: O
+format: mc5
+version: 1
+status: approved
+published: true
+rights: own
+statement: >-
+  Square \(ABCD\) has side length \(6\). Point \(E\) is the midpoint of \(\overline{BC}\), and
+  point \(F\) is the midpoint of \(\overline{CD}\), as shown. {{diagram:1}} What is the area of
+  \(\triangle AEF\)?
+choices:
+  - { label: A, src: '\(12\)' }
+  - { label: B, src: '\(\frac{27}{2}\)' }
+  - { label: C, src: '\(14\)' }
+  - { label: D, src: '\(15\)' }
+  - { label: E, src: '\(18\)' }
+answer: B
+hints:
+  - level: 1
+    src: >-
+      The part of the square outside \(\triangle AEF\) splits into three right triangles.
+  - level: 2
+    src: >-
+      Find the areas of \(\triangle ABE\), \(\triangle ECF\) and \(\triangle FDA\), then subtract
+      them from the area of the square.
+solution:
+  src: >-
+    The square has area \(6^2 = 36\). Because \(E\) and \(F\) are midpoints,
+    \(BE = EC = CF = FD = 3\). The three right triangles outside \(\triangle AEF\) have areas
+    \([ABE] = \tfrac12\cdot 6\cdot 3 = 9\), \([ECF] = \tfrac12\cdot 3\cdot 3 = \tfrac92\) and
+    \([FDA] = \tfrac12\cdot 3\cdot 6 = 9\). So
+    \[ [AEF] = 36 - 9 - \tfrac92 - 9 = \tfrac{27}{2}, \]
+    and the answer is \(\textbf{(B)}\).
+diagrams:
+  - n: 1
+    role: statement
+    file: diagrams/o-0001-square.svg
+    sha256: fbd531b4e763be505c637b6562f5c1f44836793d4ee3c48297a0c3475d17369a
+    mime: image/svg+xml
+    width: 240
+    height: 240
+    source: svg
+    method: original
+    labels: [A, B, C, D, E, F]
+    not_to_scale: false
+    not_to_scale_reviewed: true
+    not_to_scale_evidence: Drawn to scale from coordinates (30 px per unit).
+    alt: >-
+      Square ABCD with A at the lower left, B at the lower right, C at the upper right and D at
+      the upper left. E is the midpoint of side BC and F is the midpoint of side CD. Triangle AEF
+      is shaded.
+    long_desc:
+      - Square ABCD, labelled counterclockwise from A at the lower left.
+      - Point E on side BC, with tick marks showing BE = EC.
+      - Point F on side CD, with tick marks showing CF = FD.
+      - Triangle AEF, joining vertex A to the two midpoints, is shaded grey.
+    alt_author: fixture-author
+    alt_reviewed_by: fixture-reviewer
+    alt_gives_away_answer: false
+    validation_status: human_approved
+    reviewed_by: [fixture-reviewer]
+topics: [geo.area, geo.polygons]
+techniques: [tech.area-subtraction]
+intended_band: { contest: amc10, n: 6 }
+program: on_ramp
+author: fixture-author
+drafted_by: human
+blind_solve: null
+authoring_minutes: 25
+acks:
+  - check: C11
+    result_id: "dffefa09ebd8"
+    by: fixture-reviewer
+    note: M1 fixture, solved and checked by its author only; a blind second solve is still owed (§5.4).
+created_at: 2026-11-17

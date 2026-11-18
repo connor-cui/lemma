@@ -1,0 +1,30 @@
+---
+// Settings, M1 subset (§9.4.11 section 5, Local data): storage status and the persistence result
+// (AT-M1-19), a backup download, and moving progress between browsers with a transfer code or a backup
+// file (§10.7 items 3 and 5, UI-B-01). The rest of Settings arrives with accounts and training.
+import InstallPrompt from '../islands/InstallPrompt';
+import MoveProgress from '../islands/MoveProgress';
+import StorageStatus from '../islands/StorageStatus';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Settings" section="settings">
+  <div class="measure">
+    <h1>Settings</h1>
+    <section aria-labelledby="local-h">
+      <h2 id="local-h">Local data</h2>
+      <p>Your answers, drafts and results are stored only in this browser.</p>
+      <StorageStatus client:load variant="full" />
+      <InstallPrompt client:idle />
+    </section>
+    <section aria-labelledby="move-h" id="move">
+      <h2 id="move-h">Move your progress</h2>
+      <p>
+        Each browser, and the Home Screen app on iPhone and iPad, keeps its own copy. Use a transfer code or a
+        backup file to bring your progress from one to another. Importing adds to what is here; it doesn't delete
+        anything on this device.
+      </p>
+      <MoveProgress client:idle />
+    </section>
+  </div>
+</Base>

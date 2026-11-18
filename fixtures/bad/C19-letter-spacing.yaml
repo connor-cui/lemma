@@ -1,0 +1,41 @@
+kind: tier_o
+note: "letter-spacing squeezes glyphs, so the label size cannot be measured (DIA-B-08)."
+problem:
+  id: o-9211
+  tier: O
+  format: int_0_999
+  status: approved
+  published: true
+  rights: own
+  statement: 'Segment \(PQ\) is drawn below. {{diagram:1}} If \(PQ = 30 + 7\), what is \(PQ\)?'
+  choices: null
+  answer: 37
+  hints:
+    - { level: 1, src: "Add." }
+    - { level: 2, src: "Thirty plus seven." }
+  solution: { src: 'We get \(30 + 7 = 37\).' }
+  diagrams:
+    - n: 1
+      role: statement
+      file: diagrams/letter-spacing.svg
+      sha256: 0cdf017cb9de4332fde07700e6a96aa6d75551796958bc13bd5c50209b039f8c
+      mime: image/svg+xml
+      width: 240
+      height: 80
+      source: svg
+      method: original
+      labels: [P, Q]
+      not_to_scale: false
+      not_to_scale_reviewed: true
+      not_to_scale_evidence: Bad-fixture figure; scale reviewed against its stated coordinates.
+      alt: Horizontal segment with endpoints labelled P and Q.
+      alt_author: fixture-author
+      alt_reviewed_by: fixture-reviewer
+      alt_gives_away_answer: false
+      validation_status: human_approved
+  topics: [alg.linear]
+  intended_band: { contest: amc10, n: 1 }
+  program: on_ramp
+  author: fixture-author
+  blind_solve: { solver: fixture-solver, answer: 37, at: 2026-11-18 }
+  created_at: 2026-11-18

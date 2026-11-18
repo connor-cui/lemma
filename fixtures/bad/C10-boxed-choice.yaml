@@ -1,0 +1,28 @@
+kind: tier_o
+note: "The correct choice B is boxed, a visual pointer at the answer (REN-A-02)."
+problem:
+  id: o-9104
+  tier: O
+  format: mc5
+  status: approved
+  published: true
+  rights: own
+  statement: >-
+    What is \(2 \cdot 3\)?
+  choices:
+    - { label: A, src: '\(5\)' }
+    - { label: B, src: '\(\boxed{6}\)' }
+    - { label: C, src: '\(7\)' }
+    - { label: D, src: '\(8\)' }
+    - { label: E, src: '\(9\)' }
+  answer: B
+  hints:
+    - { level: 1, src: "Multiply." }
+    - { level: 2, src: "Two groups of three." }
+  solution: { src: 'The product is \(2 \cdot 3 = 6\), choice \(\textbf{(B)}\).' }
+  topics: [alg.linear]
+  intended_band: { contest: amc10, n: 1 }
+  program: on_ramp
+  author: fixture-author
+  blind_solve: { solver: fixture-solver, answer: B, at: 2026-11-18 }
+  created_at: 2026-11-18

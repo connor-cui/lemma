@@ -1,0 +1,21 @@
+{
+  "name": "@trainer/db",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "generate": "drizzle-kit generate && tsx scripts/without-rowid.ts",
+    "migrate:local": "drizzle-kit generate && tsx scripts/without-rowid.ts && cd ../../apps/web && wrangler d1 migrations apply DB --local"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.4"
+  },
+  "devDependencies": {
+    "drizzle-kit": "0.31.11",
+    "tsx": "*"
+  }
+}

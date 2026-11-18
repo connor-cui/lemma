@@ -1,0 +1,59 @@
+kind: tier_b
+note: The AoPS slug matches the 2000-2001 era (no A/B) but nobody has verified it, so the exam ships without links. Synthetic placeholder answers.
+exam:
+  exam_id: amc12-2001
+  contest: amc12
+  year: 2001
+  variant: ""
+  label: 2001 AMC 12
+  n_problems: 25
+  answer_format: mc5
+  rights: facts
+  tagged_by: fixture
+  tagged_at: 2026-11-17
+  links:
+    enabled: true
+    aops:
+      slug: 2001_AMC_12_Problems
+      problem_tpl: "{slug}/Problem_{n}"
+      verified_by: null
+      verified_at: null
+    live: null
+  problems:
+    [
+      { n: 1 },
+      { n: 2 },
+      { n: 3 },
+      { n: 4 },
+      { n: 5 },
+      { n: 6 },
+      { n: 7 },
+      { n: 8 },
+      { n: 9 },
+      { n: 10 },
+      { n: 11 },
+      { n: 12 },
+      { n: 13 },
+      { n: 14 },
+      { n: 15 },
+      { n: 16 },
+      { n: 17 },
+      { n: 18 },
+      { n: 19 },
+      { n: 20 },
+      { n: 21 },
+      { n: 22 },
+      { n: 23 },
+      { n: 24 },
+      { n: 25 },
+    ]
+key:
+  exam_id: amc12-2001
+  grade: placeholder
+  entries:
+    - entered_by: fixture-entry-1
+      booklet_sha256: null
+      answers: [E, D, C, B, A, E, D, C, B, A, E, D, C, B, A, E, D, C, B, A, E, D, C, B, A]
+    - entered_by: fixture-entry-2
+      booklet_sha256: null
+      answers: [E, D, C, B, A, E, D, C, B, A, E, D, C, B, A, E, D, C, B, A, E, D, C, B, A]

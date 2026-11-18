@@ -1,0 +1,7 @@
+{
+  "rule": "delimiters",
+  "why": "Money is not math: an escaped \\$2.50 and a pair like $3 and $4 must not become a math span.",
+  "input": "A pen costs \\$2.50; two books cost $3 and $4.",
+  "expected": "A pen costs \\$2.50; two books cost $3 and $4.",
+  "logged": false
+}

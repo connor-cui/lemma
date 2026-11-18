@@ -1,0 +1,24 @@
+---
+// AttributionLine (§5.7): the grant's attribution text. Tier O html comes sanitized from the build and is
+// inserted verbatim: markup is never changed after sanitizing (§6.2, REN-B-10). The "opens another site"
+// note (§9.9 item 14) follows the HTML as a separate visually hidden sentence, read right after the
+// license link; putting it inside the link's accessible name is the render pipeline's job
+// (attributionHtml() before sanitizing), recorded in docs/m1/deviations-web.md.
+interface Props {
+  html?: string;
+  text?: string;
+}
+const { html, text } = Astro.props;
+const hasLink = html?.includes('<a ') ?? false;
+---
+
+{
+  html ? (
+    <p class="attribution">
+      <Fragment set:html={html} />
+      {hasLink && <span class="visually-hidden"> (The link opens another site.)</span>}
+    </p>
+  ) : (
+    <p class="attribution">{text}</p>
+  )
+}

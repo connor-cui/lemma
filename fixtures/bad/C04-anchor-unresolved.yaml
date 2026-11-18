@@ -1,0 +1,42 @@
+kind: tier_o
+note: The statement anchors {{diagram:2}}, but only diagram 1 is attached.
+problem:
+  id: o-9004
+  tier: O
+  format: int_0_999
+  status: approved
+  published: true
+  rights: own
+  statement: >-
+    Segment \(PQ\) is drawn below. {{diagram:1}} A second copy appears here. {{diagram:2}} If
+    \(PQ = 4\), what is \(3 \cdot PQ\)?
+  choices: null
+  answer: 12
+  hints:
+    - { level: 1, src: "Multiply the length by three." }
+    - { level: 2, src: "Three times four." }
+  solution: { src: 'We get \(3 \cdot 4 = 12\).' }
+  diagrams:
+    - n: 1
+      role: statement
+      file: diagrams/segment.svg
+      sha256: a571af7c193b25c12c3175b8347e79fc1eed081397ce3e0616a80207a6591fd0
+      mime: image/svg+xml
+      width: 240
+      height: 80
+      source: svg
+      method: original
+      not_to_scale: false
+      not_to_scale_reviewed: true
+      not_to_scale_evidence: Bad-fixture figure; scale reviewed against its stated coordinates.
+      alt: Horizontal segment with endpoints labelled P on the left and Q on the right.
+      alt_author: fixture-author
+      alt_reviewed_by: fixture-reviewer
+      alt_gives_away_answer: false
+      validation_status: human_approved
+  topics: [alg.linear]
+  intended_band: { contest: amc10, n: 1 }
+  program: on_ramp
+  author: fixture-author
+  blind_solve: { solver: fixture-solver, answer: 12, at: 2026-11-17 }
+  created_at: 2026-11-17

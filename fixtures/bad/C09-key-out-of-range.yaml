@@ -1,0 +1,42 @@
+kind: tier_b
+note: An AIME key entry of 1000 is outside 0-999 (both entries agree, so only the format is wrong). Synthetic data.
+exam:
+  exam_id: aime-2024ii
+  contest: aime
+  year: 2024
+  variant: ii
+  label: 2024 AIME II
+  n_problems: 15
+  answer_format: int_0_999
+  rights: facts
+  tagged_by: fixture
+  tagged_at: 2026-11-17
+  links: null
+  problems:
+    [
+      { n: 1 },
+      { n: 2 },
+      { n: 3 },
+      { n: 4 },
+      { n: 5 },
+      { n: 6 },
+      { n: 7 },
+      { n: 8 },
+      { n: 9 },
+      { n: 10 },
+      { n: 11 },
+      { n: 12 },
+      { n: 13 },
+      { n: 14 },
+      { n: 15 },
+    ]
+key:
+  exam_id: aime-2024ii
+  grade: placeholder
+  entries:
+    - entered_by: fixture-entry-1
+      booklet_sha256: null
+      answers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 1000]
+    - entered_by: fixture-entry-2
+      booklet_sha256: null
+      answers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 1000]

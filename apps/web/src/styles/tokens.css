@@ -1,0 +1,114 @@
+/* Design tokens (blueprint §9.6–§9.8). Contrast ratios are re-verified by apps/web/test/contrast.test.ts
+   (AT-M1-09), which parses this file, so keep one declaration per line in the form `--name: #RRGGBB;`. */
+
+:root {
+  color-scheme: light;
+
+  /* §9.7 colour, light */
+  --paper: #fbfaf7;
+  --paper-2: #f1efe9;
+  --plate: #fbfaf7;
+  --ink: #1b1d22;
+  --ink-2: #4a4f59;
+  --ink-3: #626875;
+  --rule: #8a8f99;
+  --rule-soft: #dad7cf;
+  --accent: #2d46b9;
+  --accent-wash: #e8ecfa;
+  --correct: #0b6ba8;
+  --wrong: #b3530a;
+  --on-accent: #ffffff;
+
+  /* §9.7 difficulty ramp (cividis, 8 steps of 1.25 D). Light mode runs light to dark with difficulty. */
+  --ramp-0: #fee838;
+  --ramp-1: #dec958;
+  --ramp-2: #bcae6c;
+  --ramp-3: #9b9476;
+  --ramp-4: #61656f;
+  --ramp-5: #434e6c;
+  --ramp-6: #1a386f;
+  --ramp-7: #00224e;
+  --ramp-ink-dark: #1b1d22;
+  --ramp-ink-light: #ffffff;
+
+  /* §9.6 typography. The OFL faces (IBM Plex, Source Serif 4) are self-hosted from @fontsource
+     (imported in layouts/Base.astro, latin subset); the system stacks are fallbacks during swap. */
+  --font-ui:
+    "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-statement:
+    "Source Serif 4", "Source Serif Pro", Charter, "Bitstream Charter", Cambria, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+
+  --fs-13: 0.8125rem;
+  --fs-15: 0.9375rem;
+  --fs-17: 1.0625rem;
+  --fs-19: 1.1875rem;
+  --fs-23: 1.4375rem;
+  --fs-29: 1.8125rem;
+  --fs-37: 2.3125rem;
+
+  /* §9.8 spacing, shape, motion */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --gutter: 16px;
+  --radius-input: 2px;
+  --radius-tile: 6px;
+  --fade: 120ms;
+
+  /* Chrome heights (§9.2). Sticky bars feed scroll-padding so focus is never obscured (§9.9 item 5). */
+  --topbar-h: 48px;
+  --sheet-header-h: 48px;
+  --measure: 68ch;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 32px;
+    --topbar-h: 56px;
+  }
+}
+
+/* §9.7 colour, dark. The plate stays #FBFAF7 in both themes (§6.5 rule 1). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #15161a;
+    --paper-2: #1d1f24;
+    --plate: #fbfaf7;
+    --ink: #eceae4;
+    --ink-2: #b9bcc4;
+    --ink-3: #9499a3;
+    --rule: #6e737d;
+    --rule-soft: #2a2c32;
+    --accent: #8fa2f5;
+    --accent-wash: #232a4a;
+    --correct: #56b4e9;
+    --wrong: #f0a35e;
+    --on-accent: #15161a;
+
+    /* Dark mode reverses the ramp. */
+    --ramp-0: #00224e;
+    --ramp-1: #1a386f;
+    --ramp-2: #434e6c;
+    --ramp-3: #61656f;
+    --ramp-4: #9b9476;
+    --ramp-5: #bcae6c;
+    --ramp-6: #dec958;
+    --ramp-7: #fee838;
+    --ramp-ink-dark: #ffffff;
+    --ramp-ink-light: #1b1d22;
+  }
+}

@@ -1,0 +1,161 @@
+---
+// On-screen problem page (§9.4.5), Tier O only. Static HTML with statement, choices, figures, tags and
+// badge. No answer and no solution in the page (§10.4); one island grades through /api/grade.
+import AttributionLine from '../../components/AttributionLine.astro';
+import ConfidenceTag from '../../components/ConfidenceTag';
+import DiagramPlate from '../../components/DiagramPlate.astro';
+import DifficultyBadge from '../../components/DifficultyBadge';
+import DifficultyCurve from '../../components/DifficultyCurve.astro';
+import PositionEquiv from '../../components/PositionEquiv';
+import ProblemStatement from '../../components/ProblemStatement.astro';
+import AnswerBox from '../../islands/AnswerBox';
+import Base from '../../layouts/Base.astro';
+import { allCurveItems } from '../../lib/catalog';
+import { META, PROBLEMS, type ProblemO, techniqueName, topicName } from '../../lib/data';
+import { problemPath } from '../../lib/routes';
+import { speakableText } from '../../lib/speech';
+
+export function getStaticPaths() {
+  return PROBLEMS.map((p) => ({ params: { slug: p.slug }, props: { problem: p } }));
+}
+
+interface Props {
+  problem: ProblemO;
+}
+const { problem: p } = Astro.props;
+const i = PROBLEMS.findIndex((x) => x.slug === p.slug);
+const prev = i > 0 ? PROBLEMS[i - 1] : undefined;
+const next = i < PROBLEMS.length - 1 ? PROBLEMS[i + 1] : undefined;
+const number = Number(p.slug.slice(2));
+/** "Original problem 3": the one visible name for an original; the slug stays in the URL (UI-B-09). */
+const nameOf = (slug: string) => `Original problem ${Number(slug.slice(2))}`;
+const inputId = `answer-${p.slug}`;
+// Choice diagrams render inside their choice (round-A rule 4, DIA-A-05).
+const choiceFigures = new Map(
+  p.diagrams.filter((d) => d.role.startsWith('choice_')).map((d) => [d.role.slice('choice_'.length), d]),
+);
+// Each radio is named from a speakable form of its choice (UI-A-04): "(A) 179 over 760", not the
+// flattened MathML "(A) 179 760". The visible markup is untouched; the name lives in a hidden span.
+const choices = (p.choices ?? []).map((c) => {
+  const fig = choiceFigures.get(c.label);
+  const text = speakableText(c.html);
+  const speech = [`(${c.label})`, text, fig ? `Figure: ${fig.alt}` : ''].filter(Boolean).join(' ');
+  return {
+    ...c,
+    fig,
+    speech,
+    nameId: `${p.slug}-choice-${c.label}-name`,
+    markId: `${p.slug}-choice-${c.label}-mark`,
+    // The figure's long description, when it has one, describes the radio (DIA-B-05: the choice image
+    // itself has alt="" because the radio's name already carries its alt text).
+    describedBy: [
+      `${p.slug}-choice-${c.label}-mark`,
+      fig && fig.long_desc_html.trim() !== '' ? `fig-${p.slug}-c${c.label}-desc` : '',
+    ]
+      .filter(Boolean)
+      .join(' '),
+  };
+});
+// Technique tags are hint level 2 (§8.6), so they appear only once the problem is resolved (CONTRACTS
+// round-B rule 4, UI-B-02); AnswerBox shows them then.
+const techniques = p.techniques.map((t) => techniqueName(t));
+---
+
+<Base title={`Original problem ${number}`} section="problems" description={`Original practice problem ${number}, graded on screen.`}>
+  <div class="measure">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="/problems">Problems</a></li>
+        <li><a href="/problems?c=orig">Original problems</a></li>
+        <li aria-current="page">{nameOf(p.slug)}</li>
+      </ol>
+    </nav>
+    <h1>Original problem {number}</h1>
+    <AttributionLine html={p.attribution_html} />
+    <ProblemStatement html={p.statement_html} diagrams={p.diagrams} id={`st-${p.slug}`} />
+    <AnswerBox client:load problemId={p.id} format={p.format} releaseId={META.release_id} techniques={techniques}>
+      {
+        p.format === 'mc5' && p.choices ? (
+          <fieldset class="answer-inputs">
+            <legend>Your answer</legend>
+            <ul class="choices">
+              {choices.map((c) => (
+                <li data-choice={c.label}>
+                  <label class="choice">
+                    <input
+                      type="radio"
+                      name="answer"
+                      value={c.label}
+                      aria-labelledby={c.nameId}
+                      aria-describedby={c.describedBy}
+                    />
+                    <span class="choice-letter" aria-hidden="true">
+                      {c.label}
+                    </span>
+                    <span class="visually-hidden">({c.label})</span>
+                    <span class="choice-body">
+                      <span class="choice-text" set:html={c.html} />
+                      {c.fig && <DiagramPlate diagram={c.fig} uid={`${p.slug}-c${c.label}`} part="image" />}
+                    </span>
+                    <span class="choice-mark" id={c.markId} data-choice-mark={c.label} />
+                  </label>
+                  <span id={c.nameId} hidden>
+                    {c.speech}
+                  </span>
+                  {c.fig && (
+                    <DiagramPlate
+                      diagram={c.fig}
+                      uid={`${p.slug}-c${c.label}`}
+                      part="controls"
+                      name={`the figure for choice ${c.label}`}
+                    />
+                  )}
+                </li>
+              ))}
+            </ul>
+          </fieldset>
+        ) : (
+          <fieldset class="answer-inputs int-answer">
+            <legend>Your answer</legend>
+            <label for={inputId}>A whole number from 0 to 999</label>
+            <input
+              id={inputId}
+              name="answer"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength={3}
+              autocomplete="off"
+              enterkeyhint="done"
+              aria-describedby={`${inputId}-hint`}
+            />
+            <span id={`${inputId}-hint`} class="field-hint">
+              Leading zeros are fine: 7, 07 and 007 are the same answer.
+            </span>
+          </fieldset>
+        )
+      }
+    </AnswerBox>
+
+    <h2>About this problem</h2>
+    <dl class="facts">
+      <dt>Topics</dt>
+      <dd>
+        <ul class="tags">{p.topics.map((t) => <li>{topicName(t)}</li>)}</ul>
+      </dd>
+      <dt>Difficulty</dt>
+      <dd class="difficulty-line" data-testid="difficulty">
+        <DifficultyBadge d={p.difficulty.d} state={p.difficulty.state} />
+        <ConfidenceTag state={p.difficulty.state} detail original />
+        <PositionEquiv text={p.difficulty.equiv} />
+      </dd>
+    </dl>
+    <DifficultyCurve items={allCurveItems()} uid={`spark-${p.slug}`} variant="single" marker={{ d: p.difficulty.d, state: p.difficulty.state }} linkBars={false} />
+    <p class="label muted"><a href="/about/difficulty">How difficulty ratings work</a></p>
+
+    <nav aria-label="Other problems" class="btn-row">
+      {prev && <a class="btn" href={problemPath(prev.slug)} rel="prev">Previous: {nameOf(prev.slug)}</a>}
+      {next && <a class="btn" href={problemPath(next.slug)} rel="next">Next: {nameOf(next.slug)}</a>}
+    </nav>
+  </div>
+</Base>

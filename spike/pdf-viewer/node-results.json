@@ -1,0 +1,146 @@
+{
+  "generated_at": "2026-11-18T04:41:51.653Z",
+  "node": "v24.21.0",
+  "cpu": "AMD Ryzen 5 8640HS w/ Radeon 760M Graphics     ",
+  "pdfjs": "6.5.438",
+  "rows": [
+    {
+      "fixture": "synthetic-single",
+      "description": "Single column, hanging numbers, repeated header/footer, problems crossing page breaks",
+      "bytes": 24003,
+      "pages": 4,
+      "exam_guess": "amc10-2099a",
+      "expected_status": "accepted",
+      "status": "accepted",
+      "found": 25,
+      "of": 25,
+      "columns": [1, 1, 1, 1],
+      "warnings": [],
+      "expected_warnings": [],
+      "has_solution_markers": false,
+      "boundaries_correct": 25,
+      "boundaries_checked": 25,
+      "boundary_errors": [],
+      "median_ms": {
+        "open": 3,
+        "text": 80.3,
+        "detect": 2
+      }
+    },
+    {
+      "fixture": "synthetic-two-column",
+      "description": "Cover page with numbered instructions, two columns, problems crossing columns and pages",
+      "bytes": 27778,
+      "pages": 4,
+      "exam_guess": "amc12-2099b",
+      "expected_status": "accepted",
+      "status": "accepted",
+      "found": 25,
+      "of": 25,
+      "columns": [1, 2, 2, 2],
+      "warnings": [],
+      "expected_warnings": [],
+      "has_solution_markers": false,
+      "boundaries_correct": 25,
+      "boundaries_checked": 25,
+      "boundary_errors": [],
+      "median_ms": {
+        "open": 2.5,
+        "text": 111.7,
+        "detect": 2.7
+      }
+    },
+    {
+      "fixture": "synthetic-aime",
+      "description": "Fifteen integer-answer problems, inline numbers (no hanging indent), no choices",
+      "bytes": 6996,
+      "pages": 2,
+      "exam_guess": "aime-2099i",
+      "expected_status": "accepted",
+      "status": "accepted",
+      "found": 15,
+      "of": 15,
+      "columns": [1, 1],
+      "warnings": [],
+      "expected_warnings": [],
+      "has_solution_markers": false,
+      "boundaries_correct": 15,
+      "boundaries_checked": 15,
+      "boundary_errors": [],
+      "median_ms": {
+        "open": 1.1,
+        "text": 13.7,
+        "detect": 0.5
+      }
+    },
+    {
+      "fixture": "synthetic-solutions",
+      "description": "Every problem followed by \"Solution.\" and \"Answer:\" lines",
+      "bytes": 27346,
+      "pages": 5,
+      "exam_guess": "amc8-2099",
+      "expected_status": "accepted",
+      "status": "accepted",
+      "found": 25,
+      "of": 25,
+      "columns": [1, 1, 1, 1, 1],
+      "warnings": [],
+      "expected_warnings": [],
+      "has_solution_markers": true,
+      "boundaries_correct": 25,
+      "boundaries_checked": 25,
+      "boundary_errors": [],
+      "median_ms": {
+        "open": 2.8,
+        "text": 66.9,
+        "detect": 1.9
+      }
+    },
+    {
+      "fixture": "synthetic-defects",
+      "description": "Two columns; number 9 drawn as a shape (not text); problem 14 has only (A)-(C)",
+      "bytes": 24967,
+      "pages": 3,
+      "exam_guess": "amc10-2099b",
+      "expected_status": "partial",
+      "status": "partial",
+      "found": 24,
+      "of": 25,
+      "columns": [2, 2, 1],
+      "warnings": ["may_include_next:8", "missing_choices:14", "missing_number:9"],
+      "expected_warnings": ["missing_number:9", "may_include_next:8", "missing_choices:14"],
+      "has_solution_markers": false,
+      "boundaries_correct": 24,
+      "boundaries_checked": 24,
+      "boundary_errors": [],
+      "median_ms": {
+        "open": 2.9,
+        "text": 85.6,
+        "detect": 2.7
+      }
+    },
+    {
+      "fixture": "synthetic-scanned",
+      "description": "Two image-only pages, no text layer",
+      "bytes": 25692,
+      "pages": 2,
+      "exam_guess": null,
+      "expected_status": "failed",
+      "status": "failed",
+      "found": 0,
+      "of": 25,
+      "columns": [1, 1],
+      "warnings": ["missing_number x25"],
+      "expected_warnings": [],
+      "has_solution_markers": false,
+      "boundaries_correct": 0,
+      "boundaries_checked": 0,
+      "boundary_errors": [],
+      "median_ms": {
+        "open": 0.6,
+        "text": 0.7,
+        "detect": 0
+      }
+    }
+  ]
+}

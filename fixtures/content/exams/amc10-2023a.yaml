@@ -1,0 +1,48 @@
+# Tier B exam: METADATA ONLY (blueprint §5.2). No problem text, no synopsis.
+# M1 fixture (D12 default). The topic and technique tags below are SYNTHETIC placeholders
+# (tagged_by: fixture), not a real tagging of this exam.
+exam_id: amc10-2023a
+contest: amc10
+year: 2023
+variant: a
+label: 2023 AMC 10A
+n_problems: 25
+answer_format: mc5
+time_limit_s: 4500
+rights: facts
+tagged_by: fixture
+tagged_at: 2026-11-17
+links:
+  enabled: true
+  aops:
+    slug: 2023_AMC_10A_Problems
+    problem_tpl: "{slug}/Problem_{n}"
+    verified_by: fixture
+    verified_at: 2026-11-17
+  live: null
+problems:
+  - { n: 1, topics: [alg.linear], techniques: [] }
+  - { n: 2, topics: [alg.linear], techniques: [] }
+  - { n: 3, topics: [nt.divisibility], techniques: [tech.casework] }
+  - { n: 4, topics: [geo.area], techniques: [tech.area-subtraction] }
+  - { n: 5, topics: [comb.counting], techniques: [tech.casework] }
+  - { n: 6, topics: [alg.functions], techniques: [] }
+  - { n: 7, topics: [comb.probability], techniques: [tech.complementary] }
+  - { n: 8, topics: [nt.digits], techniques: [tech.casework] }
+  - { n: 9, topics: [geo.triangles], techniques: [tech.similar-triangles] }
+  - { n: 10, topics: [alg.quadratics], techniques: [tech.vieta] }
+  - { n: 11, topics: [geo.circles], techniques: [tech.coordinates] }
+  - { n: 12, topics: [nt.modular], techniques: [tech.mod-arithmetic] }
+  - { n: 13, topics: [comb.counting], techniques: [tech.complementary] }
+  - { n: 14, topics: [alg.sequences], techniques: [tech.telescoping] }
+  - { n: 15, topics: [geo.polygons], techniques: [tech.symmetry] }
+  - { n: 16, topics: [comb.probability], techniques: [tech.casework] }
+  - { n: 17, topics: [geo.triangles, geo.area], techniques: [tech.area-subtraction] }
+  - { n: 18, topics: [nt.primes], techniques: [tech.sfft] }
+  - { n: 19, topics: [geo.coordinate], techniques: [tech.coordinates] }
+  - { n: 20, topics: [comb.counting], techniques: [tech.stars-bars] }
+  - { n: 21, topics: [alg.polynomials], techniques: [tech.vieta] }
+  - { n: 22, topics: [comb.counting], techniques: [tech.recursion] }
+  - { n: 23, topics: [nt.divisibility], techniques: [tech.extremal] }
+  - { n: 24, topics: [geo.circles], techniques: [tech.power-of-point] }
+  - { n: 25, topics: [comb.probability], techniques: [tech.invariants], has_diagram: true }

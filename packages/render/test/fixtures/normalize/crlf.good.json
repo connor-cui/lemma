@@ -1,0 +1,7 @@
+{
+  "rule": "crlf",
+  "why": "Windows line endings become LF, in prose and inside math.",
+  "input": "Line one.\r\nLine two \\(x\r\n+ 1\\).",
+  "expected": "Line one.\nLine two \\(x\n+ 1\\).",
+  "logged": true
+}

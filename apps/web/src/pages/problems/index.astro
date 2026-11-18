@@ -1,0 +1,18 @@
+---
+// Bank (§9.4.7): a static shell plus the BankFilter island. Filters live in the query string, e.g.
+// /problems?c=aime&n=1-5. The index is static JSON under /idx/v<hash>/ (§10.4).
+import BankFilter from '../../islands/BankFilter';
+import Base from '../../layouts/Base.astro';
+import { EQUIVALENTS, META, PROBLEMS, TAXONOMY } from '../../lib/data';
+
+const origEquiv = Object.fromEntries(PROBLEMS.map((p) => [String(p.idx), p.difficulty.equiv]));
+const topics = TAXONOMY.topics.map((t) => ({ id: t.id, name: t.name, bit: t.bit }));
+---
+
+<Base title="Problems" section="problems">
+  <h1>Problems</h1>
+  <p class="muted">
+    Past AMC and AIME problems to read from your own copy, plus originals shown here. Filter, then open one.
+  </p>
+  <BankFilter client:load idxBase={`/idx/${META.idx_version}/`} topics={topics} equivalents={EQUIVALENTS} origEquiv={origEquiv} dField={TAXONOMY.tuple[6]} />
+</Base>

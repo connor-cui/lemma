@@ -1,0 +1,41 @@
+# Rights grants (blueprint §5.2, §5.7). Every published layer must point at a non-revoked grant
+# that covers it (build invariant, C12).
+grants:
+  - id: own
+    kind: own
+    holder: the Trainer contributors
+    basis: own_cc_by_sa
+    covers: [metadata, statement, choices, diagram, solution, hint]
+    tiers: [O]
+    attribution: "Original problem © the Trainer contributors, CC BY-SA 4.0"
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+    granted_at: 2026-11-17
+    revoked_at: null
+
+  # Tier B: exam identity, key, our tags and difficulty are facts or our own expression; no MAA
+  # permission is needed for them (§5.1 inference). It never covers statement text.
+  - id: facts
+    kind: none
+    holder: Mathematical Association of America
+    basis: fact
+    covers: [metadata]
+    tiers: [B]
+    attribution: "{label} Problem #{n} © Mathematical Association of America"
+    granted_at: 2026-11-17
+    revoked_at: null
+
+  # Our own solutions and hints only (a contributor who wrote solutions to someone else's problem).
+  # Used by fixtures/bad/C12-grant-not-covering.yaml: a Tier O grant that does not cover the
+  # statement layer, so C12 fails for exactly one reason.
+  - id: own-solutions
+    kind: own
+    holder: the Trainer contributors
+    basis: own_cc_by_sa
+    covers: [solution, hint]
+    tiers: [O]
+    attribution: "Solution © the Trainer contributors, CC BY-SA 4.0"
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+    granted_at: 2026-11-18
+    revoked_at: null

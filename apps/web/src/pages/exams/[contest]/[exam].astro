@@ -1,0 +1,120 @@
+---
+// Exam page and answer sheet (§9.4.3). Static header, reading-source options and problem list; the
+// AnswerSheet island grades through one batched /api/grade call. Difficulty stays hidden until a row
+// is resolved (D10), and per-problem solution links exist only for resolved rows (§8.6 step 3).
+import { CONTESTS } from '@trainer/core/contests';
+import ExternalLink from '../../../components/ExternalLink';
+import AnswerSheet from '../../../islands/AnswerSheet';
+import Base from '../../../layouts/Base.astro';
+import { EXAMS, type Exam, isPlaceholderKey, META, topicName } from '../../../lib/data';
+import { splitExamId } from '../../../lib/routes';
+
+export function getStaticPaths() {
+  return EXAMS.map((e) => {
+    const { contest, exam } = splitExamId(e.exam_id);
+    return { params: { contest, exam }, props: { exam: e } };
+  });
+}
+
+interface Props {
+  exam: Exam;
+}
+const { exam: e } = Astro.props;
+const info = CONTESTS[e.contest];
+const problems = e.problems.map((p) => ({
+  problem_id: p.problem_id,
+  n: p.n,
+  d: p.difficulty.d,
+  state: p.difficulty.state,
+  equiv: p.difficulty.equiv,
+}));
+const links = e.links ?? {};
+const templates: { aops?: string; live?: string } = {};
+if (links.aops_solution_url_template) templates.aops = links.aops_solution_url_template;
+if (links.live_solution_url_template) templates.live = links.live_solution_url_template;
+const placeholder = isPlaceholderKey(e);
+---
+
+<Base title={e.label} section="exams" fixtureKeys={placeholder} description={`${e.label} answer sheet: timed, graded, with pacing.`}>
+  <nav aria-label="Breadcrumb">
+    <ol class="breadcrumb">
+      <li><a href="/exams">Exams</a></li>
+      <li><a href={`/exams#${e.contest}`}>{info.label}</a></li>
+      <li aria-current="page">{e.label}</li>
+    </ol>
+  </nav>
+  <h1>{e.label}</h1>
+  <p class="muted" data-testid="exam-header">
+    {e.n_problems} problems · {info.minutes} minutes · © MAA
+  </p>
+
+  <div class="exam-layout">
+    <div>
+      <AnswerSheet
+        client:load
+        examId={e.exam_id}
+        contest={e.contest}
+        label={e.label}
+        format={e.answer_format}
+        minutes={info.minutes}
+        releaseId={META.release_id}
+        problems={problems}
+        solutionTemplates={templates}
+      />
+    </div>
+    <div>
+      <section class="reading-source" aria-labelledby="rs-h">
+        <h2 id="rs-h">Read problems</h2>
+        <ul class="rule-list">
+          <li>
+            <strong>Paper.</strong> Use your printed copy and enter answers on this sheet.
+          </li>
+          <li>
+            <strong>My PDF.</strong> <span class="muted">The on-device PDF viewer is still a prototype and isn't on this page yet.</span>
+          </li>
+          <li>
+            <strong>A web page.</strong>{' '}
+            {
+              links.aops_exam_url || links.live_exam_url ? (
+                <>
+                  {links.aops_exam_url && <ExternalLink href={links.aops_exam_url}>AoPS Wiki: {e.label} Problems</ExternalLink>}
+                  {links.aops_exam_url && links.live_exam_url && ' · '}
+                  {links.live_exam_url && <ExternalLink href={links.live_exam_url}>LIVE exam page</ExternalLink>}
+                  <span class="label muted block">
+                    Opens another site. Its single-problem pages may show answers; use its full-exam page.
+                  </span>
+                </>
+              ) : (
+                <span class="muted">No verified exam page link yet.</span>
+              )
+            }
+          </li>
+        </ul>
+        <p class="label muted"><a href="/about/sources">Where to get a copy</a></p>
+      </section>
+
+      <section aria-labelledby="list-h">
+        <h2 id="list-h">Problems</h2>
+        <p class="label muted">Topics only here. Each problem's difficulty shows in your results once you've graded it.</p>
+        <table data-testid="problem-list">
+          <thead>
+            <tr>
+              <th scope="col" class="num">#</th>
+              <th scope="col">Topics</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              e.problems.map((p) => (
+                <tr id={`p${p.n}`}>
+                  <th scope="row" class="num">{p.n}</th>
+                  <td>{p.topics.map(topicName).join(', ')}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,25 @@
+{
+  "name": "@trainer/viewer",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "spike": "vite spike-harness --config vite.spike.config.ts",
+    "spike:fixtures": "tsx scripts/make-fixtures.ts",
+    "spike:node": "tsx scripts/spike-node.ts",
+    "spike:browser": "tsx scripts/spike-browser.ts",
+    "spike:report": "tsx scripts/spike-report.ts"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438",
+    "@trainer/core": "workspace:*"
+  },
+  "devDependencies": {
+    "pdf-lib": "1.17.1",
+    "vite": "8.3.8"
+  }
+}

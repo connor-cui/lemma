@@ -1,0 +1,19 @@
+{
+  "name": "@trainer/render",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "katex": "0.19.1",
+    "dompurify": "3.4.17",
+    "jsdom": "31.0.1",
+    "@trainer/content-schema": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/jsdom": "30.0.0"
+  }
+}

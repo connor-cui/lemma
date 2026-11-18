@@ -1,0 +1,7 @@
+{
+  "rule": "macro_map",
+  "why": "Only the exact control word with a brace argument is rewritten: \\overarcs is a different word, and \\overarc without braces is left for C01 to report.",
+  "input": "Keep \\(\\overarcs{AB}\\) and \\(\\overarc AB\\) as written.",
+  "expected": "Keep \\(\\overarcs{AB}\\) and \\(\\overarc AB\\) as written.",
+  "logged": false
+}

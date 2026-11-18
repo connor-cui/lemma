@@ -1,0 +1,42 @@
+{
+  "name": "amc-problem-trainer",
+  "private": true,
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@10.20.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "content:build": "tsx tools/import/src/build.ts",
+    "check:content": "tsx tools/import/src/check.ts",
+    "check:fixtures-bad": "tsx tools/import/src/check-bad.ts",
+    "asy:render": "tsx tools/asy-sandbox/src/render.ts",
+    "review": "tsx tools/review/src/server.ts",
+    "db:migrate:local": "pnpm --filter @trainer/db migrate:local",
+    "dev": "pnpm content:build && pnpm --filter @trainer/web dev",
+    "build": "pnpm content:build && pnpm --filter @trainer/web build",
+    "preview": "pnpm --filter @trainer/web preview",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "lhci": "lhci autorun",
+    "bench:worker": "tsx tools/bench/src/worker.ts",
+    "spike:viewer": "pnpm --filter @trainer/viewer spike",
+    "deploy:preview": "pnpm build && pnpm --filter @trainer/web deploy:preview",
+    "lint": "biome check .",
+    "typecheck": "tsx tools/scripts/typecheck.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@biomejs/biome": "^2.6.8",
+    "@lhci/cli": "0.16.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vitest": "5.1.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  }
+}

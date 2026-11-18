@@ -1,0 +1,7 @@
+{
+  "rule": "entity_unescape",
+  "why": "HTML entities from pasted sources are decoded before tokenization.",
+  "input": "If \\(a &lt; b\\) then AT&amp;T pays &#36;3&nbsp;each.",
+  "expected": "If \\(a < b\\) then AT&T pays $3 each.",
+  "logged": true
+}

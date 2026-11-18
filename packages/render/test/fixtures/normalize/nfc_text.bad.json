@@ -1,0 +1,7 @@
+{
+  "rule": "nfc_text",
+  "why": "Math is not NFC-normalized: only text outside math changes.",
+  "input": "Name \\(\\text{café}\\).",
+  "expected": "Name \\(\\text{café}\\).",
+  "logged": false
+}

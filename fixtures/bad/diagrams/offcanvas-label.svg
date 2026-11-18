@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="80" viewBox="0 0 240 80" font-family="serif">
+  <title>Segment PQ</title>
+  <line x1="30" y1="40" x2="210" y2="40" stroke="#000" stroke-width="2"/>
+  <text x="24" y="66" font-size="14" font-style="italic">P</text>
+  <text x="204" y="66" font-size="14" font-style="italic">Q</text>
+  <text x="-500" y="30" font-size="14">R</text>
+</svg>

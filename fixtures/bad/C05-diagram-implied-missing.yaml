@@ -1,0 +1,24 @@
+kind: tier_o
+note: The statement refers to a figure, but no diagram is attached and there is no C05 override.
+problem:
+  id: o-9005
+  tier: O
+  format: int_0_999
+  status: approved
+  published: true
+  rights: own
+  statement: >-
+    In the figure shown, each small square has side length \(1\). The large rectangle is
+    \(3\) squares wide and \(4\) squares tall. What is its area?
+  choices: null
+  answer: 12
+  hints:
+    - { level: 1, src: "Count the small squares." }
+    - { level: 2, src: "Three rows of four." }
+  solution: { src: 'The area is \(3 \cdot 4 = 12\).' }
+  topics: [geo.area]
+  intended_band: { contest: amc10, n: 1 }
+  program: on_ramp
+  author: fixture-author
+  blind_solve: { solver: fixture-solver, answer: 12, at: 2026-11-17 }
+  created_at: 2026-11-17

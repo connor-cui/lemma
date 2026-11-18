@@ -1,0 +1,7 @@
+{
+  "rule": "trim_math_ws",
+  "why": "A trailing control space (\\ preceded by an odd number of backslashes) is meaningful and stays.",
+  "input": "Take \\(5\\ \\) units.",
+  "expected": "Take \\(5\\ \\) units.",
+  "logged": false
+}

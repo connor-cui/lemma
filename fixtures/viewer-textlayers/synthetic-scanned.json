@@ -1,0 +1,10 @@
+{
+  "format": "trainer-textlayer",
+  "v": 1,
+  "source": "synthetic-scanned.pdf",
+  "n_pages": 2,
+  "pages": [
+    { "page": 1, "view": [0, 0, 612, 792], "items": [] },
+    { "page": 2, "view": [0, 0, 612, 792], "items": [] }
+  ]
+}

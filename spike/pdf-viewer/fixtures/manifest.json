@@ -1,0 +1,44 @@
+[
+  {
+    "name": "synthetic-single",
+    "file": "synthetic-single.pdf",
+    "title": "2099 AMC 10A",
+    "description": "Single column, hanging numbers, repeated header/footer, problems crossing page breaks",
+    "bytes": 24003
+  },
+  {
+    "name": "synthetic-two-column",
+    "file": "synthetic-two-column.pdf",
+    "title": "2099 AMC 12B",
+    "description": "Cover page with numbered instructions, two columns, problems crossing columns and pages",
+    "bytes": 27778
+  },
+  {
+    "name": "synthetic-aime",
+    "file": "synthetic-aime.pdf",
+    "title": "2099 AIME I",
+    "description": "Fifteen integer-answer problems, inline numbers (no hanging indent), no choices",
+    "bytes": 6996
+  },
+  {
+    "name": "synthetic-solutions",
+    "file": "synthetic-solutions.pdf",
+    "title": "2099 AMC 8",
+    "description": "Every problem followed by \"Solution.\" and \"Answer:\" lines",
+    "bytes": 27346
+  },
+  {
+    "name": "synthetic-defects",
+    "file": "synthetic-defects.pdf",
+    "title": "2099 Fall AMC 10B",
+    "description": "Two columns; number 9 drawn as a shape (not text); problem 14 has only (A)-(C)",
+    "bytes": 24967
+  },
+  {
+    "name": "synthetic-scanned",
+    "file": "synthetic-scanned.pdf",
+    "title": "Scanned-like (no text layer)",
+    "description": "Two image-only pages, no text layer",
+    "bytes": 25692
+  }
+]

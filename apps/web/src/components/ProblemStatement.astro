@@ -1,0 +1,34 @@
+---
+// ProblemStatement (§9.3, §6.5 rule 2): pre-rendered, sanitized statement HTML. The build places a
+// block-level <div class="diagram-anchor" data-diagram="n"></div> after the sentence that names the
+// diagram, so the page splits on the anchor and inserts the plate between pieces without touching the
+// sanitized markup. Unanchored statement diagrams follow the statement.
+import 'katex/dist/katex.min.css';
+import type { DiagramRef } from '../lib/data';
+import { splitStatement } from '../lib/statement';
+import DiagramPlate from './DiagramPlate.astro';
+
+interface Props {
+  html: string;
+  diagrams: DiagramRef[];
+  id: string;
+}
+const { html, diagrams, id } = Astro.props;
+const statementDiagrams = diagrams.filter((d) => d.role === 'statement');
+const parts = splitStatement(html);
+const anchored = new Set(
+  parts.filter((p) => p.kind === 'diagram').map((p) => (p.kind === 'diagram' ? p.n : 0)),
+);
+const trailing = statementDiagrams.filter((d) => !anchored.has(d.n));
+---
+
+<div class="statement" id={id}>
+  {
+    parts.map((p) => {
+      if (p.kind === 'html') return <Fragment set:html={p.html} />;
+      const d = statementDiagrams.find((x) => x.n === p.n);
+      return d ? <DiagramPlate diagram={d} uid={`${id}-${d.n}`} /> : null;
+    })
+  }
+  {trailing.map((d) => <DiagramPlate diagram={d} uid={`${id}-${d.n}`} />)}
+</div>

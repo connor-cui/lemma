@@ -1,0 +1,51 @@
+# Original problem (Tier O), CC BY-SA 4.0. AIME format (integer 0-999).
+id: o-0002
+tier: O
+format: int_0_999
+version: 1
+status: approved
+published: true
+rights: own
+statement: >-
+  Find the number of ordered pairs \((m, n)\) of positive integers such that
+  \[\frac{1}{m} + \frac{1}{n} = \frac{1}{60}.\]
+choices: null
+answer: 45
+hints:
+  - level: 1
+    src: >-
+      Clear the denominators to get \(mn - 60m - 60n = 0\). What can you add to both sides so
+      that the left side factors?
+  - level: 2
+    src: >-
+      The equation becomes \((m - 60)(n - 60) = 3600\). Count factor pairs, and decide whether both
+      factors can be negative.
+solution:
+  src: >-
+    Multiplying by \(60mn\) gives \(60n + 60m = mn\), so \(mn - 60m - 60n + 3600 = 3600\), that is,
+    \((m - 60)(n - 60) = 3600\).
+
+    If both factors were negative, then \(m < 60\) and \(n < 60\) would force
+    \((60 - m)(60 - n) < 60 \cdot 60 = 3600\), which is impossible. Neither factor can be zero, so
+    both are positive, and each positive divisor \(d\) of \(3600\) gives exactly one pair
+    \((m, n) = (60 + d,\ 60 + 3600/d)\).
+
+    Since \(3600 = 2^4 \cdot 3^2 \cdot 5^2\), it has \((4+1)(2+1)(2+1) = 45\) positive divisors,
+    so there are \(45\) ordered pairs.
+diagrams: []
+topics: [nt.divisibility, alg.linear]
+techniques: [tech.sfft]
+intended_band: { contest: aime, n: 4 }
+program: primer
+primer_role: core
+primer_of: tech.sfft
+author: fixture-author
+drafted_by: human
+blind_solve: null
+authoring_minutes: 30
+acks:
+  - check: C11
+    result_id: "65c19d9f78c8"
+    by: fixture-reviewer
+    note: M1 fixture, solved and checked by its author only (brute-force verified); a blind second solve is still owed (§5.4).
+created_at: 2026-11-17

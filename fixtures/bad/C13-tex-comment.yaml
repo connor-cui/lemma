@@ -1,0 +1,29 @@
+kind: tier_o
+note: "A % comment inside math is invisible on screen but ships in the MathML <annotation> (REN-B-04)."
+problem:
+  id: o-9206
+  tier: O
+  format: mc5
+  status: approved
+  published: true
+  rights: own
+  statement: |-
+    For which \(n\) is \[n^2 % the key is (C)
+    + 1\] a prime?
+  choices:
+    - { label: A, src: '\(3\)' }
+    - { label: B, src: '\(5\)' }
+    - { label: C, src: '\(4\)' }
+    - { label: D, src: '\(7\)' }
+    - { label: E, src: '\(9\)' }
+  answer: C
+  hints:
+    - { level: 1, src: "Try each choice." }
+    - { level: 2, src: "Only one value gives a prime." }
+  solution: { src: 'Only \(4^2 + 1 = 17\) is prime, choice \(\textbf{(C)}\).' }
+  topics: [alg.linear]
+  intended_band: { contest: amc10, n: 1 }
+  program: on_ramp
+  author: fixture-author
+  blind_solve: { solver: fixture-solver, answer: C, at: 2026-11-18 }
+  created_at: 2026-11-18

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Viewer spike harness</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <h1>PDF viewer spike</h1>
+      <p class="note">
+        Local only: the file is read on this device and never uploaded. Synthetic fixtures are listed below; you can
+        also open a PDF of your own.
+      </p>
+    </header>
+    <section class="controls" aria-label="Choose a PDF">
+      <label>Fixture <select id="fixture"></select></label>
+      <label>or your own PDF <input id="file" type="file" accept="application/pdf" /></label>
+      <label><input id="textlayer" type="checkbox" /> text layer</label>
+      <label><input id="wasm" type="checkbox" /> allow WebAssembly (useWasm)</label>
+      <button id="run" type="button">Open and detect</button>
+      <button id="download" type="button">Download report JSON</button>
+    </section>
+    <p id="status" role="status"></p>
+    <section id="summary" aria-label="Detection summary"></section>
+    <section id="manual" aria-label="Manual boxes" hidden>
+      <h2>Drag a box around a problem</h2>
+      <p class="note">No text layer was found. Drag over the page to mark problem <span id="manual-n">1</span>.</p>
+      <div id="manual-page"></div>
+    </section>
+    <section id="crops" aria-label="Crops"></section>
+    <details>
+      <summary>Raw results</summary>
+      <pre id="raw"></pre>
+    </details>
+  </body>
+</html>
