@@ -470,3 +470,17 @@ describe('C04: choice diagrams belong to their own choice (DIA-A-05)', () => {
     expect(c04(rec).message).toMatch(/choice B references choice_A; it must use choice_B/);
   });
 });
+
+describe('C19 measures choice figures in the 2-up phone grid (layout spec §2)', () => {
+  // 300 px wide figure with 16 px labels: 16 × 307/300 ≈ 16.4 px at the statement column (fine),
+  // 16 × 140/300 ≈ 7.5 px in a choice tile (too small).
+  const body =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="100"><text x="5" y="50" font-size="16">P</text></svg>';
+  it('passes as a statement figure', () => {
+    expect(c19Warnings(diag(body, { width: 300, height: 100 }))).toEqual([]);
+  });
+  it('warns as a choice figure, naming the choice column', () => {
+    const w = c19Warnings(diag(body, { role: 'choice_A', width: 300, height: 100 })).join();
+    expect(w).toMatch(/158 px column/);
+  });
+});

@@ -3,11 +3,11 @@
 grants:
   - id: own
     kind: own
-    holder: the Trainer contributors
+    holder: the Lemma contributors
     basis: own_cc_by_sa
     covers: [metadata, statement, choices, diagram, solution, hint]
     tiers: [O]
-    attribution: "Original problem © the Trainer contributors, CC BY-SA 4.0"
+    attribution: "Original problem © the Lemma contributors, CC BY-SA 4.0"
     licence: CC BY-SA 4.0
     licence_url: https://creativecommons.org/licenses/by-sa/4.0/
     granted_at: 2026-11-17
@@ -30,11 +30,11 @@ grants:
   # statement layer, so C12 fails for exactly one reason.
   - id: own-solutions
     kind: own
-    holder: the Trainer contributors
+    holder: the Lemma contributors
     basis: own_cc_by_sa
     covers: [solution, hint]
     tiers: [O]
-    attribution: "Solution © the Trainer contributors, CC BY-SA 4.0"
+    attribution: "Solution © the Lemma contributors, CC BY-SA 4.0"
     licence: CC BY-SA 4.0
     licence_url: https://creativecommons.org/licenses/by-sa/4.0/
     granted_at: 2026-11-18

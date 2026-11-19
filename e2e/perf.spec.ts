@@ -74,3 +74,62 @@ for (const path of PAGES) {
     expect(jsBytes).toBeLessThanOrEqual(35 * 1024);
   });
 }
+
+// WA-02: pages whose island fills in after load (the bank's list, Settings' storage block) don't shift
+// the page: CLS ≤ 0.1 throttled on a phone, and at desktop size.
+for (const path of ['/problems', '/settings']) {
+  test(`no layout shift while ${path} fills in (WA-02)`, async ({ page, context }) => {
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Network.enable');
+    await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+    await cdp.send('Network.emulateNetworkConditions', {
+      offline: false,
+      latency: 150,
+      downloadThroughput: (1.6 * 1024 * 1024) / 8,
+      uploadThroughput: (750 * 1024) / 8,
+    });
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    await page.addInitScript(() => {
+      const w = window as unknown as { __cls: number };
+      w.__cls = 0;
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries() as (PerformanceEntry & {
+          value: number;
+          hadRecentInput: boolean;
+        })[])
+          if (!e.hadRecentInput) w.__cls += e.value;
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    await page.goto(path, { waitUntil: 'networkidle' });
+    if (path === '/problems') await expect(page.getByTestId('result-count')).toHaveText(/^\d+ problems$/);
+    else await expect(page.getByTestId('storage-status')).not.toHaveAttribute('aria-busy', 'true');
+    await page.waitForTimeout(500);
+    const cls = await page.evaluate(() => (window as unknown as { __cls: number }).__cls);
+    test
+      .info()
+      .annotations.push({ type: 'perf', description: `${path} CLS ${cls.toFixed(3)} (412 px, throttled)` });
+    expect(cls).toBeLessThanOrEqual(0.1);
+  });
+
+  test(`no layout shift while ${path} fills in at 1366 × 768 (WA-02)`, async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, serviceWorkers: 'block' });
+    const page = await ctx.newPage();
+    await page.addInitScript(() => {
+      const w = window as unknown as { __cls: number };
+      w.__cls = 0;
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries() as (PerformanceEntry & {
+          value: number;
+          hadRecentInput: boolean;
+        })[])
+          if (!e.hadRecentInput) w.__cls += e.value;
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    await page.goto(path, { waitUntil: 'networkidle' });
+    if (path === '/problems') await expect(page.getByTestId('result-count')).toHaveText(/^\d+ problems$/);
+    await page.waitForTimeout(500);
+    const cls = await page.evaluate(() => (window as unknown as { __cls: number }).__cls);
+    await ctx.close();
+    expect(cls, `${path} CLS at 1366`).toBeLessThanOrEqual(0.1);
+  });
+}

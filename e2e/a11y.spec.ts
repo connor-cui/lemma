@@ -53,7 +53,7 @@ for (const scheme of ['light', 'dark'] as const) {
     test('axe /exams/* sheet and results', async ({ page }) => {
       await page.goto('/exams/amc10/2023a');
       await axe(page, `${scheme} exam start`);
-      await page.getByRole('button', { name: /Take as exam/ }).click();
+      await page.getByRole('button', { name: /Start timed exam/ }).click();
       await page
         .getByRole('radiogroup', { name: 'Problem 1', exact: true })
         .getByRole('radio', { name: 'B', exact: true })
@@ -83,7 +83,7 @@ for (const scheme of ['light', 'dark'] as const) {
 
     test('axe /exams/aime/2024i sheet', async ({ page }) => {
       await page.goto('/exams/aime/2024i');
-      await page.getByRole('button', { name: 'Practice untimed' }).click();
+      await page.getByRole('button', { name: 'Fill in untimed' }).click();
       await axe(page, `${scheme} aime sheet`);
       await page.getByTestId('sheet-header').locator('summary').click();
       await page.getByRole('button', { name: 'Clear the sheet…' }).click();
@@ -112,7 +112,7 @@ for (const scheme of ['light', 'dark'] as const) {
 
     test('axe /exams rework mode', async ({ page }) => {
       await page.goto('/exams/amc10/2023a');
-      await page.getByRole('button', { name: 'Practice untimed' }).click();
+      await page.getByRole('button', { name: 'Fill in untimed' }).click();
       const { KEYS, EXAMS } = loadKeys();
       const key = KEYS[EXAMS['amc10-2023a']?.problem_ids[0] ?? '']?.answer ?? '';
       await page

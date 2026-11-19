@@ -19,6 +19,14 @@ export const PLATE_CHROME_PX = 18;
 /** Phone column width used by C19 (§6.5 rule 3). */
 export const PHONE_COLUMN_PX = 343;
 
+/**
+ * Column a choice figure gets on the phone layout (layout spec §2: figure choices in a 2-up grid).
+ * Measured on the built site at the 343 px column: the image renders 140 px wide, i.e. a 158 px column
+ * minus PLATE_CHROME_PX. C19 checks choice-role diagrams against this, statement diagrams against
+ * PHONE_COLUMN_PX. If the figure-choice grid CSS changes, re-measure (e2e/plate.spec asserts the width).
+ */
+export const PHONE_CHOICE_COLUMN_PX = 158;
+
 /** Diagrams render at most this many times their natural width (§6.5 rule 2). */
 export const MAX_UPSCALE = 2;
 

@@ -31,9 +31,24 @@ export interface Failure {
 }
 
 const DAMAGED = 'This could not be read. Copy the whole code (or choose the file) again.';
+/** IndexedDB itself didn't open (private mode, blocked site data): nothing to do with the code (TEC-07). */
+export const STORAGE_BLOCKED =
+  "This browser isn't letting the site store data (private mode or blocked site data), so there is nothing saved here to move. Allow site data for this site, then try again.";
+
+class StorageBlocked extends Error {}
+
+/** The database, or a StorageBlocked error a student can act on. */
+async function openDb() {
+  try {
+    return await db();
+  } catch {
+    throw new StorageBlocked();
+  }
+}
 
 /** Maps any error to words a student can act on; never a stack trace or a status code. */
 export function failure(e: unknown): Failure {
+  if (e instanceof StorageBlocked) return { message: STORAGE_BLOCKED };
   if (e instanceof TransferCodeError || e instanceof BackupError) {
     return { message: e.message, reason: e.reason, summary: e.summary as SummaryLike | undefined };
   }
@@ -42,7 +57,7 @@ export function failure(e: unknown): Failure {
 }
 
 export async function makeCode(): Promise<{ code: string; withinTarget: boolean }> {
-  const r = await makeTransferCode(await db());
+  const r = await makeTransferCode(await openDb());
   return { code: r.code, withinTarget: r.withinTarget };
 }
 
@@ -63,11 +78,11 @@ function preview(what: string, s: ImportSummary): Preview {
 }
 
 export async function previewCode(code: string): Promise<Preview> {
-  return preview('This code', (await previewTransferCode(await db(), code)).summary);
+  return preview('This code', (await previewTransferCode(await openDb(), code)).summary);
 }
 
 export async function applyCode(code: string, force: boolean): Promise<SummaryLike> {
-  return (await applyTransferCode(await db(), code, { force })).summary as SummaryLike;
+  return (await applyTransferCode(await openDb(), code, { force })).summary as SummaryLike;
 }
 
 export type ParsedBackup = ReturnType<typeof parseBackup>;
@@ -77,9 +92,9 @@ export async function readBackup(file: File): Promise<ParsedBackup> {
 }
 
 export async function previewBackupFile(b: ParsedBackup): Promise<Preview> {
-  return preview('This backup', await previewBackup(await db(), b, { mode: 'merge' }));
+  return preview('This backup', await previewBackup(await openDb(), b, { mode: 'merge' }));
 }
 
 export async function importBackupFile(b: ParsedBackup, force: boolean): Promise<SummaryLike> {
-  return (await importBackup(await db(), b, { mode: 'merge', force })) as SummaryLike;
+  return (await importBackup(await openDb(), b, { mode: 'merge', force })) as SummaryLike;
 }

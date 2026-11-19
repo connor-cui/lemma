@@ -101,6 +101,8 @@ export async function scanDist(distDir: string, keysModule: string): Promise<Sca
       findings.push(`${rel}: an "answer" field with a value`);
     if (/accepted["'`]?\s*:\s*\[/.test(text)) findings.push(`${rel}: an "accepted" answers list`);
     if (/solution_html|"hints"\s*:/.test(text)) findings.push(`${rel}: solution or hint fields`);
+    // The old product name must not come back through content (RB-BRAND-02).
+    if (text.includes('Trainer contributors')) findings.push(`${rel}: the old name "Trainer contributors"`);
     for (const id of Object.keys(mod.KEYS)) {
       const at = text.indexOf(`"${id}"`);
       if (at >= 0 && /answer/.test(text.slice(at, at + 120))) findings.push(`${rel}: key entry for ${id}`);
@@ -131,10 +133,33 @@ export async function scanDist(distDir: string, keysModule: string): Promise<Sca
   return { files: all.length, findings };
 }
 
+/**
+ * TEC-01/TEC-04: dist/client/sw.js lists every client JS chunk and stylesheet (the build writes the
+ * list; a left-over marker or a missing chunk fails the build).
+ */
+export function checkPrecache(client: string): string[] {
+  const out: string[] = [];
+  let sw: string;
+  try {
+    sw = readFileSync(join(client, 'sw.js'), 'utf8');
+  } catch {
+    return ['dist/client/sw.js is missing'];
+  }
+  if (sw.includes('__TRAINER_PRECACHE__')) out.push('sw.js still has the precache marker');
+  const m = /const ASSETS = (\[[^\n]*\]);/.exec(sw);
+  const listed = new Set<string>(m ? (JSON.parse(m[1] as string) as string[]) : []);
+  for (const f of walk(join(client, '_astro'))) {
+    const u = `/_astro/${relative(join(client, '_astro'), f).split(/[\\/]/).join('/')}`;
+    if (/\.(js|css)$/.test(u) && !listed.has(u)) out.push(`sw.js does not precache ${u}`);
+  }
+  return out;
+}
+
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
   const root = fileURLToPath(new URL('..', import.meta.url));
   const res = await scanDist(join(root, 'dist'), join(root, 'src', 'lib', 'keys.generated.ts'));
+  res.findings.push(...checkPrecache(join(root, 'dist', 'client')));
   if (res.findings.length > 0) {
     console.error(`AT-M1-03 static scan FAILED (${res.findings.length}):`);
     for (const f of res.findings) console.error(`  - ${f}`);

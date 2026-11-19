@@ -60,13 +60,16 @@ test('/p: focus after submit, retry, show answer, hint, solution and the reveal 
   // A miss → Try again.
   await box.getByRole('radio', { name: choice(first) }).check();
   await box.getByRole('button', { name: 'Submit' }).click();
-  await expect(page.getByTestId('result')).toHaveText(/Not quite\./);
+  await expect(page.getByTestId('result')).toHaveText(/Not \([A-E]\)\./);
   await expect(box.getByRole('button', { name: 'Try again' })).toBeFocused();
   // Try again → the first choice.
   await page.keyboard.press('Enter');
-  expect(await focused(page)).toMatch(/^INPUT/);
+  await expect.poll(() => focused(page)).toMatch(/^INPUT/);
   // Show answer → the result line, which now carries the answer.
+  // After a miss, Show answer goes through the confirm (VB-01): its first button, then the result line.
   await box.getByRole('button', { name: 'Show answer', exact: true }).click();
+  await expect(box.getByRole('button', { name: 'Show the answer' })).toBeFocused();
+  await box.getByRole('button', { name: 'Show the answer' }).click();
   await expect(page.getByTestId('result')).toBeFocused();
   await expect(page.getByTestId('answer')).toHaveText(`(${answer})`);
   // UI-A-18: one answer line, and the list marks the correct choice and the student's choice.
@@ -84,7 +87,7 @@ test('/p: focus after submit, retry, show answer, hint, solution and the reveal 
   await expect(box.getByRole('radio').first()).toBeDisabled();
 });
 
-test('/p: a reload after one miss resumes "Not quite" with no fresh try (GRD-A-12)', async ({ page }) => {
+test('/p: a reload after one miss resumes "Not (X)." with no fresh try (GRD-A-12)', async ({ page }) => {
   const { KEYS } = loadKeys();
   const answer = KEYS['o-0004']?.answer ?? '';
   await page.goto('/p/o-0004');
@@ -95,7 +98,7 @@ test('/p: a reload after one miss resumes "Not quite" with no fresh try (GRD-A-1
   await expect(box.getByRole('button', { name: 'Try again' })).toBeFocused();
   await expect(box).toHaveAttribute('data-local', 'idle');
   await page.reload();
-  await expect(page.getByTestId('result')).toHaveText(/Not quite\./);
+  await expect(page.getByTestId('result')).toHaveText(/Not \([A-E]\)\./);
   await expect(box.getByRole('button', { name: 'Try again' })).toBeVisible();
   await expect(box.getByRole('button', { name: 'Submit' })).toHaveCount(0);
 });
@@ -118,7 +121,7 @@ test.describe('exam sheet', () => {
     page,
   }) => {
     await page.goto('/exams/amc10/2023a');
-    const start = page.getByRole('button', { name: /Take as exam/ });
+    const start = page.getByRole('button', { name: /Start timed exam/ });
     await expect(start).toBeEnabled();
     await start.focus();
     await page.keyboard.press('Enter');
@@ -134,7 +137,7 @@ test.describe('exam sheet', () => {
 
   test('Clear asks first, names the count, and can be undone (UI-A-01, UI-A-07)', async ({ page }) => {
     await page.goto('/exams/amc10/2023a');
-    await page.getByRole('button', { name: /Take as exam/ }).click();
+    await page.getByRole('button', { name: /Start timed exam/ }).click();
     for (const [n, l] of [
       [1, 'B'],
       [2, 'C'],
@@ -192,7 +195,7 @@ test.describe('exam sheet', () => {
     page,
   }) => {
     await page.goto('/exams/amc10/2023a');
-    await page.getByRole('button', { name: /Take as exam/ }).click();
+    await page.getByRole('button', { name: /Start timed exam/ }).click();
     await page.route('**/api/grade', (r) => r.abort('internetdisconnected'));
     const bottom = page
       .getByTestId('sheet')
@@ -215,7 +218,7 @@ test.describe('exam sheet', () => {
     const { KEYS, EXAMS } = loadKeys();
     const ids = EXAMS['amc10-2023a']?.problem_ids ?? [];
     await page.goto('/exams/amc10/2023a');
-    await page.getByRole('button', { name: 'Practice untimed' }).click();
+    await page.getByRole('button', { name: 'Fill in untimed' }).click();
     // Two misses so there is something to rework.
     for (const n of [1, 2]) {
       await page
@@ -229,7 +232,7 @@ test.describe('exam sheet', () => {
     await expect(page.getByTestId('score')).toContainText('34.5');
 
     await page.getByRole('button', { name: /Rework my misses/ }).click();
-    expect(await focused(page)).toMatch(/^INPUT/);
+    await expect.poll(() => focused(page)).toMatch(/^INPUT/);
     // *Grade reworked answers* waits for at least one reworked answer (UI-B-14).
     await expect(page.getByRole('button', { name: 'Grade reworked answers' })).toBeDisabled();
     await page
@@ -257,7 +260,7 @@ test.describe('exam sheet', () => {
     await expect(page.getByTestId('score')).toBeVisible();
     await page.getByRole('button', { name: 'Take this exam again' }).click();
     await dlg.getByRole('button', { name: 'Start over' }).click();
-    await expect(page.getByRole('button', { name: /Take as exam/ })).toBeFocused();
+    await expect(page.getByRole('button', { name: /Start timed exam/ })).toBeFocused();
     // The graded sheet is kept on the device under sheet:<exam>:<submitted_at>.
     const kept = await page.evaluate(
       () =>

@@ -3,8 +3,10 @@
 //
 // Rules (CONTRACTS round-B rule 3, GRD-B-04, GRD-B-10, UI-B-08, UI-B-21):
 // - The cache name carries the release id, so every release changes sw.js, re-runs install and
-//   activate, and activate deletes every cache that isn't the current one. Nothing from an older
-//   release (pages, chunks, index versions, diagrams) outlives the next visit after a deploy.
+//   activate. Activate keeps the current cache and the one release before it (named in a tiny
+//   `trainer-sw-meta` cache), and deletes every other one (WA-08): a tab still open on the previous
+//   release keeps its lazy chunks after a deploy, and at most two releases' caches (about 0.4 MB each
+//   today) are ever on disk. Nothing older than the previous release outlives a visit after a deploy.
 // - HTML is network first. A network 404 or 410 for a page deletes that URL from every cache before
 //   the 404 page is returned, so a withdrawn problem is not served offline later.
 // - Offline navigation to a page that was never cached shows the precached /offline page, not the
@@ -12,6 +14,12 @@
 // - Hashed assets (/_astro/*), the versioned index (/idx/v*/), diagrams (/d/*) and icons are cache
 //   first. The shell is precached in install; there is no age-based prune any more (the per-release
 //   cache bounds the size), so nothing in the precache is undone on activate.
+// - Install also precaches every client asset of the release (TEC-01, TEC-04): each /_astro/ JS chunk
+//   and stylesheet and the current bank index. The list can't drift from the build because the build
+//   writes it: `astro:build:done` (astro.config.mjs, `precacheList`) replaces PRECACHE_MARKER in
+//   dist/client/sw.js with the files it finds, and scripts/check-dist.ts fails if the marker is left.
+//   Lazy chunks (the IndexedDB writer, the bank island) are then there offline and in an old tab.
+//   Each asset is added on its own, so one failure doesn't stop the rest.
 // - /api/* is never intercepted. Only same-origin GET requests are handled.
 
 export const OFFLINE_PATH = '/offline';
@@ -22,7 +30,16 @@ export const SHELL_PATHS = [
   OFFLINE_PATH,
   '/manifest.webmanifest',
   '/icons/icon-192.png',
+  '/icons/icon-180.png',
+  '/favicon.svg',
+  '/mark.svg',
 ];
+
+/** Replaced at build time with a JSON array of the release's assets (see the header). */
+export const PRECACHE_MARKER = '[/*__TRAINER_PRECACHE__*/]';
+
+/** Holds the name of the current release's cache, so the next release can keep it one more time. */
+export const META_CACHE = 'trainer-sw-meta';
 
 export function cacheName(releaseId: string): string {
   return `trainer-sw-${releaseId}`;
@@ -34,22 +51,67 @@ export function serviceWorkerSource(releaseId: string): string {
 const CACHE = ${JSON.stringify(cacheName(releaseId))};
 const OFFLINE = ${JSON.stringify(OFFLINE_PATH)};
 const SHELL = ${JSON.stringify(SHELL_PATHS)};
+const ASSETS = ${PRECACHE_MARKER};
+const META = ${JSON.stringify(META_CACHE)};
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((c) => c.addAll(SHELL))
+      .then((c) =>
+        Promise.all([
+          c.addAll(SHELL).catch(() => undefined),
+          ...ASSETS.map((a) => c.add(a).catch(() => undefined)),
+        ]),
+      )
       .catch(() => undefined)
       .then(() => self.skipWaiting()),
   );
 });
 
+/** The release whose cache was current before this one (kept one more release, WA-08). */
+async function previous() {
+  try {
+    const hit = await (await caches.open(META)).match('/__release');
+    return hit ? await hit.text() : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Copies what the student opened under the previous release into this one (WB-03): visited pages,
+ * fonts, diagrams and icons. Release-specific chunks (/_astro/*.js, *.css) and old index versions stay
+ * behind (the previous cache is kept one more release for old tabs). A page withdrawn since is removed
+ * by the 404/410 rule when it is next fetched, so takedown still works.
+ */
+async function carryForward(prev) {
+  if (!prev || prev === CACHE) return;
+  const from = await caches.open(prev);
+  const to = await caches.open(CACHE);
+  for (const req of await from.keys()) {
+    const path = new URL(req.url).pathname;
+    const chunk = path.startsWith('/_astro/') && /\\.(js|css)$/.test(path);
+    if (chunk || path.startsWith('/idx/')) continue;
+    if (await to.match(req)) continue;
+    const res = await from.match(req);
+    if (res) await to.put(req, res);
+  }
+}
+
+async function activate() {
+  const prev = await previous();
+  await carryForward(prev).catch(() => undefined);
+  const keys = await caches.keys();
+  await Promise.all(
+    keys.filter((k) => k !== CACHE && k !== META && k !== prev).map((k) => caches.delete(k)),
+  );
+  if (prev !== CACHE) await (await caches.open(META)).put('/__release', new Response(CACHE));
+}
+
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    activate()
       .catch(() => undefined)
       .then(() => self.clients.claim()),
   );
@@ -117,7 +179,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
-  if (immutable(url.pathname)) {
+  // The manifest is precached; serve it from there too, so it doesn't fail offline (WB-10).
+  if (immutable(url.pathname) || url.pathname === '/manifest.webmanifest') {
     event.respondWith(asset(event));
     return;
   }

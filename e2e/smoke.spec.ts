@@ -52,7 +52,7 @@ test('every page renders, and external links are isolated', async ({ page, netlo
 
 test('fixture-key banner shows on placeholder-keyed exams', async ({ page }) => {
   await page.goto('/exams/amc10/2023a');
-  await expect(page.getByTestId('fixture-banner')).toHaveText(/Fixture data: answer key not verified/);
+  await expect(page.getByTestId('fixture-banner')).toHaveText(/Practice answer key: still being checked\./);
   await page.goto('/exams');
   await expect(page.getByTestId('fixture-banner')).toBeVisible();
   await page.goto('/p/o-0001');

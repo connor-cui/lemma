@@ -43,6 +43,8 @@ export interface RichRender {
 export interface RichOptions {
   /** Render inline only (choices): no paragraphs, no anchors. */
   inline?: boolean;
+  /** With `inline`: set math in display style (\displaystyle), so fractions in choices are full size. */
+  displayStyle?: boolean;
   strict?: RenderMathOptions['strict'];
 }
 
@@ -126,9 +128,9 @@ export function renderRich(processedSrc: string, opts: RichOptions = {}): RichRe
     for (const n of pendingAnchors) blocks.push({ kind: 'anchor', n });
     pendingAnchors = [];
   };
-  const math = (t: Extract<Token, { type: 'math' }>, display: boolean): string => {
+  const math = (t: Extract<Token, { type: 'math' }>, display: boolean, prefix = ''): string => {
     try {
-      const r = renderMath(t.body, { display, strict: opts.strict ?? 'callback' });
+      const r = renderMath(prefix + t.body, { display, strict: opts.strict ?? 'callback' });
       for (const n of r.notes) notes.push({ ...n, tex: t.body });
       return r.html;
     } catch (e) {
@@ -152,7 +154,7 @@ export function renderRich(processedSrc: string, opts: RichOptions = {}): RichRe
     let html = '';
     for (const t of tokens) {
       if (t.type === 'text') html += renderProse(t.value, proseCommands);
-      else if (t.type === 'math') html += math(t, false);
+      else if (t.type === 'math') html += math(t, false, opts.displayStyle ? '\\displaystyle ' : '');
       else if (t.n !== null) anchors.push(t.n);
     }
     return finish(html.replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, ''), { anchors, failures, notes, proseCommands });

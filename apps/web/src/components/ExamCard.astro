@@ -1,0 +1,47 @@
+---
+// One exam on /exams (visual spec §4.4): a link card with the exam's name, its length and time, its
+// status on this device (ExamStatus) and, for a placeholder key, a practice-key line. The whole card is
+// the link; its name starts with the exam label (axe label-content-name-mismatch rules out a shorter
+// aria-label). `variant-link` keeps the 44 px target check in targets.spec.
+import { CONTESTS } from '@trainer/core/contests';
+import ExamStatus from '../islands/ExamStatus';
+import { type Exam, isPlaceholderKey } from '../lib/data';
+import { examPath } from '../lib/routes';
+
+interface Props {
+  exam: Exam;
+  /** Show the contest above the name (the compact index, one grid for every contest: LAYOUT-R01). */
+  showContest?: boolean;
+  /** The per-card practice-key line; off when the page already shows the fixture line (RA-BRAND-03). */
+  keyNote?: boolean;
+}
+const { exam: e, showContest = false, keyNote = false } = Astro.props;
+const minutes = CONTESTS[e.contest].minutes;
+const time = minutes % 60 === 0 && minutes >= 120 ? `${minutes / 60} hours` : `${minutes} minutes`;
+---
+
+<!-- The title comes first in the DOM (the link's name starts with the exam's name); the contest overline
+     is drawn above it with CSS order, and is hidden from AT because the name already says it. -->
+<a class="card exam-card variant-link" href={examPath(e.exam_id)}>
+  <h3 class="exam-card-title">{e.label}</h3>
+  {showContest && <p class="t-overline exam-card-contest" aria-hidden="true">{CONTESTS[e.contest].label}</p>}
+  <p class="exam-card-meta">{e.n_problems} problems · {time}</p>
+  {
+    showContest && (
+      <p class="exam-card-blurb">
+        {CONTESTS[e.contest].format === 'mc5'
+          ? 'Multiple choice · 6 per correct, 1.5 per blank'
+          : 'Whole-number answers 0–999 · 1 per correct'}
+      </p>
+    )
+  }
+  <ExamStatus client:idle examId={e.exam_id} total={e.n_problems} />
+  {
+    keyNote && isPlaceholderKey(e) && (
+      <p class="exam-card-key">
+        <span aria-hidden="true">!</span> Practice key, not yet checked
+      </p>
+    )
+  }
+  <span class="exam-card-cue" aria-hidden="true">›</span>
+</a>

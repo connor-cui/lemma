@@ -1,62 +1,103 @@
 ---
-// Global chrome (§9.2): skip link, top bar, main, footer. Every page is static HTML; islands hydrate
-// only where they act. The CSP <meta> is emitted by Astro's security.csp (astro.config.mjs).
+// Global chrome (§9.2, visual spec §3.14 and §5): skip link, top bar (mark + wordmark, nav), the fixture
+// line, main, footer. Every page is static HTML; islands hydrate only where they act. The CSP <meta> is
+// emitted by Astro's security.csp (astro.config.mjs).
 // §9.6 OFL faces, self-hosted from @fontsource (latin subset only; files are same-origin, never fetched
-// from a font CDN). font-display: swap; tokens.css keeps system fallbacks.
+// from a font CDN). tokens.css keeps system fallbacks.
 import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
 import '@fontsource/ibm-plex-sans/latin-600.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/source-serif-4/latin-400.css';
 import '@fontsource/source-serif-4/latin-400-italic.css';
 import '@fontsource/source-serif-4/latin-600.css';
+// Import order (visual spec §7.2): the system first, then the chrome and landing sheets, so those win
+// specificity ties on their own selectors.
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/components.css';
+import '../styles/chrome.css';
+import '../styles/landing.css';
+import Mark from '../components/Mark.astro';
+import { THEME_BOOT } from '../lib/theme-boot.mjs';
+import {
+  pageTitle,
+  publicSite,
+  SITE_DESCRIPTION,
+  SITE_DESCRIPTOR,
+  SITE_NAME,
+  SITE_PROMISE,
+} from '../lib/site';
 
 interface Props {
-  title: string;
+  /** The page's own title; the site name is added by pageTitle(). Omit on the landing page. */
+  title?: string;
   description?: string;
   /** Which top-level section is current, for aria-current in the nav. */
   section?: 'home' | 'exams' | 'problems' | 'about' | 'settings';
-  /** Show the CONTRACTS fixture-key banner. */
+  /** Show the CONTRACTS fixture-key line. */
   fixtureKeys?: boolean;
+  /** Not for search engines (404, offline): robots noindex, and no canonical / og:url (WB-08). */
+  noindex?: boolean;
 }
 
-const {
-  title,
-  description = 'Practice past AMC and AIME exams from your own copy. We grade it, time it and show your pacing.',
-  section,
-  fixtureKeys = false,
-} = Astro.props;
+const { title, description = SITE_DESCRIPTION, section, fixtureKeys = false, noindex = false } = Astro.props;
 
 const nav = [
   { href: '/exams', label: 'Exams', id: 'exams' },
   { href: '/problems', label: 'Problems', id: 'problems' },
   { href: '/about/difficulty', label: 'About', id: 'about' },
 ] as const;
-const fullTitle = title === 'Trainer' ? title : `${title} · Trainer`;
+const fullTitle = pageTitle(title);
+// WEB-10: canonical only with a real site address (omitted while `site` is trainer.invalid).
+const pub = publicSite(Astro.site);
+const canonical = pub && !noindex ? new URL(Astro.url.pathname, pub).href : null;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- No interactive-widget key (TA-08): WebKit logs an error for it on every page, and the sticky
+         answer bar re-pins above the on-screen keyboard without it. -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The theme chosen in Settings (COL-12), applied before first paint. Inline, whose hash astro.config.mjs
+         adds to script-src (the CSP stays hash-only). -->
+    <!-- Browser chrome colour: before the theme boot, which repaints both metas for a chosen theme (RB-COL-03). -->
+    <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15161a" media="(prefers-color-scheme: dark)" />
+    <script is:inline set:html={THEME_BOOT} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <!-- Share card (RA-BRAND-05): absolute once the site has a real address, root-relative until then. -->
+    <meta property="og:image" content={pub ? new URL('/og.png', pub).href : '/og.png'} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE_NAME}: ${SITE_DESCRIPTOR}`} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-    <meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#15161A" media="(prefers-color-scheme: dark)" />
+    <!-- SVG first (it follows the colour scheme); the ICO for browsers that ask for it anyway. -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" sizes="180x180" />
     <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="topbar">
       <div class="container">
-        <a class="wordmark" href="/">Trainer</a>
+        <a class="wordmark" href="/">
+          <Mark />
+          <span class="wordmark-text">{SITE_NAME}</span>
+        </a>
         <nav aria-label="Main">
           <ul class="topnav">
             {
@@ -72,27 +113,45 @@ const fullTitle = title === 'Trainer' ? title : `${title} · Trainer`;
         </nav>
       </div>
     </header>
+    {
+      fixtureKeys && (
+        <div class="fixture-line" data-testid="fixture-banner">
+          <div class="container">
+            <details>
+              <summary>
+                <span class="fixture-glyph" aria-hidden="true">!</span>
+                <span class="fixture-text">Practice answer key: still being checked.</span>{' '}
+                <span class="fixture-more">Details</span>
+              </summary>
+              <p>These answers are placeholders for testing, not the official key.</p>
+            </details>
+          </div>
+        </div>
+      )
+    }
     <main id="main" tabindex="-1">
       <div class="container">
-        {
-          fixtureKeys && (
-            <p class="notice notice-fixture" data-testid="fixture-banner">
-              <strong>Fixture data: answer key not verified.</strong> These answers are placeholders for
-              testing, not the official key.
-            </p>
-          )
-        }
         <slot />
       </div>
     </main>
     <footer class="footer">
       <div class="container">
-        <ul>
+        <div class="footer-brand">
+          <p class="footer-wordmark">
+            <Mark />
+            <span>{SITE_NAME}</span>
+          </p>
+          <p class="footer-promise">{SITE_PROMISE}</p>
+        </div>
+        <ul class="footer-links">
           <li><a href="/about/difficulty">How difficulty works</a></li>
           <li><a href="/about/sources">Where to get the problems</a></li>
           <li><a href="/settings">Settings</a></li>
         </ul>
-        <p>AMC and AIME are competitions of the Mathematical Association of America. This site hosts no MAA problem text.</p>
+        <p class="footer-legal">
+          AMC and AIME are competitions of the Mathematical Association of America. This site hosts no MAA problem
+          text.
+        </p>
       </div>
     </footer>
     <script>

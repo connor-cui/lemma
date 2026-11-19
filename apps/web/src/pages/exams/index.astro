@@ -1,65 +1,72 @@
 ---
-// Exams list (§9.4.2): one column per contest (AMC 8, AMC 10, AMC 12, AIME), years as rows with the
-// variants as 44 x 44 tiles (UI-A-05), each with its status once a draft or graded sheet exists
-// (UI-A-14). At 375 px a segmented control jumps between contests.
-import ExamStatus from '../../islands/ExamStatus';
+// Exams list (visual spec §4.4): one section per contest that has at least one exam (empty contests
+// are not rendered, decision 6), each a grid of exam cards (ExamCard: name, length and time, status on
+// this device, practice-key line). On phones a segmented control jumps between contests, shown only
+// when two or more are rendered.
+import ExamCard from '../../components/ExamCard.astro';
 import Base from '../../layouts/Base.astro';
 import { EXAMS, isPlaceholderKey } from '../../lib/data';
-import { CONTEST_LABEL, CONTEST_ORDER, examPath, variantLabel } from '../../lib/routes';
+import { CONTEST_LABEL, CONTEST_ORDER } from '../../lib/routes';
 
-const byContest = CONTEST_ORDER.map((c) => {
-  const exams = EXAMS.filter((e) => e.contest === c);
-  const years = [...new Set(exams.map((e) => e.year))].sort((a, b) => b - a);
-  return {
-    contest: c,
-    label: CONTEST_LABEL[c],
-    years: years.map((y) => ({
-      year: y,
-      exams: exams.filter((e) => e.year === y).sort((a, b) => a.variant.localeCompare(b.variant)),
-    })),
-  };
-});
+const byContest = CONTEST_ORDER.map((c) => ({
+  contest: c,
+  label: CONTEST_LABEL[c],
+  // Newest first; within a year, by variant (A before B, I before II).
+  exams: EXAMS.filter((e) => e.contest === c).sort(
+    (a, b) => b.year - a.year || a.variant.localeCompare(b.variant),
+  ),
+})).filter((c) => c.exams.length > 0);
 const anyPlaceholder = EXAMS.some(isPlaceholderKey);
+// While no contest has more than 3 exams, one grid of cards, each with its contest above the name; per-contest
+// sections only once a contest has more (LAYOUT-R01, RA-BRAND-04). A build-time switch, no JS.
+const compact = byContest.every((c) => c.exams.length <= 3);
+const allExams = byContest.flatMap((c) => c.exams);
 ---
 
-<Base title="Exams" section="exams" fixtureKeys={anyPlaceholder}>
-  <h1>Exams</h1>
-  <p class="lede">
-    Take any past exam from your own copy: paper, a PDF, or another site. We grade it, time it and show your pacing.
-  </p>
-  <nav aria-label="Contests" class="segmented-phone">
-    <ul class="segmented">
-      {byContest.map((c) => <li><a href={`#${c.contest}`}>{c.label}</a></li>)}
-    </ul>
-  </nav>
-  <div class="contest-cols">
+<Base title="Exams" section="exams" fixtureKeys={anyPlaceholder} description="Past AMC and AIME exams by year: take one from your own copy, timed and graded.">
+  <div class="exams-index">
+    <h1>Exams</h1>
+    <p class="t-lede exams-lede">
+      Take any past exam from your own copy: paper, a PDF, or another site. We grade it, time it and show your
+      pacing. <a href="/about/sources">Where to get copies</a>
+    </p>
     {
-      byContest.map((c) => (
-        <section aria-labelledby={`${c.contest}-h`} id={c.contest}>
-          <h2 id={`${c.contest}-h`}>{c.label}</h2>
-          {c.years.length === 0 ? (
-            <p class="muted">No exams here yet.</p>
-          ) : (
-            <ul class="rule-list" aria-label={`${c.label} by year`}>
-              {c.years.map((y) => (
-                <li class="year-row">
-                  <span class="year">{y.year}</span>
-                  {y.exams.map((e) => (
-                    <span class="variant">
-                      <a class="variant-link" href={examPath(e.exam_id)} aria-label={e.label}>
-                        {variantLabel(e.contest, e.variant) || 'Exam'}
-                      </a>{' '}
-                      <ExamStatus client:idle examId={e.exam_id} />
-                    </span>
-                  ))}
-                  {y.exams.some(isPlaceholderKey) && <span class="label muted">practice key, not yet checked</span>}
-                </li>
-              ))}
-            </ul>
+      compact ? (
+        <ul class="grid exam-grid exam-grid-all" aria-label="Exams">
+          {allExams.map((e, i) => (
+            // The first card of each contest carries its anchor (/exams#amc10 from the exam breadcrumb).
+            <li id={allExams.findIndex((x) => x.contest === e.contest) === i ? e.contest : undefined}>
+              <ExamCard exam={e} showContest keyNote={!anyPlaceholder} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <>
+          {byContest.length >= 2 && (
+            <nav aria-label="Contests" class="segmented-phone">
+              <ul class="segmented">
+                {byContest.map((c) => (
+                  <li>
+                    <a href={`#${c.contest}`}>{c.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           )}
-        </section>
-      ))
+          {byContest.map((c) => (
+            <section class="exams-contest" aria-labelledby={`${c.contest}-h`} id={c.contest}>
+              <h2 id={`${c.contest}-h`}>{c.label}</h2>
+              <ul class="grid exam-grid" aria-label={`${c.label} exams`}>
+                {c.exams.map((e) => (
+                  <li>
+                    <ExamCard exam={e} keyNote={!anyPlaceholder} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </>
+      )
     }
   </div>
-  <p class="label muted"><a href="/about/sources">Where to get copies of past exams</a></p>
 </Base>

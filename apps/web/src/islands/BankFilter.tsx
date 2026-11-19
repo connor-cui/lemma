@@ -5,7 +5,6 @@ import { type EquivalentsTable, positionEquivalent } from '@trainer/core/difficu
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import ConfidenceTag from '../components/ConfidenceTag';
 import DifficultyBadge, { rampStep } from '../components/DifficultyBadge';
-import PositionEquiv from '../components/PositionEquiv';
 import {
   activeFacetCount,
   applyFilters,
@@ -34,9 +33,12 @@ interface Props {
   origEquiv: Record<string, string>;
   /** Name of the tuple's D field (taxonomy.json `tuple[6]`): `dMilli` from round B. */
   dField?: string;
+  /** Rows in the whole bank, from the build: the loading skeleton reserves the first page's height (WA-02). */
+  expected?: number;
 }
 
 const PAGE = 50;
+const TOPICS_SHOWN = 6;
 function rangeText(r: Range): string {
   return `${r[0] ?? '…'}–${r[1] ?? '…'}`;
 }
@@ -52,6 +54,11 @@ function RangeFacet(props: {
 }) {
   const { legend, id, value, min, max, step, onChange } = props;
   const inverted = isInverted(value);
+  // Out of range: marked on the field, with the range said right under it (CMPB-05).
+  const out = (v: number | null) => v !== null && (v < min || v > max);
+  const badLo = out(value[0]);
+  const badHi = out(value[1]);
+  const errId = `${id}-range-err`;
   const set = (k: 0 | 1, raw: string) => {
     const v = raw.trim() === '' ? null : Number(raw);
     const next: Range = [value[0], value[1]];
@@ -68,12 +75,16 @@ function RangeFacet(props: {
         <input
           id={`${id}-lo`}
           type="number"
-          inputMode="decimal"
+          // Whole-number keypad for years and problem numbers; decimals only for D (WB-09).
+          inputMode={Number.isInteger(step) ? 'numeric' : 'decimal'}
+          enterKeyHint="done"
           min={min}
           max={max}
           step={step}
           value={value[0] ?? ''}
-          placeholder={String(min)}
+          placeholder={`min ${min}`}
+          aria-invalid={badLo ? 'true' : undefined}
+          aria-describedby={badLo ? errId : undefined}
           onChange={(e) => set(0, e.currentTarget.value)}
         />
         <span aria-hidden="true">to</span>
@@ -83,15 +94,24 @@ function RangeFacet(props: {
         <input
           id={`${id}-hi`}
           type="number"
-          inputMode="decimal"
+          // Whole-number keypad for years and problem numbers; decimals only for D (WB-09).
+          inputMode={Number.isInteger(step) ? 'numeric' : 'decimal'}
+          enterKeyHint="done"
           min={min}
           max={max}
           step={step}
           value={value[1] ?? ''}
-          placeholder={String(max)}
+          placeholder={`max ${max}`}
+          aria-invalid={badHi ? 'true' : undefined}
+          aria-describedby={badHi ? errId : undefined}
           onChange={(e) => set(1, e.currentTarget.value)}
         />
       </div>
+      {(badLo || badHi) && (
+        <p class="field-error" id={errId} data-testid={`${id}-range-error`}>
+          {legend} runs from {min} to {max}.
+        </p>
+      )}
       {inverted && (
         <p class="field-hint" data-testid={`${id}-inverted`}>
           From is larger than To, so this shows {value[1]} to {value[0]}.
@@ -101,11 +121,19 @@ function RangeFacet(props: {
   );
 }
 
-export default function BankFilter({ idxBase, topics, equivalents, origEquiv, dField = 'dMilli' }: Props) {
+export default function BankFilter({
+  idxBase,
+  topics,
+  equivalents,
+  origEquiv,
+  dField = 'dMilli',
+  expected = 6,
+}: Props) {
   const [rows, setRows] = useState<BankRow[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [f, setF] = useState<Filters>(DEFAULT_FILTERS);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [moreTopics, setMoreTopics] = useState(false);
   // Set when the sheet closes; the effect below moves focus once the content behind is no longer inert.
   const returnFocus = useRef(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -155,6 +183,13 @@ export default function BankFilter({ idxBase, topics, equivalents, origEquiv, dF
 
   const facetCount = (key: FacetKey, pred: (r: BankRow) => boolean) =>
     rows ? applyFilters(rows, f, topicBits, key).filter(pred).length : 0;
+  /** Options with nothing behind them are left out once the index is in (decision 6, §3.15), unless
+   *  checked, so a chosen option can always be unchecked. */
+  const shows = (k: number, checked: boolean) => rows === null || k > 0 || checked;
+  /** "about AMC 10 #6" reads "≈ #6" in the bank (§3.15); the full text stays for screen readers. */
+  const shortEquiv = (t: string) => t.replace(/^about\s.*?#/, '≈ #');
+  const solidCount = facetCount('q', (r) => r.state === 'solid');
+  const figCount = facetCount('dg', (r) => r.hasDiagram);
   // The facet's mini curve uses 1-D bands (10 bars), so every bar keeps a 24 px target (§9.9 item 6).
   // Rows are binned by their displayed D, the same value the D filter tests (round-A rule 1).
   const curveBins = useMemo(
@@ -213,19 +248,38 @@ export default function BankFilter({ idxBase, topics, equivalents, origEquiv, dF
     };
   }, [sheetOpen]);
 
+  // Topic facet: the first 6 with problems (plus any chosen), then "More topics (n)" (VIS-10).
+  const allTopics = topics
+    .map((t) => ({ t, k: facetCount('t', (r) => (r.topicMask & (1 << t.bit)) !== 0) }))
+    .filter(({ t, k }) => k > 0 || f.t.includes(t.id));
+  const shownTopics = moreTopics
+    ? allTopics
+    : allTopics.filter(({ t }, i) => i < TOPICS_SHOWN || f.t.includes(t.id));
+  const hiddenTopics = allTopics.length - shownTopics.length;
+
+  // Chips name their filter type ("Year 2019"), so a row of them reads on its own (VIS-09).
   const chips: { key: FacetKey; text: string }[] = [];
-  if (f.c.length) chips.push({ key: 'c', text: f.c.map((c) => FAMILY_LABEL[c]).join(', ') });
-  if (f.y[0] !== null || f.y[1] !== null) chips.push({ key: 'y', text: `Years ${rangeText(f.y)}` });
-  if (f.n[0] !== null || f.n[1] !== null) chips.push({ key: 'n', text: `#${rangeText(f.n)}` });
+  if (f.c.length) chips.push({ key: 'c', text: `Contest ${f.c.map((c) => FAMILY_LABEL[c]).join(', ')}` });
+  if (f.y[0] !== null || f.y[1] !== null)
+    chips.push({
+      key: 'y',
+      text: f.y[0] !== null && f.y[0] === f.y[1] ? `Year ${f.y[0]}` : `Years ${rangeText(f.y)}`,
+    });
+  if (f.n[0] !== null || f.n[1] !== null)
+    chips.push({
+      key: 'n',
+      text: f.n[0] !== null && f.n[0] === f.n[1] ? `Problem #${f.n[0]}` : `Problem #${rangeText(f.n)}`,
+    });
   if (f.t.length)
     chips.push({
       key: 't',
-      text: f.t.map((t) => topics.find((x) => x.id === t)?.name ?? t).join(f.tm === 'all' ? ' and ' : ' or '),
+      text: `Topic ${f.t.map((t) => topics.find((x) => x.id === t)?.name ?? t).join(f.tm === 'all' ? ' and ' : ' or ')}`,
     });
   if (f.d[0] !== null || f.d[1] !== null) chips.push({ key: 'd', text: `Difficulty ${rangeText(f.d)}` });
-  if (f.q === 'solid') chips.push({ key: 'q', text: 'Solid only' });
-  if (f.dg) chips.push({ key: 'dg', text: 'Has figure' });
-  if (f.w !== 'all') chips.push({ key: 'w', text: f.w === 'here' ? 'Shown here' : 'From your copy' });
+  if (f.q === 'solid') chips.push({ key: 'q', text: 'Rating solid only' });
+  if (f.dg) chips.push({ key: 'dg', text: 'Figure: has one' });
+  if (f.w !== 'all')
+    chips.push({ key: 'w', text: `Where: ${f.w === 'here' ? 'shown here' : 'from your copy'}` });
 
   const countText = loadError
     ? 'Problems unavailable'
@@ -243,81 +297,28 @@ export default function BankFilter({ idxBase, topics, equivalents, origEquiv, dF
           : { role: 'region', 'aria-label': 'Filters' })}
         id="bank-filters"
       >
-        <div class="facet-sheet-bar">
+        <span class="facet-sheet-grab" aria-hidden="true" />
+        <div class="facet-sheet-head">
           <strong>Filters</strong>
-          <button type="button" class="btn btn-primary" onClick={closeSheet}>
-            Show {count} {count === 1 ? 'problem' : 'problems'}
+          <button type="button" class="btn" onClick={closeSheet} data-testid="filters-close">
+            Close
           </button>
         </div>
         <fieldset>
           <legend>Contest</legend>
-          {FAMILIES.map((fam) => (
-            <label class="facet-option" key={fam}>
-              <input
-                type="checkbox"
-                name="c"
-                value={fam}
-                checked={f.c.includes(fam)}
-                onChange={() => update({ ...f, c: toggleList(f.c, fam) })}
-              />
-              {FAMILY_LABEL[fam]}{' '}
-              {rows && <span class="muted">({facetCount('c', (r) => r.family === fam)})</span>}
-            </label>
-          ))}
-        </fieldset>
-        <RangeFacet
-          legend="Year"
-          id="f-y"
-          value={f.y}
-          min={1983}
-          max={2026}
-          step={1}
-          onChange={(y) => update({ ...f, y })}
-        />
-        <RangeFacet
-          legend="Problem number"
-          id="f-n"
-          value={f.n}
-          min={1}
-          max={25}
-          step={1}
-          onChange={(n) => update({ ...f, n })}
-        />
-        <fieldset>
-          <legend>Topic</legend>
-          <div class="facet-option" role="radiogroup" aria-label="Match topics">
-            <label class="facet-option">
-              <input
-                type="radio"
-                name="tm"
-                checked={f.tm === 'any'}
-                onChange={() => update({ ...f, tm: 'any' })}
-              />{' '}
-              Any
-            </label>
-            <label class="facet-option">
-              <input
-                type="radio"
-                name="tm"
-                checked={f.tm === 'all'}
-                onChange={() => update({ ...f, tm: 'all' })}
-              />{' '}
-              All
-            </label>
-          </div>
-          {topics.map((t) => {
-            const k = facetCount('t', (r) => (r.topicMask & (1 << t.bit)) !== 0);
-            if (k === 0 && !f.t.includes(t.id)) return null;
+          {FAMILIES.map((fam) => {
+            const k = facetCount('c', (r) => r.family === fam);
+            if (!shows(k, f.c.includes(fam))) return null;
             return (
-              <label class="facet-option" key={t.id}>
+              <label class="facet-option" key={fam}>
                 <input
                   type="checkbox"
-                  name="t"
-                  value={t.id}
-                  checked={f.t.includes(t.id)}
-                  onChange={() => update({ ...f, t: toggleList(f.t, t.id) })}
+                  name="c"
+                  value={fam}
+                  checked={f.c.includes(fam)}
+                  onChange={() => update({ ...f, c: toggleList(f.c, fam) })}
                 />
-                {t.name} {rows && <span class="muted">({k})</span>}
+                {FAMILY_LABEL[fam]} {rows && <span class="muted">({k})</span>}
               </label>
             );
           })}
@@ -356,6 +357,15 @@ export default function BankFilter({ idxBase, topics, equivalents, origEquiv, dF
             onChange={(d) => update({ ...f, d })}
           />
         </fieldset>
+        <RangeFacet
+          legend="Problem number"
+          id="f-n"
+          value={f.n}
+          min={1}
+          max={25}
+          step={1}
+          onChange={(n) => update({ ...f, n })}
+        />
         <fieldset>
           <legend>Rating quality</legend>
           <label class="facet-option">
@@ -367,23 +377,78 @@ export default function BankFilter({ idxBase, topics, equivalents, origEquiv, dF
             />{' '}
             Any
           </label>
-          <label class="facet-option">
-            <input
-              type="radio"
-              name="q"
-              checked={f.q === 'solid'}
-              onChange={() => update({ ...f, q: 'solid' })}
-            />{' '}
-            Solid only {rows && <span class="muted">({facetCount('q', (r) => r.state === 'solid')})</span>}
-          </label>
+          {shows(solidCount, f.q === 'solid') && (
+            <label class="facet-option">
+              <input
+                type="radio"
+                name="q"
+                checked={f.q === 'solid'}
+                onChange={() => update({ ...f, q: 'solid' })}
+              />{' '}
+              Solid only {rows && <span class="muted">({solidCount})</span>}
+            </label>
+          )}
         </fieldset>
+        <RangeFacet
+          legend="Year"
+          id="f-y"
+          value={f.y}
+          min={1983}
+          max={2026}
+          step={1}
+          onChange={(y) => update({ ...f, y })}
+        />
         <fieldset>
-          <legend>Figure</legend>
-          <label class="facet-option">
-            <input type="checkbox" name="dg" checked={f.dg} onChange={() => update({ ...f, dg: !f.dg })} />{' '}
-            Has figure {rows && <span class="muted">({facetCount('dg', (r) => r.hasDiagram)})</span>}
-          </label>
+          <legend>Topic</legend>
+          <div class="facet-option" role="radiogroup" aria-label="Match topics">
+            <label class="facet-option">
+              <input
+                type="radio"
+                name="tm"
+                checked={f.tm === 'any'}
+                onChange={() => update({ ...f, tm: 'any' })}
+              />{' '}
+              Any
+            </label>
+            <label class="facet-option">
+              <input
+                type="radio"
+                name="tm"
+                checked={f.tm === 'all'}
+                onChange={() => update({ ...f, tm: 'all' })}
+              />{' '}
+              All
+            </label>
+          </div>
+          {shownTopics.map(({ t, k }) => {
+            return (
+              <label class="facet-option" key={t.id}>
+                <input
+                  type="checkbox"
+                  name="t"
+                  value={t.id}
+                  checked={f.t.includes(t.id)}
+                  onChange={() => update({ ...f, t: toggleList(f.t, t.id) })}
+                />
+                {t.name} {rows && <span class="muted">({k})</span>}
+              </label>
+            );
+          })}
+          {hiddenTopics > 0 && (
+            <button type="button" class="link-btn facet-more" onClick={() => setMoreTopics(true)}>
+              More topics ({hiddenTopics})
+            </button>
+          )}
         </fieldset>
+        {shows(figCount, f.dg) && (
+          <fieldset>
+            <legend>Figure</legend>
+            <label class="facet-option">
+              <input type="checkbox" name="dg" checked={f.dg} onChange={() => update({ ...f, dg: !f.dg })} />{' '}
+              Has figure {rows && <span class="muted">({figCount})</span>}
+            </label>
+          </fieldset>
+        )}
         <fieldset>
           <legend>Where the problem is</legend>
           {(
@@ -392,22 +457,31 @@ export default function BankFilter({ idxBase, topics, equivalents, origEquiv, dF
               ['here', 'Shown here'],
               ['copy', 'From your copy'],
             ] as const
-          ).map(([v, label]) => (
-            <label class="facet-option" key={v}>
-              <input type="radio" name="w" checked={f.w === v} onChange={() => update({ ...f, w: v })} />{' '}
-              {label}
-              {v !== 'all' && rows && (
-                <span class="muted">
-                  ({facetCount('w', (r) => (v === 'here' ? r.onScreen : !r.onScreen))})
-                </span>
-              )}
-            </label>
-          ))}
+          ).map(([v, label]) => {
+            const k = v === 'all' ? 1 : facetCount('w', (r) => (v === 'here' ? r.onScreen : !r.onScreen));
+            if (!shows(k, f.w === v)) return null;
+            return (
+              <label class="facet-option" key={v}>
+                <input type="radio" name="w" checked={f.w === v} onChange={() => update({ ...f, w: v })} />{' '}
+                {label}
+                {v !== 'all' && rows && <span class="muted"> ({k})</span>}
+              </label>
+            );
+          })}
         </fieldset>
+        <div class="facet-sheet-foot">
+          <button type="button" class="btn" onClick={() => update(DEFAULT_FILTERS)} disabled={active === 0}>
+            Clear all
+          </button>
+          <button type="button" class="btn btn-primary" onClick={closeSheet}>
+            {rows === null ? 'Show problems' : `Show ${count} ${count === 1 ? 'problem' : 'problems'}`}
+          </button>
+        </div>
       </div>
 
-      <div>
-        <div class="btn-row">
+      <div class="bank-list">
+        {/* The toolbar row (§3.15): Filters (phone, tablet), the count, then Sort on the right. */}
+        <div class="bank-toolbar">
           <button
             ref={toggleRef}
             type="button"
@@ -416,9 +490,12 @@ export default function BankFilter({ idxBase, topics, equivalents, origEquiv, dF
             aria-controls="bank-filters"
             onClick={openSheet}
           >
-            Filters ({active})
+            {active > 0 ? `Filters (${active})` : 'Filters'}
           </button>
-          <label class="facet-option">
+          <p class="result-count" role="status" aria-live="polite" data-testid="result-count">
+            {countText}
+          </p>
+          <label class="sort">
             <span>Sort</span>
             <select
               value={f.sort}
@@ -430,15 +507,15 @@ export default function BankFilter({ idxBase, topics, equivalents, origEquiv, dF
             </select>
           </label>
         </div>
-        <p class="result-count" role="status" aria-live="polite" data-testid="result-count">
-          {countText}
-        </p>
         {chips.length > 0 && (
           <ul class="chips" aria-label="Active filters">
             {chips.map((c) => (
               <li key={c.key}>
                 <button type="button" class="chip" onClick={() => update(clearFacet(f, c.key))}>
-                  {c.text} <span aria-hidden="true">×</span>
+                  {c.text}
+                  <span class="chip-x" aria-hidden="true">
+                    ×
+                  </span>
                   <span class="visually-hidden">, remove this filter</span>
                 </button>
               </li>
@@ -459,7 +536,7 @@ export default function BankFilter({ idxBase, topics, equivalents, origEquiv, dF
           </div>
         )}
         {rows !== null && count === 0 && (
-          <div class="notice" data-testid="zero-results">
+          <div class="zero-results" data-testid="zero-results">
             <p>No problems match these filters.</p>
             {/* §9.4.7: name the filter as its chip does ("Remove Difficulty 9–10"); when no single removal
                 helps, offer to clear them all (UI-B-16). */}
@@ -478,33 +555,65 @@ export default function BankFilter({ idxBase, topics, equivalents, origEquiv, dF
             </div>
           </div>
         )}
-        {rows === null && !loadError && (
-          <ul class="problem-rows skeleton" aria-hidden="true" data-testid="skeleton-rows">
-            {[0, 1, 2, 3, 4, 5].map((i) => (
-              <li class="problem-row" key={i}>
+        {/* While the index loads: the header row and as many rows (same heights) as the first page
+            will have, so the list and everything below it don't move when it arrives (WA-02). */}
+        {/* One header and one list from the first paint: while the index loads, the list holds as many
+            placeholder rows (same heights) as the first page will have, so neither the list nor anything
+            below it moves when the rows arrive (WA-02). */}
+        {(shown.length > 0 || (rows === null && !loadError)) && (
+          <div class="pr-head t-overline" aria-hidden="true">
+            <span>Problem</span>
+            <span>Topics</span>
+            <span>Difficulty</span>
+          </div>
+        )}
+        <ul
+          class={`problem-rows${rows === null && !loadError ? ' skeleton' : ''}`}
+          aria-label="Problems"
+          aria-busy={rows === null ? 'true' : undefined}
+          data-testid="problem-rows"
+        >
+          {rows === null &&
+            !loadError &&
+            Array.from({ length: Math.min(Math.max(expected, 1), PAGE) }, (_, i) => (
+              <li class="problem-row" key={`s${i}`} aria-hidden="true" data-testid="skeleton-row">
                 <span class="skeleton-line" />
                 <span class="skeleton-line skeleton-short" />
               </li>
             ))}
-          </ul>
-        )}
-        <ul class="problem-rows" aria-label="Problems" data-testid="problem-rows">
           {shown.map((r) => (
             <li class="problem-row" key={r.idx}>
+              {/* Phone: two fixed lines (ID and where / difficulty and topics). From 640 px: aligned
+                  columns ID, topics, difficulty, where (VIS-08, VIS-11). */}
               <a href={r.href}>
-                <span class="pr-id">{r.label}</span>
-                <span class="pr-surface">{r.onScreen ? 'Shown here' : 'From your copy'}</span>
-                <span class="pr-meta">
-                  <span>
-                    {topics
-                      .filter((t) => (r.topicMask & (1 << t.bit)) !== 0)
-                      .map((t) => t.name)
-                      .join(', ')}
-                  </span>
-                  {r.hasDiagram && <span>figure</span>}
+                <span class="pr-id">
+                  {r.label}
+                  {r.onScreen && <span class="tag">Shown here</span>}
+                </span>
+                <span class="pr-topics">
+                  {topics
+                    .filter((t) => (r.topicMask & (1 << t.bit)) !== 0)
+                    .map((t) => t.name)
+                    .join(', ')}
+                  {r.hasDiagram && <span class="pr-fig"> · figure</span>}
+                </span>
+                <span class="pr-diff">
                   <DifficultyBadge d={r.d} state={r.state} />
                   <ConfidenceTag state={r.state} />
-                  <PositionEquiv text={equivFor(r)} />
+                  {equivFor(r) && (
+                    <span class="pequiv">
+                      <span aria-hidden="true">{shortEquiv(equivFor(r))}</span>
+                      <span class="visually-hidden">{equivFor(r)}</span>
+                    </span>
+                  )}
+                </span>
+                {/* Phone: where the problem is, on line 1 (the column is gone from 640 px). */}
+                <span class="pr-surface">
+                  {r.onScreen ? (
+                    <span class="tag">Shown here</span>
+                  ) : (
+                    <span class="muted">From your copy</span>
+                  )}
                 </span>
               </a>
             </li>
@@ -533,7 +642,7 @@ export default function BankFilter({ idxBase, topics, equivalents, origEquiv, dF
             </button>
           </nav>
         )}
-        <p class="label muted">
+        <p class="label bank-note">
           Difficulty: D from 0 to 10, <a href="/about/difficulty">how it works</a>. A band such as {fmtD(2)}–
           {fmtD(2.5)} is {equivRange(2, 2.5, tables.get('amc10'))}.
         </p>

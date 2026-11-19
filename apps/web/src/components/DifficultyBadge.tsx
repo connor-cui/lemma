@@ -1,4 +1,4 @@
-// DifficultyBadge (§9.3): D value plus a 5-segment glyph. The text carries the meaning; the glyph is
+// DifficultyBadge (§9.3): D value plus a small meter. The text carries the meaning; the glyph is
 // aria-hidden. Rough guesses show "≈" and a dotted outline (§7.7). Static in Astro pages, reused by islands.
 // `d` is the unrounded D; the number, the glyph and the ramp all use `displayForState(d, state)`, the one
 // rounding at display time (round-A rule 1).
@@ -17,13 +17,16 @@ interface Props {
 
 export default function DifficultyBadge({ d, state }: Props) {
   const shown = displayForState(d, state);
-  const filled = Math.max(1, Math.min(5, Math.ceil(shown / 2)));
   const step = rampStep(shown);
+  // A level meter: five short vertical bars, round(D/2) of them filled in the ramp colour (CMPB-06,
+  // RB-COL-02). It reads at caption size and never looks like a switch. A rough guess is said by the "≈"
+  // in the number, not by a dashed outline.
+  const filled = Math.max(1, Math.min(5, Math.ceil(shown / 2)));
   return (
     <span class={`dbadge${state === 'rough' ? ' dbadge-rough' : ''}`}>
-      <span class="dbadge-glyph" aria-hidden="true">
+      <span class="dmeter" aria-hidden="true">
         {[0, 1, 2, 3, 4].map((i) => (
-          <span key={i} class={i < filled ? `dbadge-seg ramp-${step}` : 'dbadge-seg'} />
+          <span key={i} class={i < filled ? `dmeter-bar ramp-${step}` : 'dmeter-bar'} />
         ))}
       </span>
       <span class="dbadge-text">

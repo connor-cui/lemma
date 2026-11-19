@@ -23,6 +23,11 @@ const REASON: Record<string, string> = {
   manual: 'when you asked',
 };
 
+/** Over plain http (a LAN address) the browser hides navigator.storage: the connection, not the browser,
+ *  is why (WEB-04). */
+const INSECURE = 'Open the site over https:// to let the browser keep your data.';
+const insecure = () => typeof window !== 'undefined' && window.isSecureContext === false;
+
 const RESULT: Record<string, string> = {
   granted: 'granted',
   denied: 'not granted',
@@ -70,48 +75,84 @@ export default function StorageStatus({ variant }: Props) {
     );
   }
   if (!st) {
+    // Same shape and height as the loaded block (headline, two lines, the buttons, the status line), so
+    // nothing below moves when it fills in (WA-02).
     return (
-      <p class="storage-status muted" data-testid="storage-status">
-        Checking storage…
-      </p>
+      <div class="storage-status" data-testid="storage-status" aria-busy="true">
+        <p>
+          <strong class="muted">Checking storage…</strong>
+        </p>
+        <p aria-hidden="true">&nbsp;</p>
+        <p class="muted" aria-hidden="true">
+          &nbsp;
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn" disabled>
+            Ask the browser to keep my data
+          </button>
+          <button type="button" class="btn" disabled>
+            Download a backup
+          </button>
+        </div>
+      </div>
     );
   }
+  // Over plain http:// the browser offers no persistence and no size figures: say it once (WA-07).
+  const http = insecure();
 
-  const headline = st.standalone
-    ? 'Protected: installed app.'
-    : st.ios_safari_tab
-      ? 'At risk: Safari may erase it after 7 days of browsing without a visit.'
-      : st.persisted
-        ? 'Protected: this browser has agreed to keep this data.'
-        : 'Not protected yet: the browser may clear this data if the device runs low on space.';
+  const unsupported = (r: string) => (r === 'unsupported' && insecure() ? INSECURE : (RESULT[r] ?? r));
+  const headline = insecure()
+    ? `Not protected: ${INSECURE}`
+    : st.standalone
+      ? 'Protected: installed app.'
+      : st.ios_safari_tab
+        ? 'At risk: Safari may erase it after 7 days of browsing without a visit.'
+        : st.persisted
+          ? 'Protected: this browser has agreed to keep this data.'
+          : 'Not protected yet: the browser may clear this data if the device runs low on space.';
 
   return (
     <div class="storage-status" data-testid="storage-status">
-      <p>
+      {/* An unprotected store reads as a warning (ROUNDA-COL-07): the warn wash and its "!" glyph. */}
+      <p
+        class={
+          insecure() || (!st.standalone && (st.ios_safari_tab || !st.persisted)) ? 'notice notice-warn' : ''
+        }
+      >
         <strong>{headline}</strong>
       </p>
-      <p data-testid="persistence-result">
-        {st.last
-          ? `Persistent storage: ${RESULT[st.last.result] ?? st.last.result} (asked ${REASON[st.last.reason] ?? st.last.reason}, ${new Date(st.last.requested_at).toLocaleDateString()}).`
-          : 'Persistent storage: not requested yet. We ask the browser after your first saved answer.'}
-      </p>
+      {!http && (
+        <p data-testid="persistence-result">
+          {st.last
+            ? `Persistent storage: ${unsupported(st.last.result)} (asked ${REASON[st.last.reason] ?? st.last.reason}, ${new Date(st.last.requested_at).toLocaleDateString()}).`
+            : 'Persistent storage: not requested yet. We ask the browser after your first saved answer.'}
+        </p>
+      )}
       <p class="muted">
-        {st.attempts} saved {st.attempts === 1 ? 'answer' : 'answers'} · using {bytes(st.usage)} of{' '}
-        {bytes(st.quota)}
+        {st.attempts} saved {st.attempts === 1 ? 'answer' : 'answers'}
+        {http
+          ? " · storage size isn't available over http://"
+          : ` · using ${bytes(st.usage)} of ${bytes(st.quota)}`}
       </p>
       <div class="btn-row">
-        <button
-          type="button"
-          class="btn"
-          onClick={async () => {
-            const lib = await import('../lib/storage');
-            const r = await lib.askPersistence();
-            setMsg(`The browser answered: ${RESULT[r.result] ?? r.result}.`);
-            await refresh();
-          }}
-        >
-          Ask the browser to keep my data
-        </button>
+        {!http && (
+          <button
+            type="button"
+            class="btn"
+            onClick={async () => {
+              const lib = await import('../lib/storage');
+              const r = await lib.askPersistence();
+              setMsg(
+                r.result === 'unsupported' && insecure()
+                  ? INSECURE
+                  : `The browser answered: ${RESULT[r.result] ?? r.result}.`,
+              );
+              await refresh();
+            }}
+          >
+            Ask the browser to keep my data
+          </button>
+        )}
         <button
           type="button"
           class="btn"

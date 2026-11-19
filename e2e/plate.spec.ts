@@ -4,7 +4,9 @@
 //   show the light --plate (#FBFAF7) at the plate corners, and the figure's own pixels must match the
 //   light-theme rendering (runC20Figure).
 // - Image width rule (DIA-A-01): the image is min(column − PLATE_CHROME_PX, 2 × natural width) at
-//   1280 px and at 375 px.
+//   1280 px and at 375 px. From 640 px a statement figure is also capped in height (layout spec §2,
+//   --fig-cap = min(60vh, 26rem)), which adds the term cap × W/H; at 375 px the cap is off and the rule
+//   is exactly the contract's (C19's 343 px column).
 // - The zoom view enlarges every figure at both widths (DIA-A-09, DIA-B-02): the zoomed image is
 //   max(2W, 1.5 × inline, the width where the smallest label reaches 11 px), so it is always wider than
 //   the inline image and its smallest label (measured from the SVG with inspectSvg) is at least 11 px.
@@ -122,7 +124,19 @@ for (const [w, h] of [
             const img = el.querySelector('img') as HTMLImageElement;
             const label = el.closest('label.choice') as HTMLElement | null;
             let column: number;
-            if (label) {
+            // The statement height cap, resolved to px (Infinity when off, as on phones).
+            let capWidth = Number.POSITIVE_INFINITY;
+            if (label && getComputedStyle(label).flexDirection === 'column') {
+              // A figure-choice tile (layout spec §2): the letter sits above the figure, so the figure
+              // may use the label's whole content box.
+              const cs = getComputedStyle(label);
+              column =
+                label.getBoundingClientRect().width -
+                Number.parseFloat(cs.paddingLeft) -
+                Number.parseFloat(cs.paddingRight) -
+                Number.parseFloat(cs.borderLeftWidth) -
+                Number.parseFloat(cs.borderRightWidth);
+            } else if (label) {
               // A choice figure may use the label's content box minus the letter tile, the gap after
               // it and the (empty before answering) mark: what the choice really offers (DIA-B-09).
               const cs = getComputedStyle(label);
@@ -143,18 +157,27 @@ for (const [w, h] of [
                 parent.getBoundingClientRect().width -
                 Number.parseFloat(cs.paddingLeft) -
                 Number.parseFloat(cs.paddingRight);
+              const probe = document.createElement('div');
+              probe.style.height = 'var(--fig-cap)';
+              parent.appendChild(probe);
+              const cap = probe.getBoundingClientRect().height;
+              probe.remove();
+              const aspect = Number((el as HTMLElement).dataset.aspect);
+              if (cap < 50_000) capWidth = cap * aspect;
             }
             return {
               natural: Number((el as HTMLElement).dataset.naturalWidth),
               column,
               img: img.getBoundingClientRect().width,
               plate: el.getBoundingClientRect().width,
+              capWidth,
             };
           }),
         );
         expect(plates.length).toBe(p.diagrams.length);
         for (const x of plates) {
-          const want = Math.min(x.column - PLATE_CHROME_PX, 2 * x.natural);
+          const want = Math.min(x.column - PLATE_CHROME_PX, 2 * x.natural, x.capWidth);
+          if (w === 375) expect(x.capWidth, 'no height cap on phones').toBe(Number.POSITIVE_INFINITY);
           expect(Math.abs(x.img - want), JSON.stringify(x)).toBeLessThanOrEqual(1);
           expect(Math.abs(x.plate - x.img - PLATE_CHROME_PX)).toBeLessThanOrEqual(1);
           if (w === 375) expect(x.column).toBeLessThanOrEqual(343);

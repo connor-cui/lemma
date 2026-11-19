@@ -3,6 +3,16 @@
 import './zod-csp';
 import { type AttemptContext, type AttemptEvent, recordAttempt } from '@trainer/core';
 import { recentAttempts, saveAttempts } from '@trainer/local/attempts';
+import {
+  asideDrafts,
+  clearSheetSlot,
+  type DraftMerge,
+  deleteDraftIf as deleteRunIf,
+  saveDraftMerged as mergeAndSave,
+  putCardMerged,
+  putSheetMerged,
+  submitSheetMerged,
+} from '@trainer/local/concurrent';
 import { TrainerDb } from '@trainer/local/db';
 import { ulid } from '@trainer/local/encoding';
 import { recordExamSaved } from '@trainer/local/install';
@@ -11,14 +21,43 @@ import type { AttemptRecord, DraftRecord } from '@trainer/local/schema';
 
 let dbPromise: Promise<TrainerDb> | null = null;
 
+/**
+ * The open database. The connection is dropped when the browser closes it ("Clear site data") or another
+ * tab upgrades the schema (TB-06), so the next write reopens instead of failing against a closed handle.
+ */
 export function db(): Promise<TrainerDb> {
   if (!dbPromise) {
-    dbPromise = TrainerDb.open().catch((e) => {
-      dbPromise = null;
-      throw e;
-    });
+    const p: Promise<TrainerDb> = TrainerDb.open()
+      .then((d) => {
+        const drop = () => {
+          if (dbPromise === p) dbPromise = null;
+        };
+        d.raw.addEventListener('close', drop);
+        d.raw.addEventListener('versionchange', drop);
+        return d;
+      })
+      .catch((e) => {
+        dbPromise = null;
+        throw e;
+      });
+    dbPromise = p;
   }
   return dbPromise;
+}
+
+/** Forgets the cached connection (after an InvalidStateError), so the next call reopens (TB-06). */
+export function resetDb(): void {
+  const p = dbPromise;
+  dbPromise = null;
+  void p
+    ?.then((d) => {
+      try {
+        d.close();
+      } catch {
+        // already closed
+      }
+    })
+    .catch(() => undefined);
 }
 
 /* ------------------------------------------------------------- drafts --- */
@@ -29,6 +68,46 @@ export async function loadDraft(draftId: string): Promise<DraftRecord | undefine
 
 export async function saveDraft(draft: DraftRecord): Promise<void> {
   await (await db()).put('drafts', draft);
+}
+
+/** Writes only this tab's changed rows over the stored draft (two tabs on one exam, TEC-03). */
+export async function saveDraftMerged(draft: DraftRecord, dirty: ReadonlySet<number>): Promise<DraftMerge> {
+  return mergeAndSave(await db(), draft, dirty);
+}
+
+/** A graded sheet: never replaces a different graded sheet under the same key (TEC-03). */
+export async function putSheet(key: string, value: { submitted_at: number }): Promise<string> {
+  return putSheetMerged(await db(), key, value);
+}
+
+/** *Take this exam again*: clears the slot, keeping any graded sheet in it as a copy (TA-01). */
+export async function clearSheet(key: string): Promise<string | null> {
+  return clearSheetSlot(await db(), key);
+}
+
+/** A practice card: the further-along card wins (TEC-13). Returns what the slot holds afterwards. */
+export async function putCard(key: string, value: unknown): Promise<unknown> {
+  return putCardMerged(await db(), key, value as never);
+}
+
+/** Deletes this tab's run only (TB-01). */
+export async function deleteDraftIf(id: string, startedAt: number | null): Promise<boolean> {
+  return deleteRunIf(await db(), id, startedAt);
+}
+
+/** Graded sheet + this run's draft delete, in one transaction (TB-02). */
+export async function submitSheet(
+  key: string,
+  value: { submitted_at: number },
+  draftId: string,
+  startedAt: number | null,
+): Promise<string> {
+  return submitSheetMerged(await db(), key, value, draftId, startedAt);
+}
+
+/** Runs of this exam kept aside on this device (TB-08). */
+export async function otherRuns(examId: string): Promise<DraftRecord[]> {
+  return asideDrafts(await db(), examId);
 }
 
 export async function deleteDraft(draftId: string): Promise<void> {

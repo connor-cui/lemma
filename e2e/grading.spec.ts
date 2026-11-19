@@ -1,4 +1,4 @@
-// AT-M1-04: on-screen grading with retry. A wrong choice shows "Not quite." with *Try again* and *Show
+// AT-M1-04: on-screen grading with retry. A wrong choice shows "Not (X)." with *Try again* and *Show
 // answer*, and the response JSON has no `answer`; a second miss reveals the answer; the AIME field
 // treats "7" and "007" as equal. Runs in every engine.
 import { expect, loadKeys, test, wrongLetter } from './fixtures';
@@ -22,11 +22,13 @@ test('a miss offers retry; the second miss reveals the answer', async ({ page })
   expect(body1.results[0].correct).toBe(false);
   expect(JSON.stringify(body1)).not.toContain('answer');
   expect(res1.request().postDataJSON().reveal).toBe(false);
-  await expect(page.getByTestId('result')).toHaveText(/Not quite\./);
+  await expect(page.getByTestId('result')).toHaveText(/Not \([A-E]\)\./);
   await expect(box.getByRole('button', { name: 'Try again' })).toBeVisible();
   await expect(box.getByRole('button', { name: 'Show answer', exact: true })).toBeVisible();
   await expect(page.getByTestId('answer')).toHaveCount(0);
 
+  // A click within 500 ms of the grade is taken as the second tap of a double tap (VB-01).
+  await page.waitForTimeout(500);
   await box.getByRole('button', { name: 'Try again' }).click();
   await box.getByRole('radio', { name: choice(second) }).check();
   const r2 = page.waitForResponse((r) => r.url().endsWith('/api/grade'));
@@ -34,7 +36,7 @@ test('a miss offers retry; the second miss reveals the answer', async ({ page })
   const body2 = await (await r2).json();
   expect(body2.results[0].correct).toBe(false);
   expect(body2.results[0].answer).toBe(answer);
-  await expect(page.getByTestId('result')).toHaveText(`✕ Not quite. The answer is (${answer}).`);
+  await expect(page.getByTestId('result')).toHaveText(`✕ Not (${second}). The answer is (${answer}).`);
   await expect(page.getByTestId('answer')).toContainText(`(${answer})`);
 });
 
@@ -46,8 +48,10 @@ test('Show answer after a miss reveals it without a second try', async ({ page }
   await expect(box.getByRole('button', { name: 'Submit' })).toBeEnabled();
   await box.getByRole('radio', { name: choice(wrongLetter(answer)) }).check();
   await box.getByRole('button', { name: 'Submit' }).click();
-  await expect(page.getByTestId('result')).toHaveText(/Not quite\./);
+  await expect(page.getByTestId('result')).toHaveText(/Not \([A-E]\)\./);
+  // After a miss, Show answer goes through the confirm (VB-01).
   await box.getByRole('button', { name: 'Show answer', exact: true }).click();
+  await box.getByRole('button', { name: 'Show the answer' }).click();
   await expect(page.getByTestId('answer')).toContainText(`(${answer})`);
 });
 

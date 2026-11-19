@@ -5,7 +5,13 @@
 // rule 5): the content gate cannot screenshot. Here C20 runs only on screenshots a record supplies
 // (the bad fixture), and when none is supplied it emits no row: it never reports a pass it did not run.
 
-import { ALT_MAX_CHARS, C19_MIN_PX, PHONE_COLUMN_PX, PLATE_CHROME_PX } from '../limits';
+import {
+  ALT_MAX_CHARS,
+  C19_MIN_PX,
+  PHONE_CHOICE_COLUMN_PX,
+  PHONE_COLUMN_PX,
+  PLATE_CHROME_PX,
+} from '../limits';
 import { decodePng } from '../png';
 import { inspectSvg, labelPxRendered, type SvgInfo, sameLabelSet, sniffMime } from '../svg';
 import type { CheckResult, LoadedDiagram, TierORecord } from './types';
@@ -239,9 +245,14 @@ export function labelMetrics(d: LoadedDiagram): LabelMetrics {
   if (!noLabels && naturalWidthPx === null) problems.push('unmeasurable label size (natural width unknown)');
   const pxPhone =
     labelPxNatural !== null && naturalWidthPx !== null && naturalWidthPx > 0
-      ? labelPxRendered(labelPxNatural, naturalWidthPx)
+      ? labelPxRendered(labelPxNatural, naturalWidthPx, phoneColumnFor(d))
       : null;
   return { naturalWidthPx, labelPxNatural, pxPhone, noLabels, problems };
+}
+
+/** The phone column a diagram renders in: choice figures sit in the 2-up grid (layout spec §2). */
+export function phoneColumnFor(d: LoadedDiagram): number {
+  return d.meta.role.startsWith('choice_') ? PHONE_CHOICE_COLUMN_PX : PHONE_COLUMN_PX;
 }
 
 /** C19 warnings for one diagram (empty = fine). The build sets tap_to_enlarge from this. */
@@ -252,7 +263,7 @@ export function c19Warnings(d: LoadedDiagram): string[] {
   if (out.length === 0 && m.pxPhone === null) out.push(`diagram ${d.meta.n}: unmeasurable label size`);
   if (m.pxPhone !== null && m.pxPhone < C19_MIN_PX) {
     out.push(
-      `diagram ${d.meta.n}: smallest label ${m.pxPhone.toFixed(1)} px at the ${PHONE_COLUMN_PX} px column (< ${C19_MIN_PX}); needs a narrow variant or "Tap to enlarge"`,
+      `diagram ${d.meta.n}: smallest label ${m.pxPhone.toFixed(1)} px at the ${phoneColumnFor(d)} px column (< ${C19_MIN_PX}); needs a narrow variant or "Tap to enlarge"`,
     );
   }
   return out;

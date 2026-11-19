@@ -10,11 +10,15 @@
 import { changedAfterTimeUp, examRowEvent, examTotalMs } from '@trainer/core/attempt/exam';
 import { officialScore } from '@trainer/core/scoring';
 import type { Contest } from '@trainer/core/types';
+import type { DraftMerge } from '@trainer/local/concurrent';
 import { useEffect, useRef, useState } from 'preact/hooks';
+import SaveNotice from '../components/SaveNotice';
 import { ApiError, grade } from '../lib/api';
-import { readRecord } from '../lib/idb-read';
+import { readRecord, readSettingsByPrefix, storageWorks } from '../lib/idb-read';
 import { loadPersistFlag, persistInGesture } from '../lib/persist';
+import { enqueue, enqueueDraft, resumeStashed, saveStatus, warmSaver } from '../lib/saver';
 import { formatClockHms, isSheetResult } from '../lib/sheet';
+import { onTabMessage, tellTabs } from '../lib/tabsync';
 import AnswerInput from './AnswerInput';
 import ResultsView, { type SheetProblem, type SheetResult } from './ResultsView';
 
@@ -31,10 +35,18 @@ interface Props {
 
 type Mode = 'exam' | 'practice';
 type Phase = 'idle' | 'running' | 'submitted';
-type Local = typeof import('../lib/local');
 
 const resultKey = (examId: string) => `sheet:${examId}`;
 const SAVED = 'Your answers are saved on this device.';
+/** Shown when another tab of this exam got ahead of this one (TEC-03). */
+// Each text is true for the tab that shows it (TA-02, TA-09).
+const OTHER_TAB = {
+  graded:
+    'This exam was graded in another tab. Your answers here are still saved: submit to keep this sheet as a separate copy, or reload to see those results.',
+  copy: 'Another tab graded this exam first, so these results are kept as a separate copy on this device.',
+  restarted:
+    'This exam was restarted in another tab. Your answers here are kept as a separate copy on this device; reload this page to continue the other sheet.',
+} as const;
 
 interface DraftRow {
   n: number;
@@ -74,13 +86,21 @@ export default function AnswerSheet(props: Props) {
   const [errorAt, setErrorAt] = useState<'header' | 'footer'>('header');
   const [announce, setAnnounce] = useState('');
   const [cleared, setCleared] = useState<Cleared | null>(null);
+  /** Runs of this exam kept aside on this device (TB-08), listed on the start screen. */
+  const [others, setOthers] = useState<
+    { started_at: number | null; time_limit_s: number | null; rows: DraftRow[] }[]
+  >([]);
   const rootRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const clearRef = useRef<HTMLDialogElement>(null);
   const againRef = useRef<HTMLDialogElement>(null);
   const overflowRef = useRef<HTMLDetailsElement>(null);
   const submitFrom = useRef<'header' | 'footer'>('header');
-  const localP = useRef<Promise<Local | null> | null>(null);
+  // Rows changed in this tab since its draft was last written (merged with other tabs' rows, TEC-03).
+  const dirty = useRef(new Set<number>());
+  const [otherTab, setOtherTab] = useState<keyof typeof OTHER_TAB | null>(null);
+  const [storageOk, setStorageOk] = useState(true);
+  const cur = useRef<{ phase: Phase; startedAt: number | null }>({ phase: 'idle', startedAt: null });
   const wake = useRef<WakeLockLike | null>(null);
   const announced = useRef(new Set<number>());
   // Visible time on this sheet, summed over every visit and kept in the draft as active_ms (GRD-B-07).
@@ -100,11 +120,7 @@ export default function AnswerSheet(props: Props) {
     focusTries.current = 0;
   };
 
-  // @trainer/local (and zod) loads on the first write, not at page load (§10.4 JS budget).
-  const local = (): Promise<Local | null> => {
-    if (!localP.current) localP.current = import('../lib/local').catch(() => null);
-    return localP.current;
-  };
+  cur.current = { phase, startedAt };
 
   // Retried on the next few renders (the timer re-renders 4 times a second) until the target exists,
   // is enabled and actually holds focus, so a re-enable that lands a render late still gets focus.
@@ -144,7 +160,12 @@ export default function AnswerSheet(props: Props) {
   useEffect(() => {
     void loadPersistFlag();
     let alive = true;
+    void storageWorks().then((ok) => {
+      if (alive) setStorageOk(ok);
+    });
     (async () => {
+      // Writes this tab could not save before a reload go first, so the restore below sees them.
+      await resumeStashed();
       const saved = await readRecord<{ value: SheetResult | null }>('settings', resultKey(examId));
       if (!alive) return;
       // A damaged or crafted sheet is ignored instead of breaking the page (GRD-B-09a).
@@ -222,20 +243,51 @@ export default function AnswerSheet(props: Props) {
     };
   }, [timed]);
 
+  /** Whole ms, as the draft schema requires (a fractional value fails validation and the draft write). */
+  const activeMsInt = (): number | undefined => {
+    const v = activeNow();
+    return v === null ? undefined : Math.round(v);
+  };
+
+  /** Adopts rows another tab wrote (never this tab's unsaved changes). */
+  function adopt(rows: DraftRow[]) {
+    const byN = new Map(rows.map((r) => [r.n, r]));
+    const keep = (i: number) => dirty.current.has(problems[i]?.n ?? -1);
+    const from = (i: number) => byN.get(problems[i]?.n ?? -1);
+    setResponses((prev) => prev.map((v, i) => (keep(i) || !from(i) ? v : (from(i)?.response ?? null))));
+    setAnsweredAt((prev) =>
+      prev.map((v, i) => (keep(i) || !from(i) ? v : (from(i)?.answered_at_ms ?? null))),
+    );
+  }
+
   function saveDraft(rs: (string | null)[], at: (number | null)[], start: number, m: Mode) {
-    void local().then((lib) =>
-      lib
-        ?.saveDraft({
-          draft_id: examId,
-          kind: 'exam',
-          exam_id: examId,
-          started_at: start,
-          time_limit_s: m === 'exam' ? minutes * 60 : null,
-          rows: problems.map((p, i) => ({ n: p.n, response: rs[i] ?? null, answered_at_ms: at[i] ?? null })),
-          active_ms: activeNow() ?? undefined,
-          updated_at: Date.now(),
-        })
-        .catch(() => undefined),
+    const written = new Map(problems.map((p, i) => [p.n, rs[i] ?? null]));
+    void enqueueDraft(
+      {
+        draft_id: examId,
+        kind: 'exam',
+        exam_id: examId,
+        started_at: start,
+        time_limit_s: m === 'exam' ? minutes * 60 : null,
+        rows: problems.map((p, i) => ({ n: p.n, response: rs[i] ?? null, answered_at_ms: at[i] ?? null })),
+        active_ms: activeMsInt(),
+        updated_at: Date.now(),
+      },
+      dirty.current,
+      (merge: DraftMerge) => {
+        // Rows written as they are now are no longer dirty; a row changed again since stays dirty.
+        for (const n of [...dirty.current]) {
+          const i = problems.findIndex((p) => p.n === n);
+          if (i >= 0 && written.get(n) === (respRef.current[i] ?? null)) dirty.current.delete(n);
+        }
+        if (merge.adopted.length > 0) adopt(merge.draft.rows);
+        // This tab's run was the older one and went aside; a newer run elsewhere owns the sheet (TA-02).
+        if (merge.conflict && merge.mineAside) {
+          asideRef.current = true;
+          setOtherTab('restarted');
+        }
+        tellTabs({ kind: 'draft', id: examId });
+      },
     );
   }
 
@@ -265,7 +317,97 @@ export default function AnswerSheet(props: Props) {
     };
   }, [phase, responses, answeredAt, startedAt, mode]);
 
+  const respRef = useRef(responses);
+  respRef.current = responses;
+  const asideRef = useRef(false);
+  const atRef = useRef(answeredAt);
+  atRef.current = answeredAt;
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
+
+  // Another tab of this exam wrote its draft or graded it (TEC-03).
+  useEffect(
+    () =>
+      onTabMessage((msg) => {
+        if (msg.id !== examId) return;
+        const { phase: ph, startedAt: st } = cur.current;
+        if (msg.kind === 'sheet' && ph === 'running' && st !== null) {
+          setOtherTab('graded');
+          // The other tab's submit removed the shared draft: write this tab's rows back, so they are
+          // still saved here (TA-09).
+          dirty.current = new Set(problems.map((p) => p.n));
+          saveDraft(respRef.current, atRef.current, st, modeRef.current);
+          return;
+        }
+        if (msg.kind !== 'draft' || ph !== 'running') return;
+        void readRecord<{ started_at: number | null; rows: DraftRow[] }>('drafts', examId).then((d) => {
+          if (!d || cur.current.phase !== 'running') return;
+          // The slot holds another run: a newer one started elsewhere (an older one is never put there).
+          // Write this run aside now, so the "kept as a separate copy" notice only appears once the copy
+          // really exists (TB-01b): it is set by saveDraft's result (mineAside).
+          if (d.started_at !== st && (d.started_at ?? 0) > (st ?? 0)) {
+            if (asideRef.current || st === null) return;
+            asideRef.current = true;
+            dirty.current = new Set(problems.map((p) => p.n));
+            saveDraft(respRef.current, atRef.current, st, modeRef.current);
+          } else adopt(d.rows);
+        });
+      }),
+    [examId],
+  );
+
+  // The start screen lists the runs kept aside (two tabs, a restart elsewhere), so "kept as a separate
+  // copy" means the student can get it back (TB-08). Read only when storage works and idle.
+  useEffect(() => {
+    if (phase !== 'idle' || !ready || !storageOk) return;
+    let alive = true;
+    // A dependency-free read, so the storage chunk isn't loaded at page load (§10.4 JS budget).
+    void readSettingsByPrefix<(typeof others)[number] | null>(`run:${examId}:`).then((recs) => {
+      if (!alive) return;
+      const runs = recs
+        .map((r) => r.value)
+        .filter((v): v is (typeof others)[number] => v !== null && typeof v === 'object')
+        .sort((a, b) => (b.started_at ?? 0) - (a.started_at ?? 0));
+      setOthers(runs);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [phase, ready, storageOk, examId]);
+
+  const runKey = (st: number | null) => `run:${examId}:${st ?? 0}`;
+
+  /** Continues a run kept aside: it becomes this page's sheet (and, if newer, the exam's draft). */
+  function resumeRun(r: (typeof others)[number]) {
+    if (r.started_at === null) return;
+    const rs = problems.map((p) => r.rows.find((x) => x.n === p.n)?.response ?? null);
+    const at = problems.map((p) => r.rows.find((x) => x.n === p.n)?.answered_at_ms ?? null);
+    const m: Mode = r.time_limit_s === null ? 'practice' : 'exam';
+    active.current = { base: null, since: null };
+    asideRef.current = false;
+    setMode(m);
+    setStartedAt(r.started_at);
+    setNow(Date.now());
+    setResponses(rs);
+    setAnsweredAt(at);
+    dirty.current = new Set(problems.map((p) => p.n));
+    setOtherTab(null);
+    setPhase('running');
+    requestFocus('sheet-h');
+    void enqueue({ op: 'setting', key: runKey(r.started_at), value: null });
+    setOthers((o) => o.filter((x) => x !== r));
+    saveDraft(rs, at, r.started_at, m);
+  }
+
+  function discardRun(r: (typeof others)[number]) {
+    void enqueue({ op: 'setting', key: runKey(r.started_at), value: null });
+    setOthers((o) => o.filter((x) => x !== r));
+    requestFocus('start-exam');
+  }
+
   function start(m: Mode) {
+    warmSaver();
+    asideRef.current = false;
     const t = Date.now();
     active.current = { base: 0, since: document.visibilityState === 'visible' ? performance.now() : null };
     const rs: (string | null)[] = Array(n).fill(null);
@@ -277,6 +419,8 @@ export default function AnswerSheet(props: Props) {
     setNow(t);
     setResponses(rs);
     setAnsweredAt(at);
+    dirty.current = new Set(problems.map((p) => p.n));
+    setOtherTab(null);
     setPhase('running');
     setError('');
     // Focus the sheet's heading, not whatever control now sits where *Start* was (UI-A-08).
@@ -293,6 +437,8 @@ export default function AnswerSheet(props: Props) {
     setResponses(rs);
     setAnsweredAt(at);
     setLastRow(i);
+    const pn = problems[i]?.n;
+    if (pn !== undefined) dirty.current.add(pn);
     saveDraft(rs, at, startedAt, mode);
   }
 
@@ -359,34 +505,51 @@ export default function AnswerSheet(props: Props) {
       setResult(res);
       setPhase('submitted');
       setAnnounce(`Sheet graded. Score ${res.score}.`);
-      const lib = await local();
-      if (lib) {
-        await lib.putSetting(resultKey(examId), res).catch(() => undefined);
-        await lib.deleteDraft(examId).catch(() => undefined);
-        await lib
-          .logAttempts(
-            problems.map((p, i) => ({
-              problemId: p.problem_id,
-              response: responses[i] ?? null,
-              slot: 'exam' as const,
-              // §8.3: a row changed after time's up logs `timeout` (never clean).
-              event: examRowEvent(results[i] ?? null, { answeredAtMs: answeredAt[i] ?? null, limitMs: lim }),
-              ctx: {
-                format,
-                source: 'exam_sheet' as const,
-                // §8.3: every exam sheet logs exam_total with the wall time from start to submit,
-                // untimed practice included (core round-A note).
-                timingMode: 'exam_total' as const,
-                timeMs: total,
-                answeredAtMs: answeredAt[i] ?? null,
-              },
-            })),
-            { releaseId, sessionId: null, persist },
-          )
-          .catch(() => undefined);
-        await lib.examSaved().catch(() => undefined);
-      }
-      requestAnimationFrame(() => document.getElementById('results-h')?.focus());
+      // Queued in order; nothing is dropped if storage can't be reached yet (TEC-01, TEC-02).
+      // The graded sheet and this run's draft delete are one unit in one transaction (TB-02): if the
+      // sheet can't be stored, the draft stays. Only this run's draft is deleted (TB-01). Other tabs are
+      // told afterwards, so a tab that writes its rows back keeps them (TA-09).
+      void enqueue(
+        { op: 'submitSheet', key: resultKey(examId), value: res, draftId: examId, startedAt },
+        {
+          done: (target) => {
+            if (target !== resultKey(examId)) setOtherTab('copy');
+            tellTabs({ kind: 'sheet', id: examId });
+          },
+        },
+      );
+      void enqueue(
+        {
+          op: 'log',
+          releaseId,
+          sessionId: null,
+          items: problems.map((p, i) => ({
+            problemId: p.problem_id,
+            response: responses[i] ?? null,
+            slot: 'exam' as const,
+            // §8.3: a row changed after time's up logs `timeout` (never clean).
+            event: examRowEvent(results[i] ?? null, { answeredAtMs: answeredAt[i] ?? null, limitMs: lim }),
+            ctx: {
+              format,
+              source: 'exam_sheet' as const,
+              // §8.3: every exam sheet logs exam_total with the wall time from start to submit,
+              // untimed practice included (core round-A note).
+              timingMode: 'exam_total' as const,
+              timeMs: total,
+              answeredAtMs: answeredAt[i] ?? null,
+            },
+          })),
+        },
+        { persist },
+      );
+      void enqueue({ op: 'examSaved' });
+      requestAnimationFrame(() => {
+        // Scrolled to the top explicitly: a heading that is "in view" but under the sticky top bar
+        // would otherwise leave the results' first lines behind the bar.
+        const h = document.getElementById('results-h');
+        h?.focus({ preventScroll: true });
+        h?.scrollIntoView({ block: 'start' });
+      });
     } catch (err) {
       const why =
         err instanceof ApiError
@@ -395,7 +558,9 @@ export default function AnswerSheet(props: Props) {
             ? "We couldn't score this sheet."
             : 'Something went wrong.';
       // The error appears next to the *Submit sheet* that was used, and focus returns to it (UI-A-12).
-      setError(`${why} ${SAVED}`);
+      // "Saved" only when it is true (TB-07); otherwise the save notice says what is wrong.
+      const st = saveStatus();
+      setError(st.problem === null && st.pending === 0 ? `${why} ${SAVED}` : why);
       setErrorAt(from);
       requestFocus(`submit-${from}`);
     } finally {
@@ -435,23 +600,41 @@ export default function AnswerSheet(props: Props) {
     toIdle();
     setAnnounce('Sheet cleared.');
     requestFocus('undo-clear');
-    const lib = await local();
-    await lib?.deleteDraft(examId).catch(() => undefined);
+    // Only this run (TB-01).
+    void enqueue({ op: 'deleteDraft', id: examId, startedAt });
   }
 
-  function undoClear() {
+  /**
+   * Undo restores only what the clear removed (TB-05): when another tab of the same run has written rows
+   * since, those rows are kept, and only rows still empty there come back from the cleared copy.
+   */
+  async function undoClear() {
     const c = cleared;
     if (!c) return;
     setCleared(null);
+    const stored = await readRecord<{ started_at: number | null; rows: DraftRow[] }>('drafts', examId);
+    const rs = c.responses.slice();
+    const at = c.answeredAt.slice();
+    const d = new Set<number>();
+    const sameRun = stored && stored.started_at === c.startedAt;
+    problems.forEach((p, i) => {
+      const s = sameRun ? stored.rows.find((r) => r.n === p.n) : undefined;
+      if (s && s.response !== null) {
+        rs[i] = s.response;
+        at[i] = s.answered_at_ms;
+      } else if (rs[i] !== null) d.add(p.n);
+    });
+    if (!sameRun) for (const p of problems) d.add(p.n);
     setMode(c.mode);
     setStartedAt(c.startedAt);
     setNow(Date.now());
-    setResponses(c.responses);
-    setAnsweredAt(c.answeredAt);
+    setResponses(rs);
+    setAnsweredAt(at);
+    dirty.current = d;
     setPhase('running');
     setAnnounce('Sheet restored.');
     requestFocus('sheet-h');
-    saveDraft(c.responses, c.answeredAt, c.startedAt, c.mode);
+    saveDraft(rs, at, c.startedAt, c.mode);
   }
 
   /** Results → *Take this exam again*: asks first. */
@@ -463,27 +646,41 @@ export default function AnswerSheet(props: Props) {
   async function takeAgain() {
     againRef.current?.close();
     const old = result;
-    const lib = await local();
-    if (lib) {
-      // Keep the graded sheet on this device; only the page's current sheet is cleared.
-      if (old) await lib.putSetting(`${resultKey(examId)}:${old.submitted_at}`, old).catch(() => undefined);
-      await lib.deleteDraft(examId).catch(() => undefined);
-      await lib.putSetting(resultKey(examId), null).catch(() => undefined);
-    }
+    // Keep the graded sheet on this device; only the page's current sheet is cleared.
+    if (old) void enqueue({ op: 'setting', key: `${resultKey(examId)}:${old.submitted_at}`, value: old });
+    // No draft delete here: this run's draft went with the submit, and any draft now in the slot is
+    // another run's (TB-01c).
+    // Never a plain null: a graded sheet another tab put in the slot is kept as a copy first (TA-01).
+    // Waited for (as before the queue), so the copy is stored before the page shows the fresh sheet; a
+    // failed write still lets the page move on (the queue keeps it and SaveNotice says so).
+    await enqueue({ op: 'clearSheet', key: resultKey(examId) });
+    setOtherTab(null);
     toIdle();
     requestFocus('start-exam');
   }
 
   function onResultChange(r: SheetResult) {
     setResult(r);
-    void local().then((lib) => lib?.putSetting(resultKey(examId), r).catch(() => undefined));
+    void enqueue({ op: 'sheet', key: resultKey(examId), value: r });
   }
 
+  // One wrapper, so the graded layout can place the notices as one block (visual spec §4.3).
   const live = (
-    <p class="visually-hidden" role="status" aria-live="polite" data-testid="sheet-announce">
-      {announce}
-    </p>
+    <div class="sheet-live">
+      <p class="visually-hidden" role="status" aria-live="polite" data-testid="sheet-announce">
+        {announce}
+      </p>
+      <SaveNotice />
+      {otherTab && (
+        <p class="notice notice-save" data-testid="other-tab">
+          {OTHER_TAB[otherTab]}
+        </p>
+      )}
+    </div>
   );
+  const hours = minutes >= 120 && minutes % 60 === 0;
+  const duration = hours ? `${minutes / 60} hours` : `${minutes} minutes`;
+  const scoring = contest === 'aime' ? '1 per correct' : '6 per correct, 1.5 per blank';
 
   if (phase === 'submitted' && result) {
     const reworked = Object.keys(result.rework).length > 0;
@@ -515,7 +712,7 @@ export default function AnswerSheet(props: Props) {
             </button>
             <button
               type="button"
-              class="btn btn-primary"
+              class="btn"
               data-focus="keep-results"
               onClick={() => againRef.current?.close()}
             >
@@ -545,34 +742,67 @@ export default function AnswerSheet(props: Props) {
             </button>
           </div>
         )}
-        <h2>Answer sheet</h2>
-        <p>
-          {n} rows. Keep your paper or PDF open beside this sheet and enter each answer here. Blanks are
-          allowed.
-        </p>
-        <div class="btn-row">
-          <button
-            type="button"
-            class="btn btn-primary"
-            disabled={!ready}
-            data-focus="start-exam"
-            onClick={() => start('exam')}
-          >
-            Take as exam ({minutes} minutes)
-          </button>
-          <button type="button" class="btn" disabled={!ready} onClick={() => start('practice')}>
-            Practice untimed
-          </button>
-        </div>
-        <p class="label muted">
-          The timer starts when you press Take as exam. Your answers save on this device as you go.
-        </p>
+        {/* The start card (visual spec §4.3): what the exam is, then the two ways to start. */}
+        <section class="card start-card" aria-labelledby="start-h">
+          <h2 id="start-h" class="t-h3 sheet-h">
+            Take this exam
+          </h2>
+          <p class="start-meta">
+            {duration} · {n} problems · {scoring}
+          </p>
+          <div class="btn-row">
+            <button
+              type="button"
+              class="btn btn-primary"
+              disabled={!ready}
+              data-focus="start-exam"
+              onClick={() => start('exam')}
+            >
+              Start timed exam
+            </button>
+            <button type="button" class="btn" disabled={!ready} onClick={() => start('practice')}>
+              Fill in untimed
+            </button>
+          </div>
+          <p class="label start-note" data-testid="save-promise">
+            {storageOk
+              ? 'Keep your paper or PDF open beside this sheet. The timer starts when you press Start timed exam, and your answers save on this device as you go.'
+              : "Keep your paper or PDF open beside this sheet. The timer starts when you press Start timed exam. This browser isn't letting the site store data, so your answers are kept only while this page stays open."}
+          </p>
+        </section>
+        {others.length > 0 && (
+          <section class="other-runs" aria-labelledby="other-runs-h" data-testid="other-runs">
+            <h3 id="other-runs-h">Other runs on this device</h3>
+            <ul class="rule-list">
+              {others.map((r) => {
+                const k = r.rows.filter((x) => x.response !== null).length;
+                return (
+                  <li key={r.started_at ?? 0} class="other-run">
+                    <span>
+                      Started {r.started_at === null ? 'earlier' : new Date(r.started_at).toLocaleString()} ·{' '}
+                      {k} {k === 1 ? 'answer' : 'answers'}
+                      {r.time_limit_s === null ? ' · untimed' : ' · timed'}
+                    </span>
+                    <span class="btn-row">
+                      <button type="button" class="btn" onClick={() => resumeRun(r)}>
+                        Continue this run
+                      </button>
+                      <button type="button" class="btn btn-danger" onClick={() => discardRun(r)}>
+                        Delete it
+                      </button>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
       </div>
     );
   }
 
   return (
-    <div class="sheet" data-testid="sheet" key="running" ref={rootRef}>
+    <div class="sheet sheet-card" data-testid="sheet" key="running" ref={rootRef}>
       {live}
       <h2 id="sheet-h" class="sheet-h" tabIndex={-1} data-focus="sheet-h">
         Answer sheet
@@ -616,7 +846,7 @@ export default function AnswerSheet(props: Props) {
           {error}
         </p>
       )}
-      <ol class="sheet-rows" aria-label="Answer sheet rows">
+      <ol class={`sheet-rows sheet-rows-${format === 'mc5' ? 'mc5' : 'int'}`} aria-label="Answer sheet rows">
         {problems.map((p, i) => (
           <li key={p.n} id={`row-${p.n}`} class={`sheet-row${lastRow === i ? ' is-last' : ''}`} data-n={p.n}>
             <span class="row-num" aria-hidden="true">
@@ -684,7 +914,7 @@ export default function AnswerSheet(props: Props) {
           </button>
           <button
             type="button"
-            class="btn btn-primary"
+            class="btn"
             data-focus="keep-answers"
             onClick={() => clearRef.current?.close()}
           >

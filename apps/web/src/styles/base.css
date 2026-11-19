@@ -1,5 +1,6 @@
-/* Base styles: restrained and typographic (§9.1 principle 4). Rules, alignment and numbering carry
-   structure; no shadows, gradients or card stacks. */
+/* Base styles (visual-spec §2–§3): element defaults, the page container and grid, type roles, buttons,
+   inputs, dialogs, links, tables, notices and kbd. The top bar, nav, footer and fixture line live in
+   chrome.css (WP-B). Components use tokens only. */
 
 *,
 *::before,
@@ -12,18 +13,39 @@ html {
   text-size-adjust: 100%;
   /* Focus Not Obscured (§9.9 item 5): sticky top bar plus any sticky sheet header. */
   scroll-padding-top: calc(var(--topbar-h) + var(--sheet-header-h) + 8px);
-  scroll-padding-bottom: 16px;
+  scroll-padding-bottom: var(--sp-4);
 }
 
+/* Islands hide things with the hidden attribute; no component display rule may bring them back (CMPB-01). */
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: the standard reset; no component may resurrect it. */
+  display: none !important;
+}
+
+/* A sticky footer on short pages (LB-09, RB-BRAND-04): the page is a column and main takes the rest. */
 body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
   margin: 0;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-ui);
-  font-size: var(--fs-15);
-  line-height: 22px;
-  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tr-body);
+  font-weight: 400;
   overflow-wrap: break-word;
+}
+
+/* Never 700 (TYPO-07): bold means 600, and inside a 600 context it adds nothing. */
+strong,
+b {
+  font-weight: 600;
+}
+
+:is(h1, h2, h3, .btn-primary, th, legend) strong {
+  font-weight: inherit;
 }
 
 h1,
@@ -31,56 +53,50 @@ h2,
 h3 {
   font-weight: 600;
   margin: 0 0 var(--sp-3);
+  font-variant-numeric: normal;
 }
 
+/* Page titles in the statement serif at 600 (RA-BRAND-02); controls, labels and data stay in Plex Sans. */
 h1 {
-  font-size: var(--fs-23);
-  line-height: 30px;
+  font-family: var(--font-statement);
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tr-title);
 }
 
 h2 {
-  font-size: var(--fs-19);
-  line-height: 26px;
-  margin-top: var(--sp-6);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--tr-h2);
+  margin-top: var(--space-section);
 }
 
 h3 {
-  font-size: var(--fs-17);
-  line-height: 24px;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--tr-h3);
   margin-top: var(--sp-5);
-}
-
-@media (min-width: 1024px) {
-  h1 {
-    font-size: var(--fs-29);
-    line-height: 36px;
-  }
-
-  h2 {
-    font-size: var(--fs-23);
-    line-height: 30px;
-  }
-
-  h3 {
-    font-size: var(--fs-19);
-    line-height: 26px;
-  }
 }
 
 p {
   margin: 0 0 var(--sp-3);
 }
 
+/* Links in prose (§2.2). */
 a {
   color: var(--accent);
+  text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color var(--dur-1) var(--ease);
 }
 
 a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
 }
 
+/* §2.8 focus: a 2 px accent outline outside the control. */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -91,10 +107,150 @@ svg {
   max-width: 100%;
 }
 
+/* Proportional figures by default; tabular only where numbers line up (TYPO-10). */
+.num,
+td,
+th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- type roles ---- */
+.t-display {
+  font-family: var(--font-statement);
+  font-weight: 600;
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tr-display);
+}
+
+.t-score {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-score);
+  line-height: var(--lh-score);
+  letter-spacing: var(--tr-score);
+  font-variant-numeric: tabular-nums;
+}
+
+.t-title {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tr-title);
+}
+
+.t-h2 {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--tr-h2);
+}
+
+.t-h3 {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--tr-h3);
+}
+
+.t-lede,
+.lede {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: var(--fs-lede);
+  line-height: var(--lh-lede);
+  letter-spacing: var(--tr-lede);
+  color: var(--ink-2);
+  max-width: 34rem;
+}
+
+.t-statement {
+  font-family: var(--font-statement);
+  font-weight: 400;
+  font-size: var(--fs-statement);
+  line-height: var(--lh-statement);
+  letter-spacing: var(--tr-statement);
+}
+
+.t-prose {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: var(--fs-prose);
+  line-height: var(--lh-prose);
+  letter-spacing: var(--tr-prose);
+}
+
+.t-body {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tr-body);
+}
+
+.t-ui {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  letter-spacing: var(--tr-ui);
+}
+
+.t-small,
 small,
 .label {
-  font-size: var(--fs-13);
-  line-height: 18px;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  letter-spacing: var(--tr-small);
+}
+
+.t-caption {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  letter-spacing: var(--tr-caption);
+  color: var(--ink-3);
+}
+
+.t-tick {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: var(--fs-tick);
+  line-height: var(--lh-tick);
+  letter-spacing: var(--tr-tick);
+  font-variant-numeric: tabular-nums;
+}
+
+.t-overline {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--fs-overline);
+  line-height: var(--lh-overline);
+  letter-spacing: var(--tr-overline);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.t-wordmark {
+  font-family: var(--font-statement);
+  font-weight: 600;
+  font-size: var(--fs-wordmark);
+  line-height: var(--lh-wordmark);
+  letter-spacing: var(--tr-wordmark);
+}
+
+.t-kbd {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--fs-kbd);
+  line-height: var(--lh-kbd);
+  letter-spacing: var(--tr-kbd);
 }
 
 .muted {
@@ -119,179 +275,301 @@ small,
 
 .skip-link {
   position: absolute;
-  left: 8px;
+  left: var(--sp-2);
   top: -100px;
   z-index: 100;
-  background: var(--paper);
-  padding: 8px 12px;
-  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-2);
 }
 
 .skip-link:focus {
-  top: 8px;
+  top: var(--sp-2);
 }
 
-/* Layout */
+/* ------------------------------------------------------------- container, grid ---- */
+/* §2.1: one left edge, one well. 16 px on phones, 32 from 640, a 1120 px centred well from 1280. */
 .container {
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+  max-width: calc(var(--well) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--col-gap);
 }
 
 .measure {
   max-width: var(--measure);
 }
 
+/* No bottom padding: the footer's own margin (--space-section, more on the landing) is the one gap
+   above it (chrome.css). */
 main {
-  padding-top: var(--sp-5);
-  padding-bottom: var(--sp-8);
+  flex: 1 0 auto;
+  padding-top: var(--space-page-top);
+  padding-bottom: 0;
 }
 
-/* Global chrome (§9.2). Phone: 48 px top bar. The bottom tab bar arrives with Train/Review/Progress. */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: var(--paper);
-  border-bottom: 1px solid var(--rule-soft);
-  height: var(--topbar-h);
+/* Very narrow phones (320 px): 8 px gutters keep a full sheet row (number, blank and A–E) inside the
+   column without sideways scrolling (AT-M1-10). */
+@media (max-width: 359px) {
+  :root {
+    --gutter: 8px;
+  }
 }
 
-.topbar .container {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-4);
-  height: 100%;
-}
-
-.wordmark {
-  font-weight: 600;
-  color: var(--ink);
-  text-decoration: none;
-  margin-right: auto;
-  white-space: nowrap;
-  /* §9.9 item 6: at least 24 × 24 everywhere (UI-B-19). */
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-  min-width: 24px;
-}
-
-.topnav {
-  display: flex;
-  gap: var(--sp-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.topnav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 var(--sp-2);
-  color: var(--ink-2);
-  text-decoration: none;
-}
-
-.topnav a {
-  border-bottom: 2px solid transparent;
-}
-
-.topnav a[aria-current="page"] {
-  color: var(--ink);
-  border-bottom-color: var(--accent);
-}
-
-.footer {
-  border-top: 1px solid var(--rule-soft);
-  padding: var(--sp-5) 0 var(--sp-7);
-  color: var(--ink-2);
-  font-size: var(--fs-13);
-}
-
-.footer ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-4);
-  list-style: none;
-  padding: 0;
-  margin: 0 0 var(--sp-2);
-}
-
-/* Buttons: 44 px primary targets on phones (§9.9 item 6). */
+/* --------------------------------------------------------------------- buttons ---- */
+/* §3.1: pill, 44 px everywhere, ui type. Secondary is the default. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--sp-2);
-  min-height: 44px;
-  padding: 0 var(--sp-4);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-input);
-  background: var(--paper);
+  min-height: var(--target);
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
   color: var(--ink);
-  font: inherit;
-  font-weight: 600;
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  letter-spacing: var(--tr-ui);
+  font-weight: 500;
   text-decoration: none;
+  text-align: center;
   cursor: pointer;
+  box-shadow: inset 0 0 0 1px transparent;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    box-shadow var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--ease);
 }
 
-.btn:hover {
-  background: var(--paper-2);
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--surface-hover);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+}
+
+.btn:active {
+  transform: scale(var(--press-scale));
 }
 
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
+  background: var(--action);
+  color: var(--on-action);
+  font-weight: 600;
 }
 
-.btn-primary:hover {
-  background: var(--accent);
-  text-decoration: underline;
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: var(--action-hover);
+    box-shadow: inset 0 0 0 1px var(--action-hover);
+  }
 }
 
+.btn-primary:active {
+  background: var(--action-press);
+}
+
+.btn-tertiary,
+.link-btn {
+  background: transparent;
+  color: var(--accent);
+  padding: 0;
+  min-height: 24px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-ui);
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  transition: transform var(--dur-1) var(--ease);
+}
+
+.btn.btn-tertiary {
+  padding: 0;
+  min-height: var(--target);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+}
+
+@media (hover: hover) {
+  .btn-tertiary:hover,
+  .link-btn:hover,
+  .btn.btn-tertiary:hover {
+    background: transparent;
+    box-shadow: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.btn-tertiary:active,
+.link-btn:active {
+  transform: scale(var(--press-scale));
+}
+
+.btn-danger {
+  color: var(--danger);
+}
+
+@media (hover: hover) {
+  .btn-danger:hover {
+    background: var(--danger-wash);
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+}
+
+/* Disabled and aria-disabled: a quiet fill, no opacity change (§3.1). */
 .btn[disabled],
-.btn[aria-disabled="true"] {
+.btn[aria-disabled="true"],
+.btn-primary[disabled],
+.btn-primary[aria-disabled="true"] {
+  background: var(--surface-2);
+  color: var(--ink-3);
+  box-shadow: inset 0 0 0 1px transparent;
   cursor: not-allowed;
-  opacity: 0.6;
+  transform: none;
+}
+
+.btn-tertiary[disabled],
+.link-btn[disabled] {
+  background: transparent;
+  color: var(--ink-3);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Busy: the fill and width stay, a 14 px spinner follows the label (§3.1). */
+.btn[aria-busy="true"] {
+  cursor: progress;
+}
+
+.btn-primary[aria-busy="true"] {
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.btn[aria-busy="true"]::after {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn[aria-busy="true"]::after {
+    content: "…";
+    width: auto;
+    height: auto;
+    border: 0;
+    animation: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .btn-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--sp-3);
   margin: var(--sp-4) 0;
 }
 
-.link-btn {
-  background: none;
-  border: 0;
-  padding: 0;
-  min-height: 24px;
-  color: var(--accent);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  cursor: pointer;
+/* Stacked phone buttons are full width (CMP-13). */
+@media (max-width: 639px) {
+  .btn-row.is-stacked {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 
-/* Lists as structure, not cards */
+/* ----------------------------------------------------------------------- cards ---- */
+/* §3.13 */
+.card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--card-edge);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4);
+  color: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: var(--sp-5);
+  }
+}
+
+a.card {
+  text-decoration: none;
+  box-shadow: var(--shadow-1);
+  transition:
+    box-shadow var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--ease);
+}
+
+a.card :is(h2, h3, .card-title) {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  a.card:hover {
+    box-shadow: var(--shadow-2);
+  }
+
+  a.card:hover :is(h2, h3, .card-title) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+a.card:active {
+  transform: scale(var(--press-scale));
+}
+
+/* ----------------------------------------------------------------- lists, tables ---- */
 .rule-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--rule-soft);
 }
 
 .rule-list > li {
-  border-bottom: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--line);
   padding: var(--sp-3) 0;
 }
 
-/* Tables */
+.rule-list > li:last-child {
+  border-bottom: 0;
+}
+
 table {
   border-collapse: collapse;
   width: 100%;
@@ -301,39 +579,142 @@ th,
 td {
   text-align: left;
   padding: var(--sp-2) var(--sp-3) var(--sp-2) 0;
-  border-bottom: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
 
-th {
-  font-weight: 600;
-  color: var(--ink-2);
-  font-size: var(--fs-13);
+thead th {
+  font-weight: 500;
+  font-size: var(--fs-overline);
+  line-height: var(--lh-overline);
+  letter-spacing: var(--tr-overline);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border-bottom-color: var(--line-strong);
+}
+
+tbody th {
+  font-weight: 500;
 }
 
 .num {
   text-align: right;
-  font-variant-numeric: tabular-nums;
 }
 
 details > summary {
   cursor: pointer;
   min-height: 24px;
   color: var(--accent);
+  font-weight: 500;
 }
 
-/* Inputs */
+/* ------------------------------------------------------------------------ inputs ---- */
+/* §3.11: 44 px, 8 px radius, 1 px --rule, white fill. Never on --surface-2 (2.96:1). */
 input[type="text"],
 input[type="number"],
 input[type="search"],
-select {
+select,
+textarea {
   font: inherit;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: var(--radius-input);
-  min-height: 44px;
-  padding: 0 var(--sp-2);
+  border-radius: var(--radius-sm);
+  min-height: var(--target);
+  padding: 0 var(--sp-3);
+  transition:
+    border-color var(--dur-1) var(--ease),
+    box-shadow var(--dur-1) var(--ease);
+}
+
+textarea {
+  padding: var(--sp-2) var(--sp-3);
+}
+
+::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+input[type="text"]:focus-visible,
+input[type="number"]:focus-visible,
+input[type="search"]:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+:is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-wash);
+}
+
+:is(input, select, textarea):disabled {
+  background: var(--surface-2);
+  color: var(--ink-3);
+}
+
+/* Checkboxes and radios (§3.11): drawn in CSS, no image or data URI (CSP img-src). */
+input[type="checkbox"],
+input[type="radio"] {
+  appearance: none;
+  flex: none;
+  display: inline-grid;
+  place-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1.5px solid var(--rule);
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease);
+}
+
+input[type="checkbox"] {
+  border-radius: var(--radius-xs);
+}
+
+input[type="radio"] {
+  border-radius: 50%;
+}
+
+input[type="checkbox"]:checked {
+  background: var(--action);
+  border-color: var(--action);
+}
+
+input[type="checkbox"]:checked::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  margin-top: -2px;
+  border: solid var(--on-action);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+input[type="radio"]:checked {
+  border: 2px solid var(--action);
+}
+
+input[type="radio"]:checked::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--action);
+}
+
+input[type="checkbox"]:disabled,
+input[type="radio"]:disabled {
+  background: var(--surface-2);
+  border-color: var(--ink-3);
+  cursor: not-allowed;
 }
 
 fieldset {
@@ -344,22 +725,40 @@ fieldset {
 }
 
 legend {
-  font-weight: 600;
   padding: 0;
   margin-bottom: var(--sp-2);
+  font-weight: 500;
+  font-size: var(--fs-overline);
+  line-height: var(--lh-overline);
+  letter-spacing: var(--tr-overline);
+  text-transform: uppercase;
+  color: var(--ink-3);
 }
 
-/* Notices: plain text with a rule, dismissible where needed (§9.3 StorageStatus). */
+/* ----------------------------------------------------------------------- notices ---- */
+/* §3.17: an info card, no left rule. */
 .notice {
-  border-left: 2px solid var(--rule);
-  padding: var(--sp-2) var(--sp-3);
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--sp-3) var(--sp-4);
   margin: var(--sp-4) 0;
-  color: var(--ink-2);
+  color: var(--ink);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
 }
 
-.notice-fixture {
-  border-left-color: var(--wrong);
-  color: var(--ink);
+.notice > :last-child {
+  margin-bottom: 0;
+}
+
+.notice-warn {
+  background: var(--warn-wash);
+}
+
+.notice-warn::before {
+  content: "! ";
+  color: var(--warn);
+  font-weight: 600;
 }
 
 .status-correct {
@@ -370,14 +769,24 @@ legend {
   color: var(--wrong);
 }
 
+/* ------------------------------------------------------------------- breadcrumb ---- */
+/* §3.16: small ink-2 with "/" separators; below 640 only the parent shows, as "‹ Parent". */
 .breadcrumb {
-  font-size: var(--fs-13);
-  margin: 0 0 var(--sp-3);
+  margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-2);
+  align-items: center;
+  gap: 0 var(--sp-2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--ink-2);
+}
+
+.breadcrumb li {
+  display: flex;
+  align-items: center;
 }
 
 .breadcrumb li + li::before {
@@ -386,44 +795,167 @@ legend {
   margin-right: var(--sp-2);
 }
 
-.tags li + li::before {
-  content: "·";
-  margin-right: var(--sp-2);
-  color: var(--ink-3);
+.breadcrumb a {
+  color: var(--ink-2);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.breadcrumb a:hover,
+.breadcrumb a:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+@media (max-width: 639px) {
+  .breadcrumb li {
+    display: none;
+  }
+
+  .breadcrumb li.crumb-parent {
+    display: flex;
+  }
+
+  .breadcrumb li.crumb-parent::before {
+    content: "‹";
+    margin-right: var(--sp-1);
+  }
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-1) var(--sp-2);
+  gap: var(--sp-2);
   list-style: none;
   padding: 0;
   margin: 0;
+}
+
+/* §3.12 tag chip: read-only. */
+.tags > li,
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+/* ------------------------------------------------------------------------ dialog ---- */
+/* §3.10 */
+dialog {
+  border: 1px solid var(--card-edge);
+  background: var(--surface);
+  color: var(--ink);
+  padding: var(--sp-5);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-3);
+  max-width: min(420px, calc(100vw - 32px));
+  opacity: 1;
+  transform: none;
+  /* Entry only (§3.10): a closed dialog leaves at once, so it is never "open" to a test or AT. */
+  transition:
+    opacity var(--dur-2) var(--ease),
+    transform var(--dur-2) var(--ease);
+}
+
+dialog > :first-child {
+  margin-top: 0;
+}
+
+dialog :is(h2, h3):first-child {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--tr-h3);
+}
+
+dialog p {
   color: var(--ink-2);
 }
 
-dialog {
-  border: 1px solid var(--rule);
-  background: var(--paper);
-  color: var(--ink);
-  padding: var(--sp-4);
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 dialog::backdrop {
-  background: rgb(0 0 0 / 40%);
+  background: rgb(15 17 22 / 0.45);
+  backdrop-filter: blur(4px);
+}
+
+dialog .btn-row {
+  justify-content: flex-end;
+  margin-bottom: 0;
+}
+
+@media (max-width: 639px) {
+  dialog .btn-row {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
+/* --------------------------------------------------------------------------- kbd ---- */
+/* §3.17: shown under a fine pointer only. */
+kbd {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--fs-kbd);
+  line-height: var(--lh-kbd);
+  padding: 0 var(--sp-1);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  box-shadow: 0 1px 0 var(--line-strong);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .fade-in {
-    animation: fade-in var(--fade) linear;
+    animation: fade-in var(--dur-2) var(--ease);
   }
 }
 
 @keyframes fade-in {
   from {
     opacity: 0;
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
+    transform: none;
   }
+}
+
+/* Forced colours: keep the primary action's weight without colour (VB-16). */
+@media (forced-colors: active) {
+  .btn {
+    border: 1px solid ButtonText;
+  }
+
+  .btn-primary {
+    border-width: 3px;
+  }
+
+  input[type="checkbox"]:checked,
+  input[type="radio"]:checked::after {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+  }
+}
+
+/* Submit with nothing chosen (§3.1): the disabled look while it stays enabled and focusable, so a press
+   still says "Choose an answer first". A data attribute, not aria-disabled: the control is operable. */
+.btn-primary[data-empty="true"] {
+  background: var(--surface-2);
+  color: var(--ink-3);
+  box-shadow: inset 0 0 0 1px transparent;
 }

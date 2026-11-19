@@ -182,84 +182,105 @@ export default function MoveProgress() {
 
   return (
     <div class="move-progress" data-testid="move-progress">
-      <h3>Send your progress</h3>
-      <p>
-        Make a transfer code here, then paste it on the other side. It holds your answers, graded exams and
-        ratings.
-      </p>
-      <div class="btn-row">
-        <button type="button" class="btn" onClick={makeCode} disabled={busy}>
-          Make a transfer code
-        </button>
-        {code && (
-          <button type="button" class="btn" onClick={copyCode}>
-            Copy the code
-          </button>
-        )}
-      </div>
-      {code && (
-        <textarea
-          ref={codeRef}
-          class="transfer-code"
-          readOnly
-          rows={4}
-          aria-label="Your transfer code"
-          data-testid="transfer-code"
-          value={code}
-        />
-      )}
-      {codeNote && <p class="field-hint">{codeNote}</p>}
+      {/* Two grouped cards, each under its overline caption (LAYOUT-R08). */}
+      <section class="settings-sub" aria-labelledby="send-h">
+        <h3 id="send-h" class="t-overline">
+          Send your progress
+        </h3>
+        <div class="card">
+          <p>
+            Make a transfer code here, then paste it on the other side. It holds your answers, graded exams
+            and ratings.
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn" onClick={makeCode} disabled={busy}>
+              Make a transfer code
+            </button>
+            {code && (
+              <button type="button" class="btn" onClick={copyCode}>
+                Copy the code
+              </button>
+            )}
+          </div>
+          {code && (
+            <textarea
+              ref={codeRef}
+              class="transfer-code"
+              readOnly
+              rows={4}
+              aria-label="Your transfer code"
+              data-testid="transfer-code"
+              value={code}
+            />
+          )}
+          {codeNote && <p class="field-hint">{codeNote}</p>}
+        </div>
+      </section>
 
-      <h3>Bring progress here</h3>
-      <label for="paste-code">Paste a transfer code</label>
-      <textarea
-        id="paste-code"
-        class="transfer-code"
-        rows={4}
-        autoComplete="off"
-        spellcheck={false}
-        value={paste}
-        onInput={(e) => {
-          setPaste(e.currentTarget.value);
-          setPastePlan(null);
-          setPasteFail(null);
-        }}
-      />
-      <div class="btn-row">
-        <button type="button" class="btn" onClick={checkCode} disabled={busy || paste.trim() === ''}>
-          Check the code
-        </button>
-      </div>
-      <ImportStep
-        id="paste"
-        plan={pastePlan}
-        fail={pasteFail}
-        busy={busy}
-        onApply={applyCode}
-        onCancel={() => {
-          setPastePlan(null);
-          setPasteFail(null);
-        }}
-      />
+      <section class="settings-sub" aria-labelledby="bring-h">
+        <h3 id="bring-h" class="t-overline">
+          Bring progress here
+        </h3>
+        <div class="card">
+          <label for="paste-code">Paste a transfer code</label>
+          <textarea
+            id="paste-code"
+            class="transfer-code"
+            rows={4}
+            autoComplete="off"
+            spellcheck={false}
+            value={paste}
+            aria-invalid={pasteFail ? 'true' : undefined}
+            aria-describedby={pasteFail ? 'paste-error' : undefined}
+            onInput={(e) => {
+              setPaste(e.currentTarget.value);
+              setPastePlan(null);
+              setPasteFail(null);
+            }}
+          />
+          {/* The message sits right under the field it is about (CMPB-05). */}
+          {pasteFail && (
+            <p class="field-error" id="paste-error" role="alert" data-testid="paste-error">
+              {pasteFail.message}
+            </p>
+          )}
+          <div class="btn-row">
+            <button type="button" class="btn" onClick={checkCode} disabled={busy || paste.trim() === ''}>
+              Check the code
+            </button>
+          </div>
+          <ImportStep
+            id="paste"
+            plan={pastePlan}
+            fail={null}
+            busy={busy}
+            onApply={applyCode}
+            onCancel={() => {
+              setPastePlan(null);
+              setPasteFail(null);
+            }}
+          />
 
-      <label for="backup-file">Or import a backup file</label>
-      <input
-        id="backup-file"
-        type="file"
-        accept="application/json,.json"
-        onChange={(e) => void chooseFile(e.currentTarget.files?.[0])}
-      />
-      <ImportStep
-        id="file"
-        plan={filePlan}
-        fail={fileFail}
-        busy={busy}
-        onApply={applyFile}
-        onCancel={() => {
-          setFilePlan(null);
-          setFileFail(null);
-        }}
-      />
+          <label for="backup-file">Or import a backup file</label>
+          <input
+            id="backup-file"
+            type="file"
+            accept="application/json,.json"
+            onChange={(e) => void chooseFile(e.currentTarget.files?.[0])}
+          />
+          <ImportStep
+            id="file"
+            plan={filePlan}
+            fail={fileFail}
+            busy={busy}
+            onApply={applyFile}
+            onCancel={() => {
+              setFilePlan(null);
+              setFileFail(null);
+            }}
+          />
+        </div>
+      </section>
       <p role="status" aria-live="polite" data-testid="move-status">
         {status}
       </p>

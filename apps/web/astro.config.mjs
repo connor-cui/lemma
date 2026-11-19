@@ -1,11 +1,13 @@
 // Astro config for the trainer site (blueprint §10.1, §13.2, §18.1).
 // Static output; the only on-demand route is /api/* (prerender = false), served by one Worker.
-import { readdir, rm, stat } from 'node:fs/promises';
-import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import cloudflare from '@astrojs/cloudflare';
 import preact from '@astrojs/preact';
 import { defineConfig } from 'astro/config';
+import { THEME_BOOT } from './src/lib/theme-boot.mjs';
 
 /** §18.2: the build asserts fewer than 18,000 static files (Workers static-asset limit is 20,000). */
 const STATIC_FILE_LIMIT = 18_000;
@@ -44,6 +46,58 @@ function staticBudget() {
   };
 }
 
+/** Must match PRECACHE_MARKER in src/lib/sw-source.ts. */
+const PRECACHE_MARKER = '[/*__TRAINER_PRECACHE__*/]';
+
+/**
+ * Writes the release's asset list into dist/client/sw.js (TEC-01, TEC-04): every /_astro/ JS chunk and
+ * stylesheet, plus the current bank index (/idx/v<hash>/). Taken from the build output, so it can't
+ * drift from what the pages load.
+ */
+function precacheList() {
+  return {
+    name: 'trainer:sw-precache',
+    hooks: {
+      'astro:build:done': async ({ dir, logger }) => {
+        const root = fileURLToPath(dir);
+        const swPath = join(root, 'sw.js');
+        const files = (await walk(root))
+          .map((f) => `/${relative(root, f).split(sep).join('/')}`)
+          .filter(
+            (u) =>
+              (u.startsWith('/_astro/') && /\.(js|css)$/.test(u)) || /^\/idx\/v[^/]+\/[^/]+\.json$/.test(u),
+          )
+          .sort();
+        const src = await readFile(swPath, 'utf8');
+        if (!src.includes(PRECACHE_MARKER)) throw new Error('sw.js has no precache marker');
+        // The cache name also carries a hash of the asset list (WB-06): a code-only deploy (same date, same
+        // content) still gets a new cache, so the one from two releases back is deleted.
+        const buildHash = createHash('sha256').update(files.join('|')).digest('hex').slice(0, 8);
+        const out = src
+          .replace(PRECACHE_MARKER, JSON.stringify(files))
+          .replace(/const CACHE = "([^"]+)";/, (_m, name) => `const CACHE = "${name}-${buildHash}";`);
+        await writeFile(swPath, out);
+        logger.info(`sw.js precaches ${files.length} assets`);
+      },
+    },
+  };
+}
+
+/**
+ * KaTeX's stylesheet with `font-display: optional` on its @font-face rules (VB-06): the math fonts are
+ * preloaded on /p, so they are normally ready for the first layout; when they are not, the page keeps its
+ * first layout instead of re-wrapping the statement (a 28 px jump of the figure) when they arrive.
+ */
+function katexFontDisplay() {
+  return {
+    name: 'trainer:katex-font-display',
+    transform(code, id) {
+      if (!/katex(\.min)?\.css($|\?)/.test(id)) return null;
+      return { code: code.replace(/font-display:\s*block/g, 'font-display:optional'), map: null };
+    },
+  };
+}
+
 export default defineConfig({
   site: 'https://trainer.invalid',
   output: 'static',
@@ -52,13 +106,14 @@ export default defineConfig({
   // M1 has no accounts and no sessions; this also stops the adapter from adding a KV binding.
   session: false,
   adapter: cloudflare({ imageService: 'passthrough', prerenderEnvironment: 'node' }),
-  integrations: [preact(), staticBudget()],
+  integrations: [preact(), staticBudget(), precacheList()],
   devToolbar: { enabled: false },
   // Shiki emits inline styles that CSP blocks; the site has no code blocks anyway.
   markdown: { syntaxHighlight: false },
   vite: {
     // No data: URIs: KaTeX fonts must be same-origin files under the CSP (font-src falls back to 'self').
     build: { sourcemap: false, assetsInlineLimit: 0 },
+    plugins: [katexFontDisplay()],
   },
   security: {
     checkOrigin: true,
@@ -76,6 +131,10 @@ export default defineConfig({
       ],
       // KaTeX output carries style="" attributes (struts, kerning), so style attributes are allowed
       // through style-src-attr only; <style>/<link> stay on 'self' plus Astro's hashes.
+      // The one inline script of our own: the theme boot (COL-12), hashed like every other script.
+      scriptDirective: {
+        hashes: [`sha256-${createHash('sha256').update(THEME_BOOT).digest('base64')}`],
+      },
       styleDirective: {
         resources: [
           { resource: "'self'", kind: 'element' },

@@ -1,6 +1,7 @@
 export * from './attempts';
 export * from './backup';
 export * from './blobs';
+export * from './concurrent';
 export * from './db';
 export * from './defaults';
 export * from './encoding';

@@ -36,7 +36,7 @@ test('persist() runs after the first saved attempt and Settings shows the result
     .getByRole('radio', { name: new RegExp(`^\\(?${wrongLetter(KEYS['o-0001']?.answer ?? '')}\\b`) })
     .check();
   await box.getByRole('button', { name: 'Submit' }).click();
-  await expect(page.getByTestId('result')).toHaveText(/Not quite/);
+  await expect(page.getByTestId('result')).toHaveText(/Not \([A-E]\)\./);
   await expect.poll(() => page.evaluate(() => window.__persistCalls)).toBe(1);
   await expect(box).toHaveAttribute('data-local', 'idle');
 

@@ -62,7 +62,8 @@ for (const [w, h] of [
     });
 
     test('linked curve bars are at least 24 x 24 and the table has the same links', async ({ page }) => {
-      for (const p of ['/', '/about/difficulty']) {
+      // The landing page no longer carries the curve (round B, RB-BRAND-03).
+      for (const p of ['/about/difficulty']) {
         await page.goto(p);
         const hits = await page.locator('a.curve-link').evaluateAll((els) =>
           els

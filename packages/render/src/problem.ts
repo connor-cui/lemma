@@ -48,7 +48,7 @@ export function renderProblem(rec: TierORecord): RenderedProblem {
   const fields = rec.fields.map((f) => ({
     name: f.name,
     kind: f.kind,
-    render: renderRich(f.processed, { inline: f.kind === 'choice' }),
+    render: renderRich(f.processed, f.kind === 'choice' ? { inline: true, displayStyle: true } : {}),
   }));
   const byName = (n: string) => fields.find((f) => f.name === n)?.render;
   const out: RenderedProblem = {

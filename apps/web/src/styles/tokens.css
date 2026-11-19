@@ -1,25 +1,42 @@
-/* Design tokens (blueprint §9.6–§9.8). Contrast ratios are re-verified by apps/web/test/contrast.test.ts
-   (AT-M1-09), which parses this file, so keep one declaration per line in the form `--name: #RRGGBB;`. */
+/* Design tokens (docs/design/visual-spec.md §2). Contrast ratios are re-verified by
+   apps/web/test/contrast.test.ts, which parses this file, so keep one colour declaration per line in the
+   form `--name: #rrggbb;`. Light values in :root, dark values in the prefers-color-scheme block. */
 
 :root {
   color-scheme: light;
 
-  /* §9.7 colour, light */
-  --paper: #fbfaf7;
-  --paper-2: #f1efe9;
+  /* §2.3 colour, light */
+  --paper: #f6f5f2;
+  --surface: #ffffff;
+  --surface-2: #efede8;
+  --surface-hover: #f2f0eb;
   --plate: #fbfaf7;
   --ink: #1b1d22;
   --ink-2: #4a4f59;
-  --ink-3: #626875;
-  --rule: #8a8f99;
-  --rule-soft: #dad7cf;
+  --ink-3: #5f6572;
+  --rule: #858a94;
+  --line: #e3e0d9;
+  --line-strong: #cdc9bf;
   --accent: #2d46b9;
-  --accent-wash: #e8ecfa;
-  --correct: #0b6ba8;
-  --wrong: #b3530a;
-  --on-accent: #ffffff;
+  --accent-wash: #eceffb;
+  --action: #1b1d22;
+  --action-hover: #33363d;
+  --action-press: #0f1013;
+  --on-action: #ffffff;
+  --correct: #0a66a3;
+  --correct-wash: #e8f2fa;
+  --on-correct: #ffffff;
+  --wrong: #a84e0a;
+  --wrong-wash: #fcefe6;
+  --warn: #8a5a00;
+  --warn-wash: #fff4d6;
+  --danger: #b42318;
+  --danger-wash: #fdecea;
+  --shadow-ink: #101218;
+  /* Decorative ring on correct strip cells (ROUNDA-COL-03). */
+  --correct-line: #9cc3e0;
 
-  /* §9.7 difficulty ramp (cividis, 8 steps of 1.25 D). Light mode runs light to dark with difficulty. */
+  /* §2.3.5 difficulty ramp (cividis, 8 steps of 1.25 D): yellow is easy, deep blue is hard. */
   --ramp-0: #fee838;
   --ramp-1: #dec958;
   --ramp-2: #bcae6c;
@@ -28,26 +45,79 @@
   --ramp-5: #434e6c;
   --ramp-6: #1a386f;
   --ramp-7: #00224e;
-  --ramp-ink-dark: #1b1d22;
-  --ramp-ink-light: #ffffff;
+  --ramp-ink-0: #1b1d22;
+  --ramp-ink-1: #1b1d22;
+  --ramp-ink-2: #1b1d22;
+  --ramp-ink-3: #1b1d22;
+  --ramp-ink-4: #ffffff;
+  --ramp-ink-5: #ffffff;
+  --ramp-ink-6: #ffffff;
+  --ramp-ink-7: #ffffff;
 
-  /* §9.6 typography. The OFL faces (IBM Plex, Source Serif 4) are self-hosted from @fontsource
-     (imported in layouts/Base.astro, latin subset); the system stacks are fallbacks during swap. */
+  /* §2.2 faces. The OFL faces (IBM Plex, Source Serif 4) are self-hosted from @fontsource (imported in
+     layouts/Base.astro, latin subset); the system stacks are fallbacks. */
   --font-ui:
     "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-statement:
     "Source Serif 4", "Source Serif Pro", Charter, "Bitstream Charter", Cambria, Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
 
-  --fs-13: 0.8125rem;
-  --fs-15: 0.9375rem;
-  --fs-17: 1.0625rem;
-  --fs-19: 1.1875rem;
-  --fs-23: 1.4375rem;
-  --fs-29: 1.8125rem;
-  --fs-37: 2.3125rem;
+  /* §2.2 type roles: size / line height / tracking. Phone values here; larger bands below. */
+  --fs-display: 36px;
+  --lh-display: 40px;
+  --tr-display: -0.02em;
+  --fs-score: 56px;
+  --lh-score: 56px;
+  --tr-score: -0.03em;
+  --fs-title: 28px;
+  --lh-title: 32px;
+  --tr-title: -0.02em;
+  --fs-h2: 21px;
+  --lh-h2: 28px;
+  --tr-h2: -0.012em;
+  --fs-h3: 17px;
+  --lh-h3: 24px;
+  --tr-h3: 0;
+  --fs-lede: 19px;
+  --lh-lede: 28px;
+  --tr-lede: 0;
+  --fs-statement: 18px;
+  --lh-statement: 28px;
+  --tr-statement: 0;
+  --fs-prose: 16px;
+  --lh-prose: 24px;
+  --tr-prose: 0;
+  --fs-body: 16px;
+  --lh-body: 24px;
+  --tr-body: 0;
+  --fs-ui: 15px;
+  --lh-ui: 20px;
+  --tr-ui: 0;
+  --fs-small: 14px;
+  --lh-small: 20px;
+  --tr-small: 0;
+  --fs-caption: 13px;
+  --lh-caption: 16px;
+  --tr-caption: 0;
+  --fs-tick: 12px;
+  --lh-tick: 16px;
+  --tr-tick: 0;
+  --fs-overline: 12px;
+  --lh-overline: 16px;
+  --tr-overline: 0.06em;
+  --fs-wordmark: 17px;
+  --lh-wordmark: 24px;
+  --tr-wordmark: -0.01em;
+  /* The footer wordmark stays 17 px at every width (§3.14); the landing specimen reads at the phone
+     statement size at every width (§4.1). Fixed: never redefined in the bands below. */
+  --fs-wordmark-footer: 17px;
+  --fs-statement-phone: 18px;
+  --lh-statement-phone: 28px;
+  --fs-kbd: 12px;
+  --lh-kbd: 16px;
+  --tr-kbd: 0;
 
-  /* §9.8 spacing, shape, motion */
+  /* §2.4 spacing */
   --sp-1: 4px;
   --sp-2: 8px;
   --sp-3: 12px;
@@ -57,58 +127,261 @@
   --sp-7: 48px;
   --sp-8: 64px;
   --sp-9: 96px;
-  --gutter: 16px;
-  --radius-input: 2px;
-  --radius-tile: 6px;
-  --fade: 120ms;
+  --sp-10: 128px;
+  --space-section: var(--sp-7);
+  --space-landing: var(--sp-8);
+  --space-page-top: var(--sp-6);
 
-  /* Chrome heights (§9.2). Sticky bars feed scroll-padding so focus is never obscured (§9.9 item 5). */
+  /* §2.5 radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-plate: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* §2.6 shadows */
+  --shadow-1: 0 1px 2px rgb(16 18 24 / 0.06), 0 1px 1px rgb(16 18 24 / 0.04);
+  --shadow-2: 0 4px 12px rgb(16 18 24 / 0.08), 0 1px 2px rgb(16 18 24 / 0.06);
+  --shadow-3: 0 20px 50px rgb(16 18 24 / 0.18), 0 2px 6px rgb(16 18 24 / 0.08);
+  --edge-top: 0 1px 0 var(--line);
+  --edge-bottom-bar: 0 -1px 0 var(--line-strong), 0 -8px 24px rgb(16 18 24 / 0.04);
+  /* Light ramp steps 0–3 are under 3:1 on paper: they keep a --rule outline, and rough bars a --rule dash. */
+  --ramp-edge-low: var(--rule);
+  --ramp-dash-low: var(--rule);
+  --ramp-dash-high: var(--paper);
+  /* Card and dialog edge: none in light, a --line border in dark. */
+  --card-edge: transparent;
+
+  /* §2.7 motion */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 240ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --press-scale: 0.98;
+
+  /* §2.1 grid */
+  --well: 1120px;
+  --gutter: 16px;
+  --col-gap: 16px;
+  --cols: 4;
+
+  /* Chrome heights. Sticky bars feed scroll-padding so focus is never obscured. */
   --topbar-h: 48px;
-  --sheet-header-h: 48px;
-  --measure: 68ch;
+  --sheet-header-h: 56px;
+
+  /* Layout tokens (layout-spec §1, visual-spec §2.1). */
+  --measure: 64ch;
+  --col-sheet: 720px;
+  /* Only the phone and tablet filter side sheet; the desktop rail is 3 grid columns. */
+  --rail: 360px;
+  --col-chart: 560px;
+  --col-chart-phone: 343px;
+  /* Minimum touch target (WEB-06, WEB-07); the drawn control may be smaller. */
+  --target: 44px;
+  --row-h: 52px;
+  --actionbar-h: 56px;
+  --fig-max-h: min(60vh, 26rem);
+  --fig-max-h-tablet: min(45vh, 20rem);
+  /* The height cap statement figures actually get: none on phones (full width, C19's 343 px column),
+     the band's cap from 640 px. A very large length stands for "no cap" inside min(). */
+  --fig-cap: 100000px;
 }
 
 @media (min-width: 640px) {
   :root {
-    --gutter: 24px;
+    --gutter: 32px;
+    --col-gap: 24px;
+    --cols: 8;
+    --row-h: 44px;
+    --fig-cap: var(--fig-max-h-tablet);
+
+    --fs-display: 44px;
+    --lh-display: 48px;
+    --fs-score: 64px;
+    --lh-score: 64px;
+    --fs-title: 32px;
+    --lh-title: 36px;
+    --fs-h2: 22px;
+    --fs-wordmark: 19px;
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --gutter: 32px;
-    --topbar-h: 56px;
+    --cols: 12;
+    --topbar-h: 52px;
+    --space-section: var(--sp-8);
+    --space-landing: var(--sp-9);
+    --space-page-top: var(--sp-7);
+    /* Height-aware on desktop (LAYOUT-02 option A, LAYOUT-R05): 288 px at 800 tall, 256 px at 768, so the
+       question after the figure sits near the last choice. */
+    /* Up to 24rem on tall screens (LB-11): 288 px at 800 tall, 352 at 900, 384 at 1080. */
+    --fig-max-h: max(12rem, min(calc(100dvh - 32rem), 24rem));
+    --fig-cap: var(--fig-max-h);
+
+    --fs-display: 56px;
+    --lh-display: 60px;
+    --fs-score: 72px;
+    --lh-score: 72px;
+    --fs-title: 40px;
+    --lh-title: 44px;
+    --fs-h2: 24px;
+    --lh-h2: 32px;
+    --fs-h3: 19px;
+    --fs-lede: 21px;
+    --lh-lede: 32px;
+    --fs-statement: 19px;
+    --fs-prose: 17px;
+    --lh-prose: 26px;
   }
 }
 
-/* §9.7 colour, dark. The plate stays #FBFAF7 in both themes (§6.5 rule 1). */
-@media (prefers-color-scheme: dark) {
+@media (min-width: 1280px) {
   :root {
+    --col-gap: 32px;
+    --fs-statement: 20px;
+    --lh-statement: 32px;
+  }
+}
+
+/* §2.3 colour, dark. The plate stays #fbfaf7 in both themes (C20). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
     --paper: #15161a;
-    --paper-2: #1d1f24;
+    --surface: #1d1f24;
+    --surface-2: #26292f;
+    --surface-hover: #24272d;
     --plate: #fbfaf7;
     --ink: #eceae4;
     --ink-2: #b9bcc4;
     --ink-3: #9499a3;
-    --rule: #6e737d;
-    --rule-soft: #2a2c32;
+    --rule: #737882;
+    --line: #2e3138;
+    --line-strong: #3b3e46;
     --accent: #8fa2f5;
     --accent-wash: #232a4a;
+    --action: #eceae4;
+    --action-hover: #ffffff;
+    --action-press: #d6d4cd;
+    --on-action: #15161a;
     --correct: #56b4e9;
+    --correct-wash: #142431;
+    --on-correct: #15161a;
     --wrong: #f0a35e;
-    --on-accent: #15161a;
+    --wrong-wash: #2c1f14;
+    --warn: #e8b44a;
+    --warn-wash: #2e2410;
+    --danger: #ff7b6e;
+    --danger-wash: #3a1512;
+    --shadow-ink: #000000;
 
-    /* Dark mode reverses the ramp. */
-    --ramp-0: #00224e;
-    --ramp-1: #1a386f;
-    --ramp-2: #434e6c;
-    --ramp-3: #61656f;
-    --ramp-4: #9b9476;
-    --ramp-5: #bcae6c;
-    --ramp-6: #dec958;
-    --ramp-7: #fee838;
-    --ramp-ink-dark: #ffffff;
-    --ramp-ink-light: #1b1d22;
+    /* Same meaning as light: steps 0–3 are equal, 4–7 are lighter so they clear 3:1 on dark paper. */
+    --ramp-0: #fee838;
+    --ramp-1: #dec958;
+    --ramp-2: #bcae6c;
+    --ramp-3: #9b9476;
+    --ramp-4: #878a96;
+    --ramp-5: #7c8cbb;
+    --ramp-6: #5a6ec4;
+    --ramp-7: #4560cc;
+    --ramp-ink-0: #1b1d22;
+    --ramp-ink-1: #1b1d22;
+    --ramp-ink-2: #1b1d22;
+    --ramp-ink-3: #1b1d22;
+    --ramp-ink-4: #1b1d22;
+    --ramp-ink-5: #1b1d22;
+    --ramp-ink-6: #ffffff;
+    --ramp-ink-7: #ffffff;
+
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-2: 0 4px 12px rgb(0 0 0 / 0.5);
+    --shadow-3: 0 20px 50px rgb(0 0 0 / 0.6);
+    --edge-bottom-bar: 0 -1px 0 var(--line-strong), 0 -8px 24px rgb(0 0 0 / 0.3);
+    --correct-line: #2f6f99;
+    /* Dark: every ramp step clears 3:1 on the page, so no outlines; rough bars get a page-coloured dash. */
+    --ramp-edge-low: transparent;
+    --ramp-dash-low: var(--paper);
+    /* Cards and dialogs need an edge in dark: a shadow alone doesn't separate them from the page. */
+    --card-edge: var(--line);
+  }
+}
+
+/* The theme chosen in Settings (COL-12), set on <html> before first paint; System follows the OS. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #15161a;
+  --surface: #1d1f24;
+  --surface-2: #26292f;
+  --surface-hover: #24272d;
+  --plate: #fbfaf7;
+  --ink: #eceae4;
+  --ink-2: #b9bcc4;
+  --ink-3: #9499a3;
+  --rule: #737882;
+  --line: #2e3138;
+  --line-strong: #3b3e46;
+  --accent: #8fa2f5;
+  --accent-wash: #232a4a;
+  --action: #eceae4;
+  --action-hover: #ffffff;
+  --action-press: #d6d4cd;
+  --on-action: #15161a;
+  --correct: #56b4e9;
+  --correct-wash: #142431;
+  --on-correct: #15161a;
+  --wrong: #f0a35e;
+  --wrong-wash: #2c1f14;
+  --warn: #e8b44a;
+  --warn-wash: #2e2410;
+  --danger: #ff7b6e;
+  --danger-wash: #3a1512;
+  --shadow-ink: #000000;
+
+  /* Same meaning as light: steps 0–3 are equal, 4–7 are lighter so they clear 3:1 on dark paper. */
+  --ramp-0: #fee838;
+  --ramp-1: #dec958;
+  --ramp-2: #bcae6c;
+  --ramp-3: #9b9476;
+  --ramp-4: #878a96;
+  --ramp-5: #7c8cbb;
+  --ramp-6: #5a6ec4;
+  --ramp-7: #4560cc;
+  --ramp-ink-0: #1b1d22;
+  --ramp-ink-1: #1b1d22;
+  --ramp-ink-2: #1b1d22;
+  --ramp-ink-3: #1b1d22;
+  --ramp-ink-4: #1b1d22;
+  --ramp-ink-5: #1b1d22;
+  --ramp-ink-6: #ffffff;
+  --ramp-ink-7: #ffffff;
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.5);
+  --shadow-3: 0 20px 50px rgb(0 0 0 / 0.6);
+  --edge-bottom-bar: 0 -1px 0 var(--line-strong), 0 -8px 24px rgb(0 0 0 / 0.3);
+  --correct-line: #2f6f99;
+  /* Dark: every ramp step clears 3:1 on the page, so no outlines; rough bars get a page-coloured dash. */
+  --ramp-edge-low: transparent;
+  --ramp-dash-low: var(--paper);
+  /* Cards and dialogs need an edge in dark: a shadow alone doesn't separate them from the page. */
+  --card-edge: var(--line);
+}
+
+/* §2.7: no motion under reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --press-scale: 1;
+  }
+}
+
+/* §2.7: decorative hairlines become 3:1 lines under more contrast (APL §1.10). */
+@media (prefers-contrast: more) {
+  :root {
+    --line: var(--rule);
   }
 }

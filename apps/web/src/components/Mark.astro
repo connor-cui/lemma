@@ -1,0 +1,23 @@
+---
+// The mark (visual spec §5.3): a right triangle with its right-angle marker, on a 24-unit grid, drawn in
+// currentColor. Inlined so it is never a network request; public/mark.svg is the same drawing for use
+// outside the page. No style attribute (CSP): the .mark class sizes it (chrome.css).
+interface Props {
+  class?: string;
+}
+const { class: extra } = Astro.props;
+---
+
+<svg
+  class={extra ? `mark ${extra}` : 'mark'}
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="20"
+  height="20"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"><path d="M4 4 L4 20 L20 20 Z"></path><path d="M4 15 H9 V20"></path></svg>

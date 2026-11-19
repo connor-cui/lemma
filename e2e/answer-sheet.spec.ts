@@ -38,7 +38,7 @@ test('sheet: timer on Start, draft survives reload, one batched grade, pacing, r
   };
 
   // Before Start: no timer, no rows.
-  const start = page.getByRole('button', { name: /Take as exam/ });
+  const start = page.getByRole('button', { name: /Start timed exam/ });
   await settle(() => start.isEnabled());
   await expect(start).toBeEnabled();
   await expect(page.getByTestId('timer')).toHaveCount(0);
@@ -137,7 +137,10 @@ test('sheet: timer on Start, draft survives reload, one batched grade, pacing, r
       els.map((e) => [Number(e.getAttribute('data-n')), Number(e.getAttribute('data-min'))]),
     );
   expect(dots).toEqual(filled.map((r) => [r.n, r.atMin]));
-  await expect(page.getByTestId('pacing-notes')).toContainText('Rows still blank at 70:00: #16–25');
+  // RB-BRAND-05: facts as sentences, no zero counts, and "still blank at 70:00" only for a run that reached
+  // 70:00 (this one was submitted earlier). Was: 'Rows still blank at 70:00: #16–25'.
+  await expect(page.getByTestId('pacing-notes')).toContainText('10 left blank.');
+  await expect(page.getByTestId('pacing-notes')).not.toContainText('still blank at 70:00');
 
   // AT-M1-06: before rework, solution links exist only for resolved rows (the 10 correct ones).
   const links = page.getByTestId('results').locator('a[data-external="true"]', { hasText: 'AoPS Wiki' });
@@ -195,7 +198,7 @@ test('sheet: timer on Start, draft survives reload, one batched grade, pacing, r
 
 test('AIME sheet: 15 numeric rows with no auto-advance', async ({ page }) => {
   await page.goto('/exams/aime/2024i');
-  await page.getByRole('button', { name: 'Practice untimed' }).click();
+  await page.getByRole('button', { name: 'Fill in untimed' }).click();
   const fields = page.locator('input.aime-field');
   await expect(fields).toHaveCount(15);
   await expect(fields.first()).toHaveAttribute('inputmode', 'numeric');
@@ -209,5 +212,5 @@ test('AIME sheet: 15 numeric rows with no auto-advance', async ({ page }) => {
   await page.getByTestId('sheet-header').locator('summary').click();
   await page.getByRole('button', { name: 'Clear the sheet…' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Clear the sheet' }).click();
-  await expect(page.getByRole('button', { name: 'Practice untimed' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Fill in untimed' })).toBeVisible();
 });

@@ -116,7 +116,7 @@ export function techniqueName(id: string): string {
   return techNames.get(id) ?? id;
 }
 
-/** CONTRACTS: a placeholder-keyed exam shows "Fixture data: answer key not verified". */
+/** CONTRACTS: a placeholder-keyed exam shows "Practice answer key: still being checked.". */
 export function isPlaceholderKey(exam: Pick<Exam, 'key_grade'>): boolean {
   return exam.key_grade === 'placeholder';
 }

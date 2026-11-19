@@ -4,12 +4,16 @@
 // `pnpm --filter @trainer/web build`).
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = Number(process.env.E2E_PORT ?? 4321);
+// Its own port (TEC-10): 4321/4322 are the user's servers. An existing server on the port is reused only
+// when E2E_REUSE=1 asks for it, so a stray server can never stand in for the build under test.
+const PORT = Number(process.env.E2E_PORT ?? 4410);
 export const BASE_URL = `http://127.0.0.1:${PORT}`;
 
 // Specs that run in every engine. Everything else runs in Chromium only (axe, Lighthouse-style
 // measurements and screenshots need one reference engine).
-const CROSS_ENGINE = /(determinism|grading|smoke)\.spec\.ts/;
+// layout.spec runs in both: the layout spec's acceptance (§8) is checked in Chromium and WebKit.
+// focus.spec too since round A: WebKit dropped focus requests that Chromium kept (TA-04).
+const CROSS_ENGINE = /(determinism|grading|smoke|layout|focus|brand|visual-system)\.spec\.ts/;
 
 export default defineConfig({
   testDir: 'e2e',
@@ -37,10 +41,12 @@ export default defineConfig({
   webServer: {
     // TRAINER_RL_OFF:1 turns the /api rate limit off for the suite's hundreds of requests (GRD-B-11:
     // an explicit dev-only variable, not a hostname exemption). It is never set in wrangler.jsonc.
-    command: `node node_modules/wrangler/bin/wrangler.js dev --port ${PORT} --ip 127.0.0.1 --log-level warn --var TRAINER_RL_OFF:1`,
+    // --persist-to: its own local state (D1/rate-limit sqlite), so it can run beside another wrangler dev
+    // without SQLITE_BUSY (TEC-11). .wrangler/ is git-ignored.
+    command: `node node_modules/wrangler/bin/wrangler.js dev --port ${PORT} --ip 127.0.0.1 --log-level warn --persist-to ${process.env.E2E_STATE ?? '.wrangler/e2e-state'} --var TRAINER_RL_OFF:1`,
     cwd: 'apps/web',
     url: `${BASE_URL}/manifest.webmanifest`,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: process.env.E2E_REUSE === '1',
     timeout: 120_000,
     stdout: 'ignore',
     stderr: 'pipe',

@@ -43,3 +43,75 @@ export function readRecord<T>(store: string, key: IDBValidKey): Promise<T | unde
     };
   });
 }
+
+/**
+ * Whether this browser lets the site use IndexedDB at all (TEC-07). An open that we abort ourselves on
+ * a first visit still counts as working; an exception or any other error (private mode, blocked site
+ * data) does not.
+ */
+export function storageWorks(): Promise<boolean> {
+  return new Promise((resolve) => {
+    let req: IDBOpenDBRequest;
+    try {
+      req = indexedDB.open(DB_NAME);
+    } catch {
+      resolve(false);
+      return;
+    }
+    let aborted = false;
+    req.onupgradeneeded = () => {
+      aborted = true;
+      req.transaction?.abort();
+    };
+    req.onerror = () => resolve(aborted);
+    req.onblocked = () => resolve(true);
+    req.onsuccess = () => {
+      req.result.close();
+      resolve(true);
+    };
+  });
+}
+
+/**
+ * Settings whose key starts with `prefix` (read-only, no @trainer/local): the exam page lists the runs
+ * kept aside (`run:<exam>:…`, TB-08) without loading the storage chunk at page load (§10.4 budget).
+ */
+export function readSettingsByPrefix<T>(prefix: string): Promise<{ key: string; value: T }[]> {
+  return new Promise((resolve) => {
+    let req: IDBOpenDBRequest;
+    try {
+      req = indexedDB.open(DB_NAME);
+    } catch {
+      resolve([]);
+      return;
+    }
+    req.onupgradeneeded = () => req.transaction?.abort();
+    req.onerror = () => resolve([]);
+    req.onblocked = () => resolve([]);
+    req.onsuccess = () => {
+      const db = req.result;
+      try {
+        if (!db.objectStoreNames.contains('settings')) {
+          db.close();
+          resolve([]);
+          return;
+        }
+        const get = db
+          .transaction('settings', 'readonly')
+          .objectStore('settings')
+          .getAll(IDBKeyRange.bound(prefix, `${prefix}￿`));
+        get.onsuccess = () => {
+          db.close();
+          resolve(get.result as { key: string; value: T }[]);
+        };
+        get.onerror = () => {
+          db.close();
+          resolve([]);
+        };
+      } catch {
+        db.close();
+        resolve([]);
+      }
+    };
+  });
+}

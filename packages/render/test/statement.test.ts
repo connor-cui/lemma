@@ -109,3 +109,16 @@ describe('SVG sanitization (DOMPurify SVG profile)', () => {
     expect(sanitizeSvg('<svg width="1" height="1"></svg>').problems).toContain('missing SVG xmlns');
   });
 });
+
+describe('choice display style (UX layout spec §2)', () => {
+  it('sets inline choice math in display style when asked', () => {
+    const src = String.raw`\(\frac{27}{2}\)`;
+    const plain = renderRich(src, { inline: true });
+    const big = renderRich(src, { inline: true, displayStyle: true });
+    expect(plain.failures).toEqual([]);
+    expect(big.failures).toEqual([]);
+    // Text-style fractions use KaTeX's reduced sizing; display style does not.
+    expect(plain.html).toMatch(/reset-size6 size3/);
+    expect(big.html).not.toMatch(/reset-size6 size3/);
+  });
+});

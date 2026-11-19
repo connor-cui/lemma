@@ -8,23 +8,78 @@ import StorageStatus from '../islands/StorageStatus';
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Settings" section="settings">
-  <div class="measure">
+<Base title="Settings" section="settings" description="Where your answers are saved, how to back them up or move them to another browser, and the colour theme.">
+  <!-- Visual spec §4.6: a read template on cols 1–8, left on the grid. Grouped lists: each group is a card
+       with an overline caption above it (LAYOUT-R08). -->
+  <div class="doc settings">
     <h1>Settings</h1>
-    <section aria-labelledby="local-h">
-      <h2 id="local-h">Local data</h2>
-      <p>Your answers, drafts and results are stored only in this browser.</p>
-      <StorageStatus client:load variant="full" />
-      <InstallPrompt client:idle />
+    <p class="lede">Your answers, drafts and results are stored only in this browser.</p>
+    <section class="settings-group" aria-labelledby="look-h">
+      <h2 id="look-h" class="t-overline">Appearance</h2>
+      <div class="card">
+        <div class="settings-row">
+          <p id="theme-label">Theme</p>
+          <!-- COL-12: stored on this device (localStorage "theme") and applied before first paint by the
+               inline script in Base.astro. System follows the device setting. -->
+          <fieldset class="theme-choice" aria-labelledby="theme-label" data-testid="theme-choice">
+            <label><input type="radio" name="theme" value="light" />Light</label>
+            <label><input type="radio" name="theme" value="dark" />Dark</label>
+            <label><input type="radio" name="theme" value="system" checked />System</label>
+          </fieldset>
+        </div>
+      </div>
     </section>
-    <section aria-labelledby="move-h" id="move">
-      <h2 id="move-h">Move your progress</h2>
-      <p>
+    <section class="settings-group" aria-labelledby="local-h">
+      <h2 id="local-h" class="t-overline">Local data</h2>
+      <div class="card">
+        <StorageStatus client:load variant="full" />
+        <InstallPrompt client:idle />
+      </div>
+    </section>
+    <section class="settings-group" aria-labelledby="move-h" id="move">
+      <h2 id="move-h" class="t-overline">Move your progress</h2>
+      <MoveProgress client:load />
+      <!-- A footnote under its cards, not an intro between groups (LB-08). -->
+      <p class="settings-note">
         Each browser, and the Home Screen app on iPhone and iPad, keeps its own copy. Use a transfer code or a
         backup file to bring your progress from one to another. Importing adds to what is here; it doesn't delete
         anything on this device.
       </p>
-      <MoveProgress client:idle />
     </section>
   </div>
 </Base>
+
+<script>
+  // The theme choice (COL-12): Light, Dark or System, kept per device. Base.astro's inline script applies
+  // it before first paint on every page; this only reflects and changes it.
+  const KEY = 'theme';
+  const root = document.documentElement;
+  const read = (): string => {
+    try {
+      return localStorage.getItem(KEY) ?? 'system';
+    } catch {
+      return 'system';
+    }
+  };
+  const current = read();
+  for (const input of document.querySelectorAll<HTMLInputElement>('input[name="theme"]')) {
+    input.checked = input.value === (current === 'light' || current === 'dark' ? current : 'system');
+    input.addEventListener('change', () => {
+      if (!input.checked) return;
+      const v = input.value;
+      try {
+        if (v === 'system') localStorage.removeItem(KEY);
+        else localStorage.setItem(KEY, v);
+      } catch {
+        // Storage blocked: the choice still applies to this page view.
+      }
+      if (v === 'light' || v === 'dark') root.dataset.theme = v;
+      else delete root.dataset.theme;
+      // The browser chrome follows (RB-COL-03): one colour for a chosen theme, the media pair for System.
+      for (const m of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+        const dark = (m.media || '').includes('dark');
+        m.content = v === 'light' ? '#f6f5f2' : v === 'dark' ? '#15161a' : dark ? '#15161a' : '#f6f5f2';
+      }
+    });
+  }
+</script>

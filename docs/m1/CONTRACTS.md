@@ -27,7 +27,7 @@ fixtures/content/
   diagrams/<file>.svg       # hand-authored originals; sha256 recorded in the problem YAML
   problem_idx.json
 ```
-**M1 fixture exams (D12 default, pending the user's choice):** `amc10-2023a` and `aime-2024i`. We do not have verified keys, so their key files use `grade: placeholder` with synthetic answers. C11 passes `placeholder` only when `CONTENT_DIR` resolves to `fixtures/`; with any other content directory it fails. Every UI showing a placeholder-keyed exam shows a "Fixture data: answer key not verified" banner.
+**M1 fixture exams (D12 default, pending the user's choice):** `amc10-2023a` and `aime-2024i`. We do not have verified keys, so their key files use `grade: placeholder` with synthetic answers. C11 passes `placeholder` only when `CONTENT_DIR` resolves to `fixtures/`; with any other content directory it fails. Every UI showing a placeholder-keyed exam shows a "Practice answer key: still being checked." banner (wording changed in visual round B, RB-BRAND-01; was "Fixture data: answer key not verified").
 
 ## Build outputs (`pnpm content:build`)
 All of these are git-ignored and regenerated on every build.
@@ -98,3 +98,20 @@ Binding for the round-B fixers, in addition to the round-A contract above.
 4. **Technique tags are hidden until the problem is resolved** (UI-B-02). This follows the §8.6 hint ladder, where tags are hint level 2. The coordinator resolves the §8.6/§9.3 conflict in favour of §8.6. Tags show after resolution and in the bank's filters, but never as a label on an unresolved `/p` card.
 5. **C15 baseline** (REN-B-05). The pipeline writes and keeps `fixtures/content/release/render-snapshot.json` (and the same path under a real `CONTENT_DIR`). From then on, a renderer change lists every record whose render hash changed.
 6. **Dispositions:** as in round A. Each fixer writes `docs/reviews/fixes-B-<owner>.md`.
+
+## UX round 1 contract (coordinator, after docs/reviews/ux/*)
+
+1. **Layout spec** `docs/design/layout-spec.md` decides layout; components use its tokens (`tokens.css`).
+2. **Choice figures and C19.** Figure choices render in a 2-up grid on phones. C19 checks `choice_*` diagrams against `PHONE_CHOICE_COLUMN_PX = 158` (image 140 px at the 343 px column) and statement diagrams against `PHONE_COLUMN_PX = 343`. If the figure-choice grid CSS changes, re-measure and update the constant; `e2e/plate.spec.ts` asserts the real width.
+3. **Choice math** renders in display style (`renderRich(..., { inline: true, displayStyle: true })`). Any renderer change that alters published HTML shows up in C15; refresh the baseline only after reviewing the listed records.
+4. **Saving.** All island writes go through `apps/web/src/lib/saver.ts`; the service worker precaches every client chunk of the release (the build fails if one is missing). Concurrent tabs follow `packages/local/src/concurrent.ts`: per-row writes, a second graded sheet kept as `sheet:<exam>:<submitted_at>`, BroadcastChannel notices.
+5. **Round B saving rules** (`docs/reviews/ux/fixes-B.md`).
+   - Every draft delete names its run (`started_at`) and deletes only that run (`deleteDraftIf`).
+   - Submit is one unit: the graded sheet is written and this run's draft is deleted in **one** transaction (`submitSheetMerged`). If the sheet can't be stored, the draft stays.
+   - Writes set aside for lack of space are also kept in `localStorage` (they survive a closed tab) and replayed on the next load. Pending writes are stashed to `sessionStorage` on `pagehide` and `visibilitychange: hidden`.
+   - A closed IndexedDB connection (`close`, `versionchange`, `InvalidStateError`) is dropped and reopened once before a write is judged.
+   - Runs kept aside are the setting `run:<exam>:<started_at>`, so backups and transfer codes carry them; the exam page lists them under "Other runs on this device".
+6. **Service-worker cache names** carry the release id **and** a hash of the asset list. Activate copies visited pages, fonts, diagrams and icons from the previous release's cache into the new one (not release chunks or old index versions), keeps the previous cache one more release, and deletes older ones. A 404/410 still removes a page everywhere.
+5. **Visual redesign** (`docs/design/visual-spec.md`) decides appearance; `layout-spec.md` keeps the functional rules. Where they differ on appearance (empty contests hidden, doc pages left on the grid), visual-spec wins.
+6. **Diagram plates**: background stays `#FBFAF7` in both themes (C20 compares figure pixels across themes, diagrams are transparent); plate corner radius ≤ 6 px so the C20 corner sample stays inside the plate.
+7. **Product name** lives only in `SITE_NAME` (`apps/web/src/lib/site.ts`); title, wordmark, footer and the generated manifest read it.

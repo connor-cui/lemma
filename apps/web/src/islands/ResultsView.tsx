@@ -7,11 +7,13 @@ import { openReworkTargets, REWORK_REVEAL, reworkSummaryLine } from '@trainer/co
 import { normalizeResponse } from '@trainer/core/grading';
 import { resultsSummaryLine, scoreBreakdown } from '@trainer/core/scoring';
 import type { Contest, RatingState } from '@trainer/core/types';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { render } from 'preact';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import DifficultyBadge from '../components/DifficultyBadge';
 import ExternalLink from '../components/ExternalLink';
 import PositionEquiv from '../components/PositionEquiv';
 import { ApiError, grade } from '../lib/api';
+import { enqueue } from '../lib/saver';
 import AnswerInput from './AnswerInput';
 import PacingChart from './PacingChart';
 
@@ -21,6 +23,8 @@ export interface SheetProblem {
   d: number;
   state: RatingState;
   equiv: string;
+  /** Topic names, shown on line 2 of the row once graded (VIS-07). */
+  topics?: string;
 }
 
 export interface SheetResult {
@@ -69,6 +73,8 @@ export default function ResultsView(props: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [status, setStatus] = useState('');
+  /** Blank rows are collapsed into one line until this is set (visual spec §3.9). */
+  const [showAll, setShowAll] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const rootRef = useRef<HTMLElement>(null);
   const focusNext = useRef<string | null>(null);
@@ -85,7 +91,11 @@ export default function ResultsView(props: Props) {
       key === 'rework-first'
         ? root?.querySelector<HTMLElement>('.rework-field input')
         : root?.querySelector<HTMLElement>(`[data-focus="${key}"]`);
-    el?.focus();
+    if (key === 'rework-first' && el) {
+      // Centred, so the row is clear of the sticky top bar and the page head scrolls fully away.
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ block: 'center' });
+    } else el?.focus();
   });
 
   const bd = scoreBreakdown(contest, result.results);
@@ -155,27 +165,24 @@ export default function ResultsView(props: Props) {
     items: { problem_id: string; response: string | null }[],
     regrades: (boolean | null)[],
   ) {
-    try {
-      const local = await import('../lib/local');
-      // A rework row left blank is not an exam omission, so it is not logged at all (GRD-A-19).
-      const answered = items.flatMap((it, k) => {
-        const g = regrades[k];
-        return g === null || g === undefined ? [] : [{ it, correct: g }];
-      });
-      if (answered.length === 0) return;
-      await local.logAttempts(
-        answered.map(({ it, correct }) => ({
-          problemId: it.problem_id,
-          response: it.response,
-          slot: 'exam' as const,
-          event: { kind: 'answer', correct, retry: true } as const,
-          ctx: { format, source: 'exam_sheet' as const, timingMode: 'none' as const, timeMs: null },
-        })),
-        { releaseId },
-      );
-    } catch {
-      // best effort
-    }
+    // A rework row left blank is not an exam omission, so it is not logged at all (GRD-A-19).
+    const answered = items.flatMap((it, k) => {
+      const g = regrades[k];
+      return g === null || g === undefined ? [] : [{ it, correct: g }];
+    });
+    if (answered.length === 0) return;
+    // Queued like every local write: it waits and retries instead of being dropped (TEC-02).
+    await enqueue({
+      op: 'log',
+      releaseId,
+      items: answered.map(({ it, correct }) => ({
+        problemId: it.problem_id,
+        response: it.response,
+        slot: 'exam' as const,
+        event: { kind: 'answer', correct, retry: true } as const,
+        ctx: { format, source: 'exam_sheet' as const, timingMode: 'none' as const, timeMs: null },
+      })),
+    });
   }
 
   async function revealAll() {
@@ -204,219 +211,355 @@ export default function ResultsView(props: Props) {
   }
 
   const allRevealed = Object.keys(result.answers).length === problems.length;
+  const timed = result.mode === 'exam' && result.time_limit_ms !== null;
+
+  // Pacing lives in the page's aside (layout spec §3: beside the rows on desktop, below them on phone);
+  // without that slot it renders inline after the rows.
+  const [slot] = useState(() =>
+    typeof document === 'undefined' ? null : document.getElementById('exam-pacing-slot'),
+  );
+  // A layout effect: it runs with the render, not after the next frame (which a paused clock delays).
+  useLayoutEffect(() => {
+    if (!slot || !timed || result.time_limit_ms === null) return;
+    render(
+      <PacingChart
+        contest={contest}
+        rows={result.rows}
+        results={result.results}
+        totalMs={result.time_limit_ms}
+        usedMs={result.total_ms}
+      />,
+      slot,
+    );
+    return () => render(null, slot);
+  }, [slot, timed, contest, result.rows, result.results, result.time_limit_ms]);
+
+  const nCorrect = result.results.filter((r) => r === true).length;
+  const nWrong = result.results.filter((r) => r === false).length;
+  const nBlank = result.results.length - nCorrect - nWrong;
+  // Blank rows that are still unresolved collapse into one line (visual spec §3.9); they stay in the DOM
+  // with `hidden`, and a strip link to one expands the list first.
+  const collapsed = problems
+    .map((p, i) => ({ n: p.n, i }))
+    .filter(({ i }) => result.results[i] === null && resolvedAnswer(i) === null);
+  const hideBlanks = !showAll && collapsed.length > 1;
+  const hiddenRows = new Set(hideBlanks ? collapsed.map((c) => c.n) : []);
+
+  /** "#4, #6–7, #9–25" */
+  function ranges(ns: number[]): string {
+    const out: string[] = [];
+    for (let k = 0; k < ns.length; k++) {
+      const a = ns[k] as number;
+      let b = a;
+      while (ns[k + 1] === b + 1) b = ns[++k] as number;
+      out.push(a === b ? `#${a}` : `#${a}–${b}`);
+    }
+    return out.join(', ');
+  }
+
+  function onStripClick(e: MouseEvent, n: number) {
+    if (!hiddenRows.has(n)) return;
+    e.preventDefault();
+    setShowAll(true);
+    requestAnimationFrame(() => {
+      const row = document.getElementById(`result-p${n}`);
+      row?.scrollIntoView({ block: 'start' });
+      row?.focus({ preventScroll: true });
+      history.replaceState(null, '', `#result-p${n}`);
+    });
+  }
 
   return (
     <section class="results" aria-labelledby="results-h" data-testid="results" ref={rootRef}>
-      <h2 id="results-h" ref={headingRef} tabIndex={-1}>
-        Results
-      </h2>
-      <p class="score" data-testid="score">
-        {result.score} <span class="label muted">out of {bd.max}</span>
-      </p>
-      <p data-testid="summary">{resultsSummaryLine(result.results)}</p>
-      {result.late && result.late.length > 0 && (
-        <p data-testid="late-note">
-          {result.late.length === 1 ? '1 answer' : `${result.late.length} answers`} came after time was up, so{' '}
-          {result.late.length === 1 ? "it doesn't" : "they don't"} count, as in the real contest. With{' '}
-          {result.late.length === 1 ? 'it' : 'them'} you'd have scored {result.score_with_late}.
-        </p>
-      )}
-      <p class="label muted">
-        {contest === 'amc10' || contest === 'amc12'
-          ? 'Official scoring: 6 per correct answer, 1.5 per blank, 0 per wrong answer.'
-          : 'Official scoring: 1 per correct answer.'}{' '}
-        {result.mode === 'exam'
-          ? `Timed, ${Math.round(result.total_ms / 60_000)} minutes used.`
-          : 'Untimed practice.'}
-      </p>
-      <p role="status" aria-live="polite" data-testid="results-status" tabIndex={-1} data-focus="status">
-        {status || result.reworkLine || ''}
-      </p>
-      {error && (
-        <p class="field-error" role="alert">
-          {error}
-        </p>
-      )}
-      <div class="btn-row">
-        {open.length > 0 && !reworking && (
-          <button
-            type="button"
-            class="btn btn-primary"
-            onClick={() => {
-              setReworking(true);
-              requestFocus('rework-first');
-            }}
-            disabled={busy}
-            data-focus="rework-open"
-          >
-            Rework my misses ({open.length})
-          </button>
-        )}
-        {reworking && (
-          <>
-            <button
-              type="button"
-              class="btn btn-primary"
-              onClick={gradeRework}
-              disabled={busy || answeredDraft.length === 0}
-              data-focus="grade-rework"
-            >
-              Grade reworked answers
-            </button>
-            <button
-              type="button"
-              class="btn"
-              onClick={() => {
-                setReworking(false);
-                requestFocus('rework-open');
-              }}
-              disabled={busy}
-            >
-              Cancel
-            </button>
-          </>
-        )}
-        {!allRevealed && !confirmReveal && !reworking && (
-          <button
-            type="button"
-            class="btn"
-            onClick={() => {
-              setConfirmReveal(true);
-              requestFocus('reveal-confirm');
-            }}
-            disabled={busy}
-            data-focus="reveal-open"
-          >
-            Reveal all answers
-          </button>
-        )}
-      </div>
-      {confirmReveal && (
-        // biome-ignore lint/a11y/useSemanticElements: an inline confirmation, not a form fieldset
-        <div class="notice" role="group" aria-label="Confirm revealing all answers">
-          <p>Show every answer? Rows you haven't reworked can't be reworked after this.</p>
-          <div class="btn-row">
-            <button type="button" class="btn" onClick={revealAll} disabled={busy} data-focus="reveal-confirm">
-              Reveal all answers
-            </button>
-            <button
-              type="button"
-              class="btn"
-              onClick={() => {
-                setConfirmReveal(false);
-                requestFocus('reveal-open');
-              }}
-            >
-              Cancel
-            </button>
+      {/* The score card (§3.9): the score, the summary, a proportion bar, the actions; the strip beside it. */}
+      <div class="score-card">
+        <div class="score-main">
+          <h2 id="results-h" ref={headingRef} tabIndex={-1}>
+            Results
+          </h2>
+          <p class="score" data-testid="score">
+            <span class="score-num">{result.score}</span> <span class="score-of">out of {bd.max}</span>
+          </p>
+          <p class="score-summary" data-testid="summary">
+            {resultsSummaryLine(result.results)}
+          </p>
+          <div class="proportion" aria-hidden="true">
+            {nCorrect > 0 && <span class={`p-correct fg-${nCorrect}`} />}
+            {nWrong > 0 && <span class={`p-wrong fg-${nWrong}`} />}
+            {nBlank > 0 && <span class={`p-blank fg-${nBlank}`} />}
           </div>
+          {result.late && result.late.length > 0 && (
+            <p data-testid="late-note">
+              {result.late.length === 1 ? '1 answer' : `${result.late.length} answers`} came after time was
+              up, so {result.late.length === 1 ? "it doesn't" : "they don't"} count, as in the real contest.
+              With {result.late.length === 1 ? 'it' : 'them'} you'd have scored {result.score_with_late}.
+            </p>
+          )}
+          <p class="label score-note">
+            {contest === 'amc10' || contest === 'amc12'
+              ? 'Official scoring: 6 per correct answer, 1.5 per blank, 0 per wrong answer.'
+              : 'Official scoring: 1 per correct answer.'}{' '}
+            {result.mode === 'exam'
+              ? result.total_ms < 60_000
+                ? 'Timed, under a minute used.'
+                : `Timed, ${Math.round(result.total_ms / 60_000)} ${Math.round(result.total_ms / 60_000) === 1 ? 'minute' : 'minutes'} used.`
+              : 'Untimed practice.'}
+          </p>
+          <p role="status" aria-live="polite" data-testid="results-status" tabIndex={-1} data-focus="status">
+            {status || result.reworkLine || ''}
+          </p>
+          {error && (
+            <p class="field-error" role="alert">
+              {error}
+            </p>
+          )}
+          <div class="btn-row">
+            {open.length > 0 && !reworking && (
+              <button
+                type="button"
+                class="btn btn-primary"
+                onClick={() => {
+                  setReworking(true);
+                  requestFocus('rework-first');
+                }}
+                disabled={busy}
+                data-focus="rework-open"
+              >
+                Rework my misses ({open.length})
+              </button>
+            )}
+            {reworking && (
+              <>
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  onClick={gradeRework}
+                  disabled={busy || answeredDraft.length === 0}
+                  data-focus="grade-rework"
+                >
+                  Grade reworked answers
+                </button>
+                <button
+                  type="button"
+                  class="btn"
+                  onClick={() => {
+                    setReworking(false);
+                    requestFocus('rework-open');
+                  }}
+                  disabled={busy}
+                >
+                  Cancel
+                </button>
+              </>
+            )}
+            {!reworking && (
+              <button type="button" class="btn" onClick={props.onRestart}>
+                Take this exam again
+              </button>
+            )}
+            {!allRevealed && !confirmReveal && !reworking && (
+              <button
+                type="button"
+                class="btn-tertiary"
+                onClick={() => {
+                  setConfirmReveal(true);
+                  requestFocus('reveal-confirm');
+                }}
+                disabled={busy}
+                data-focus="reveal-open"
+              >
+                Reveal all answers
+              </button>
+            )}
+          </div>
+          {confirmReveal && (
+            // biome-ignore lint/a11y/useSemanticElements: an inline confirmation, not a form fieldset
+            <div class="reveal-confirm" role="group" aria-label="Confirm revealing all answers">
+              <p>Show every answer? Rows you haven't reworked can't be reworked after this.</p>
+              <div class="btn-row">
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  onClick={revealAll}
+                  disabled={busy}
+                  data-focus="reveal-confirm"
+                >
+                  Reveal all answers
+                </button>
+                <button
+                  type="button"
+                  class="btn"
+                  onClick={() => {
+                    setConfirmReveal(false);
+                    requestFocus('reveal-open');
+                  }}
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          )}
         </div>
-      )}
-      <ol class="results-rows" aria-label="Results by problem">
-        {problems.map((p, i) => {
-          const first = result.results[i];
-          const ans = resolvedAnswer(i);
-          const rw = result.rework[String(p.n)];
-          const yours = result.rows[i]?.response ?? null;
-          const isOpen = reworking && open.includes(i);
-          const mark = first === true ? '✓' : first === false ? '✕' : '–';
-          const word = first === true ? 'Correct' : first === false ? 'Incorrect' : 'Blank';
-          const cls = first === true ? 'status-correct' : first === false ? 'status-wrong' : 'muted';
-          return (
-            <li
-              key={p.n}
-              id={`result-p${p.n}`}
-              class="results-row"
-              data-n={p.n}
-              data-resolved={ans !== null ? 'true' : 'false'}
+        {/* Summary strip (VIS-07): one cell per problem, linking to its row. */}
+        <ol
+          class={`result-strip${problems.length > 15 ? '' : ' result-strip-aime'}`}
+          aria-label="Results at a glance"
+          data-testid="result-strip"
+        >
+          {problems.map((p, i) => {
+            const first = result.results[i];
+            const mark = first === true ? '✓' : first === false ? '✕' : '–';
+            const word = first === true ? 'correct' : first === false ? 'incorrect' : 'blank';
+            const cls = first === true ? 'is-correct' : first === false ? 'is-wrong' : 'is-blank';
+            return (
+              <li key={p.n}>
+                <a
+                  href={`#result-p${p.n}`}
+                  class={`strip-cell ${cls}`}
+                  aria-label={`Problem ${p.n}: ${word}`}
+                  onClick={(e) => onStripClick(e, p.n)}
+                >
+                  <span class="strip-n">{p.n}</span>
+                  <span class="strip-mark" aria-hidden="true">
+                    {mark}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+      <div class="results-body">
+        <h3 class="results-by-h">By problem</h3>
+        {hideBlanks && (
+          <p class="blank-summary" data-testid="blank-summary">
+            <span>
+              Blank ({collapsed.length}): {ranges(collapsed.map((c) => c.n))}
+            </span>
+            <button
+              type="button"
+              class="btn-tertiary"
+              aria-expanded="false"
+              aria-controls="results-rows"
+              onClick={() => setShowAll(true)}
             >
-              <span class="row-num">{p.n}</span>
-              <span>
-                <span class={`results-mark ${cls}`}>
-                  <span aria-hidden="true">{mark} </span>
-                  {word}
-                </span>
-                {result.late?.includes(p.n) && (
-                  <span class="muted" data-testid={`late-${p.n}`}>
-                    {' '}
-                    · after time, not counted
+              Show all {problems.length} rows
+            </button>
+          </p>
+        )}
+        <ol class="results-rows" id="results-rows" aria-label="Results by problem">
+          {problems.map((p, i) => {
+            const first = result.results[i];
+            const ans = resolvedAnswer(i);
+            const rw = result.rework[String(p.n)];
+            const yours = result.rows[i]?.response ?? null;
+            const isOpen = reworking && open.includes(i);
+            const mark = first === true ? '✓' : first === false ? '✕' : '–';
+            const word = first === true ? 'Correct' : first === false ? 'Incorrect' : 'Blank';
+            const cls = first === true ? 'status-correct' : first === false ? 'status-wrong' : 'muted';
+            return (
+              <li
+                key={p.n}
+                id={`result-p${p.n}`}
+                tabIndex={-1}
+                class="results-row"
+                data-n={p.n}
+                data-resolved={ans !== null ? 'true' : 'false'}
+                hidden={hiddenRows.has(p.n)}
+              >
+                <span class="row-num">{p.n}</span>
+                <span class="results-line1">
+                  <span class={`results-mark status-pill ${cls}`}>
+                    <span aria-hidden="true">{mark} </span>
+                    {word}
                   </span>
-                )}
-                {yours !== null && first === false && (
-                  <span class="muted">
-                    {' '}
-                    · you answered {fmtAnswer(format, normalizeResponse(format, yours) ?? yours)}
-                  </span>
-                )}
-                {rw && (
-                  <span
-                    class={
-                      rw.correct === true ? 'status-correct' : rw.correct === false ? 'status-wrong' : 'muted'
-                    }
-                  >
-                    {' '}
-                    · reworked:{' '}
-                    {rw.correct === true
-                      ? '✓ fixed'
-                      : rw.correct === false
-                        ? '✕ still incorrect'
-                        : 'left blank'}
-                  </span>
-                )}
-              </span>
-              {isOpen && (
-                <div class="rework-field">
-                  <AnswerInput
-                    n={p.n}
-                    format={format}
-                    name={`rw${p.n}`}
-                    value={draft[String(p.n)] ?? null}
-                    label={`Rework problem ${p.n}`}
-                    onChange={(v) => setDraft({ ...draft, [String(p.n)]: v })}
-                  />
-                </div>
-              )}
-              {ans !== null && (
-                <span class="results-detail" data-testid={`resolved-${p.n}`}>
-                  <span>
-                    Answer <strong>{fmtAnswer(format, ans)}</strong>
-                  </span>
-                  <DifficultyBadge d={p.d} state={p.state} />
-                  <PositionEquiv text={p.equiv} />
-                  {(solutionTemplates.aops || solutionTemplates.live) && (
-                    <span>
-                      See solutions:{' '}
-                      {solutionTemplates.aops && (
-                        <ExternalLink href={solutionTemplates.aops.replace('{n}', String(p.n))}>
-                          AoPS Wiki
-                        </ExternalLink>
-                      )}
-                      {solutionTemplates.aops && solutionTemplates.live && ' · '}
-                      {solutionTemplates.live && (
-                        <ExternalLink href={solutionTemplates.live.replace('{n}', String(p.n))}>
-                          LIVE
-                        </ExternalLink>
-                      )}
+                  {result.late?.includes(p.n) && (
+                    <span class="muted" data-testid={`late-${p.n}`}>
+                      {' '}
+                      · after time, not counted
+                    </span>
+                  )}
+                  {yours !== null && first === false && (
+                    <span class="muted">
+                      {' '}
+                      · you answered {fmtAnswer(format, normalizeResponse(format, yours) ?? yours)}
+                    </span>
+                  )}
+                  {rw && (
+                    <span
+                      class={
+                        rw.correct === true
+                          ? 'status-correct'
+                          : rw.correct === false
+                            ? 'status-wrong'
+                            : 'muted'
+                      }
+                    >
+                      {' '}
+                      · reworked:{' '}
+                      {rw.correct === true
+                        ? '✓ fixed'
+                        : rw.correct === false
+                          ? '✕ still incorrect'
+                          : 'left blank'}
                     </span>
                   )}
                 </span>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-      {result.mode === 'exam' && result.time_limit_ms !== null && (
-        <PacingChart
-          contest={contest}
-          rows={result.rows}
-          results={result.results}
-          totalMs={result.time_limit_ms}
-        />
-      )}
-      <div class="btn-row">
-        <button type="button" class="btn" onClick={props.onRestart}>
-          Take this exam again
-        </button>
+                {p.topics && (
+                  <span class="results-topics" data-testid={`topics-${p.n}`}>
+                    {p.topics}
+                  </span>
+                )}
+                {isOpen && (
+                  <div class="rework-field">
+                    <AnswerInput
+                      n={p.n}
+                      format={format}
+                      name={`rw${p.n}`}
+                      value={draft[String(p.n)] ?? null}
+                      label={`Rework problem ${p.n}`}
+                      onChange={(v) => setDraft({ ...draft, [String(p.n)]: v })}
+                    />
+                  </div>
+                )}
+                {ans !== null && (
+                  <span class="results-detail" data-testid={`resolved-${p.n}`}>
+                    <span>
+                      Answer <strong>{fmtAnswer(format, ans)}</strong>
+                    </span>
+                    <DifficultyBadge d={p.d} state={p.state} />
+                    <PositionEquiv text={p.equiv} />
+                    {(solutionTemplates.aops || solutionTemplates.live) && (
+                      <span>
+                        See solutions:{' '}
+                        {solutionTemplates.aops && (
+                          <ExternalLink href={solutionTemplates.aops.replace('{n}', String(p.n))}>
+                            AoPS Wiki
+                          </ExternalLink>
+                        )}
+                        {solutionTemplates.aops && solutionTemplates.live && ' · '}
+                        {solutionTemplates.live && (
+                          <ExternalLink href={solutionTemplates.live.replace('{n}', String(p.n))}>
+                            LIVE
+                          </ExternalLink>
+                        )}
+                      </span>
+                    )}
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+        {timed && !slot && result.time_limit_ms !== null && (
+          <PacingChart
+            contest={contest}
+            rows={result.rows}
+            results={result.results}
+            totalMs={result.time_limit_ms}
+            usedMs={result.total_ms}
+          />
+        )}
       </div>
     </section>
   );

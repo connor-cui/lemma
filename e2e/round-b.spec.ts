@@ -112,7 +112,11 @@ test.describe('service worker and takedown (GRD-B-04, UI-B-08)', () => {
         return out;
       });
     // One cache, named after the release; the offline page and the icon are precached.
-    await expect.poll(async () => Object.keys(await cacheKeys())).toEqual([CACHE]);
+    // One release cache, named after the release, plus the small meta cache that names it, so the next
+    // release can keep it one more time (WA-08).
+    await expect
+      .poll(async () => Object.keys(await cacheKeys()).sort())
+      .toEqual([CACHE, 'trainer-sw-meta'].sort());
     const shell = (await cacheKeys())[CACHE] ?? [];
     expect(shell).toContain('/offline');
     expect(shell).toContain('/icons/icon-192.png');
@@ -214,9 +218,11 @@ test('technique tags show only after the problem is resolved (CONTRACTS round-B 
   }
   await box.getByRole('button', { name: 'Submit' }).click();
   // One miss is not resolution: still hidden.
-  await expect(page.getByTestId('result')).toHaveText(/Not quite/);
+  await expect(page.getByTestId('result')).toHaveText(/Not \d+\./);
   await expect(page.getByTestId('techniques')).toHaveCount(0);
-  await box.getByRole('button', { name: 'Show answer' }).click();
+  // After a miss, Show answer goes through the confirm (VB-01).
+  await box.getByRole('button', { name: 'Show answer', exact: true }).click();
+  await box.getByRole('button', { name: 'Show the answer' }).click();
   await expect(page.getByTestId('techniques')).toContainText("Simon's favourite factoring trick");
 });
 
@@ -252,6 +258,8 @@ test.describe('iOS Safari install card (UI-B-01, UI-B-10)', () => {
       .getByRole('radio', { name: new RegExp(`^\\(${wrongLetter(KEYS['o-0001']?.answer ?? '')}\\)`) })
       .check();
     await box.getByRole('button', { name: 'Submit' }).click();
+    // Graded first, so the writes have started before "idle" is checked (they are queued, TEC-02).
+    await expect(page.getByTestId('result')).not.toBeEmpty();
     await expect(box).toHaveAttribute('data-local', 'idle');
     await page.goto('/');
     // A second tab is a second session (§10.7 item 2: the card shows from the 2nd session).
@@ -323,7 +331,7 @@ test('Take as exam: answers changed after time is up are graded but not counted 
   // A real clock (not paused) so the islands hydrate normally; fastForward jumps past the limit.
   await page.clock.install();
   await page.goto('/exams/amc10/2023a');
-  await page.getByRole('button', { name: /Take as exam/ }).click();
+  await page.getByRole('button', { name: /Start timed exam/ }).click();
   const row = (n: number) => page.getByRole('radiogroup', { name: `Problem ${n}`, exact: true });
   await row(1)
     .getByRole('radio', { name: key(1), exact: true })

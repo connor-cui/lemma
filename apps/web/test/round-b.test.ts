@@ -4,7 +4,14 @@ import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { zoomBarText, zoomFactorText, zoomWidth } from '../src/lib/figure';
 import { formatClockHms, isSheetResult } from '../src/lib/sheet';
-import { cacheName, OFFLINE_PATH, SHELL_PATHS, serviceWorkerSource } from '../src/lib/sw-source';
+import {
+  cacheName,
+  META_CACHE,
+  OFFLINE_PATH,
+  PRECACHE_MARKER,
+  SHELL_PATHS,
+  serviceWorkerSource,
+} from '../src/lib/sw-source';
 import { conflictText, incomingText } from '../src/lib/transfer-text';
 
 describe('zoomWidth (DIA-B-02)', () => {
@@ -132,6 +139,9 @@ class FakeCache {
   async put(r: Request | string, res: Response) {
     this.entries.set(this.key(r), res);
   }
+  async add(p: string) {
+    this.entries.set(this.key(p), new Response(`asset ${p}`, { status: 200 }));
+  }
   async addAll(paths: string[]) {
     for (const p of paths) this.entries.set(this.key(p), new Response(`shell ${p}`, { status: 200 }));
   }
@@ -175,7 +185,12 @@ class FakeStorage {
   }
 }
 
-function loadWorker(release: string, storage: FakeStorage, net: (req: Request) => Promise<Response>) {
+function loadWorker(
+  release: string,
+  storage: FakeStorage,
+  net: (req: Request) => Promise<Response>,
+  src = serviceWorkerSource(release),
+) {
   const listeners: Record<string, (e: unknown) => void> = {};
   const self = {
     location: { origin: 'https://trainer.test' },
@@ -185,7 +200,7 @@ function loadWorker(release: string, storage: FakeStorage, net: (req: Request) =
     skipWaiting: async () => undefined,
     clients: { claim: async () => undefined },
   };
-  runInNewContext(serviceWorkerSource(release), {
+  runInNewContext(src, {
     self,
     caches: storage,
     fetch: net,
@@ -222,14 +237,73 @@ describe('service worker (GRD-B-04, CONTRACTS round-B rule 3)', () => {
     expect(serviceWorkerSource('r1')).not.toBe(serviceWorkerSource('r2'));
   });
 
-  it('activate deletes every cache that is not the current release', async () => {
+  it('install precaches the asset list the build writes in, so lazy chunks work offline (TEC-01)', async () => {
+    expect(serviceWorkerSource('r1')).toContain(PRECACHE_MARKER);
+    const assets = ['/_astro/local.abc.js', '/_astro/BankFilter.def.js', '/idx/v1/amc10.json'];
+    const src = serviceWorkerSource('r1').replace(PRECACHE_MARKER, JSON.stringify(assets));
+    const storage = new FakeStorage();
+    const sw = loadWorker('r1', storage, async () => new Response('net'), src);
+    await sw.lifecycle('install');
+    for (const a of assets) expect(await storage.match(`https://trainer.test${a}`)).toBeDefined();
+  });
+
+  it('activate deletes every cache that is not the current release (none recorded as previous)', async () => {
     const storage = new FakeStorage();
     await (await storage.open('trainer-sw-v2')).put('/p/o-0001', new Response('old'));
     await (await storage.open('trainer-sw-r0')).put('/x', new Response('old'));
     const sw = loadWorker('r1', storage, async () => new Response('net'));
     await sw.lifecycle('install');
     await sw.lifecycle('activate');
-    expect(await storage.keys()).toEqual(['trainer-sw-r1']);
+    expect((await storage.keys()).sort()).toEqual([META_CACHE, 'trainer-sw-r1']);
+  });
+
+  it('visited pages, fonts and diagrams are carried forward across two deploys (WB-03)', async () => {
+    const storage = new FakeStorage();
+    let online = true;
+    const net = async (req: Request) => {
+      if (!online) throw new TypeError('offline');
+      return new Response(`net ${new URL(req.url).pathname}`);
+    };
+    const r1 = loadWorker('r1', storage, net);
+    await r1.lifecycle('install');
+    await r1.lifecycle('activate');
+    // Visited under r1: a page, and (as the asset handler would) a font, a diagram and an r1 chunk.
+    await r1.navigate('/p/o-0001');
+    const c1 = await storage.open('trainer-sw-r1');
+    await c1.put('/_astro/serif.abc.woff2', new Response('font'));
+    await c1.put('/d/fig.svg', new Response('svg'));
+    await c1.put('/_astro/local.r1.js', new Response('r1 chunk'));
+    for (const r of ['r2', 'r3']) {
+      const sw = loadWorker(r, storage, net);
+      await sw.lifecycle('install');
+      await sw.lifecycle('activate');
+    }
+    expect((await storage.keys()).sort()).toEqual([META_CACHE, 'trainer-sw-r2', 'trainer-sw-r3']);
+    const c3 = await storage.open('trainer-sw-r3');
+    expect(await c3.match('https://trainer.test/p/o-0001')).toBeDefined();
+    expect(await c3.match('https://trainer.test/_astro/serif.abc.woff2')).toBeDefined();
+    expect(await c3.match('https://trainer.test/d/fig.svg')).toBeDefined();
+    // Release-specific chunks are not carried (the previous cache keeps them one more release).
+    expect(await c3.match('https://trainer.test/_astro/local.r1.js')).toBeUndefined();
+    // Offline after both deploys, the page visited under r1 still opens.
+    online = false;
+    const sw3 = loadWorker('r3', storage, net);
+    expect(await (await sw3.navigate('/p/o-0001'))?.text()).toBe('net /p/o-0001');
+  });
+
+  it('activate keeps the previous release one more time, and no older one (WA-08)', async () => {
+    const storage = new FakeStorage();
+    const net = async () => new Response('net');
+    for (const r of ['r1', 'r2', 'r3']) {
+      const sw = loadWorker(r, storage, net);
+      await sw.lifecycle('install');
+      await (await storage.open(`trainer-sw-${r}`)).put(`/_astro/local.${r}.js`, new Response(r));
+      await sw.lifecycle('activate');
+    }
+    // r3 is current, r2 (the release before) is kept, r1 is gone: at most two releases on disk.
+    expect((await storage.keys()).sort()).toEqual([META_CACHE, 'trainer-sw-r2', 'trainer-sw-r3']);
+    // An old r2 tab still finds its lazy chunk.
+    expect(await storage.match('https://trainer.test/_astro/local.r2.js')).toBeDefined();
   });
 
   it('a 404 or 410 for a page deletes it from the cache before the 404 is returned', async () => {

@@ -1,8 +1,10 @@
 ---
 // DifficultyCurve (§7.11): SVG rendered at build time. x = D from 0 to 10 with a secondary row of
-// position equivalents; bars use the cividis ramp with a --rule outline; bars made mostly of rough
-// guesses or early ratings are hatched. Contest view = small multiples on a shared axis, never stacked
-// colours. Items are binned by their displayed D (`displayForState`, round-A rule 1).
+// position equivalents; bars use the cividis ramp (light steps 0–3 with a --rule outline); bars made
+// mostly of rough guesses or early ratings are drawn as a 35 % tint with a stroke in the step colour
+// (visual spec §2.3.5). Contest view = small multiples on a shared axis, never stacked colours; a contest
+// with no items is not drawn at all (visual spec §3.18). Items are binned by their displayed D
+// (`displayForState`, round-A rule 1).
 //
 // Linked bars are targets (§9.9 item 6, UI-A-06): each link carries a transparent hit rectangle the
 // full height of the plot, and the curve is drawn twice. The wide layout (0.5-D bins, 560 px drawn
@@ -56,8 +58,11 @@ const rows: { id: string; label: string; contest?: ContestId; items: CurveItem[]
   { id: 'total', label: 'All problems', items },
 ];
 if (variant === 'multiples') {
-  for (const c of CONTEST_ORDER)
-    rows.push({ id: c, label: CONTEST_LABEL[c], contest: c, items: items.filter((i) => i.contest === c) });
+  for (const c of CONTEST_ORDER) {
+    const mine = items.filter((i) => i.contest === c);
+    // Empty contests are left out, not drawn as a "no problems yet" line (decision 6, §3.18).
+    if (mine.length > 0) rows.push({ id: c, label: CONTEST_LABEL[c], contest: c, items: mine });
+  }
 }
 const fineRows = rows.map((r) => ({ ...r, bins: bins(r.items), total: r.items.length }));
 
@@ -70,11 +75,11 @@ const layouts = (
       ]
     : [{ key: 'single', W: 343, merge: false }]
 ).map((l) => {
-  const ROW_H = markerD !== undefined ? 86 : 72;
+  const ROW_H = markerD !== undefined ? 92 : 72;
   const PLOT_X0 = 8;
   const PLOT_X1 = l.W - 8;
   // With a marker, its label gets its own row between the title and the bars (UI-A-10).
-  const PLOT_TOP = markerD !== undefined ? 36 : 22;
+  const PLOT_TOP = markerD !== undefined ? 42 : 22;
   const PLOT_BOTTOM = ROW_H - 6;
   const rowsHere = fineRows.map((r) => {
     const b: Bin[] = l.merge ? mergePairs(r.bins) : r.bins;
@@ -102,6 +107,9 @@ const secondary = secondaryContests.flatMap((c) => {
   ];
 });
 const tableBins = fineRows[0]?.bins ?? [];
+// When every bar is an early estimate, the dash would be on every bar and mark nothing: draw them solid and
+// say it once in the legend (RB-COL-02, RB-BRAND-03).
+const allRough = tableBins.filter((b) => b.count > 0).every((b) => b.unsure * 2 > b.count);
 ---
 
 <figure class={`curve curve-${variant}${linkBars ? ' curve-linked' : ''}`} data-testid="difficulty-curve">
@@ -117,17 +125,6 @@ const tableBins = fineRows[0]?.bins ?? [];
             aria-label={`${row.label}: ${row.total} ${row.total === 1 ? 'problem' : 'problems'}`}
             data-row={row.id}
           >
-            <defs>
-              <pattern
-                id={`${uid}-${L.key}-hatch-${row.id}`}
-                width="4"
-                height="4"
-                patternUnits="userSpaceOnUse"
-                patternTransform="rotate(45)"
-              >
-                <line x1="0" y1="0" x2="0" y2="4" class="curve-hatch-line" />
-              </pattern>
-            </defs>
             <text x={L.PLOT_X0} y="14" class="curve-label">
               {row.label} · {row.total}
             </text>
@@ -138,27 +135,17 @@ const tableBins = fineRows[0]?.bins ?? [];
               const x = L.PLOT_X0 + i * L.binW + 1;
               const y = L.PLOT_BOTTOM - h;
               const name = barName(bin, equivRange(bin.lo, bin.hi, row.contest ? tableFor(row.contest) : eqTable));
-              const hatched = bin.unsure * 2 > bin.count;
+              const rough = !allRough && bin.unsure * 2 > bin.count;
               const bar = (
                 <g class="curve-bar">
                   <title>{name}</title>
                   <rect
-                    x={x}
-                    y={y}
-                    width={L.binW - 2}
-                    height={h}
-                    class={`ramp-fill-${rampStep((bin.lo + bin.hi) / 2)} curve-rect`}
+                    x={x + 0.75}
+                    y={y + 0.75}
+                    width={L.binW - 3.5}
+                    height={Math.max(0.5, h - 0.75)}
+                    class={`ramp-fill-${rampStep((bin.lo + bin.hi) / 2)} curve-rect${rough ? ' is-rough' : ''}`}
                   />
-                  {hatched && (
-                    <rect
-                      x={x}
-                      y={y}
-                      width={L.binW - 2}
-                      height={h}
-                      fill={`url(#${uid}-${L.key}-hatch-${row.id})`}
-                      class="curve-hatch"
-                    />
-                  )}
                 </g>
               );
               return linkBars ? (
@@ -181,8 +168,8 @@ const tableBins = fineRows[0]?.bins ?? [];
               <g class="curve-marker" aria-hidden="true">
                 <line x1={L.xOf(markerD)} x2={L.xOf(markerD)} y1={L.PLOT_TOP - 6} y2={L.PLOT_BOTTOM} />
                 <text
-                  x={markerD > 6 ? L.xOf(markerD) - 4 : L.xOf(markerD) + 4}
-                  y={L.PLOT_TOP - 8}
+                  x={markerD > 6 ? L.xOf(markerD) - 6 : L.xOf(markerD) + 6}
+                  y={L.PLOT_TOP - 6}
                   text-anchor={markerD > 6 ? 'end' : 'start'}
                 >
                   This problem
@@ -217,11 +204,14 @@ const tableBins = fineRows[0]?.bins ?? [];
     ))
   }
   <p class="curve-legend label muted">
-    D from 0 to 10. The lower rows show where typical problem numbers sit. Hatched bars are mostly rough guesses
-    or early ratings.
+    Difficulty runs from 0 (easiest) to 10. The rows under the axis show where typical AMC 10 and AIME problem
+    numbers fall.
+    {allRough ? 'All ratings are early estimates for now.' : 'Bars with a dashed edge are early estimates.'}
   </p>
   <details class="curve-table">
     <summary>Curve as a table</summary>
+    <!-- Scrolls sideways inside its own region on narrow screens, never the page (WA-03, WCAG 1.4.10). -->
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Curve as a table, scrollable">
     <table>
       <caption class="visually-hidden">Problems by difficulty</caption>
       <thead>
@@ -255,5 +245,6 @@ const tableBins = fineRows[0]?.bins ?? [];
         }
       </tbody>
     </table>
+    </div>
   </details>
 </figure>

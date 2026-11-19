@@ -17,3 +17,6 @@ playwright-report/
 apps/web/src/data/generated/
 apps/web/public/idx/
 apps/web/public/d/
+
+# Review screenshots and measurements (large, regenerable; kept locally only)
+docs/reviews/**/shots/

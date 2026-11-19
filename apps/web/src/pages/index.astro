@@ -1,41 +1,72 @@
 ---
-// Landing (§9.4.1). Work first: the H1, one sentence and both primary buttons sit above the fold at
-// 375 x 812. The static difficulty curve follows as stacked small multiples.
-import DifficultyCurve from '../components/DifficultyCurve.astro';
+// Landing (visual spec §4.1). Bands, separated by --space-landing: the hero (text, and a static
+// specimen of original problem 1 as the product shot), three features, the difficulty band and the
+// sources link. Work first: the H1, the lede and both buttons sit above the fold on a phone.
+import Specimen from '../components/Specimen.astro';
 import InstallPrompt from '../islands/InstallPrompt';
 import StorageStatus from '../islands/StorageStatus';
 import Base from '../layouts/Base.astro';
-import { allCurveItems } from '../lib/catalog';
-import { PROBLEMS } from '../lib/data';
-import { problemPath } from '../lib/routes';
-
-const onRamp = PROBLEMS[0];
+import { SITE_DESCRIPTOR, SITE_NAME } from '../lib/site';
 ---
 
-<Base title="Trainer" section="home">
+<Base section="home">
   <div class="landing">
-    <div>
-      <h1>Your AMC practice, organized</h1>
-      <p class="lede">
-        Take any past AMC or AIME from paper, a PDF or another site. We grade it, time it and show your pacing.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="/exams">Start with a past exam</a>
-        {onRamp && <a class="btn" href={problemPath(onRamp.slug)}>Try a problem now</a>}
+    <section class="landing-hero grid" aria-labelledby="landing-h1">
+      <div class="landing-hero-text">
+        <p class="t-overline landing-overline">{SITE_DESCRIPTOR}</p>
+        <h1 id="landing-h1" class="t-display landing-h1">Past AMC and AIME exams, graded and timed.</h1>
+        <p class="t-lede landing-lede">
+          Work from your own copy, on paper or a PDF. {SITE_NAME} scores it, times it and shows what to rework. No
+          account; your answers stay on this device.
+        </p>
+        <div class="btn-row landing-ctas">
+          <a class="btn btn-primary" href="/exams">Start a past exam</a>
+          <a class="btn" href="/p/o-0001">Try a problem</a>
+        </div>
       </div>
-      <ul class="rule-list">
-        <li>Every exam gets its official score and a list of what to rework; timed exams also get a pacing chart.</li>
-        <li>Misses come back: rework them before you see the answer, then read the solutions.</li>
-        <li>Your answers stay on this device. There is no account and nothing to sign up for.</li>
+      <div class="landing-hero-shot">
+        <Specimen />
+      </div>
+    </section>
+
+    <section class="landing-band landing-features" aria-labelledby="landing-features-h">
+      <h2 id="landing-features-h" class="visually-hidden">What you get</h2>
+      <ul class="grid landing-feature-grid">
+        <li class="card landing-feature">
+          <h3>Official scoring</h3>
+          <p class="t-prose">Every exam gets its real score and a list of what to rework. Timed exams add a pacing chart.</p>
+        </li>
+        <li class="card landing-feature">
+          <h3>Rework before you peek</h3>
+          <p class="t-prose">Misses come back. Try them again before you see the answer, then read the solution.</p>
+        </li>
+        <li class="card landing-feature">
+          <h3>Nothing to sign up for</h3>
+          <p class="t-prose">
+            No account and no email. Your answers and scores stay in this browser, and you can back them up any
+            time.
+          </p>
+          <StorageStatus client:idle variant="compact" />
+          <p class="landing-feature-link">
+            <a class="btn-tertiary" href="/about/sources">How it works with your own copy <span aria-hidden="true">›</span></a>
+          </p>
+        </li>
       </ul>
-      <StorageStatus client:idle variant="compact" />
-      <InstallPrompt client:idle />
-      <p><a href="/about/sources">How it works with your own copy</a></p>
-    </div>
-    <div>
-      <h2 class="visually-hidden">Difficulty curve</h2>
-      <DifficultyCurve items={allCurveItems()} uid="landing" caption="How hard the problems are, on a 0–10 scale." />
-      <p class="label muted">Ratings for recent exams are early estimates. They firm up as students practice here.</p>
-    </div>
+      <div class="landing-install">
+        <InstallPrompt client:idle />
+      </div>
+    </section>
+
+    <!-- The landing closes on one call to action, not on a caveated chart (RB-BRAND-03, option a: a closing
+         band is the stronger ending, and the curve lives on /about/difficulty and every problem page). -->
+    <section class="landing-band landing-close" aria-labelledby="landing-close-h">
+      <h2 id="landing-close-h" class="landing-close-h">Ready for a full exam?</h2>
+      <p class="t-lede landing-close-lede">Pick a past AMC or AIME, keep your copy beside you, and start the clock.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/exams">Start a past exam</a>
+        <a class="btn-tertiary" href="/about/difficulty">How hard is each problem? <span aria-hidden="true">›</span></a>
+      </div>
+    </section>
+
   </div>
 </Base>

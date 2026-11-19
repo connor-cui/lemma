@@ -46,7 +46,7 @@ for (const [w, h] of [
       page,
     }) => {
       await page.goto('/exams/amc10/2023a');
-      await page.getByRole('button', { name: /Take as exam/ }).click();
+      await page.getByRole('button', { name: /Start timed exam/ }).click();
       await noSideScroll(page, 'sheet');
       const rows = await page.locator('.sheet-row').evaluateAll((els) =>
         els.map((e) => {

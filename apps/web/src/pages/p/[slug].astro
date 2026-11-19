@@ -14,6 +14,11 @@ import { allCurveItems } from '../../lib/catalog';
 import { META, PROBLEMS, type ProblemO, techniqueName, topicName } from '../../lib/data';
 import { problemPath } from '../../lib/routes';
 import { speakableText } from '../../lib/speech';
+// Fonts the statement uses above the fold, preloaded so they don't swap in late and move the figure
+// (VB-06). Same-origin files from the build (font-src 'self').
+import katexMain from 'katex/dist/fonts/KaTeX_Main-Regular.woff2?url';
+import katexMath from 'katex/dist/fonts/KaTeX_Math-Italic.woff2?url';
+import serif400 from '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2?url';
 
 export function getStaticPaths() {
   return PROBLEMS.map((p) => ({ params: { slug: p.slug }, props: { problem: p } }));
@@ -62,23 +67,38 @@ const techniques = p.techniques.map((t) => techniqueName(t));
 ---
 
 <Base title={`Original problem ${number}`} section="problems" description={`Original practice problem ${number}, graded on screen.`}>
-  <div class="measure">
+  <Fragment slot="head">
+    <link rel="preload" as="font" type="font/woff2" href={serif400} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={katexMain} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={katexMath} crossorigin />
+  </Fragment>
+  <!-- Layout spec §2 / visual spec §4.2: one DOM order at every width: the head block, then the
+       statement and the answer panel, then "About this problem". Phone/tablet: one column with the answer
+       bar sticky at the bottom (the panel's wrappers are display:contents there, so the bar sticks across
+       the whole problem). Desktop (≥ 1024 px and ≥ 480 px tall): statement (cols 1–7) | sticky answer panel
+       (cols 8–12), level with the stem. The head sits before the grid, so .problem-main stays a real box. -->
+  <header class="problem-head">
     <nav aria-label="Breadcrumb">
       <ol class="breadcrumb">
         <li><a href="/problems">Problems</a></li>
-        <li><a href="/problems?c=orig">Original problems</a></li>
+        <li class="crumb-parent"><a href="/problems?c=orig">Original problems</a></li>
         <li aria-current="page">{nameOf(p.slug)}</li>
       </ol>
     </nav>
-    <h1>Original problem {number}</h1>
-    <AttributionLine html={p.attribution_html} />
+    <h1 class="problem-title">Original problem {number}</h1>
+    <p class="problem-meta t-small">{p.topics.map((t) => topicName(t)).join(' · ')}</p>
+  </header>
+  <div class="problem-layout">
+    <div class="problem-main">
     <ProblemStatement html={p.statement_html} diagrams={p.diagrams} id={`st-${p.slug}`} />
+    </div>
+    <div class="problem-aside">
     <AnswerBox client:load problemId={p.id} format={p.format} releaseId={META.release_id} techniques={techniques}>
       {
         p.format === 'mc5' && p.choices ? (
-          <fieldset class="answer-inputs">
+          <fieldset class="answer-inputs" id={`choices-${p.slug}`}>
             <legend>Your answer</legend>
-            <ul class="choices">
+            <ul class={choiceFigures.size > 0 ? 'choices choices-figures' : 'choices'}>
               {choices.map((c) => (
                 <li data-choice={c.label}>
                   <label class="choice">
@@ -115,20 +135,20 @@ const techniques = p.techniques.map((t) => techniqueName(t));
             </ul>
           </fieldset>
         ) : (
-          <fieldset class="answer-inputs int-answer">
+          <fieldset class="answer-inputs int-answer" id={`choices-${p.slug}`}>
             <legend>Your answer</legend>
-            <label for={inputId}>A whole number from 0 to 999</label>
             <input
               id={inputId}
               name="answer"
               type="text"
               inputmode="numeric"
               pattern="[0-9]*"
-              maxlength={3}
               autocomplete="off"
-              enterkeyhint="done"
+              enterkeyhint="go"
               aria-describedby={`${inputId}-hint`}
             />
+            <label for={inputId}>A whole number from 0 to 999</label>
+            <p class="field-error" id={`${inputId}-err`} role="alert" hidden data-field-error />
             <span id={`${inputId}-hint`} class="field-hint">
               Leading zeros are fine: 7, 07 and 007 are the same answer.
             </span>
@@ -136,8 +156,12 @@ const techniques = p.techniques.map((t) => techniqueName(t));
         )
       }
     </AnswerBox>
+    </div>
+  </div>
 
-    <h2>About this problem</h2>
+  <div class="problem-after">
+    <AttributionLine html={p.attribution_html} />
+    <h2 class="t-overline section-label">About this problem</h2>
     <dl class="facts">
       <dt>Topics</dt>
       <dd>
@@ -153,9 +177,23 @@ const techniques = p.techniques.map((t) => techniqueName(t));
     <DifficultyCurve items={allCurveItems()} uid={`spark-${p.slug}`} variant="single" marker={{ d: p.difficulty.d, state: p.difficulty.state }} linkBars={false} />
     <p class="label muted"><a href="/about/difficulty">How difficulty ratings work</a></p>
 
-    <nav aria-label="Other problems" class="btn-row">
-      {prev && <a class="btn" href={problemPath(prev.slug)} rel="prev">Previous: {nameOf(prev.slug)}</a>}
-      {next && <a class="btn" href={problemPath(next.slug)} rel="next">Next: {nameOf(next.slug)}</a>}
+    <nav aria-label="Other problems" class="pager-cards">
+      {
+        prev && (
+          <a class="card pager-card is-prev" href={problemPath(prev.slug)} rel="prev">
+            <span class="pager-dir"><span aria-hidden="true">‹ </span>Previous<span class="pager-colon">:</span></span>
+            <span class="card-title">{nameOf(prev.slug)}</span>
+          </a>
+        )
+      }
+      {
+        next && (
+          <a class="card pager-card is-next" href={problemPath(next.slug)} rel="next">
+            <span class="pager-dir">Next<span class="pager-colon">:</span><span aria-hidden="true"> ›</span></span>
+            <span class="card-title">{nameOf(next.slug)}</span>
+          </a>
+        )
+      }
     </nav>
   </div>
 </Base>

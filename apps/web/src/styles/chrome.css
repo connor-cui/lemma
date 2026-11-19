@@ -1,0 +1,354 @@
+/* Global chrome (visual spec §3.14, §5.2–5.3): skip link, top bar with the mark and the wordmark, the
+   nav, the fixture line and the footer. Owned by WP-B; loads after base.css and components.css, so its
+   selectors win ties. Tokens only; px literals are hairlines (1px), strokes (2px) and the mark's size. */
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: var(--sp-2);
+  top: -100px;
+  z-index: 100;
+  background: var(--surface);
+  color: var(--ink);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-2);
+}
+
+.skip-link:focus {
+  top: var(--sp-2);
+}
+
+/* The mark: a right triangle in currentColor (§5.3). Sized here, never by a style attribute. */
+.mark {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* Top bar: one row, same left edge as the page (principle 1). Translucent material over the page,
+   with a hairline edge once the page has scrolled. */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--topbar-h);
+  /* Opaque over text (CMPB-08): headings showed through the 85 % material. */
+  background: var(--paper);
+  box-shadow: var(--edge-top);
+}
+
+@supports (animation-timeline: scroll()) {
+  .topbar {
+    animation: topbar-edge linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 var(--sp-5);
+  }
+
+  @keyframes topbar-edge {
+    from {
+      box-shadow: 0 0 0 transparent;
+    }
+
+    to {
+      box-shadow: var(--edge-top);
+    }
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .topbar {
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.topbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  height: 100%;
+}
+
+/* Wordmark: mark + name, Source Serif 4 600. The link is a 44 px target at every width (WA-09). */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--target);
+  min-width: var(--target);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  font-family: var(--font-statement);
+  font-weight: 600;
+  font-size: var(--fs-wordmark);
+  line-height: var(--lh-wordmark);
+  letter-spacing: var(--tr-wordmark);
+}
+
+.wordmark:hover .wordmark-text {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* Nav: ui 500 in --ink-2, 44 px tall. The current page is --ink with a 2 px accent underline 6 px below
+   the baseline. The underline is a text decoration so it sits under the word, not at the foot of the
+   44 px box; border-bottom-color mirrors it, so forced colours and round-a's "current is marked" check
+   both see the difference. */
+.topnav {
+  display: flex;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topnav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: 0 var(--sp-3);
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  letter-spacing: var(--tr-ui);
+  font-weight: 500;
+  border-bottom: 0 solid transparent;
+  transition: color var(--dur-1) var(--ease);
+}
+
+.topnav a:hover,
+.topnav a:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.topnav a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  border-bottom-color: var(--accent);
+}
+
+/* Narrow phones: the same three links, tighter, so nothing scrolls sideways at 320. */
+@media (max-width: 399px) {
+  .topbar .container {
+    gap: var(--sp-2);
+  }
+
+  .topnav a {
+    padding: 0 var(--sp-2);
+  }
+}
+
+/* Phones in landscape and other short screens: the top bar scrolls away (VA-18, WA-05). */
+@media (max-height: 479px) {
+  .topbar {
+    position: static;
+  }
+}
+
+/* Fixture line (decision 6): one quiet line under the top bar, on the page's left edge. Keeps
+   data-testid="fixture-banner" and its sentence. */
+.fixture-line {
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  letter-spacing: var(--tr-caption);
+}
+
+.fixture-line details > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 32px;
+  padding-block: var(--sp-1);
+  cursor: pointer;
+  list-style: none;
+}
+
+.fixture-line details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.fixture-line .fixture-text {
+  /* Body weight: quieter than the breadcrumb and H1 under it (RB-BRAND-01). */
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.fixture-glyph {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--warn);
+  border-radius: 50%;
+  color: var(--warn);
+  font-weight: 600;
+  font-size: var(--fs-caption);
+  line-height: 1;
+}
+
+/* "Details" reads as a tertiary control. */
+.fixture-more {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.fixture-line summary:hover .fixture-more {
+  text-decoration: underline;
+}
+
+.fixture-line details[open] .fixture-more {
+  text-decoration: none;
+}
+
+.fixture-line details > p {
+  margin: 0;
+  padding-bottom: var(--sp-2);
+}
+
+/* Footer: on the page grid, after one section gap (the landing page adds more from 1280). `main` has
+   no bottom padding (base.css), so the footer margin is the only gap. */
+
+.footer {
+  margin-top: var(--space-section);
+  border-top: 1px solid var(--line);
+  padding: var(--sp-6) 0 var(--sp-7);
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  letter-spacing: var(--tr-small);
+}
+
+.footer .container {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: var(--sp-4);
+  align-items: start;
+}
+
+.footer .container > * {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.footer-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--sp-3);
+  row-gap: var(--sp-1);
+}
+
+.footer-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-statement);
+  font-weight: 600;
+  /* 17 px in the footer at every width (§5.2). */
+  font-size: var(--fs-wordmark-footer);
+  line-height: var(--lh-wordmark);
+  letter-spacing: var(--tr-wordmark);
+  white-space: nowrap;
+}
+
+.footer-wordmark .mark {
+  align-self: center;
+}
+
+.footer-promise {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.footer-legal {
+  color: var(--ink-3);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  letter-spacing: var(--tr-caption);
+}
+
+/* From 1024: brand and links side by side (cols 1–6 and 7–12); the disclaimer below. */
+@media (min-width: 1024px) {
+  .footer .container > .footer-brand {
+    grid-column: 1 / span 6;
+  }
+
+  .footer .container > .footer-links {
+    grid-column: 7 / span 6;
+    justify-content: flex-end;
+  }
+}
+
+/* Forced colours: the current page keeps a visible mark in a system colour. */
+@media (forced-colors: active) {
+  .topnav a {
+    border-bottom: 2px solid Canvas;
+  }
+
+  .topnav a[aria-current="page"] {
+    text-decoration-color: Highlight;
+    border-bottom-color: Highlight;
+  }
+
+  .fixture-glyph {
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+}
+
+@media print {
+  .topbar {
+    position: static;
+    box-shadow: none;
+    background: none;
+  }
+
+  .fixture-line details > p {
+    display: block;
+  }
+}

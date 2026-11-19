@@ -2,7 +2,15 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Not found">
-  <h1>Page not found</h1>
-  <p>That page doesn't exist. Try the <a href="/exams">exam list</a> or the <a href="/problems">problem bank</a>.</p>
+<!-- noindex: /404 can be served with status 200 (WB-08). Same pattern as /offline (VB-19). -->
+<Base title="Not found" description="Page not found." noindex>
+  <div class="doc is-short">
+    <h1>Page not found</h1>
+    <p class="t-prose">That page doesn't exist. Start again from one of these.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/">Go to the start page</a>
+      <a class="btn" href="/problems">Problem bank</a>
+    </div>
+    <p class="page-note"><a href="/exams">Exam list</a></p>
+  </div>
 </Base>

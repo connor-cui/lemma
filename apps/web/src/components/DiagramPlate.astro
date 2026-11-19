@@ -1,6 +1,6 @@
 ---
 // DiagramPlate (§6.5): every statement and choice diagram sits on a #FBFAF7 plate (8 px padding, 1 px
-// --rule border) in both themes, never inverted. Layout constant (round-A rule 3): plate chrome is
+// --line border, 6 px radius: visual spec §2.3.4) in both themes, never inverted. Layout constant (round-A rule 3): plate chrome is
 // PLATE_CHROME_PX = 18 (2 × 8 padding + 2 × 1 border), mirrored from packages/render, and the image is
 // min(column − 18, 2 × natural width) wide. The plate's own width carries the rule, so the image
 // (width:100%) fills it. Tap or click opens a full-screen view inside a pan region, with the alt text
@@ -42,6 +42,11 @@ const hasDesc = d.long_desc_html.trim() !== '';
 const descId = hasDesc ? `fig-${uid}-desc` : undefined;
 const dlgId = `fig-${uid}-zoom`;
 const plateWidth = `width:min(100%, ${2 * d.width + PLATE_CHROME_PX}px)`;
+// A statement figure is also capped in height from 640 px (layout spec §1–2, VIS-01/VIS-17): its image is
+// at most --fig-cap tall, so the width rule gains a third term, min(column − 18, 2W, cap × W/H). On
+// phones --fig-cap is "none", so the phone width (and C19's 343 px column) is unchanged.
+const aspect = d.height > 0 ? Math.round((d.width / d.height) * 10000) / 10000 : 1;
+const statementWidth = `width:min(100%, ${2 * d.width + PLATE_CHROME_PX}px, calc(var(--fig-cap) * ${aspect} + ${PLATE_CHROME_PX}px))`;
 // Before the script runs (or without it) the zoom image is 2 × natural.
 const zoomWidth = `width:${2 * d.width}px`;
 const label = typeof d.label_px_natural === 'number' && d.label_px_natural > 0 ? d.label_px_natural : '';
@@ -74,7 +79,8 @@ const Caption = part === 'all' ? 'figcaption' : 'div';
           data-testid="diagram-plate"
           data-natural-width={d.width}
           data-fig-inline={uid}
-          style={plateWidth}
+          data-aspect={aspect}
+          style={statementWidth}
         >
           <img
             src={d.url}
@@ -90,8 +96,16 @@ const Caption = part === 'all' ? 'figcaption' : 'div';
       <Caption class="plate-caption">
         {d.not_to_scale && <span class="plate-nts">Figure not drawn to scale.</span>}
         {d.tap_to_enlarge && <span class="plate-hint">Labels are small: enlarge the figure to read them.</span>}
-        <button type="button" class="link-btn plate-zoom" data-zoom-open={dlgId} aria-haspopup="dialog">
-          Enlarge {name}
+        <button type="button" class="btn-tertiary plate-zoom" data-zoom-open={dlgId} aria-haspopup="dialog">
+          {/* A choice figure's visible label is just "Enlarge" (the tile is narrow, VA-06); the name
+              still says which figure. A statement figure keeps "Enlarge figure 1". */}
+          {part === 'controls' ? (
+            <>
+              Enlarge<span class="visually-hidden"> {name}</span>
+            </>
+          ) : (
+            <>Enlarge {name}</>
+          )}
         </button>
       </Caption>
       {hasDesc && <div id={descId} hidden set:html={d.long_desc_html} data-testid="long-desc-source" />}

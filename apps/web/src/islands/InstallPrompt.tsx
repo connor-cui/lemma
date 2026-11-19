@@ -66,7 +66,7 @@ export default function InstallPrompt() {
           >
             Install
           </button>
-          <button type="button" class="link-btn" onClick={dismiss}>
+          <button type="button" class="btn-tertiary" onClick={dismiss}>
             Not now
           </button>
         </div>
@@ -86,7 +86,7 @@ export default function InstallPrompt() {
             Settings.
           </li>
         </ol>
-        <button type="button" class="link-btn" onClick={dismiss}>
+        <button type="button" class="btn-tertiary" onClick={dismiss}>
           Dismiss
         </button>
       </div>

@@ -27,29 +27,64 @@ const problems = e.problems.map((p) => ({
   d: p.difficulty.d,
   state: p.difficulty.state,
   equiv: p.difficulty.equiv,
+  // Shown on line 2 of a result row once graded (VIS-07); topics are public before grading too.
+  topics: p.topics.map(topicName).join(', '),
 }));
 const links = e.links ?? {};
 const templates: { aops?: string; live?: string } = {};
 if (links.aops_solution_url_template) templates.aops = links.aops_solution_url_template;
 if (links.live_solution_url_template) templates.live = links.live_solution_url_template;
 const placeholder = isPlaceholderKey(e);
+// The idle sheet preview (visual spec §4.3, LAYOUT-08): the real sheet's look, every bubble inert.
+const LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
 ---
 
 <Base title={e.label} section="exams" fixtureKeys={placeholder} description={`${e.label} answer sheet: timed, graded, with pacing.`}>
-  <nav aria-label="Breadcrumb">
-    <ol class="breadcrumb">
-      <li><a href="/exams">Exams</a></li>
-      <li><a href={`/exams#${e.contest}`}>{info.label}</a></li>
-      <li aria-current="page">{e.label}</li>
-    </ol>
-  </nav>
-  <h1>{e.label}</h1>
-  <p class="muted" data-testid="exam-header">
-    {e.n_problems} problems · {info.minutes} minutes · © MAA
-  </p>
+  <header class="exam-head">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="/exams">Exams</a></li>
+        <li class="crumb-parent"><a href={`/exams#${e.contest}`}>{info.label}</a></li>
+        <li aria-current="page">{e.label}</li>
+      </ol>
+    </nav>
+    <h1>{e.label}</h1>
+    <p class="exam-meta t-small" data-testid="exam-header">
+      {e.n_problems} problems · {info.minutes} minutes · © MAA
+    </p>
+  </header>
 
+  <!-- Layout spec §3, visual spec §4.3. DOM order: reading source, sheet, aside (pacing once graded,
+       topics until then), the idle preview. Phone/tablet: that order, top to bottom. Desktop and wide: the
+       sheet (or its preview, or the results body) in cols 1–8, the aside in cols 9–12 in every state. -->
   <div class="exam-layout">
-    <div>
+    <section class="reading-source" aria-labelledby="rs-h" data-testid="reading-source">
+      <p class="rs-line">
+        <span id="rs-h" class="rs-label">Read problems:</span>
+        <span class="rs-options">
+          <span>Paper</span>
+          {links.aops_exam_url && <ExternalLink href={links.aops_exam_url}>Web page: AoPS Wiki <span aria-hidden="true">↗</span></ExternalLink>}
+          {links.live_exam_url && <ExternalLink href={links.live_exam_url}>LIVE exam page <span aria-hidden="true">↗</span></ExternalLink>}
+        </span>
+      </p>
+      <details class="rs-details">
+        <summary>About these sources</summary>
+        <ul class="rule-list">
+          <li><strong>Paper.</strong> Use your printed copy and enter answers on this sheet.</li>
+          <li>
+            <strong>A web page.</strong>{' '}
+            {
+              links.aops_exam_url || links.live_exam_url
+                ? 'Opens another site. Its single-problem pages may show answers; use its full-exam page.'
+                : 'No verified exam page link yet.'
+            }
+          </li>
+        </ul>
+        <p class="label muted"><a href="/about/sources">Where to get a copy</a></p>
+      </details>
+    </section>
+
+    <div class="exam-sheet">
       <AnswerSheet
         client:load
         examId={e.exam_id}
@@ -62,41 +97,13 @@ const placeholder = isPlaceholderKey(e);
         solutionTemplates={templates}
       />
     </div>
-    <div>
-      <section class="reading-source" aria-labelledby="rs-h">
-        <h2 id="rs-h">Read problems</h2>
-        <ul class="rule-list">
-          <li>
-            <strong>Paper.</strong> Use your printed copy and enter answers on this sheet.
-          </li>
-          <li>
-            <strong>My PDF.</strong> <span class="muted">The on-device PDF viewer is still a prototype and isn't on this page yet.</span>
-          </li>
-          <li>
-            <strong>A web page.</strong>{' '}
-            {
-              links.aops_exam_url || links.live_exam_url ? (
-                <>
-                  {links.aops_exam_url && <ExternalLink href={links.aops_exam_url}>AoPS Wiki: {e.label} Problems</ExternalLink>}
-                  {links.aops_exam_url && links.live_exam_url && ' · '}
-                  {links.live_exam_url && <ExternalLink href={links.live_exam_url}>LIVE exam page</ExternalLink>}
-                  <span class="label muted block">
-                    Opens another site. Its single-problem pages may show answers; use its full-exam page.
-                  </span>
-                </>
-              ) : (
-                <span class="muted">No verified exam page link yet.</span>
-              )
-            }
-          </li>
-        </ul>
-        <p class="label muted"><a href="/about/sources">Where to get a copy</a></p>
-      </section>
 
-      <section aria-labelledby="list-h">
-        <h2 id="list-h">Problems</h2>
+    <aside class="exam-aside" aria-label="Pacing and topics">
+      <div id="exam-pacing-slot" data-testid="pacing-slot"></div>
+      <details class="exam-topics" data-testid="topics-details">
+        <summary>Topics by problem ({e.problems.length})</summary>
         <p class="label muted">Topics only here. Each problem's difficulty shows in your results once you've graded it.</p>
-        <table data-testid="problem-list">
+        <table data-testid="problem-list" class="topics-table">
           <thead>
             <tr>
               <th scope="col" class="num">#</th>
@@ -114,7 +121,52 @@ const placeholder = isPlaceholderKey(e);
             }
           </tbody>
         </table>
-      </section>
+      </details>
+    </aside>
+
+    <div class="sheet-preview" aria-hidden="true" inert data-testid="sheet-preview">
+      <div class="pv-sheet sheet-card">
+        <p class="sheet-h t-h3">Answer sheet</p>
+        <ol class={`pv-rows pv-rows-${e.answer_format === 'mc5' ? 'mc5' : 'int'}`}>
+          {
+            e.problems.map((p) => (
+              <li class="pv-row">
+                <span class="row-num">{p.n}</span>
+                {e.answer_format === 'mc5' ? (
+                  <span class="tiles">
+                    <span class="pv-blank">
+                      <span class="pv-bubble">–</span>
+                    </span>
+                    <span class="track">
+                      {LETTERS.map((l) => (
+                        <span class="pv-blank">
+                          <span class="pv-bubble">{l}</span>
+                        </span>
+                      ))}
+                    </span>
+                  </span>
+                ) : (
+                  <span class="pv-field" />
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
     </div>
   </div>
 </Base>
+
+<script>
+  // A bank row links here as #p<n> (the problem's topic row): open the topics disclosure so the target
+  // is visible (layout spec §3 put the table inside a <details>).
+  function openTopics() {
+    if (!/^#p\d+$/.test(location.hash)) return;
+    const d = document.querySelector<HTMLDetailsElement>('details.exam-topics');
+    if (!d) return;
+    d.open = true;
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'center' });
+  }
+  openTopics();
+  window.addEventListener('hashchange', openTopics);
+</script>
