@@ -24,6 +24,7 @@
 // part = 'controls': the caption, enlarge button, description and dialog for a choice figure, placed
 //   after the label (a button inside a label would be invalid and would fight the radio).
 import type { DiagramRef } from '../lib/data';
+import { isRaster } from '../lib/figure';
 
 /** Mirrors PLATE_CHROME_PX in packages/render (CONTRACTS round-A rule 3). */
 const PLATE_CHROME_PX = 18;
@@ -47,8 +48,10 @@ const plateWidth = `width:min(100%, ${2 * d.width + PLATE_CHROME_PX}px)`;
 // phones --fig-cap is "none", so the phone width (and C19's 343 px column) is unchanged.
 const aspect = d.height > 0 ? Math.round((d.width / d.height) * 10000) / 10000 : 1;
 const statementWidth = `width:min(100%, ${2 * d.width + PLATE_CHROME_PX}px, calc(var(--fig-cap) * ${aspect} + ${PLATE_CHROME_PX}px))`;
-// Before the script runs (or without it) the zoom image is 2 × natural.
-const zoomWidth = `width:${2 * d.width}px`;
+// Before the script runs (or without it) the zoom image is 2 × natural; a raster one is 1 × (MD-R01: the
+// script then fits it to the screen).
+const raster = isRaster(d.url);
+const zoomWidth = raster ? `width:${d.width}px` : `width:${2 * d.width}px`;
 const label = typeof d.label_px_natural === 'number' && d.label_px_natural > 0 ? d.label_px_natural : '';
 const cap = name.charAt(0).toUpperCase() + name.slice(1);
 // A statement figure is a <figure> with a <figcaption>; a choice figure's controls are plain blocks.
@@ -117,7 +120,12 @@ const Caption = part === 'all' ? 'figcaption' : 'div';
       )}
       <dialog id={dlgId} class="zoom-dialog" aria-label={`${cap}, enlarged`} data-fig={uid}>
         <div class="zoom-bar">
-          <span class="label muted" data-zoom-text>Shown at twice its natural size.</span>
+          <span class="label muted" data-zoom-text>{raster ? 'Whole figure.' : 'Shown at twice its natural size.'}</span>
+          {raster && (
+            <button type="button" class="btn" data-zoom-toggle aria-pressed="false" hidden>
+              Actual size
+            </button>
+          )}
           <button type="button" class="btn" data-zoom-close>
             Close
           </button>
@@ -145,49 +153,10 @@ const Caption = part === 'all' ? 'figcaption' : 'div';
 }
 
 <script>
-  import { zoomBarText, zoomWidth } from '../lib/figure';
+  // Opens the zoom dialog and returns focus to the control that opened it (AT-M1-18). Delegated from the
+  // document, so plates that arrive after load (the split exam's question panels, M2) work too. Sizing
+  // (DIA-B-02, MD-R01) lives in lib/zoom.
+  import { onZoomClick } from '../lib/zoom';
 
-  /** Sizes the zoom image from the figure's width on the page (DIA-B-02) and words the bar. */
-  function size(dlg: HTMLDialogElement) {
-    const img = dlg.querySelector<HTMLImageElement>('img[data-zoom-img]');
-    const pan = dlg.querySelector<HTMLElement>('.zoom-plate');
-    const text = dlg.querySelector<HTMLElement>('[data-zoom-text]');
-    if (!img || !pan) return;
-    const natural = Number(img.dataset.natural);
-    const labelPx = img.dataset.labelPx ? Number(img.dataset.labelPx) : null;
-    const inlineImg = document.querySelector<HTMLImageElement>(`[data-fig-inline="${dlg.dataset.fig ?? ''}"] img`);
-    const inline = inlineImg?.getBoundingClientRect().width || natural;
-    const w = zoomWidth(natural, inline, labelPx);
-    img.style.width = `${w}px`;
-    const scrolls = pan.scrollWidth > pan.clientWidth + 1 || pan.scrollHeight > pan.clientHeight + 1;
-    if (text) text.textContent = zoomBarText(w, inline, scrolls);
-    // Start centred, so a wide figure's middle (not its left edge) is in view (DIA-B-10).
-    pan.scrollLeft = Math.max(0, (pan.scrollWidth - pan.clientWidth) / 2);
-  }
-
-  // Opens the zoom dialog and returns focus to the control that opened it (AT-M1-18).
-  const openers = document.querySelectorAll<HTMLElement>('[data-zoom-open]');
-  for (const el of openers) {
-    el.addEventListener('click', () => {
-      const dlg = document.getElementById(el.dataset.zoomOpen ?? '') as HTMLDialogElement | null;
-      if (!dlg || dlg.open) return;
-      const returnTo =
-        el instanceof HTMLButtonElement
-          ? el
-          : (el.closest('.plate-figure')?.querySelector<HTMLButtonElement>('button[data-zoom-open]') ?? null);
-      dlg.addEventListener(
-        'close',
-        () => {
-          returnTo?.focus();
-        },
-        { once: true },
-      );
-      dlg.showModal();
-      size(dlg);
-      dlg.querySelector<HTMLButtonElement>('[data-zoom-close]')?.focus();
-    });
-  }
-  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-zoom-close]')) {
-    btn.addEventListener('click', () => btn.closest('dialog')?.close());
-  }
+  document.addEventListener('click', onZoomClick);
 </script>

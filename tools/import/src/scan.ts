@@ -5,6 +5,7 @@
 //     may appear in public text, after KaTeX output is flattened back to its TeX annotation.
 //     Shingles that also occur in the problem's own statement or choices are exempt.
 
+import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { getWindow, type TierORecord, tokenize } from '@trainer/render';
@@ -145,4 +146,40 @@ export function scanPublic(
     }
   }
   return findings;
+}
+
+/**
+ * Tracked paths that must never be committed (M2 "Static scan"): the private content directory
+ * (`content/`), the inbox of saved pages (`content-inbox/`), saved-page folders (`*_files/`) and
+ * imported figures (`contest/<exam_id>/img/`) anywhere outside fixtures/. Synthetic fixtures under
+ * fixtures/ are allowed. Pass `paths` to test the rule without git.
+ */
+export function trackedLeaks(paths: readonly string[]): string[] {
+  const out: string[] = [];
+  for (const raw of paths) {
+    const p = raw.split('\\').join('/');
+    const inFixtures = p.startsWith('fixtures/');
+    if (/^content\//.test(p)) out.push(`${p}: the private content directory is never committed`);
+    else if (/(^|\/)content-inbox\//.test(p))
+      out.push(`${p}: saved pages (content-inbox/) are never committed`);
+    else if (!inFixtures && /(^|\/)contest\/[^/]+\/img\//.test(p))
+      out.push(`${p}: an imported contest figure is never committed`);
+    else if (!inFixtures && /(^|\/)contest\/[a-z0-9]+-\d{4}[a-z]*\/\d+\.ya?ml$/.test(p))
+      out.push(`${p}: imported contest text is never committed`);
+    else if (!inFixtures && /_files\/[^/]+\.(png|gif|jpe?g|svg)$/i.test(p))
+      out.push(`${p}: looks like a saved web page's image folder`);
+  }
+  return out;
+}
+
+/** Runs `git ls-files` at `repoRoot` and applies trackedLeaks; `skipped` when git is unavailable. */
+export function gitTrackedLeaks(repoRoot: string): { findings: string[]; skipped: string | null } {
+  const r = spawnSync('git', ['ls-files', '-z'], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  if (r.error || r.status !== 0)
+    return { findings: [], skipped: `git ls-files unavailable (${r.error?.message ?? r.stderr})` };
+  return { findings: trackedLeaks(r.stdout.split('\0').filter(Boolean)), skipped: null };
 }

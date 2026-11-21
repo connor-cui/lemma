@@ -1,18 +1,34 @@
 ---
-// On-screen problem page (§9.4.5), Tier O only. Static HTML with statement, choices, figures, tags and
-// badge. No answer and no solution in the page (§10.4); one island grades through /api/grade.
+// On-screen problem page (§9.4.5): Tier O originals and, from M2, Tier C contest problems. Static HTML
+// with statement, choices, figures, tags and badge. No answer and no solution in the page (§10.4); one
+// island grades through /api/grade. Tier C renders exactly like Tier O except: no hint ladder, "Solution
+// on AoPS ↗" links to the source page's problem section, and a proof problem gets self-assessment.
 import AttributionLine from '../../components/AttributionLine.astro';
 import ConfidenceTag from '../../components/ConfidenceTag';
 import DiagramPlate from '../../components/DiagramPlate.astro';
 import DifficultyBadge from '../../components/DifficultyBadge';
 import DifficultyCurve from '../../components/DifficultyCurve.astro';
+import ExternalLink from '../../components/ExternalLink';
 import PositionEquiv from '../../components/PositionEquiv';
 import ProblemStatement from '../../components/ProblemStatement.astro';
 import AnswerBox from '../../islands/AnswerBox';
+import FreeAnswer from '../../islands/FreeAnswer';
+import SelfAssess from '../../islands/SelfAssess';
+import { AIME_NOTE, answerKind, NO_TEXT_LEAD, noTextLink, solutionLinkText } from '../../lib/formats';
 import Base from '../../layouts/Base.astro';
 import { allCurveItems } from '../../lib/catalog';
-import { META, PROBLEMS, type ProblemO, techniqueName, topicName } from '../../lib/data';
-import { problemPath } from '../../lib/routes';
+import {
+  examOf,
+  hasOwnPage,
+  META,
+  PROBLEMS,
+  type ProblemAny,
+  TEXT_BY_EXAM,
+  TEXT_PROBLEMS,
+  techniqueName,
+  topicName,
+} from '../../lib/data';
+import { examPath, problemPath } from '../../lib/routes';
 import { speakableText } from '../../lib/speech';
 // Fonts the statement uses above the fold, preloaded so they don't swap in late and move the figure
 // (VB-06). Same-origin files from the build (font-src 'self').
@@ -21,19 +37,33 @@ import katexMath from 'katex/dist/fonts/KaTeX_Math-Italic.woff2?url';
 import serif400 from '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2?url';
 
 export function getStaticPaths() {
-  return PROBLEMS.map((p) => ({ params: { slug: p.slug }, props: { problem: p } }));
+  return [...PROBLEMS, ...[...TEXT_PROBLEMS.values()].filter(hasOwnPage)].map((p) => ({
+    params: { slug: p.slug },
+    props: { problem: p },
+  }));
 }
 
 interface Props {
-  problem: ProblemO;
+  problem: ProblemAny;
 }
 const { problem: p } = Astro.props;
-const i = PROBLEMS.findIndex((x) => x.slug === p.slug);
-const prev = i > 0 ? PROBLEMS[i - 1] : undefined;
-const next = i < PROBLEMS.length - 1 ? PROBLEMS[i + 1] : undefined;
-const number = Number(p.slug.slice(2));
-/** "Original problem 3": the one visible name for an original; the slug stays in the URL (UI-B-09). */
-const nameOf = (slug: string) => `Original problem ${Number(slug.slice(2))}`;
+const tierC = p.tier === 'C' ? p : null;
+const exam = tierC ? examOf(tierC) : undefined;
+const examLabelText = exam?.label ?? tierC?.exam_id ?? '';
+// Prev/Next: originals in order; a contest problem's neighbours in its own exam.
+const siblings: ProblemAny[] = tierC ? (TEXT_BY_EXAM.get(tierC.exam_id) ?? []).filter(hasOwnPage) : PROBLEMS;
+const i = siblings.findIndex((x) => x.slug === p.slug);
+const prev = i > 0 ? siblings[i - 1] : undefined;
+const next = i < siblings.length - 1 ? siblings[i + 1] : undefined;
+const number = tierC ? tierC.n : Number(p.slug.slice(2));
+/** "Original problem 3" / "1999 AMC 10Z #17": the one visible name; the slug stays in the URL (UI-B-09). */
+const nameOf = (x: ProblemAny) =>
+  x.tier === 'C' ? `${examLabelText} #${x.n}` : `Original problem ${Number(x.slug.slice(2))}`;
+const title = nameOf(p);
+// The exam's difficulty for a contest problem (the record carries its own copy too).
+const difficulty = tierC
+  ? (exam?.problems.find((x) => x.n === tierC.n)?.difficulty ?? p.difficulty)
+  : p.difficulty;
 const inputId = `answer-${p.slug}`;
 // Choice diagrams render inside their choice (round-A rule 4, DIA-A-05).
 const choiceFigures = new Map(
@@ -41,7 +71,16 @@ const choiceFigures = new Map(
 );
 // Each radio is named from a speakable form of its choice (UI-A-04): "(A) 179 over 760", not the
 // flattened MathML "(A) 179 760". The visible markup is untouched; the name lives in a hidden span.
-const choices = (p.choices ?? []).map((c) => {
+const kind = answerKind(p.format);
+const hasStatement = p.statement_html.trim() !== '';
+// An AMC problem whose choices didn't import still gets A–E (letters only), never an empty list.
+const baseChoices =
+  p.choices && p.choices.length > 0
+    ? p.choices
+    : kind === 'mc5'
+      ? ['A', 'B', 'C', 'D', 'E'].map((label) => ({ label, html: '' }))
+      : [];
+const choices = baseChoices.map((c) => {
   const fig = choiceFigures.get(c.label);
   const text = speakableText(c.html);
   const speech = [`(${c.label})`, text, fig ? `Figure: ${fig.alt}` : ''].filter(Boolean).join(' ');
@@ -66,7 +105,7 @@ const choices = (p.choices ?? []).map((c) => {
 const techniques = p.techniques.map((t) => techniqueName(t));
 ---
 
-<Base title={`Original problem ${number}`} section="problems" description={`Original practice problem ${number}, graded on screen.`}>
+<Base title={title} section="problems" description={tierC ? `${title}, on screen and graded.` : `Original practice problem ${number}, graded on screen.`}>
   <Fragment slot="head">
     <link rel="preload" as="font" type="font/woff2" href={serif400} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={katexMain} crossorigin />
@@ -81,21 +120,61 @@ const techniques = p.techniques.map((t) => techniqueName(t));
     <nav aria-label="Breadcrumb">
       <ol class="breadcrumb">
         <li><a href="/problems">Problems</a></li>
-        <li class="crumb-parent"><a href="/problems?c=orig">Original problems</a></li>
-        <li aria-current="page">{nameOf(p.slug)}</li>
+        {
+          tierC ? (
+            <li class="crumb-parent"><a href={examPath(tierC.exam_id)}>{examLabelText}</a></li>
+          ) : (
+            <li class="crumb-parent"><a href="/problems?c=orig">Original problems</a></li>
+          )
+        }
+        <li aria-current="page">{tierC ? `#${tierC.n}` : title}</li>
       </ol>
     </nav>
-    <h1 class="problem-title">Original problem {number}</h1>
-    <p class="problem-meta t-small">{p.topics.map((t) => topicName(t)).join(' · ')}</p>
+    <h1 class="problem-title">{title}</h1>
+    {p.topics.length > 0 && <p class="problem-meta t-small">{p.topics.map((t) => topicName(t)).join(' · ')}</p>}
   </header>
-  <div class="problem-layout">
+  <!-- M2: a contest problem reads top to bottom: statement and figures, then the answer directly under
+       them, at every width (the user's rule for every question page). Originals keep the M1 split. -->
+  <div class={tierC ? 'problem-layout is-stacked' : 'problem-layout'}>
     <div class="problem-main">
-    <ProblemStatement html={p.statement_html} diagrams={p.diagrams} id={`st-${p.slug}`} />
+    {
+      hasStatement ? (
+        <ProblemStatement html={p.statement_html} diagrams={p.diagrams} id={`st-${p.slug}`} />
+      ) : (
+        <p class="notice no-text" data-testid="no-text">
+          {NO_TEXT_LEAD}{' '}
+<ExternalLink href={tierC?.source_url ?? '/about/sources'}>
+{noTextLink(tierC?.source_url ?? '/about/sources')} <span aria-hidden="true">↗</span>
+          </ExternalLink>
+        </p>
+      )
+    }
     </div>
     <div class="problem-aside">
-    <AnswerBox client:load problemId={p.id} format={p.format} releaseId={META.release_id} techniques={techniques}>
+    {kind === 'free' ? (
+      <FreeAnswer client:load problemId={p.id} solutionUrl={tierC?.source_url} />
+    ) : kind === 'proof' ? (
+      <div class="proof-panel" data-testid="proof-panel">
+        <p class="t-small proof-note">A proof problem: write your solution on paper, then mark how far you got. Nothing is graded.</p>
+        <SelfAssess client:load problemId={p.id} />
+        {tierC && (
+          <p class="solution-link">
+            <ExternalLink href={tierC.source_url} class="ext btn-tertiary">{solutionLinkText(tierC.source_url)} <span aria-hidden="true">↗</span></ExternalLink>
+          </p>
+        )}
+      </div>
+    ) : (
+    <AnswerBox
+      client:load
+      problemId={p.id}
+      format={kind === 'mc5' ? 'mc5' : 'int_0_999'}
+      releaseId={META.release_id}
+      techniques={techniques}
+      hintLevels={tierC ? 0 : 2}
+      solutionUrl={tierC?.source_url}
+    >
       {
-        p.format === 'mc5' && p.choices ? (
+        kind === 'mc5' ? (
           <fieldset class="answer-inputs" id={`choices-${p.slug}`}>
             <legend>Your answer</legend>
             <ul class={choiceFigures.size > 0 ? 'choices choices-figures' : 'choices'}>
@@ -150,12 +229,13 @@ const techniques = p.techniques.map((t) => techniqueName(t));
             <label for={inputId}>A whole number from 0 to 999</label>
             <p class="field-error" id={`${inputId}-err`} role="alert" hidden data-field-error />
             <span id={`${inputId}-hint`} class="field-hint">
-              Leading zeros are fine: 7, 07 and 007 are the same answer.
+              {AIME_NOTE}
             </span>
           </fieldset>
         )
       }
     </AnswerBox>
+    )}
     </div>
   </div>
 
@@ -163,18 +243,23 @@ const techniques = p.techniques.map((t) => techniqueName(t));
     <AttributionLine html={p.attribution_html} />
     <h2 class="t-overline section-label">About this problem</h2>
     <dl class="facts">
-      <dt>Topics</dt>
-      <dd>
-        <ul class="tags">{p.topics.map((t) => <li>{topicName(t)}</li>)}</ul>
-      </dd>
+      {/* BRAND-RA-08: no empty Topics row. */}
+      {p.topics.length > 0 && (
+        <>
+          <dt>Topics</dt>
+          <dd>
+            <ul class="tags">{p.topics.map((t) => <li>{topicName(t)}</li>)}</ul>
+          </dd>
+        </>
+      )}
       <dt>Difficulty</dt>
       <dd class="difficulty-line" data-testid="difficulty">
-        <DifficultyBadge d={p.difficulty.d} state={p.difficulty.state} />
-        <ConfidenceTag state={p.difficulty.state} detail original />
-        <PositionEquiv text={p.difficulty.equiv} />
+        <DifficultyBadge d={difficulty.d} state={difficulty.state} />
+        <ConfidenceTag state={difficulty.state} detail original={!tierC} />
+        <PositionEquiv text={difficulty.equiv} />
       </dd>
     </dl>
-    <DifficultyCurve items={allCurveItems()} uid={`spark-${p.slug}`} variant="single" marker={{ d: p.difficulty.d, state: p.difficulty.state }} linkBars={false} />
+    <DifficultyCurve items={allCurveItems()} uid={`spark-${p.slug}`} variant="single" marker={{ d: difficulty.d, state: difficulty.state }} linkBars={false} />
     <p class="label muted"><a href="/about/difficulty">How difficulty ratings work</a></p>
 
     <nav aria-label="Other problems" class="pager-cards">
@@ -182,7 +267,7 @@ const techniques = p.techniques.map((t) => techniqueName(t));
         prev && (
           <a class="card pager-card is-prev" href={problemPath(prev.slug)} rel="prev">
             <span class="pager-dir"><span aria-hidden="true">‹ </span>Previous<span class="pager-colon">:</span></span>
-            <span class="card-title">{nameOf(prev.slug)}</span>
+            <span class="card-title">{nameOf(prev)}</span>
           </a>
         )
       }
@@ -190,7 +275,7 @@ const techniques = p.techniques.map((t) => techniqueName(t));
         next && (
           <a class="card pager-card is-next" href={problemPath(next.slug)} rel="next">
             <span class="pager-dir">Next<span class="pager-colon">:</span><span aria-hidden="true"> ›</span></span>
-            <span class="card-title">{nameOf(next.slug)}</span>
+            <span class="card-title">{nameOf(next)}</span>
           </a>
         )
       }

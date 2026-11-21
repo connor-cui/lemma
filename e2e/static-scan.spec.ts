@@ -4,7 +4,7 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { expect, loadKeys, ROOT, test } from './fixtures';
+import { expect, loadKeys, ROOT, test, WEB } from './fixtures';
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((n) => {
@@ -15,11 +15,11 @@ function walk(dir: string): string[] {
 
 test('dist/ passes the static scan', () => {
   const out = execFileSync(process.execPath, ['scripts/check-dist.ts'], {
-    cwd: join(ROOT, 'apps/web'),
+    cwd: WEB,
     encoding: 'utf8',
   });
   expect(out).toContain('no answers');
-  const files = walk(join(ROOT, 'apps/web/dist')).map((f) => relative(ROOT, f).replace(/\\/g, '/'));
+  const files = walk(join(WEB, 'dist')).map((f) => `apps/web/${relative(WEB, f).replace(/\\/g, '/')}`);
   expect(files.filter((f) => f.endsWith('.map'))).toEqual([]);
   // The Worker bundle (dist/server) must hold the keys; the published static assets must not.
   expect(files.filter((f) => /keys\.generated\.ts$/.test(f))).toEqual([]);

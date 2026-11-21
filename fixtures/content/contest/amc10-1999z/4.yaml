@@ -1,0 +1,43 @@
+# SYNTHETIC fixture problem: made up for tests, NOT a real contest problem.
+# 1999 AMC 10 (synthetic) #4. Statement and choices as on the page; figures copied byte for byte.
+id: amc10-1999z-4
+tier: C
+exam_id: amc10-1999z
+n: 4
+format: mc5
+rights: aops-wiki-maa
+statement: |-
+  In the right triangle shown, the legs have lengths \(3\) and \(4\). What is the length of the hypotenuse?
+
+  {{diagram:1}}
+choices:
+  - label: A
+    src: \(4\)
+  - label: B
+    src: \(5\)
+  - label: C
+    src: \(6\)
+  - label: D
+    src: \(7\)
+  - label: E
+    src: \(12\)
+diagrams:
+  - n: 1
+    role: statement
+    file: contest/amc10-1999z/img/66a7d5718fd1366f66a7beb2e497bcd8cb5708ecd9c0c7b1dfd3f5e54209e858.png
+    sha256: 66a7d5718fd1366f66a7beb2e497bcd8cb5708ecd9c0c7b1dfd3f5e54209e858
+    mime: image/png
+    width: 200
+    height: 160
+    source_file: b1e0c0aa3f5e2d1c9a8b7c6d5e4f3a2b1c0d9e8f.png
+    not_to_scale: false
+    alt: Figure 1 for problem 4
+    alt_author: import_fallback
+source_url: https://example.invalid/lemma-synthetic/1999_AMC_10Z_Problems#Problem_4
+source:
+  page: 1999 AMC 10Z Problems - AoPS Wiki.html
+  page_sha256: 8bcd0769bf7678124328147700cc57a502dddb2654fa2a89c8f681bd8a551ac0
+  section: Problem_4
+  imported_at: 2026-11-19
+  importer: lemma-aops-import/1
+synthetic: true

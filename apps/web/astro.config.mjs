@@ -60,6 +60,14 @@ function precacheList() {
     hooks: {
       'astro:build:done': async ({ dir, logger }) => {
         const root = fileURLToPath(dir);
+        // /redirects.txt (src/pages/redirects.txt.ts) becomes /_redirects: Astro skips `_` routes.
+        const red = join(root, 'redirects.txt');
+        try {
+          await writeFile(join(root, '_redirects'), await readFile(red, 'utf8'));
+          await rm(red);
+        } catch {
+          // No duplicates in this build: no redirects file.
+        }
         const swPath = join(root, 'sw.js');
         const files = (await walk(root))
           .map((f) => `/${relative(root, f).split(sep).join('/')}`)
@@ -77,6 +85,8 @@ function precacheList() {
           .replace(PRECACHE_MARKER, JSON.stringify(files))
           .replace(/const CACHE = "([^"]+)";/, (_m, name) => `const CACHE = "${name}-${buildHash}";`);
         await writeFile(swPath, out);
+        // The app shell and chunks only: pages (about 20k at M2 scale) are cached as they are visited.
+        if (files.length > 400) throw new Error(`sw.js would precache ${files.length} files (limit 400)`);
         logger.info(`sw.js precaches ${files.length} assets`);
       },
     },
@@ -106,13 +116,35 @@ export default defineConfig({
   // M1 has no accounts and no sessions; this also stops the adapter from adding a KV binding.
   session: false,
   adapter: cloudflare({ imageService: 'passthrough', prerenderEnvironment: 'node' }),
-  integrations: [preact(), staticBudget(), precacheList()],
+  // Order matters (M2): the precache list is written first, so a file-budget failure can never leave
+  // sw.js with its marker unfilled; the budget then counts the finished output (_redirects included).
+  integrations: [preact(), precacheList(), staticBudget()],
   devToolbar: { enabled: false },
   // Shiki emits inline styles that CSP blocks; the site has no code blocks anyway.
   markdown: { syntaxHighlight: false },
   vite: {
     // No data: URIs: KaTeX fonts must be same-origin files under the CSP (font-src falls back to 'self').
-    build: { sourcemap: false, assetsInlineLimit: 0 },
+    build: {
+      sourcemap: false,
+      assetsInlineLimit: 0,
+      rollupOptions: {
+        output: {
+          // M2 added islands (shuffler, proof exam, self-assessment) that share the device-storage helpers,
+          // and Rollup then cut them into five small chunks: each one compresses worse and costs a request,
+          // which pushed the exam page past the 35 KB transfer budget. One chunk for the set, as in M1.
+          manualChunks(id) {
+            const path = id.split(String.fromCharCode(92)).join('/');
+            if (
+              /\/apps\/web\/src\/(lib\/(saver|persist|tabsync|idb-read|sheet|api)\.ts|components\/SaveNotice\.tsx)$/.test(
+                path,
+              )
+            )
+              return 'store';
+            return undefined;
+          },
+        },
+      },
+    },
     plugins: [katexFontDisplay()],
   },
   security: {

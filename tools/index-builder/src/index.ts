@@ -7,7 +7,29 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const FAMILIES = ['amc8', 'amc10', 'amc12', 'aime', 'orig'] as const;
+/** Contest families plus `orig` (Tier O). M2 appends the proof olympiads (append-only list). */
+export const FAMILIES = [
+  'amc8',
+  'amc10',
+  'amc12',
+  'aime',
+  'orig',
+  'usamo',
+  'usajmo',
+  'imo',
+  'ahsme',
+  'ajhsme',
+  'hmmt',
+  'pumac',
+  'smt',
+  'bmt',
+  'cmimc',
+  'cmm',
+  'cmwmc',
+  'dmm',
+  'mmaths',
+  'gim',
+] as const;
 export type Family = (typeof FAMILIES)[number];
 
 export const VARIANT_CODE: Readonly<Record<string, number>> = {
@@ -18,6 +40,10 @@ export const VARIANT_CODE: Readonly<Record<string, number>> = {
   fb: 4,
   i: 5,
   ii: 6,
+  /** Synthetic fixture exams (M2, e.g. amc10-1999z). */
+  z: 7,
+  /** 2002 AMC 10P / 12P. */
+  p: 8,
 };
 
 /** Flag bits in the last tuple slot. */
@@ -26,6 +52,8 @@ export const FLAG = {
   placeholderKey: 2,
   onScreen: 4,
   solutionLinks: 8,
+  /** M2: the problem has a published Tier C record (full statement text on /p/<id>). */
+  hasText: 16,
 } as const;
 
 export type IndexTuple = [

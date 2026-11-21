@@ -1,0 +1,43 @@
+# SYNTHETIC fixture problem: made up for tests, NOT a real contest problem.
+# 1999 AMC 10 (synthetic) #17. Statement and choices as on the page; figures copied byte for byte.
+id: amc10-1999z-17
+tier: C
+exam_id: amc10-1999z
+n: 17
+format: mc5
+rights: aops-wiki-maa
+statement: |-
+  The regular hexagon shown has a side of length \(2\). What is the perimeter of the hexagon?
+
+  {{diagram:1}}
+choices:
+  - label: A
+    src: \(6\)
+  - label: B
+    src: \(8\)
+  - label: C
+    src: \(10\)
+  - label: D
+    src: \(12\)
+  - label: E
+    src: \(14\)
+diagrams:
+  - n: 1
+    role: statement
+    file: contest/amc10-1999z/img/7d5a3f2a4b5e8d15ca3f2dbc1a09c9d6008f2ae9b1f6d5db330d8bdb4ebec8e9.svg
+    sha256: 7d5a3f2a4b5e8d15ca3f2dbc1a09c9d6008f2ae9b1f6d5db330d8bdb4ebec8e9
+    mime: image/svg+xml
+    width: 180
+    height: 160
+    source_file: hexagon_synthetic.svg
+    not_to_scale: false
+    alt: Regular hexagon with one side labelled 2
+    alt_author: aops_wiki
+source_url: https://example.invalid/lemma-synthetic/1999_AMC_10Z_Problems#Problem_17
+source:
+  page: 1999 AMC 10Z Problems - AoPS Wiki.html
+  page_sha256: 8bcd0769bf7678124328147700cc57a502dddb2654fa2a89c8f681bd8a551ac0
+  section: Problem_17
+  imported_at: 2026-11-19
+  importer: lemma-aops-import/1
+synthetic: true

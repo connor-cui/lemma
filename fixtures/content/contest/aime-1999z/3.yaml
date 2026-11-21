@@ -1,0 +1,19 @@
+# SYNTHETIC fixture problem: made up for tests, NOT a real contest problem.
+# 1999 AIME (synthetic) #3. Statement and choices as on the page; figures copied byte for byte.
+id: aime-1999z-3
+tier: C
+exam_id: aime-1999z
+n: 3
+format: int_0_999
+rights: aops-wiki-maa
+statement: Find the sum of the digits of \(10^{5}-1\).
+choices: null
+diagrams: []
+source_url: https://example.invalid/lemma-synthetic/1999_AIME_Z_Problems#Problem_3
+source:
+  page: 1999 AIME Z Problems - AoPS Wiki.html
+  page_sha256: e39e21317f7b362d9a9a076d878e7edb561c04853b6e2d90041adcd0a9a8822f
+  section: Problem_3
+  imported_at: 2026-11-19
+  importer: lemma-aops-import/1
+synthetic: true

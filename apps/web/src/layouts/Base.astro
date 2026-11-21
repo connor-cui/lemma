@@ -16,9 +16,11 @@ import '@fontsource/source-serif-4/latin-600.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/components.css';
+import '../styles/m2.css';
 import '../styles/chrome.css';
 import '../styles/landing.css';
 import Mark from '../components/Mark.astro';
+import { TEXT_PROBLEMS } from '../lib/data';
 import { THEME_BOOT } from '../lib/theme-boot.mjs';
 import {
   pageTitle,
@@ -34,7 +36,7 @@ interface Props {
   title?: string;
   description?: string;
   /** Which top-level section is current, for aria-current in the nav. */
-  section?: 'home' | 'exams' | 'problems' | 'about' | 'settings';
+  section?: 'home' | 'shuffle' | 'exams' | 'problems' | 'about' | 'settings';
   /** Show the CONTRACTS fixture-key line. */
   fixtureKeys?: boolean;
   /** Not for search engines (404, offline): robots noindex, and no canonical / og:url (WB-08). */
@@ -43,12 +45,17 @@ interface Props {
 
 const { title, description = SITE_DESCRIPTION, section, fixtureKeys = false, noindex = false } = Astro.props;
 
+// M2: Shuffle (practice) first, then Exams and Problems. About stays from 480 px; on narrow phones it is
+// in the footer only ("How difficulty works"), so the bar never scrolls sideways at 320.
 const nav = [
-  { href: '/exams', label: 'Exams', id: 'exams' },
-  { href: '/problems', label: 'Problems', id: 'problems' },
-  { href: '/about/difficulty', label: 'About', id: 'about' },
+  { href: '/shuffle', label: 'Shuffle', id: 'shuffle', wide: false },
+  { href: '/exams', label: 'Exams', id: 'exams', wide: false },
+  { href: '/problems', label: 'Problems', id: 'problems', wide: false },
+  { href: '/about/difficulty', label: 'About', id: 'about', wide: true },
 ] as const;
 const fullTitle = pageTitle(title);
+// M2: once contest problem text is published, the footer says whose it is.
+const HAS_TEXT = TEXT_PROBLEMS.size > 0;
 // WEB-10: canonical only with a real site address (omitted while `site` is trainer.invalid).
 const pub = publicSite(Astro.site);
 const canonical = pub && !noindex ? new URL(Astro.url.pathname, pub).href : null;
@@ -102,7 +109,7 @@ const canonical = pub && !noindex ? new URL(Astro.url.pathname, pub).href : null
           <ul class="topnav">
             {
               nav.map((item) => (
-                <li>
+                <li class={item.wide ? 'nav-wide' : undefined}>
                   <a href={item.href} aria-current={section === item.id ? 'page' : undefined}>
                     {item.label}
                   </a>
@@ -145,12 +152,15 @@ const canonical = pub && !noindex ? new URL(Astro.url.pathname, pub).href : null
         </div>
         <ul class="footer-links">
           <li><a href="/about/difficulty">How difficulty works</a></li>
-          <li><a href="/about/sources">Where to get the problems</a></li>
+          <li><a href="/about/sources">Where the problems come from</a></li>
           <li><a href="/settings">Settings</a></li>
         </ul>
         <p class="footer-legal">
-          AMC and AIME are competitions of the Mathematical Association of America. This site hosts no MAA problem
-          text.
+          {
+            HAS_TEXT
+              ? "Problems are © their contests: MAA (AMC, AIME, AHSME, USAMO, USAJMO) and IMO problems come from the AoPS Wiki; tournament problems come from their organisers' official problem sets. Each problem links to its source."
+              : 'AMC and AIME are competitions of the Mathematical Association of America. This site hosts no MAA problem text.'
+          }
         </p>
       </div>
     </footer>

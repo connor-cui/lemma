@@ -1,0 +1,35 @@
+# SYNTHETIC fixture problem: made up for tests, NOT a real contest problem.
+# 1999 IMO (synthetic) #4. Statement and choices as on the page; figures copied byte for byte.
+id: imo-1999z-4
+tier: C
+exam_id: imo-1999z
+n: 4
+format: proof
+rights: aops-wiki-imo
+statement: |-
+  Let \(ABC\) be a triangle and let \(M\) be the midpoint of side \(BC\), as in the diagram. Prove that
+
+  \[AB^2+AC^2=2AM^2+2BM^2.\]
+
+  {{diagram:1}}
+choices: null
+diagrams:
+  - n: 1
+    role: statement
+    file: contest/imo-1999z/img/82bd3316a5b0e768758fe7c84a74dda6f6e7f3330b5172ceaaeb79513aa0a377.png
+    sha256: 82bd3316a5b0e768758fe7c84a74dda6f6e7f3330b5172ceaaeb79513aa0a377
+    mime: image/png
+    width: 240
+    height: 180
+    source_file: e4b3f3dd6c8b5a4f2d1e0f9a8b7c6d5e4f3a2b1c.png
+    not_to_scale: false
+    alt: Figure 1 for problem 4
+    alt_author: import_fallback
+source_url: https://example.invalid/lemma-synthetic/1999_IMO_Z_Problems#Problem_4
+source:
+  page: 1999 IMO Z Problems - AoPS Wiki.html
+  page_sha256: 04d1deefc2c626c3cb182a00e722bdbf596d6e71849f3643950ba392f8e483b8
+  section: Problem_4
+  imported_at: 2026-11-19
+  importer: lemma-aops-import/1
+synthetic: true

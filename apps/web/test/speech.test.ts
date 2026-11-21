@@ -1,7 +1,11 @@
 // Speakable names for choices with math (UI-A-04): read from the MathML, never by editing the HTML.
-import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
 import { speakableText } from '../src/lib/speech';
+import { fixtureBuild } from './fixture-data';
+
+// The fixture library (not src/data/generated, which holds the real library since M2).
+const fx = await fixtureBuild();
+afterAll(() => fx.cleanup());
 
 const katex = (mathml: string, visual = '<span>1</span><span>2</span>') =>
   `<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow>${mathml}</mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true">${visual}</span></span>`;
@@ -27,9 +31,8 @@ describe('speakableText', () => {
   });
 
   it('no generated choice reads as two bare numbers in a row', () => {
-    const problems = JSON.parse(
-      readFileSync(new URL('../src/data/generated/problems.json', import.meta.url), 'utf8'),
-    ) as { id: string; choices: { label: string; html: string }[] | null }[];
+    const problems =
+      fx.json<{ id: string; choices: { label: string; html: string }[] | null }[]>('problems.json');
     for (const p of problems) {
       for (const c of p.choices ?? []) {
         const s = speakableText(c.html);

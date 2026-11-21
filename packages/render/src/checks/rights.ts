@@ -1,7 +1,8 @@
 // C12: every published layer has a covering, non-revoked grant, and the attribution renders (§5.7).
 
+import { isSyntheticVariant } from '../../../content-schema/src/eras';
 import type { Grant, Layer } from '../../../content-schema/src/schemas';
-import { attributionHtml } from '../problem';
+import { attributionHtml, attributionVarsFor } from '../problem';
 import type { CheckRecord, CheckResult } from './types';
 import { result, summarize } from './util';
 
@@ -9,7 +10,9 @@ import { result, summarize } from './util';
 export function publishedLayers(rec: CheckRecord): Layer[] {
   if (rec.kind === 'tier_b') return ['metadata'];
   const p = rec.problem;
-  const layers: Layer[] = ['metadata', 'statement', 'hint', 'solution'];
+  // Tier C publishes no hints or solutions (the AoPS solutions are only linked).
+  const layers: Layer[] =
+    rec.kind === 'tier_c' ? ['metadata', 'statement'] : ['metadata', 'statement', 'hint', 'solution'];
   if (p.format === 'mc5') layers.push('choices');
   if (p.diagrams.length > 0) layers.push('diagram');
   return layers;
@@ -27,7 +30,13 @@ export function isGrantActive(g: Grant, today: string): boolean {
 
 export function c12(rec: CheckRecord, today: string = new Date().toISOString().slice(0, 10)): CheckResult {
   const problems: string[] = [];
-  const tier = rec.kind === 'tier_b' ? 'B' : 'O';
+  const tier = rec.kind === 'tier_b' ? 'B' : rec.kind === 'tier_c' ? 'C' : 'O';
+  // Synthetic fixture exams (variant z, M2) have no rights to anything outside fixtures/.
+  const synthetic =
+    rec.kind === 'tier_b'
+      ? isSyntheticVariant(rec.exam.variant)
+      : rec.kind === 'tier_c' && (rec.problem.synthetic || /-\d{4}z-/.test(rec.id));
+  if (synthetic && !rec.fixtureMode) problems.push('synthetic (made-up) content outside fixtures/');
   const used = new Set<Grant>();
   for (const layer of publishedLayers(rec)) {
     const id = grantFor(rec, layer);
@@ -43,12 +52,15 @@ export function c12(rec: CheckRecord, today: string = new Date().toISOString().s
     if (!isGrantActive(g, today)) problems.push(`${layer}: grant ${id} is revoked or expired`);
     if (!g.covers.includes(layer)) problems.push(`${layer}: grant ${id} does not cover this layer`);
     if (!g.tiers.includes(tier)) problems.push(`${layer}: grant ${id} does not cover tier ${tier}`);
+    // Tier C publishes contest text only on the site owner's recorded decision (M2 "Publish gate").
+    if (tier === 'C' && layer !== 'metadata' && g.kind !== 'user_decision')
+      problems.push(`${layer}: Tier C needs a user_decision grant (${id} is ${g.kind})`);
     used.add(g);
   }
   const vars =
     rec.kind === 'tier_b'
       ? { id: rec.exam.exam_id, label: rec.exam.label, year: rec.exam.year, contest: rec.exam.contest, n: 1 }
-      : { id: rec.problem.id };
+      : attributionVarsFor(rec);
   for (const g of used) {
     if (attributionHtml(g, vars) === null) problems.push(`grant ${g.id}: attribution does not render`);
   }

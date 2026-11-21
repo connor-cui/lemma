@@ -2,12 +2,27 @@
 // Exam page and answer sheet (§9.4.3). Static header, reading-source options and problem list; the
 // AnswerSheet island grades through one batched /api/grade call. Difficulty stays hidden until a row
 // is resolved (D10), and per-problem solution links exist only for resolved rows (§8.6 step 3).
-import { CONTESTS } from '@trainer/core/contests';
 import ExternalLink from '../../../components/ExternalLink';
+import ProblemStatement from '../../../components/ProblemStatement.astro';
+import QuestionPanel from '../../../components/QuestionPanel.astro';
 import AnswerSheet from '../../../islands/AnswerSheet';
+import ProofExam from '../../../islands/ProofExam';
+import { answerKind, aopsProblemUrl, NO_TEXT, NO_TEXT_LEAD, noTextLink } from '../../../lib/formats';
+import SplitExam from '../../../islands/SplitExam';
 import Base from '../../../layouts/Base.astro';
-import { EXAMS, type Exam, isPlaceholderKey, META, topicName } from '../../../lib/data';
-import { splitExamId } from '../../../lib/routes';
+import {
+  contestFacts,
+  EXAMS,
+  type Exam,
+  isPlaceholderKey,
+  META,
+  type ProblemC,
+  TEXT_PROBLEMS,
+  topicName,
+} from '../../../lib/data';
+import { isInline, MAA_CONTESTS, SCORED_CONTESTS, splitExamId } from '../../../lib/routes';
+import FreeAnswer from '../../../islands/FreeAnswer';
+import SelfAssess from '../../../islands/SelfAssess';
 
 export function getStaticPaths() {
   return EXAMS.map((e) => {
@@ -20,7 +35,72 @@ interface Props {
   exam: Exam;
 }
 const { exam: e } = Astro.props;
-const info = CONTESTS[e.contest];
+const info = contestFacts(e.contest);
+// M2: an exam with text is the split-screen mock exam (proof exams too). CP-01 / EXAM-RA-04: a keyed
+// AMC or AIME exam that lacks one or two statements still runs on screen; each missing problem gets a
+// stand-in panel ("Statement not available — read it on AoPS ↗") with its answer control, so the page
+// is never just a bubble sheet. Proof exams still need every statement.
+const texts = e.problems.map((p) => TEXT_PROBLEMS.get(p.problem_id));
+const allText = e.has_text === true && texts.every((t) => t !== undefined);
+const anyText = texts.some((t) => t !== undefined);
+const proof = e.answer_format === 'proof';
+const links = e.links ?? {};
+const sheetFormat = e.answer_format === 'int_0_999' ? 'int_0_999' : 'mc5';
+/** The AoPS page for problem n (the exam's own template first). */
+const problemUrl = (n: number) =>
+  links.aops_solution_url_template
+    ? links.aops_solution_url_template.replace('{n}', String(n))
+    : aopsProblemUrl(e.label, n);
+const hasText = proof ? allText : anyText;
+/** One record per problem, in order: the Tier C text, or a stand-in with no statement. */
+const textList: ProblemC[] = hasText
+  ? e.problems.map(
+      (p, i) =>
+        texts[i] ?? {
+          id: p.problem_id,
+          slug: p.problem_id,
+          idx: p.idx,
+          tier: 'C',
+          format: sheetFormat,
+          statement_html: '',
+          choices:
+            sheetFormat === 'mc5' ? ['A', 'B', 'C', 'D', 'E'].map((label) => ({ label, html: '' })) : null,
+          diagrams: [],
+          topics: p.topics,
+          techniques: p.techniques,
+          difficulty: p.difficulty,
+          attribution_html: '',
+          exam_id: e.exam_id,
+          n: p.n,
+          source_url: problemUrl(p.n),
+        },
+    )
+  : [];
+const missing = textList.filter((t) => t.statement_html.trim() === '').length;
+// Whose problems these are, for the meta line (tournaments carry their own attribution on each problem).
+const owner = e.contest === 'imo' ? '© IMO' : MAA_CONTESTS.includes(e.contest) ? '© MAA' : '';
+// A format this site can't grade yet (anything new from the pipeline): no sheet; each problem opens on
+// its own page with a free-text answer.
+// Whole-exam scoring exists only for the contests core scores (AMC 8/10/12, AIME). Proof exams have their
+// own island. Every other exam (AHSME, AJHSME, tournaments, a new format) lists its problems: each one
+// opens on its own page with the answer input its format needs.
+const freeFormat = answerKind(e.answer_format) === 'free' || (!proof && !SCORED_CONTESTS.includes(e.contest));
+// Tournament rounds show every problem on this page, each with its answer under it (no /p pages).
+const inline = isInline(e.contest);
+// The question list on the idle page (BRAND-RA-03, CP-02, MD-R04): every scored exam with text, every
+// proof exam (grouped Day 1 / Day 2) and the AHSME / AJHSME lists, whose problems open on their own pages.
+// Tournament rounds already show every problem inline.
+const previewList: ProblemC[] = inline ? [] : textList;
+const perDay = info.perDay ?? 3;
+const previewGroups: { title: string; items: ProblemC[] }[] = proof
+  ? [
+      { title: `Day 1 · Problems 1–${perDay}`, items: previewList.filter((t) => t.n <= perDay) },
+      {
+        title: `Day 2 · Problems ${perDay + 1}–${2 * perDay}`,
+        items: previewList.filter((t) => t.n > perDay),
+      },
+    ].filter((g) => g.items.length > 0)
+  : [{ title: '', items: previewList }];
 const problems = e.problems.map((p) => ({
   problem_id: p.problem_id,
   n: p.n,
@@ -30,7 +110,6 @@ const problems = e.problems.map((p) => ({
   // Shown on line 2 of a result row once graded (VIS-07); topics are public before grading too.
   topics: p.topics.map(topicName).join(', '),
 }));
-const links = e.links ?? {};
 const templates: { aops?: string; live?: string } = {};
 if (links.aops_solution_url_template) templates.aops = links.aops_solution_url_template;
 if (links.live_solution_url_template) templates.live = links.live_solution_url_template;
@@ -50,18 +129,25 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
     </nav>
     <h1>{e.label}</h1>
     <p class="exam-meta t-small" data-testid="exam-header">
-      {e.n_problems} problems · {info.minutes} minutes · © MAA
+      {
+        proof
+          ? `${e.n_problems} problems · two days of ${info.minutes / 60} hours · ${owner}`
+          : [`${e.n_problems} problems`, info.minutes > 0 ? `${info.minutes} minutes` : '', owner]
+              .filter(Boolean)
+              .join(' · ')
+      }
     </p>
   </header>
 
   <!-- Layout spec §3, visual spec §4.3. DOM order: reading source, sheet, aside (pacing once graded,
        topics until then), the idle preview. Phone/tablet: that order, top to bottom. Desktop and wide: the
        sheet (or its preview, or the results body) in cols 1–8, the aside in cols 9–12 in every state. -->
-  <div class="exam-layout">
+  <div class={`exam-layout${hasText ? ' has-text' : ''}${freeFormat ? ' is-list' : ''}`}>
     <section class="reading-source" aria-labelledby="rs-h" data-testid="reading-source">
       <p class="rs-line">
         <span id="rs-h" class="rs-label">Read problems:</span>
         <span class="rs-options">
+          {(hasText || (freeFormat && anyText) || (inline && anyText)) && <span>On this page</span>}
           <span>Paper</span>
           {links.aops_exam_url && <ExternalLink href={links.aops_exam_url}>Web page: AoPS Wiki <span aria-hidden="true">↗</span></ExternalLink>}
           {links.live_exam_url && <ExternalLink href={links.live_exam_url}>LIVE exam page <span aria-hidden="true">↗</span></ExternalLink>}
@@ -85,17 +171,121 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
     </section>
 
     <div class="exam-sheet">
-      <AnswerSheet
-        client:load
-        examId={e.exam_id}
-        contest={e.contest}
-        label={e.label}
-        format={e.answer_format}
-        minutes={info.minutes}
-        releaseId={META.release_id}
-        problems={problems}
-        solutionTemplates={templates}
-      />
+      {
+        inline ? (
+          <div class="inline-round" data-testid="inline-round">
+            {e.problems.map((p) => {
+              const t = TEXT_PROBLEMS.get(p.problem_id);
+              return (
+                <article class="inline-q" aria-labelledby={`iq-${p.n}`}>
+                  <h2 class="q-label t-h3" id={`iq-${p.n}`}>
+                    {e.label} #{p.n}
+                  </h2>
+                  {t ? (
+                    <>
+                      <QuestionPanel problem={t} total={e.problems.length} first />
+                      {answerKind(t.format) === 'proof' ? (
+                        <SelfAssess client:visible problemId={p.problem_id} />
+                      ) : (
+                        <FreeAnswer client:visible problemId={p.problem_id} solutionUrl={t.source_url} />
+                      )}
+                    </>
+                  ) : (
+                    <p class="notice no-text" id={`question-${p.n}`}>
+                      {NO_TEXT_LEAD}{' '}
+                      <ExternalLink href={aopsProblemUrl(e.label, p.n)}>
+                        {noTextLink(null)} <span aria-hidden="true">↗</span>
+                      </ExternalLink>
+                    </p>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        ) : freeFormat ? (
+          <section class="card" data-testid="free-format">
+            <p>
+              {answerKind(e.answer_format) === 'free'
+                ? "This exam's answers can't be graded here yet. Open each problem to work it and note your answer."
+                : 'Untimed: each problem is graded on its own page.'}
+            </p>
+            {!hasText && <ol class="rule-list exam-problem-list">
+              {e.problems.map((p) => (
+                <li>
+                  {TEXT_PROBLEMS.has(p.problem_id) ? (
+                    <a href={`/p/${p.problem_id}`}>
+                      {e.label} #{p.n}
+                    </a>
+                  ) : (
+                    <span>
+                      {e.label} #{p.n}: {NO_TEXT_LEAD}{' '}
+                      <ExternalLink href={problemUrl(p.n)}>
+                        {noTextLink(null)} <span aria-hidden="true">↗</span>
+                      </ExternalLink>
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>}
+          </section>
+        ) : proof && !hasText ? (
+          <section class="card" data-testid="proof-no-text">
+            <p>{NO_TEXT}: this exam's problems aren't on this site yet.</p>
+            <ol class="rule-list">
+              {e.problems.map((p) => (
+                <li>
+                  <ExternalLink
+                    href={
+                      links.aops_solution_url_template
+                        ? links.aops_solution_url_template.replace('{n}', String(p.n))
+                        : aopsProblemUrl(e.label, p.n)
+                    }
+                  >
+                    {e.label} #{p.n} on AoPS <span aria-hidden="true">↗</span>
+                  </ExternalLink>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : proof ? (
+          <ProofExam
+            client:load
+            examId={e.exam_id}
+            label={e.label}
+            minutesPerDay={info.minutes}
+            perDay={info.perDay ?? 3}
+            problems={textList.map((t) => ({ problem_id: t.id, n: t.n, source_url: t.source_url }))}
+          >
+            {textList.map((t, i) => <QuestionPanel problem={t} total={textList.length} first={i === 0} />)}
+          </ProofExam>
+        ) : hasText ? (
+          <SplitExam
+            client:load
+            examId={e.exam_id}
+            contest={e.contest}
+            label={e.label}
+            format={sheetFormat}
+            minutes={info.minutes}
+            releaseId={META.release_id}
+            problems={problems}
+            solutionTemplates={templates}
+          >
+            {textList.map((t, i) => <QuestionPanel problem={t} total={textList.length} first={i === 0} />)}
+          </SplitExam>
+        ) : (
+          <AnswerSheet
+            client:load
+            examId={e.exam_id}
+            contest={e.contest}
+            label={e.label}
+            format={sheetFormat}
+            minutes={info.minutes}
+            releaseId={META.release_id}
+            problems={problems}
+            solutionTemplates={templates}
+          />
+        )
+      }
     </div>
 
     <aside class="exam-aside" aria-label="Pacing and topics">
@@ -124,7 +314,61 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
       </details>
     </aside>
 
-    <div class="sheet-preview" aria-hidden="true" inert data-testid="sheet-preview">
+    {previewList.length > 0 && (
+      <section class="sheet-preview q-preview" aria-labelledby="qp-h" data-testid="question-preview">
+        <h2 id="qp-h" class="t-h3">{proof ? 'Problems' : 'Questions'}</h2>
+        <p class="label muted">
+          {proof
+            ? 'Start a day, or work untimed, to write and self-assess your solutions one problem at a time.'
+            : freeFormat
+              ? 'Open a problem to answer it; each one is graded on its own page.'
+              : 'Press Start timed exam or Fill in untimed to answer. The exam shows one question at a time, and your answer list stays beside it.'}
+          {missing > 0 && !proof && ` ${missing === 1 ? "One statement isn't" : `${missing} statements aren't`} on this site yet; ${missing === 1 ? 'it links' : 'they link'} to AoPS.`}
+        </p>
+        {previewGroups.map((g) => (
+          <>
+            {g.title && <h3 class="qp-day t-h3">{g.title}</h3>}
+            <ol class="qp-list" start={g.items[0]?.n}>
+              {g.items.map((t) => (
+                <li class="qp-item" id={`preview-${t.n}`}>
+                  <p class="qp-num t-overline">
+                    {proof ? 'Problem' : 'Question'} {t.n}
+                  </p>
+                  {t.statement_html.trim() !== '' ? (
+                    <ProblemStatement html={t.statement_html} diagrams={t.diagrams} id={`qp-${t.n}`} />
+                  ) : (
+                    <p class="notice no-text" data-testid="preview-no-text">
+                      {NO_TEXT_LEAD}{' '}
+                      <ExternalLink href={t.source_url}>
+                        {noTextLink(t.source_url)} <span aria-hidden="true">↗</span>
+                      </ExternalLink>
+                    </p>
+                  )}
+                  {t.statement_html.trim() !== '' && t.choices && t.choices.length > 0 && (
+                    <p class="qp-choices">
+                      {t.choices.map((c) => (
+                        <span class="qp-choice">
+                          <strong>({c.label})</strong> <Fragment set:html={c.html} />
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                  {freeFormat && t.statement_html.trim() !== '' && (
+                    <p class="qp-open">
+                      <a href={`/p/${t.id}`}>
+                        Work problem {t.n}
+                        <span class="visually-hidden"> of {e.label}</span> <span aria-hidden="true">›</span>
+                      </a>
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </>
+        ))}
+      </section>
+    )}
+    {!proof && !freeFormat && !hasText && <div class="sheet-preview" aria-hidden="true" inert data-testid="sheet-preview">
       <div class="pv-sheet sheet-card">
         <p class="sheet-h t-h3">Answer sheet</p>
         <ol class={`pv-rows pv-rows-${e.answer_format === 'mc5' ? 'mc5' : 'int'}`}>
@@ -153,7 +397,7 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
           }
         </ol>
       </div>
-    </div>
+    </div>}
   </div>
 </Base>
 

@@ -1,0 +1,45 @@
+# SYNTHETIC fixture exam (variant z): made-up problems for tests; it never collides with a real exam.
+exam_id: imo-1999z
+contest: imo
+year: 1999
+variant: z
+label: 1999 IMO (synthetic)
+n_problems: 6
+answer_format: proof
+time_limit_s: 16200
+rights: facts
+tagged_by: fixture
+tagged_at: 2026-11-19
+links: null
+problems:
+  - n: 1
+    topics:
+      - nt.divisibility
+    techniques: []
+    has_diagram: false
+  - n: 2
+    topics:
+      - alg.inequalities
+    techniques:
+      - tech.extremal
+    has_diagram: false
+  - n: 3
+    topics:
+      - nt.primes
+    techniques: []
+    has_diagram: false
+  - n: 4
+    topics:
+      - geo.triangles
+    techniques: []
+    has_diagram: true
+  - n: 5
+    topics:
+      - nt.divisibility
+    techniques: []
+    has_diagram: false
+  - n: 6
+    topics:
+      - alg.functions
+    techniques: []
+    has_diagram: false

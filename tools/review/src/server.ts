@@ -115,6 +115,8 @@ function recordPage(id: string): string | null {
   const hash = checksHash(res);
   let body = `<p><a href="/">← all records</a></p><h1>${esc(id)}</h1>`;
   if (rec.kind === 'tier_o') body += originalSections(rec);
+  else if (rec.kind === 'tier_c')
+    body += `<h2>Contest problem (Tier C)</h2><pre>${esc(JSON.stringify(rec.problem, null, 2))}</pre>`;
   else
     body += `<h2>Exam metadata</h2><pre>${esc(JSON.stringify(rec.exam, null, 2))}</pre><h2>Key</h2><pre>${esc(JSON.stringify(rec.key, null, 2))}</pre>`;
   body += `<h2>Checks</h2><table>${res.map(resultCell).join('')}</table><p>checks hash <code>${hash}</code></p>`;

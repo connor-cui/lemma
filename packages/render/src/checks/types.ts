@@ -3,7 +3,15 @@
 
 // Type-only import (erased at runtime): @trainer/render has no package dependency on
 // @trainer/content-schema; see docs/m1/deviations-content.md.
-import type { Diagram, Exam, Grant, Key, LinksConfig, Problem } from '../../../content-schema/src/schemas';
+import type {
+  ContestProblem,
+  Diagram,
+  Exam,
+  Grant,
+  Key,
+  LinksConfig,
+  Problem,
+} from '../../../content-schema/src/schemas';
 import type { TransformLogEntry } from '../normalize';
 
 export type CheckId =
@@ -94,4 +102,31 @@ export interface TierBRecord {
   links: LinksConfig;
 }
 
-export type CheckRecord = TierORecord | TierBRecord;
+/**
+ * Tier C (M2): a contest problem with its full text, imported from a saved AoPS Wiki page. It runs
+ * the statement checks of Tier O; its answer comes from the exam's key and is used only by the leak
+ * checks (C10), never published.
+ */
+export interface TierCRecord {
+  kind: 'tier_c';
+  id: string;
+  file: string;
+  problem: ContestProblem;
+  fields: TextField[];
+  diagrams: LoadedDiagram[];
+  screenshots: LoadedScreenshot[];
+  grants: Grant[];
+  fixtureMode: boolean;
+  snapshot: Readonly<Record<string, string>> | null;
+  /** The exam metadata record (exams/<exam_id>.yaml), or null when it is missing. */
+  exam: Exam | null;
+  /** This problem's key answer from keys/<exam_id>.yaml (null: proof, or no key imported). */
+  answer: string | null;
+  /** Grade of that key, for the report. */
+  keyGrade: Key['grade'] | null;
+}
+
+/** Records with statement text (Tier O originals and Tier C contest problems). */
+export type TextRecord = TierORecord | TierCRecord;
+
+export type CheckRecord = TierORecord | TierBRecord | TierCRecord;

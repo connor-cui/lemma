@@ -6,6 +6,7 @@ export * from './mathml-canon';
 export * from './normalize';
 export * from './png';
 export * from './problem';
+export * from './raster';
 export * from './sanitize';
 export * from './statement';
 export * from './svg';

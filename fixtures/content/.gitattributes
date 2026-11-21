@@ -2,3 +2,4 @@
 # rewrite their line endings.
 *.svg -text
 *.png binary
+*.gif binary

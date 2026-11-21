@@ -39,3 +39,31 @@ grants:
     licence_url: https://creativecommons.org/licenses/by-sa/4.0/
     granted_at: 2026-11-18
     revoked_at: null
+
+  # M2 Tier C: the site owner's recorded decision (docs/m2/CONTRACTS.md "User decisions",
+  # 2026-11-19) to publish contest text imported from saved AoPS Wiki pages without a permission
+  # request. Here it covers the SYNTHETIC fixture exams (amc10-1999z, aime-1999z, imo-1999z);
+  # `pnpm content:import` adds the same grants to a real content directory.
+  - id: aops-wiki-maa
+    kind: user_decision
+    holder: Mathematical Association of America
+    basis: user_decision
+    covers: [metadata, statement, choices, diagram]
+    tiers: [C]
+    attribution: "© MAA · from the AoPS Wiki"
+    link_text: AoPS Wiki
+    document_ref: 'docs/m2/CONTRACTS.md "User decisions" (2026-11-19): no permission request'
+    granted_at: 2026-11-19
+    revoked_at: null
+
+  - id: aops-wiki-imo
+    kind: user_decision
+    holder: International Mathematical Olympiad
+    basis: user_decision
+    covers: [metadata, statement, choices, diagram]
+    tiers: [C]
+    attribution: "© IMO · from the AoPS Wiki"
+    link_text: AoPS Wiki
+    document_ref: 'docs/m2/CONTRACTS.md "User decisions" (2026-11-19): no permission request'
+    granted_at: 2026-11-19
+    revoked_at: null

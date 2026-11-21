@@ -15,22 +15,30 @@ import { canonicalSvg, sanitizeSvg } from '../sanitize';
 import { renderRich } from '../statement';
 import { proseOf, tokenize } from '../tokenize';
 import { refusedChars } from '../unicode';
-import type { CheckResult, TierORecord } from './types';
+import type { CheckResult, TextRecord } from './types';
 import { listResult, result, summarize } from './util';
 
 /**
  * C01: every math span parses under KaTeX (throwOnError); unknown macros are listed. Also enforces
  * the §13.1 caps: 8 KB per formula (renderMath refuses larger spans) and 64 KB per problem.
  */
-export function c01(rec: TierORecord): CheckResult {
+export function c01(rec: TextRecord): CheckResult {
   const problems: string[] = [];
   const unknown = new Set<string>();
   const total = rec.fields.reduce((n, f) => n + utf8Bytes(f.processed), 0);
   if (total > MAX_PROBLEM_BYTES)
     problems.push(`problem source is ${total} bytes (cap ${MAX_PROBLEM_BYTES}, §13.1)`);
   let htmlBytes = 0;
+  // M2 scale: a field that rendered cleanly for publication (strict 'callback' fails only on fatal
+  // codes) parses under strict 'ignore' too, so that render is reused; only a field with a
+  // failure is rendered again in 'ignore' mode to tell parse errors from strict codes (C02).
+  const published = new Map(renderProblem(rec).fields.map((x) => [x.name, x.render]));
   for (const f of rec.fields) {
-    const r = renderRich(f.processed, { inline: f.kind === 'choice', strict: 'ignore' });
+    const pub = published.get(f.name);
+    const r =
+      pub && pub.failures.length === 0 && pub.proseCommands.length === 0
+        ? pub
+        : renderRich(f.processed, { inline: f.kind === 'choice', strict: 'ignore' });
     htmlBytes += utf8Bytes(r.html);
     for (const fail of r.failures) {
       if (fail.unknownMacro) unknown.add(fail.unknownMacro);
@@ -52,7 +60,7 @@ export function c01(rec: TierORecord): CheckResult {
  */
 const NEVER_ALLOWED: ReadonlySet<string> = new Set([...FATAL_STRICT_CODES, 'commentAtEnd']);
 
-export function c02(rec: TierORecord): CheckResult {
+export function c02(rec: TextRecord): CheckResult {
   const allowed = new Map(rec.problem.strict_allow.map((a) => [a.code, a]));
   const failing: string[] = [];
   const warned: string[] = [];
@@ -76,7 +84,7 @@ export function c02(rec: TierORecord): CheckResult {
 }
 
 /** C03: delimiter balance (fail); `$` in prose that looks like currency (warn). */
-export function c03(rec: TierORecord): CheckResult {
+export function c03(rec: TextRecord): CheckResult {
   const fails: string[] = [];
   const warns: string[] = [];
   for (const f of rec.fields) {
@@ -94,7 +102,7 @@ export function c03(rec: TierORecord): CheckResult {
 }
 
 /** C04: every {{diagram:n}} anchor resolves, and every attached diagram is referenced. */
-export function c04(rec: TierORecord): CheckResult {
+export function c04(rec: TextRecord): CheckResult {
   const problems: string[] = [];
   const diagrams = rec.problem.diagrams;
   const seen = new Set<number>();
@@ -158,7 +166,7 @@ const NEAR =
   /\b(below|above)\b(\W+\w+){0,3}?\W+\b(figure|diagram)\b|\b(figure|diagram)\b(\W+\w+){0,3}?\W+\b(below|above)\b/i;
 
 /** C05: a diagram is implied by the statement but none is attached. */
-export function c05(rec: TierORecord): CheckResult {
+export function c05(rec: TextRecord): CheckResult {
   if (rec.problem.diagrams.length > 0) return result(rec, 'C05', 'pass', 'diagram attached');
   const stmt = rec.fields.find((f) => f.name === 'statement');
   const prose = stmt ? proseOf(tokenize(stmt.processed).tokens) : '';
@@ -326,7 +334,7 @@ export function oversizedSpacing(tex: string): string[] {
 }
 
 /** C13: unsafe markup in sources, sanitizer instability in rendered fields, unsafe SVG, overlay spacing. */
-export function c13(rec: TierORecord): CheckResult {
+export function c13(rec: TextRecord): CheckResult {
   const problems: string[] = [];
   const scan = (where: string, text: string) => {
     for (const [re, name] of UNSAFE_PATTERNS) if (re.test(text)) problems.push(`${where}: ${name}`);
@@ -400,7 +408,7 @@ export function c13(rec: TierORecord): CheckResult {
  * hides what unescaping did, a numeric entity that decodes to a TeX-special character
  * (`&#92;` → backslash, `&#36;` → `$`, …) fails C16 outright (REN-A-07).
  */
-export function c16(rec: TierORecord): CheckResult {
+export function c16(rec: TextRecord): CheckResult {
   const problems: string[] = [];
   const mapMacros = macroMapAsMacros();
   for (const f of rec.fields) {

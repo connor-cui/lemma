@@ -220,6 +220,14 @@ export function renderRich(processedSrc: string, opts: RichOptions = {}): RichRe
   return finish(html, { anchors, failures, notes, proseCommands });
 }
 
+/**
+ * A flat copy of a string. KaTeX builds its output by concatenation, and V8 keeps such strings as
+ * trees of pieces that use many times their length; at M2 scale (17k problems) that matters.
+ */
+export function flatString(s: string): string {
+  return s.length === 0 ? s : Buffer.from(s, 'utf8').toString('utf8');
+}
+
 function finish(
   rawHtml: string,
   rest: Pick<RichRender, 'anchors' | 'failures' | 'notes' | 'proseCommands'>,
@@ -227,7 +235,7 @@ function finish(
   const s = sanitizeKatexHtml(rawHtml);
   const sanitizerStable = s.removed === 0 && s.html === canonicalHtml(rawHtml);
   return {
-    html: s.html,
+    html: flatString(s.html),
     rawHtml,
     removed: s.removed,
     removedNames: s.removedNames,

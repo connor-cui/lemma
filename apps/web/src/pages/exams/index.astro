@@ -1,34 +1,103 @@
 ---
-// Exams list (visual spec §4.4): one section per contest that has at least one exam (empty contests
-// are not rendered, decision 6), each a grid of exam cards (ExamCard: name, length and time, status on
-// this device, practice-key line). On phones a segmented control jumps between contests, shown only
-// when two or more are rendered.
+// Exams list (visual spec §4.4). A small library (no contest with more than 3 exams: the fixture site)
+// is one grid of exam cards (ExamCard). At real-library scale (about 1,300 exams, 19 contests) the page is
+// a year table per contest (LAYOUT-RA-02, CP-07): one row per year with the year's variants or rounds as
+// chips, decades as disclosures with a visible marker (BRAND-RA-06), and a contest index that is a sticky
+// column on desktop and a row that scrolls inside itself on phones (LAYOUT-RA-01).
 import ExamCard from '../../components/ExamCard.astro';
+import ExamStatuses from '../../islands/ExamStatuses';
 import Base from '../../layouts/Base.astro';
-import { EXAMS, isPlaceholderKey } from '../../lib/data';
-import { CONTEST_LABEL, CONTEST_ORDER } from '../../lib/routes';
+import { EXAMS, type Exam, isPlaceholderKey, TEXT_PROBLEMS } from '../../lib/data';
+import { CONTEST_LABEL, CONTEST_ORDER, examPath, INLINE_CONTESTS, MAA_CONTESTS } from '../../lib/routes';
+import { fmtCount, plural } from '../../lib/site';
 
 const byContest = CONTEST_ORDER.map((c) => ({
   contest: c,
   label: CONTEST_LABEL[c],
-  // Newest first; within a year, by variant (A before B, I before II).
+  // Newest first; within a year, by variant (A before B, I before II), then by name (tournament rounds).
   exams: EXAMS.filter((e) => e.contest === c).sort(
-    (a, b) => b.year - a.year || a.variant.localeCompare(b.variant),
+    (a, b) => b.year - a.year || a.variant.localeCompare(b.variant) || a.label.localeCompare(b.label),
   ),
 })).filter((c) => c.exams.length > 0);
 const anyPlaceholder = EXAMS.some(isPlaceholderKey);
-// While no contest has more than 3 exams, one grid of cards, each with its contest above the name; per-contest
-// sections only once a contest has more (LAYOUT-R01, RA-BRAND-04). A build-time switch, no JS.
+// While no contest has more than 3 exams, one grid of cards, each with its contest above the name
+// (LAYOUT-R01, RA-BRAND-04). A build-time switch, no JS.
 const compact = byContest.every((c) => c.exams.length <= 3);
 const allExams = byContest.flatMap((c) => c.exams);
+// A contest with this many exams or more is split into decades, newest open.
+const GROUP_FROM = 12;
+
+/** The chip's words: the exam's name without its year and contest ("A", "II", "February Algebra"). */
+function short(e: Exam, label: string): string {
+  const head = `${e.year} ${label}`;
+  const rest = e.label.startsWith(head) ? e.label.slice(head.length).trim() : '';
+  return rest || label;
+}
+/** An exam with at least one statement on screen; the rest are answer sheets only. */
+const onScreen = (e: Exam) => e.problems.some((p) => TEXT_PROBLEMS.has(p.problem_id));
+const anyPaper = !compact && EXAMS.some((e) => !onScreen(e));
+
+interface YearRow {
+  year: number;
+  exams: Exam[];
+}
+
+function years(exams: Exam[]): YearRow[] {
+  const out: YearRow[] = [];
+  for (const e of exams) {
+    const last = out[out.length - 1];
+    if (last && last.year === e.year) last.exams.push(e);
+    else out.push({ year: e.year, exams: [e] });
+  }
+  return out;
+}
+
+function decades(exams: Exam[]) {
+  const out: { label: string; key: string; years: YearRow[]; n: number }[] = [];
+  for (const y of years(exams)) {
+    const d = String(Math.floor(y.year / 10) * 10);
+    let g = out.find((x) => x.key === d);
+    if (!g) {
+      g = { label: '', key: d, years: [], n: 0 };
+      out.push(g);
+    }
+    g.years.push(y);
+    g.n += y.exams.length;
+  }
+  for (const g of out) {
+    const lo = Math.min(...g.years.map((y) => y.year));
+    const hi = Math.max(...g.years.map((y) => y.year));
+    g.label = lo === hi ? String(lo) : `${lo}–${hi}`;
+  }
+  return out;
+}
+
+const GROUPS = [
+  { name: 'MAA', ids: MAA_CONTESTS.filter((c) => !['usamo', 'usajmo'].includes(c)) },
+  { name: 'Olympiads', ids: ['usajmo', 'usamo', 'imo'] },
+  { name: 'Tournaments', ids: INLINE_CONTESTS },
+]
+  .map((g) => ({ name: g.name, items: byContest.filter((c) => g.ids.includes(c.contest)) }))
+  .filter((g) => g.items.length > 0);
+
+function range(exams: Exam[]): string {
+  const ys = exams.map((e) => e.year);
+  const lo = Math.min(...ys);
+  const hi = Math.max(...ys);
+  return lo === hi ? String(lo) : `${lo}–${hi}`;
+}
 ---
 
-<Base title="Exams" section="exams" fixtureKeys={anyPlaceholder} description="Past AMC and AIME exams by year: take one from your own copy, timed and graded.">
-  <div class="exams-index">
+<Base title="Exams" section="exams" fixtureKeys={anyPlaceholder} description="Past contest exams by year: read them on screen, timed and graded, with your pacing.">
+  <div class={compact ? 'exams-index' : 'exams-index exams-index-table'}>
     <h1>Exams</h1>
     <p class="t-lede exams-lede">
-      Take any past exam from your own copy: paper, a PDF, or another site. We grade it, time it and show your
-      pacing. <a href="/about/sources">Where to get copies</a>
+      {
+        compact
+          ? 'Take any past exam on screen or from your own copy.'
+          : `${fmtCount(EXAMS.length)} past exams from ${byContest.length} contests, read on screen.`
+      }{' '}
+      We grade it, time it and show your pacing. <a href="/about/sources">Where the problems come from</a>
     </p>
     {
       compact ? (
@@ -41,32 +110,106 @@ const allExams = byContest.flatMap((c) => c.exams);
           ))}
         </ul>
       ) : (
-        <>
-          {byContest.length >= 2 && (
-            <nav aria-label="Contests" class="segmented-phone">
-              <ul class="segmented">
-                {byContest.map((c) => (
-                  <li>
-                    <a href={`#${c.contest}`}>{c.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )}
-          {byContest.map((c) => (
-            <section class="exams-contest" aria-labelledby={`${c.contest}-h`} id={c.contest}>
-              <h2 id={`${c.contest}-h`}>{c.label}</h2>
-              <ul class="grid exam-grid" aria-label={`${c.label} exams`}>
-                {c.exams.map((e) => (
-                  <li>
-                    <ExamCard exam={e} keyNote={!anyPlaceholder} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </>
+        <div class="exams-layout">
+          <nav aria-label="Contests" class="contest-index" data-testid="contest-index">
+            {GROUPS.map((g) => (
+              <div class="ci-group">
+                <p class="ci-name t-overline">{g.name}</p>
+                <ul class="ci-list">
+                  {g.items.map((c) => (
+                    <li>
+                      <a href={`#${c.contest}`}>
+                        {c.label} <span class="ci-n">{fmtCount(c.exams.length)}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+          <div class="exams-tables">
+            {anyPaper && (
+              <p class="t-small exams-legend">
+                <span class="ychip-demo" aria-hidden="true">
+                  2001
+                </span>{' '}
+                A dashed chip is an answer sheet only: its problems aren't on this site yet.
+              </p>
+            )}
+            {byContest.map((c) => (
+              <section class="exams-contest" aria-labelledby={`${c.contest}-h`} id={c.contest}>
+                <h2 id={`${c.contest}-h`}>
+                  {c.label}{' '}
+                  <span class="exams-contest-range t-small">
+                    {plural(c.exams.length, 'exam')} · {range(c.exams)}
+                  </span>
+                </h2>
+                {(c.exams.length < GROUP_FROM
+                  ? [{ label: '', key: 'all', years: years(c.exams), n: c.exams.length }]
+                  : decades(c.exams)
+                ).map((g, i) => {
+                  // One exam a year (AMC 8, the olympiads): the years themselves are the chips, in one
+                  // wrapping row, instead of a row per year.
+                  const flow = g.years.every((y) => y.exams.length === 1);
+                  const rows = flow ? (
+                    <ul class="year-chips year-flow">
+                      {g.years.map((y) =>
+                        y.exams.map((e) => (
+                          <li>
+                            <a
+                              class={onScreen(e) ? 'ychip' : 'ychip is-paper'}
+                              href={examPath(e.exam_id)}
+                              aria-label={onScreen(e) ? e.label : `${e.label}, answer sheet only`}
+                            >
+                              {short(e, c.label) === c.label ? y.year : `${y.year} ${short(e, c.label)}`}
+                            </a>
+                          </li>
+                        )),
+                      )}
+                    </ul>
+                  ) : (
+                    <ul class="year-rows">
+                      {g.years.map((y) => (
+                        <li class="year-row">
+                          <span class="year-num">{y.year}</span>
+                          <ul class="year-chips">
+                            {y.exams.map((e) => (
+                              <li>
+                                {/* The name says the year and contest (the visible words are its end); the
+                                    status on this device is added by ExamStatuses from the href. Kept
+                                    small: 1,300 of these (CP-07, under 300 KB). */}
+                                <a
+                                  class={onScreen(e) ? 'ychip' : 'ychip is-paper'}
+                                  href={examPath(e.exam_id)}
+                                  aria-label={onScreen(e) ? e.label : `${e.label}, answer sheet only`}
+                                >
+                                  {short(e, c.label)}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </li>
+                      ))}
+                    </ul>
+                  );
+                  return g.key === 'all' ? (
+                    rows
+                  ) : (
+                    <details class="exam-decade" open={i === 0} data-testid={`decade-${c.contest}-${g.key}`}>
+                      <summary>
+                        <span class="t-h3">{g.label}</span>{' '}
+                        <span class="t-small exams-contest-range">{plural(g.n, 'exam')}</span>
+                      </summary>
+                      {rows}
+                    </details>
+                  );
+                })}
+              </section>
+            ))}
+          </div>
+        </div>
       )
     }
+    <ExamStatuses client:idle />
   </div>
 </Base>

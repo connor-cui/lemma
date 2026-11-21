@@ -1,0 +1,29 @@
+# SYNTHETIC fixture problem: made up for tests, NOT a real contest problem.
+# 1999 AMC 10 (synthetic) #7. Statement and choices as on the page; figures copied byte for byte.
+id: amc10-1999z-7
+tier: C
+exam_id: amc10-1999z
+n: 7
+format: mc5
+rights: aops-wiki-maa
+statement: If \(3x+7=22\), what is \(x\)?
+choices:
+  - label: A
+    src: \(3\)
+  - label: B
+    src: \(5\)
+  - label: C
+    src: \(4\)
+  - label: D
+    src: \(6\)
+  - label: E
+    src: \(7\)
+diagrams: []
+source_url: https://example.invalid/lemma-synthetic/1999_AMC_10Z_Problems#Problem_7
+source:
+  page: 1999 AMC 10Z Problems - AoPS Wiki.html
+  page_sha256: 8bcd0769bf7678124328147700cc57a502dddb2654fa2a89c8f681bd8a551ac0
+  section: Problem_7
+  imported_at: 2026-11-19
+  importer: lemma-aops-import/1
+synthetic: true

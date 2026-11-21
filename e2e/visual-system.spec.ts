@@ -3,7 +3,7 @@
 // doc pages. The landing and exams-index checks live in brand.spec.ts (WP-B). Runs in Chromium and WebKit.
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
-import { expect, LETTERS, loadKeys, ROOT, test, wrongLetter } from './fixtures';
+import { expect, LETTERS, loadKeys, ROOT, test, WEB, wrongLetter } from './fixtures';
 
 const { KEYS, EXAMS } = loadKeys();
 const ANSWER1 = KEYS['o-0001']?.answer ?? 'A';
@@ -753,7 +753,7 @@ for (const choice of ['light', 'dark'] as const) {
 
 // ------------------------------------------------------------------ round B fixes (fixes-B.md) ----
 
-const ALL_PROBLEMS = JSON.parse(readFileSync(`${ROOT}apps/web/src/data/generated/problems.json`, 'utf8')) as {
+const ALL_PROBLEMS = JSON.parse(readFileSync(`${WEB}src/data/generated/problems.json`, 'utf8')) as {
   slug: string;
   format: string;
 }[];
@@ -854,4 +854,76 @@ test('RB-COL-01: the chosen theme segment is filled with the selection ink', asy
   const checked = page.getByTestId('theme-choice').locator('label:has(input:checked)');
   await expect(checked).toHaveCSS('background-color', LIGHT.action as string);
   await expect(checked).toHaveCSS('color', LIGHT['on-action'] as string);
+});
+
+// Real-library fix round (docs/reviews/m2/realA-*.md), checked on the fixture's Tier C problems.
+test.describe('realA fixes', () => {
+  test('CMP-RA-01: showing the answer keeps the stacked statement at reading width (1280)', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/p/amc10-1999z-1');
+    const width = () =>
+      page
+        .locator('.statement')
+        .first()
+        .evaluate((e) => e.getBoundingClientRect().width);
+    const before = await width();
+    expect(before).toBeGreaterThanOrEqual(560);
+    await page
+      .getByRole('button', { name: /Show answer/ })
+      .first()
+      .click();
+    await page.getByRole('button', { name: 'Show the answer' }).click();
+    await expect(page.getByTestId('answer')).toBeVisible();
+    expect(await width()).toBeGreaterThanOrEqual(before - 1);
+  });
+
+  test('COL-R01: a filled difficulty bar shows its ramp colour, not the empty track', async ({ page }) => {
+    await page.goto('/p/amc10-1999z-1');
+    const bar = page.locator('.dmeter-bar[class*="ramp-"]').first();
+    await expect(bar).toHaveCount(1);
+    const { bg, ramp } = await bar.evaluate((e) => {
+      const n = /ramp-(\d)/.exec(e.className)?.[1] ?? '0';
+      const probe = document.createElement('span');
+      probe.style.background = `var(--ramp-${n})`;
+      document.body.append(probe);
+      const r = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return { bg: getComputedStyle(e).backgroundColor, ramp: r };
+    });
+    expect(bg).toBe(ramp);
+  });
+
+  test('TYPO-R01: KaTeX is 1.1em of its text on exam pages too', async ({ page }) => {
+    for (const path of ['/exams/amc10/1999z', '/p/amc10-1999z-1']) {
+      await page.goto(path);
+      const ratio = await page
+        .locator('.statement .katex')
+        .first()
+        .evaluate(
+          (k) =>
+            Number.parseFloat(getComputedStyle(k).fontSize) /
+            Number.parseFloat(getComputedStyle(k.parentElement as Element).fontSize),
+        );
+      expect(Math.abs(ratio - 1.1), path).toBeLessThanOrEqual(0.01);
+    }
+  });
+
+  test('EXAM-RA-01/02: the running exam header is opaque and its page head is off screen', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/exams/amc10/1999z');
+    await page.getByRole('button', { name: 'Start timed exam' }).click();
+    await expect(page.getByTestId('split-exam')).toBeVisible();
+    const bg = await page
+      .locator('.split-exam > .sheet-header')
+      .evaluate((e) => getComputedStyle(e).backgroundColor);
+    expect(bg).not.toMatch(/\/ 0\.|rgba\(.*, 0\.\d+\)/);
+    expect(
+      await page.locator('main .exam-head h1').evaluate((e) => e.getBoundingClientRect().width),
+    ).toBeLessThanOrEqual(1);
+    await expect(page.getByTestId('q-next-big')).toBeVisible();
+  });
 });

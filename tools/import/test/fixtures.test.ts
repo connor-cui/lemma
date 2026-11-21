@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { checkContent } from '../src/check';
 import { checkBadFixtures } from '../src/check-bad';
+import { FIXTURE_CONTENT_DIR } from '../src/paths';
 
 describe('AT-M1-01: bad fixtures', () => {
   const { outcomes, problems } = checkBadFixtures();
@@ -79,11 +80,19 @@ describe('AT-M1-01: bad fixtures', () => {
 
 describe('AT-M1-02: good fixtures', () => {
   it('have zero fails', () => {
-    const { rows, failed } = checkContent();
+    const { rows, failed } = checkContent(FIXTURE_CONTENT_DIR);
     expect(rows.filter((r) => r.result === 'fail')).toEqual([]);
     expect(failed).toBe(false);
+    const synthetic = [
+      'amc10-1999z',
+      'aime-1999z',
+      'imo-1999z',
+      ...Array.from({ length: 25 }, (_, i) => `amc10-1999z-${i + 1}`),
+      ...Array.from({ length: 15 }, (_, i) => `aime-1999z-${i + 1}`),
+      ...Array.from({ length: 6 }, (_, i) => `imo-1999z-${i + 1}`),
+    ];
     expect(new Set(rows.map((r) => r.record))).toEqual(
-      new Set(['amc10-2023a', 'aime-2024i', 'o-0001', 'o-0002', 'o-0003', 'o-0004', 'o-0005']),
+      new Set(['amc10-2023a', 'aime-2024i', 'o-0001', 'o-0002', 'o-0003', 'o-0004', 'o-0005', ...synthetic]),
     );
   });
 });

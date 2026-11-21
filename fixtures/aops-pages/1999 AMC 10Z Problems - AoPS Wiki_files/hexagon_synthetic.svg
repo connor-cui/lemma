@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="160" viewBox="0 0 180 160" font-family="serif">
+  <title>Regular hexagon with one side labelled 2</title>
+  <polygon points="50,10 130,10 170,80 130,150 50,150 10,80" fill="none" stroke="#000" stroke-width="2"/>
+  <text x="84" y="30" font-size="14" font-style="italic">2</text>
+</svg>

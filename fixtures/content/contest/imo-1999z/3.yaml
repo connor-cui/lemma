@@ -1,0 +1,19 @@
+# SYNTHETIC fixture problem: made up for tests, NOT a real contest problem.
+# 1999 IMO (synthetic) #3. Statement and choices as on the page; figures copied byte for byte.
+id: imo-1999z-3
+tier: C
+exam_id: imo-1999z
+n: 3
+format: proof
+rights: aops-wiki-imo
+statement: Prove that there are infinitely many prime numbers of the form \(4k+3\), where \(k\) is a nonnegative integer.
+choices: null
+diagrams: []
+source_url: https://example.invalid/lemma-synthetic/1999_IMO_Z_Problems#Problem_3
+source:
+  page: 1999 IMO Z Problems - AoPS Wiki.html
+  page_sha256: 04d1deefc2c626c3cb182a00e722bdbf596d6e71849f3643950ba392f8e483b8
+  section: Problem_3
+  imported_at: 2026-11-19
+  importer: lemma-aops-import/1
+synthetic: true

@@ -1,0 +1,90 @@
+# SYNTHETIC fixture exam (variant z): made-up problems for tests; it never collides with a real exam.
+exam_id: aime-1999z
+contest: aime
+year: 1999
+variant: z
+label: 1999 AIME (synthetic)
+n_problems: 15
+answer_format: int_0_999
+time_limit_s: 10800
+rights: facts
+tagged_by: fixture
+tagged_at: 2026-11-19
+links: null
+problems:
+  - n: 1
+    topics:
+      - nt.modular
+    techniques: []
+    has_diagram: false
+  - n: 2
+    topics:
+      - nt.divisibility
+    techniques: []
+    has_diagram: false
+  - n: 3
+    topics:
+      - nt.digits
+    techniques: []
+    has_diagram: false
+  - n: 4
+    topics:
+      - geo.triangles
+    techniques: []
+    has_diagram: true
+  - n: 5
+    topics:
+      - comb.counting
+    techniques:
+      - tech.bijection
+    has_diagram: false
+  - n: 6
+    topics:
+      - comb.counting
+    techniques: []
+    has_diagram: false
+  - n: 7
+    topics:
+      - alg.quadratics
+    techniques: []
+    has_diagram: false
+  - n: 8
+    topics:
+      - alg.sequences
+    techniques: []
+    has_diagram: false
+  - n: 9
+    topics:
+      - nt.primes
+    techniques: []
+    has_diagram: false
+  - n: 10
+    topics:
+      - comb.counting
+    techniques: []
+    has_diagram: false
+  - n: 11
+    topics:
+      - geo.coordinate
+    techniques: []
+    has_diagram: false
+  - n: 12
+    topics:
+      - nt.divisibility
+    techniques: []
+    has_diagram: false
+  - n: 13
+    topics:
+      - nt.primes
+    techniques: []
+    has_diagram: false
+  - n: 14
+    topics:
+      - alg.sequences
+    techniques: []
+    has_diagram: false
+  - n: 15
+    topics:
+      - geo.circles
+    techniques: []
+    has_diagram: false

@@ -535,3 +535,18 @@
 .exam-grid.exam-grid-all > li {
   grid-column: auto;
 }
+
+/* BRAND-RA-02: one quiet row of numbers under the calls to action. */
+.landing-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-5);
+  margin: var(--sp-5) 0 0;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.landing-proof strong {
+  color: var(--ink);
+  font-weight: 600;
+}

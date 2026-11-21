@@ -78,13 +78,17 @@ const KATEX_CONFIG: Config = {
 };
 
 // tabindex / role / aria-label: allowed only on div.math-display, only with the exact values above.
-htmlPurify.addHook('uponSanitizeAttribute', (node, data) => {
+function mathDisplayHook(
+  node: unknown,
+  data: { attrName: string; attrValue: string; keepAttr: boolean },
+): void {
   const want = MATH_DISPLAY_ATTRS[data.attrName];
   if (want === undefined) return;
-  const el = node as unknown as Element;
+  const el = node as Element;
   const ok = el.localName === 'div' && el.getAttribute('class') === 'math-display' && data.attrValue === want;
   if (!ok) data.keepAttr = false;
-});
+}
+htmlPurify.addHook('uponSanitizeAttribute', mathDisplayHook as Parameters<DOMPurify['addHook']>[1]);
 
 const ATTRIBUTION_CONFIG: Config = {
   ALLOWED_TAGS: ['a', 'span'],
@@ -114,8 +118,20 @@ export interface SanitizeResult {
   removedNames: string[];
 }
 
-function run(instance: DOMPurify, dirty: string, config: Config): SanitizeResult {
-  const html = instance.sanitize(dirty, { ...config, RETURN_TRUSTED_TYPE: false }) as unknown as string;
+/**
+ * Fragments are parsed into a detached <div> and sanitized in place. DOMPurify's default path parses
+ * each input with DOMParser, and jsdom keeps every such document alive (measured: about 1 MB per
+ * KaTeX field), which exhausts memory at M2 scale (17k problems). Parsing as a <div>'s innerHTML is
+ * the same body-context fragment parse, without the retention.
+ */
+function run(instance: DOMPurify, dirty: string, config: Config, inPlace = true): SanitizeResult {
+  let html: string;
+  if (inPlace) {
+    const holder = window.document.createElement('div');
+    holder.innerHTML = dirty;
+    instance.sanitize(holder, { ...config, IN_PLACE: true });
+    html = holder.innerHTML;
+  } else html = instance.sanitize(dirty, { ...config, RETURN_TRUSTED_TYPE: false }) as unknown as string;
   const removedNames = instance.removed
     .map((r) => {
       const rec = r as { element?: { nodeName?: string }; attribute?: { name?: string } | null };
@@ -126,19 +142,47 @@ function run(instance: DOMPurify, dirty: string, config: Config): SanitizeResult
   return { html, removed: removedNames.length, removedNames };
 }
 
+/**
+ * Memo of KaTeX-profile sanitizer results (M2 scale). Sanitizing is a pure function of the input
+ * with a fixed config; repeated fragments (choices such as "5", shared statements) are common.
+ */
+const SANITIZE_MEMO_MAX = 5_000;
+/** Only short fragments are memoized (choices and small fields); statements are mostly unique. */
+const SANITIZE_MEMO_BYTES = 2_000;
+const sanitizeMemo = new Map<string, SanitizeResult>();
+const canonMemo = new Map<string, string>();
+
+function remember<V>(m: Map<string, V>, k: string, v: V): V {
+  if (m.size >= SANITIZE_MEMO_MAX) m.delete(m.keys().next().value as string);
+  m.set(k, v);
+  return v;
+}
+
 export function sanitizeKatexHtml(dirty: string): SanitizeResult {
-  return run(htmlPurify, dirty, KATEX_CONFIG);
+  if (dirty.length > SANITIZE_MEMO_BYTES) return run(htmlPurify, dirty, KATEX_CONFIG);
+  const hit = sanitizeMemo.get(dirty);
+  if (hit) return { ...hit, removedNames: [...hit.removedNames] };
+  const r = run(htmlPurify, dirty, KATEX_CONFIG);
+  remember(sanitizeMemo, dirty, { ...r, removedNames: [...r.removedNames] });
+  return r;
 }
 
 export function sanitizeAttributionHtml(dirty: string): SanitizeResult {
-  return run(attributionPurify, dirty, ATTRIBUTION_CONFIG);
+  return run(attributionPurify, dirty, ATTRIBUTION_CONFIG, false);
 }
 
 /** Parse-normalizes an HTML fragment (what the sanitizer's own serialization of unchanged input looks like). */
 export function canonicalHtml(fragment: string): string {
+  if (fragment.length > SANITIZE_MEMO_BYTES) {
+    const t = window.document.createElement('template');
+    t.innerHTML = fragment;
+    return t.innerHTML;
+  }
+  const hit = canonMemo.get(fragment);
+  if (hit !== undefined) return hit;
   const t = window.document.createElement('template');
   t.innerHTML = fragment;
-  return t.innerHTML;
+  return remember(canonMemo, fragment, t.innerHTML);
 }
 
 export interface SvgSanitizeResult extends SanitizeResult {
@@ -152,7 +196,7 @@ const XML_DECL = /^﻿?\s*<\?xml[^>]*\?>\s*/;
 /** Sanitizes an SVG document with the SVG profile. The result is a standalone, well-formed SVG file. */
 export function sanitizeSvg(svgText: string): SvgSanitizeResult {
   const input = svgText.replace(XML_DECL, '').trim();
-  const r = run(svgPurify, input, SVG_CONFIG);
+  const r = run(svgPurify, input, SVG_CONFIG, false);
   const out = r.html.trim();
   const problems: string[] = [];
   if (!out.startsWith('<svg')) problems.push('sanitized output is not a single <svg> element');

@@ -19,8 +19,10 @@ import { validateResponse } from '@trainer/core/grading';
 import { compareCards } from '@trainer/local/concurrent';
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
+import ExternalLink from '../components/ExternalLink';
 import SaveNotice from '../components/SaveNotice';
 import { ApiError, grade, solution } from '../lib/api';
+import { solutionLinkText } from '../lib/formats';
 import { readRecord } from '../lib/idb-read';
 import { loadPersistFlag, persistInGesture } from '../lib/persist';
 import { enqueue, resumeStashed, warmSaver } from '../lib/saver';
@@ -33,6 +35,22 @@ interface Props {
   /** Technique names, shown once the problem is resolved (never before: they are hint level 2). */
   techniques?: string[];
   children?: ComponentChildren;
+  /**
+   * Ladder hints the problem has (default 2, Tier O). Tier C contest problems have none (M2 CONTRACTS
+   * "Problem pages": no hint ladder), so the *Hint* button never shows.
+   */
+  hintLevels?: number;
+  /** Tier C: the source page's problem section. "Solution on AoPS ↗" replaces *Show our solution*. */
+  solutionUrl?: string;
+  /** Told once per resolution (the shuffler's streak): solved, missed twice, or shown. */
+  onResolved?: (r: { correct: boolean; revealed: boolean }) => void;
+  /**
+   * Offer fresh tries even when this device holds a resolved card (the shuffler serving a missed problem
+   * again): the card starts over with a later epoch, exactly as *Try this problem again from the start*.
+   */
+  fresh?: boolean;
+  /** Keys work while focus is anywhere outside a text field, not only inside the panel (the shuffler). */
+  keysFrom?: 'panel' | 'page';
 }
 
 const OPTS = { retryBeforeReveal: true };
@@ -65,7 +83,18 @@ function restorable(saved: SavedCard | null | undefined): saved is SavedCard {
   return saved.card.phase !== 'unanswered' || saved.card.hintsUsed > 0 || (saved.hints ?? 0) > 0;
 }
 
-export default function AnswerBox({ problemId, format, releaseId, techniques = [], children }: Props) {
+export default function AnswerBox({
+  problemId,
+  format,
+  releaseId,
+  techniques = [],
+  children,
+  hintLevels: levels = 2,
+  solutionUrl,
+  onResolved,
+  fresh = false,
+  keysFrom = 'panel',
+}: Props) {
   const formRef = useRef<HTMLFormElement>(null);
   const [card, setCard] = useState<CardState>(initialCard);
   const [message, setMessage] = useState('');
@@ -96,9 +125,11 @@ export default function AnswerBox({ problemId, format, releaseId, techniques = [
    */
   const [hydrated, setHydrated] = useState(false);
   /** When the last grade landed: a second tap within 500 ms (a double tap on Submit) is ignored (VB-01). */
-  const gradedAt = useRef(0);
+  // -Infinity, not 0: performance.now() starts at page load, so a restored card's Try again pressed in the
+  // first half second after a reload must not count as the second tap of a double tap.
+  const gradedAt = useRef(Number.NEGATIVE_INFINITY);
   const [hints, setHints] = useState<string[]>([]);
-  const [hintLevels, setHintLevels] = useState(2);
+  const [hintLevels, setHintLevels] = useState(levels);
   const [solutionHtml, setSolutionHtml] = useState<string | null>(null);
   const [retrying, setRetrying] = useState(false);
   const epochRef = useRef(0);
@@ -141,6 +172,12 @@ export default function AnswerBox({ problemId, format, releaseId, techniques = [
       .then((rec) => {
         const saved = rec?.value;
         if (!alive || !restorable(saved)) return;
+        if (fresh && saved.card.phase === 'resolved') {
+          // Served again on purpose: a later epoch wins over the stored card everywhere (TEC-13).
+          epochRef.current = (saved.epoch ?? 0) + 1;
+          void save({ v: 1, card: initialCard, answer: null, response: null, message: '', hints: 0 });
+          return;
+        }
         applySaved(saved, () => alive);
       });
     return () => {
@@ -476,6 +513,7 @@ export default function AnswerBox({ problemId, format, releaseId, techniques = [
         requestFocus('try-again');
       }
       gradedAt.current = performance.now();
+      if (state.phase === 'resolved') onResolved?.({ correct, revealed: false });
       setCard(state);
       setRetrying(false);
       setAnswer(a);
@@ -530,6 +568,7 @@ export default function AnswerBox({ problemId, format, releaseId, techniques = [
       const a = reply.results[0]?.answer ?? null;
       const { state, event } = cardReducer(card, { type: 'show_answer' }, OPTS);
       const msg = a ? '' : 'The answer could not be loaded.';
+      onResolved?.({ correct: false, revealed: true });
       setCard(state);
       setAnswer(a);
       setMessage(msg);
@@ -606,7 +645,7 @@ export default function AnswerBox({ problemId, format, releaseId, techniques = [
    * field (the AIME box takes digits).
    */
   function onKeys(e: KeyboardEvent) {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
     const t = e.target as HTMLElement;
     if (t instanceof HTMLInputElement && t.type === 'text') return;
     if (t instanceof HTMLTextAreaElement) return;
@@ -625,6 +664,20 @@ export default function AnswerBox({ problemId, format, releaseId, techniques = [
       void nextHint();
     }
   }
+
+  // The shuffler's keys (A–E, H) also work from the page (the body, or a heading the page focused), so a
+  // fresh problem needs no click first. Never from a control, a link or a dialog.
+  useEffect(() => {
+    if (keysFrom !== 'page') return;
+    const onDoc = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (formRef.current?.contains(t)) return;
+      if (t?.closest('a, button, input, select, textarea, summary, dialog, [contenteditable]')) return;
+      onKeys(e);
+    };
+    document.addEventListener('keydown', onDoc);
+    return () => document.removeEventListener('keydown', onDoc);
+  });
 
   function startOver() {
     const form = formRef.current;
@@ -847,7 +900,14 @@ export default function AnswerBox({ problemId, format, releaseId, techniques = [
               {techniques.join(', ')}
             </p>
           )}
-          {solutionHtml === null && (
+          {solutionUrl && (
+            <p class="solution-link">
+              <ExternalLink href={solutionUrl} class="ext btn-tertiary">
+                {solutionLinkText(solutionUrl)} <span aria-hidden="true">↗</span>
+              </ExternalLink>
+            </p>
+          )}
+          {!solutionUrl && solutionHtml === null && (
             <button
               type="button"
               class="btn"
@@ -877,7 +937,13 @@ export default function AnswerBox({ problemId, format, releaseId, techniques = [
       )}
       {format === 'mc5' && (
         <p class="kbd-hints label muted">
-          Keys here: <kbd>A</kbd>–<kbd>E</kbd> choose · <kbd>Enter</kbd> submit · <kbd>H</kbd> hint
+          Keys here: <kbd>A</kbd>–<kbd>E</kbd> choose · <kbd>Enter</kbd> submit
+          {hintLevels > 0 && (
+            <>
+              {' '}
+              · <kbd>H</kbd> hint
+            </>
+          )}
         </p>
       )}
     </form>

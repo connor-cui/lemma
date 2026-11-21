@@ -4,13 +4,15 @@
 //  - diagram.source_kind also allows 'svg' (hand-authored originals, CONTRACTS "source: svg").
 //  - answer_key.key_source_grade also allows 'placeholder' (fixtures only, C11) and 'author'
 //    (Tier O keys come from the author's YAML, not from a booklet).
+//  - M2: contest also allows 'imo'; variant 'z' (synthetic fixtures); basis 'user_decision';
+//    key_source_grade 'aops_import'; problem.tier 'C'.
 
 export const CONTENT_DDL = `
 CREATE TABLE contest_exam (
   exam_id       TEXT PRIMARY KEY,
-  contest       TEXT NOT NULL CHECK (contest IN ('ajhsme','amc8','ahsme','amc10','amc12','aime','usajmo','usamo','original')),
+  contest       TEXT NOT NULL CHECK (contest IN ('ajhsme','amc8','ahsme','amc10','amc12','aime','usajmo','usamo','imo','hmmt','pumac','smt','bmt','cmimc','cmm','cmwmc','dmm','mmaths','gim','original')),
   year INTEGER,
-  variant       TEXT NOT NULL DEFAULT '' CHECK (variant IN ('','a','b','fa','fb','i','ii')),
+  variant       TEXT NOT NULL DEFAULT '' CHECK (variant IN ('','a','b','fa','fb','i','ii','z','p')),
   n_problems    INTEGER NOT NULL,
   time_limit_s  INTEGER,
   scoring_rule  TEXT NOT NULL CHECK (scoring_rule IN ('amc8_1_0','amc_6_1.5_0','aime_1_0','proof_7','none'))
@@ -27,8 +29,8 @@ CREATE TABLE problem (
   problem_id    TEXT PRIMARY KEY,
   problem_idx   INTEGER NOT NULL UNIQUE,
   origin        TEXT NOT NULL CHECK (origin IN ('maa','original')),
-  tier          TEXT NOT NULL CHECK (tier IN ('B','M','O')),
-  answer_format TEXT NOT NULL CHECK (answer_format IN ('mc5','int_0_999','proof')),
+  tier          TEXT NOT NULL CHECK (tier IN ('B','M','O','C')),
+  answer_format TEXT NOT NULL CHECK (answer_format IN ('mc5','int_0_999','proof','int','expr','open')),
   slug          TEXT NOT NULL UNIQUE,
   has_diagram   INTEGER NOT NULL DEFAULT 0,
   primer_of     TEXT,
@@ -45,7 +47,7 @@ CREATE INDEX problem_slot_problem ON problem_slot(problem_id);
 
 CREATE TABLE rights_grant (
   rights_id TEXT PRIMARY KEY, holder TEXT NOT NULL,
-  basis TEXT NOT NULL CHECK (basis IN ('fact','maa_written_permission','own_cc_by_sa','contributor_cla','other_written')),
+  basis TEXT NOT NULL CHECK (basis IN ('fact','maa_written_permission','own_cc_by_sa','contributor_cla','other_written','user_decision')),
   scope_json TEXT NOT NULL,
   document_ref TEXT, attribution_tpl TEXT NOT NULL,
   granted_at TEXT, expires_at TEXT, revoked_at TEXT
@@ -85,7 +87,7 @@ CREATE TABLE answer_key (
   answer_letter TEXT CHECK (answer_letter IN ('A','B','C','D','E')),
   answer_int INTEGER CHECK (answer_int BETWEEN 0 AND 999),
   accepted_alt_json TEXT,
-  key_source_grade TEXT NOT NULL CHECK (key_source_grade IN ('official_booklet','official_key_page','secondary_agreed','placeholder','author')),
+  key_source_grade TEXT NOT NULL CHECK (key_source_grade IN ('official_booklet','official_key_page','secondary_agreed','placeholder','author','aops_import')),
   primary_source_id TEXT NOT NULL REFERENCES source_record(source_id),
   second_source_id TEXT REFERENCES source_record(source_id),
   entered_by TEXT NOT NULL, verified_by TEXT NOT NULL, verified_at TEXT NOT NULL,

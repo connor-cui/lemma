@@ -1,0 +1,142 @@
+# SYNTHETIC fixture exam (variant z): made-up problems for tests; it never collides with a real exam.
+exam_id: amc10-1999z
+contest: amc10
+year: 1999
+variant: z
+label: 1999 AMC 10 (synthetic)
+n_problems: 25
+answer_format: mc5
+time_limit_s: 4500
+rights: facts
+tagged_by: fixture
+tagged_at: 2026-11-19
+links: null
+problems:
+  - n: 1
+    topics:
+      - alg.linear
+    techniques: []
+    has_diagram: false
+  - n: 2
+    topics:
+      - geo.polygons
+    techniques: []
+    has_diagram: false
+  - n: 3
+    topics:
+      - alg.logs
+    techniques: []
+    has_diagram: false
+  - n: 4
+    topics:
+      - geo.triangles
+    techniques: []
+    has_diagram: true
+  - n: 5
+    topics:
+      - nt.divisibility
+    techniques: []
+    has_diagram: false
+  - n: 6
+    topics:
+      - comb.probability
+    techniques: []
+    has_diagram: false
+  - n: 7
+    topics:
+      - alg.linear
+    techniques: []
+    has_diagram: false
+  - n: 8
+    topics:
+      - geo.polygons
+    techniques: []
+    has_diagram: false
+  - n: 9
+    topics:
+      - alg.linear
+    techniques: []
+    has_diagram: false
+  - n: 10
+    topics:
+      - nt.modular
+    techniques: []
+    has_diagram: false
+  - n: 11
+    topics:
+      - geo.circles
+      - geo.area
+    techniques:
+      - tech.area-subtraction
+    has_diagram: true
+  - n: 12
+    topics:
+      - alg.linear
+    techniques: []
+    has_diagram: false
+  - n: 13
+    topics:
+      - nt.primes
+    techniques: []
+    has_diagram: false
+  - n: 14
+    topics:
+      - comb.counting
+    techniques: []
+    has_diagram: false
+  - n: 15
+    topics:
+      - alg.sequences
+    techniques: []
+    has_diagram: false
+  - n: 16
+    topics:
+      - alg.logs
+    techniques: []
+    has_diagram: false
+  - n: 17
+    topics:
+      - geo.polygons
+    techniques: []
+    has_diagram: true
+  - n: 18
+    topics:
+      - alg.functions
+    techniques: []
+    has_diagram: false
+  - n: 19
+    topics:
+      - nt.digits
+    techniques: []
+    has_diagram: false
+  - n: 20
+    topics:
+      - nt.divisibility
+    techniques: []
+    has_diagram: false
+  - n: 21
+    topics:
+      - comb.counting
+    techniques:
+      - tech.pie
+    has_diagram: false
+  - n: 22
+    topics:
+      - alg.linear
+    techniques: []
+    has_diagram: false
+  - n: 23
+    topics:
+      - comb.probability
+    techniques: []
+    has_diagram: false
+  - n: 24
+    topics:
+      - alg.logs
+    techniques: []
+    has_diagram: false
+  - n: 25
+    topics:
+      - geo.coordinate
+    techniques: []
+    has_diagram: false

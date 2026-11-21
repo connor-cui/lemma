@@ -3,10 +3,8 @@
 // status on this device (ExamStatus) and, for a placeholder key, a practice-key line. The whole card is
 // the link; its name starts with the exam label (axe label-content-name-mismatch rules out a shorter
 // aria-label). `variant-link` keeps the 44 px target check in targets.spec.
-import { CONTESTS } from '@trainer/core/contests';
-import ExamStatus from '../islands/ExamStatus';
-import { type Exam, isPlaceholderKey } from '../lib/data';
-import { examPath } from '../lib/routes';
+import { contestFacts, type Exam, isPlaceholderKey } from '../lib/data';
+import { examPath, SCORED_CONTESTS } from '../lib/routes';
 
 interface Props {
   exam: Exam;
@@ -16,26 +14,44 @@ interface Props {
   keyNote?: boolean;
 }
 const { exam: e, showContest = false, keyNote = false } = Astro.props;
-const minutes = CONTESTS[e.contest].minutes;
-const time = minutes % 60 === 0 && minutes >= 120 ? `${minutes / 60} hours` : `${minutes} minutes`;
+const info = contestFacts(e.contest);
+const minutes = info.minutes;
+const hrs = minutes % 60 === 0 ? `${minutes / 60} hours` : `${minutes / 60} hours`;
+const time =
+  info.format === 'proof'
+    ? `two days of ${hrs}`
+    : minutes === 0 || info.format === 'mixed'
+      ? 'short answers'
+      : minutes % 60 === 0 && minutes >= 120
+        ? hrs
+        : `${minutes} minutes`;
 ---
 
 <!-- The title comes first in the DOM (the link's name starts with the exam's name); the contest overline
      is drawn above it with CSS order, and is hidden from AT because the name already says it. -->
 <a class="card exam-card variant-link" href={examPath(e.exam_id)}>
   <h3 class="exam-card-title">{e.label}</h3>
-  {showContest && <p class="t-overline exam-card-contest" aria-hidden="true">{CONTESTS[e.contest].label}</p>}
+  {showContest && <p class="t-overline exam-card-contest" aria-hidden="true">{info.label}</p>}
   <p class="exam-card-meta">{e.n_problems} problems · {time}</p>
   {
     showContest && (
       <p class="exam-card-blurb">
-        {CONTESTS[e.contest].format === 'mc5'
-          ? 'Multiple choice · 6 per correct, 1.5 per blank'
-          : 'Whole-number answers 0–999 · 1 per correct'}
+        {info.format === 'mc5'
+          ? SCORED_CONTESTS.includes(e.contest)
+            ? e.contest === 'amc8'
+              ? 'Multiple choice · 1 per correct'
+              : 'Multiple choice · 6 per correct, 1.5 per blank'
+            : 'Multiple choice · graded on each problem page'
+          : info.format === 'proof'
+            ? 'Proof problems · self-assessed'
+            : info.format === 'mixed'
+              ? 'Short answers · checked on each problem page'
+              : 'Whole-number answers 0–999 · 1 per correct'}
       </p>
     )
   }
-  <ExamStatus client:idle examId={e.exam_id} total={e.n_problems} />
+  {e.has_text && <p class="exam-card-text">Problems on screen</p>}
+  <span class="exam-status" data-testid="exam-status" data-exam-status={e.exam_id} data-total={e.n_problems} hidden />
   {
     keyNote && isPlaceholderKey(e) && (
       <p class="exam-card-key">

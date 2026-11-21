@@ -13,8 +13,9 @@ import {
   PLATE_CHROME_PX,
 } from '../limits';
 import { decodePng } from '../png';
+import { isRasterMime, rasterBackground, rasterInfo } from '../raster';
 import { inspectSvg, labelPxRendered, type SvgInfo, sameLabelSet, sniffMime } from '../svg';
-import type { CheckResult, LoadedDiagram, TierORecord } from './types';
+import type { CheckResult, LoadedDiagram, TextRecord } from './types';
 import { listResult, result, sha256Hex, summarize } from './util';
 
 const decoder = new TextDecoder();
@@ -39,12 +40,17 @@ function compiled(d: LoadedDiagram): boolean {
   return d.meta.source !== 'svg';
 }
 
+/** An imported raster figure (M2 Tier C): its labels are pixels, so their size can't be measured. */
+function rasterFigure(d: LoadedDiagram): boolean {
+  return isRasterMime(d.meta.mime);
+}
+
 /**
  * C06: the asset exists, its sha256 matches, the MIME sniff matches, and the dimensions match
  * (SVG root size, PNG IHDR). Warns when an SVG's viewBox aspect differs from its width/height by
  * more than 1% (the figure is letterboxed).
  */
-export function c06(rec: TierORecord): CheckResult {
+export function c06(rec: TextRecord): CheckResult {
   const problems: string[] = [];
   const warns: string[] = [];
   for (const d of rec.diagrams) {
@@ -73,16 +79,19 @@ export function c06(rec: TierORecord): CheckResult {
             `diagram ${meta.n}: viewBox aspect ${b.toFixed(3)} ≠ width/height ${a.toFixed(3)} (letterboxed)`,
           );
       }
-    } else if (mime === 'image/png') {
-      try {
-        const img = decodePng(d.display.bytes);
-        if (img.width !== meta.width || img.height !== meta.height)
-          problems.push(
-            `diagram ${meta.n}: PNG is ${img.width}×${img.height}, recorded ${meta.width}×${meta.height}`,
-          );
-      } catch (e) {
-        problems.push(`diagram ${meta.n}: PNG unreadable (${(e as Error).message})`);
-      }
+    } else if (isRasterMime(mime)) {
+      // Header-only size read (M2): AoPS PNGs are often palette images the C20 decoder can't open.
+      const r = rasterInfo(d.display.bytes);
+      const kind = mime.slice(6).toUpperCase();
+      if (!r) problems.push(`diagram ${meta.n}: ${kind} header unreadable`);
+      else if (r.width !== meta.width || r.height !== meta.height)
+        problems.push(
+          `diagram ${meta.n}: ${kind} is ${r.width}×${r.height}, recorded ${meta.width}×${meta.height}`,
+        );
+      else if (mime === 'image/png' && rasterBackground(d.display.bytes) === 'dark')
+        warns.push(
+          `diagram ${meta.n}: PNG has an opaque dark background (it shows as a dark box on the light plate)`,
+        );
     }
     if (meta.derived_from) {
       if (!d.original?.bytes) problems.push(`diagram ${meta.n}: missing original ${meta.derived_from.file}`);
@@ -104,11 +113,12 @@ export function c06(rec: TierORecord): CheckResult {
  * one. Compiled figures (source other than svg) must declare `labels`, because dvisvgm output has
  * no <text> to compare (`labels: []` declares a figure with no labels).
  */
-export function c07(rec: TierORecord): CheckResult {
+export function c07(rec: TextRecord): CheckResult {
   const problems: string[] = [];
   let compared = 0;
   for (const d of rec.diagrams) {
-    if (compiled(d) && d.meta.labels === undefined)
+    // Imported AoPS figures are originals kept byte for byte: there is nothing to compare against.
+    if (compiled(d) && d.meta.source !== 'aops_image' && d.meta.labels === undefined)
       problems.push(
         `diagram ${d.meta.n}: ${d.meta.source} figure must declare its labels (no <text> to read)`,
       );
@@ -162,9 +172,12 @@ const NTS_PREFIX = /^figure not drawn to scale\b/i;
  * an evidence note (DIA-B-07) and
  * stated first. Warns when alt text exceeds the NCAM "brief" ceiling (move detail to long_desc).
  */
-export function c14(rec: TierORecord): CheckResult {
+export function c14(rec: TextRecord): CheckResult {
   const problems: string[] = [];
   const warns: string[] = [];
+  // Tier C (M2): the alt text is the AoPS page's own (or "Figure k for problem n"), and nobody
+  // reviews thousands of imported figures; alt presence and the not-to-scale prefix still fail.
+  const tierC = rec.kind === 'tier_c';
   for (const d of rec.diagrams) {
     const { meta } = d;
     const alt = meta.alt.trim();
@@ -173,12 +186,16 @@ export function c14(rec: TierORecord): CheckResult {
       warns.push(
         `diagram ${meta.n}: alt text is ${alt.length} characters (> ${ALT_MAX_CHARS}); move detail to long_desc`,
       );
-    if (!meta.alt_reviewed_by) problems.push(`diagram ${meta.n}: alt text not reviewed (alt_reviewed_by)`);
+    if (!meta.alt_reviewed_by && !tierC)
+      problems.push(`diagram ${meta.n}: alt text not reviewed (alt_reviewed_by)`);
     const nLabels = meta.labels?.length ?? info(d)?.labels.length ?? 0;
     if (nLabels > 3 && meta.long_desc.filter((l) => l.trim().length > 0).length === 0) {
-      problems.push(`diagram ${meta.n}: ${nLabels} labels but no long description`);
+      if (tierC) warns.push(`diagram ${meta.n}: ${nLabels} labels but no long description`);
+      else problems.push(`diagram ${meta.n}: ${nLabels} labels but no long description`);
     }
-    if (!meta.not_to_scale_reviewed) problems.push(`diagram ${meta.n}: not_to_scale flag not reviewed`);
+    if (!meta.not_to_scale_reviewed) {
+      if (!tierC) problems.push(`diagram ${meta.n}: not_to_scale flag not reviewed`);
+    }
     // §6.7: the reviewed flag carries an evidence note, for either value (DIA-B-07).
     else if ((meta.not_to_scale_evidence ?? '').trim().length < 10)
       problems.push(
@@ -219,7 +236,7 @@ export function labelMetrics(d: LoadedDiagram): LabelMetrics {
   const recW = d.meta.natural_width_pt !== undefined ? d.meta.natural_width_pt * PT_TO_PX : null;
   const recL = d.meta.label_pt_min !== undefined ? d.meta.label_pt_min * PT_TO_PX : null;
   const i = info(d);
-  const naturalWidthPx = i?.width ?? recW;
+  const naturalWidthPx = i?.width ?? recW ?? (rasterFigure(d) ? d.meta.width : null);
   const near = (a: number, b: number) => Math.abs(a / b - 1) <= 0.02;
   let labelPxNatural: number | null = null;
   let noLabels = false;
@@ -234,6 +251,8 @@ export function labelMetrics(d: LoadedDiagram): LabelMetrics {
     labelPxNatural = recL;
   } else if (compiled(d) || !i) {
     if (d.meta.labels?.length === 0) noLabels = true;
+    else if (rasterFigure(d))
+      problems.push('unmeasurable label size (raster figure: labels are pixels; offer "Tap to enlarge")');
     else problems.push('unmeasurable label size (no label_pt_min for a figure without <text>)');
   } else {
     noLabels = true;
@@ -275,7 +294,7 @@ export function c19Warnings(d: LoadedDiagram): string[] {
  * (CONTRACTS round-A rule 3; supersedes the §6.5 rule 3 formula). A `narrow` variant is measured
  * against its own width like any other asset. Anything unmeasurable warns (fail closed).
  */
-export function c19(rec: TierORecord): CheckResult {
+export function c19(rec: TextRecord): CheckResult {
   const warns: string[] = [];
   let measured = 0;
   for (const d of rec.diagrams) {
@@ -353,7 +372,7 @@ export function runC20(png: Uint8Array, plateRect: PlateRect, opts: C20Options =
 }
 
 /** C20 over the record's supplied dark-theme screenshots; null when none were supplied (not run). */
-export function c20(rec: TierORecord): CheckResult | null {
+export function c20(rec: TextRecord): CheckResult | null {
   const dark = rec.screenshots.filter((s) => s.meta.theme === 'dark');
   if (dark.length === 0) return null;
   const problems: string[] = [];

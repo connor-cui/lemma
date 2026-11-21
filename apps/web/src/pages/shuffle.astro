@@ -1,0 +1,96 @@
+---
+// Random problem shuffler (M2 CONTRACTS "Shuffler at /shuffle"). The pool is the bank index (one cached
+// file per family, the same files /problems reads), so the page stays small with a 10k-problem library.
+// The page adds only what the index lacks: exam labels and formats that differ from the defaults, the
+// AoPS link templates, and the AMC 10/12 duplicate groups (by statement hash, or `dup_of`). The Shuffler
+// island deals the filtered pool in a seeded no-repeat order and fetches each problem's own page for its
+// text. No answers are in the page.
+import 'katex/dist/katex.min.css';
+import katexMain from 'katex/dist/fonts/KaTeX_Main-Regular.woff2?url';
+import katexMath from 'katex/dist/fonts/KaTeX_Math-Italic.woff2?url';
+import serif400 from '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2?url';
+import Shuffler from '../islands/Shuffler';
+import Base from '../layouts/Base.astro';
+import { variantsByCode } from '../lib/bank';
+import { contestFacts, EXAMS, META, TAXONOMY, TEXT_PROBLEMS } from '../lib/data';
+import { CONTEST_ORDER, type ContestId, examLabel } from '../lib/routes';
+import { AOPS_PREFIX, familyFormat, type PoolMeta } from '../lib/shuffle';
+
+const labels: Record<string, string> = {};
+const formats: Record<string, string> = {};
+const tpl: Record<string, string> = {};
+for (const e of EXAMS) {
+  const built = examLabel(e.contest as ContestId, e.year, e.variant);
+  if (built !== e.label) labels[e.exam_id] = e.label;
+  if (e.answer_format !== familyFormat(e.contest)) formats[e.exam_id] = e.answer_format;
+  const t = e.links?.aops_solution_url_template;
+  if (t) tpl[e.exam_id] = t.startsWith(AOPS_PREFIX) ? t.slice(AOPS_PREFIX.length) : t;
+}
+// Duplicate groups, canonical first: `dup_of` names the copy with its own page; otherwise AMC 10/12
+// records sharing a statement hash, the AMC 12 copy first.
+const groups = new Map<string, string[]>();
+const add = (key: string, id: string, first = false) => {
+  const g = groups.get(key) ?? [];
+  if (!g.includes(id)) first ? g.unshift(id) : g.push(id);
+  groups.set(key, g);
+};
+const grouped = new Set<string>();
+for (const t of TEXT_PROBLEMS.values()) {
+  if (!t.dup_of) continue;
+  add(`d:${t.dup_of}`, t.dup_of, true);
+  add(`d:${t.dup_of}`, t.id);
+  grouped.add(t.id).add(t.dup_of);
+}
+for (const t of TEXT_PROBLEMS.values()) {
+  if (grouped.has(t.id) || !t.statement_hash) continue;
+  const c = t.exam_id.slice(0, t.exam_id.indexOf('-'));
+  if (c !== 'amc10' && c !== 'amc12') continue;
+  add(`h:${t.statement_hash}`, t.id, c === 'amc12');
+}
+const present = new Set(EXAMS.map((e) => e.contest));
+const families = TAXONOMY.families.filter((f) => f !== 'orig' && present.has(f as never));
+const ys = EXAMS.map((e) => e.year);
+const years: [number, number] = ys.length ? [Math.min(...ys), Math.max(...ys)] : [2000, 2025];
+const meta: PoolMeta = {
+  families,
+  labels,
+  formats,
+  tpl,
+  dupes: [...groups.values()].filter((g) => g.length > 1),
+  years,
+};
+const contests = CONTEST_ORDER.filter((c) => present.has(c)).map((c) => ({
+  id: c,
+  label: contestFacts(c).label,
+}));
+const topics = TAXONOMY.topics.map((t) => ({ id: t.id, name: t.name, bit: t.bit }));
+const decode = {
+  ...(TAXONOMY.flag_bits.hasText !== undefined ? { textFlag: TAXONOMY.flag_bits.hasText } : {}),
+  variants: variantsByCode(TAXONOMY.variant_codes),
+};
+---
+
+<Base title="Shuffle" section="shuffle" description="Random contest problems, one at a time, with no repeats: graded, with a streak.">
+  <Fragment slot="head">
+    <link rel="preload" as="font" type="font/woff2" href={serif400} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={katexMain} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={katexMath} crossorigin />
+  </Fragment>
+  <div class="shuffle-page">
+    <header class="page-head">
+      <h1>Shuffle</h1>
+      <p class="t-lede shuffle-lede">One past contest problem at a time, in a random order with no repeats until you've seen them all.</p>
+    </header>
+    <Shuffler
+      client:load
+      idxBase={`/idx/${META.idx_version}/`}
+      meta={JSON.stringify(meta)}
+      dField={TAXONOMY.tuple[6]}
+      decode={decode}
+      contests={contests}
+      topics={topics}
+      years={years}
+      releaseId={META.release_id}
+    />
+  </div>
+</Base>

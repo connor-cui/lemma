@@ -1,0 +1,106 @@
+---
+// One question of the split-screen mock exam (M2 CONTRACTS "Split-screen mock exam"): the Tier C
+// statement (build-time KaTeX, DiagramPlate for raster or SVG figures on the C20 light plate) and the
+// answer control in the question view: choice cards for AMC (the /p markup and look), a 0–999 field for
+// AIME. Static HTML handed to the AnswerSheet island as its slot; the island shows one panel at a time,
+// keeps every control in step with the answer list and reads changes by event delegation. Radio and
+// field names are per question (`q<n>`), so the 25 panels never share a group.
+import type { ProblemC } from '../lib/data';
+import { AIME_NOTE, NO_TEXT_LEAD, noTextLink } from '../lib/formats';
+import { speakableText } from '../lib/speech';
+import AttributionLine from './AttributionLine.astro';
+import DiagramPlate from './DiagramPlate.astro';
+import ExternalLink from './ExternalLink';
+import ProblemStatement from './ProblemStatement.astro';
+
+interface Props {
+  problem: ProblemC;
+  total: number;
+  first?: boolean;
+}
+const { problem: p, total, first = false } = Astro.props;
+const uid = `q${p.n}`;
+const choiceFigures = new Map(
+  p.diagrams.filter((d) => d.role.startsWith('choice_')).map((d) => [d.role.slice('choice_'.length), d]),
+);
+const choices = (p.choices ?? []).map((c) => {
+  const fig = choiceFigures.get(c.label);
+  return {
+    ...c,
+    fig,
+    nameId: `${uid}-choice-${c.label}-name`,
+    speech: [`(${c.label})`, speakableText(c.html), fig ? `Figure: ${fig.alt}` : '']
+      .filter(Boolean)
+      .join(' '),
+  };
+});
+const inputId = `${uid}-answer`;
+---
+
+<section class="q-panel" data-q={p.n} id={`question-${p.n}`} hidden={!first} aria-label={`Question ${p.n} of ${total}`}>
+  {
+    p.statement_html.trim() !== '' ? (
+      <ProblemStatement html={p.statement_html} diagrams={p.diagrams} id={`st-${uid}`} />
+    ) : (
+      <p class="notice no-text" data-testid="no-text">
+        {NO_TEXT_LEAD}{' '}
+<ExternalLink href={p.source_url}>
+{noTextLink(p.source_url)} <span aria-hidden="true">↗</span>
+        </ExternalLink>
+      </p>
+    )
+  }
+  {
+    p.format === 'mc5' && (
+      <fieldset class="answer-inputs q-answer">
+        <legend class="t-overline">Your answer</legend>
+        <ul class={choiceFigures.size > 0 ? 'choices choices-figures' : 'choices'}>
+          {choices.map((c) => (
+            <li data-choice={c.label}>
+              <label class="choice">
+                <input type="radio" name={uid} value={c.label} aria-labelledby={c.nameId} data-q-input={p.n} />
+                <span class="choice-letter" aria-hidden="true">
+                  {c.label}
+                </span>
+                <span class="choice-body">
+                  <span class="choice-text" set:html={c.html} />
+                  {c.fig && <DiagramPlate diagram={c.fig} uid={`${uid}-c${c.label}`} part="image" />}
+                </span>
+              </label>
+              <span id={c.nameId} hidden>
+                {c.speech}
+              </span>
+              {c.fig && (
+                <DiagramPlate diagram={c.fig} uid={`${uid}-c${c.label}`} part="controls" name={`the figure for choice ${c.label}`} />
+              )}
+            </li>
+          ))}
+        </ul>
+      </fieldset>
+    )
+  }
+  {
+    p.format === 'int_0_999' && (
+      <fieldset class="answer-inputs int-answer q-answer">
+        <legend class="t-overline">Your answer</legend>
+        <input
+          id={inputId}
+          name={uid}
+          type="text"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="3"
+          autocomplete="off"
+          enterkeyhint="next"
+          data-q-input={p.n}
+          aria-describedby={`${inputId}-hint`}
+        />
+        <label for={inputId}>A whole number from 0 to 999</label>
+        <span id={`${inputId}-hint`} class="field-hint">
+          {AIME_NOTE}
+        </span>
+      </fieldset>
+    )
+  }
+  <AttributionLine html={p.attribution_html} />
+</section>

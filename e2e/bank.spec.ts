@@ -3,7 +3,8 @@
 import { expect, test } from './fixtures';
 
 test('bank facets live in the URL, update without reload, and Back restores them', async ({ page }) => {
-  await page.goto('/problems?c=aime&n=1-5');
+  // The M1 exams only (y=2000-): M2 adds the synthetic 1999 Tier C fixtures.
+  await page.goto('/problems?c=aime&y=2000-&n=1-5');
   const count = page.getByTestId('result-count');
   // The fixture has one AIME exam (2024 AIME I), so #1–5 is five problems.
   await expect(count).toHaveText('5 problems');
@@ -17,7 +18,7 @@ test('bank facets live in the URL, update without reload, and Back restores them
     (window as unknown as { __noReload: boolean }).__noReload = true;
   });
   await page.getByRole('checkbox', { name: /^AMC 10/ }).check();
-  await expect(page).toHaveURL(/\/problems\?c=aime,amc10&n=1-5$/);
+  await expect(page).toHaveURL(/\/problems\?c=aime,amc10&y=2000-&n=1-5$/);
   await expect(count).toHaveText('10 problems');
   await page.locator('#f-n-hi').fill('3');
   await page.locator('#f-n-hi').press('Enter');
@@ -26,18 +27,18 @@ test('bank facets live in the URL, update without reload, and Back restores them
   expect(await page.evaluate(() => (window as unknown as { __noReload?: boolean }).__noReload)).toBe(true);
 
   await page.goBack();
-  await expect(page).toHaveURL(/\/problems\?c=aime,amc10&n=1-5$/);
+  await expect(page).toHaveURL(/\/problems\?c=aime,amc10&y=2000-&n=1-5$/);
   await expect(count).toHaveText('10 problems');
   await expect(page.locator('#f-n-hi')).toHaveValue('5');
   await page.goBack();
-  await expect(page).toHaveURL(/\/problems\?c=aime&n=1-5$/);
+  await expect(page).toHaveURL(/\/problems\?c=aime&y=2000-&n=1-5$/);
   await expect(count).toHaveText('5 problems');
   await expect(page.getByRole('checkbox', { name: /^AMC 10/ })).not.toBeChecked();
   expect(await page.evaluate(() => (window as unknown as { __noReload?: boolean }).__noReload)).toBe(true);
 });
 
 test('zero results suggest the filter whose removal recovers the most', async ({ page }) => {
-  await page.goto('/problems?c=aime&d=9-10');
+  await page.goto('/problems?c=aime&y=2000-&d=9-10');
   await expect(page.getByTestId('result-count')).toHaveText('0 problems');
   const fix = page.getByTestId('zero-results').getByRole('button');
   await expect(fix).toContainText('Remove Difficulty');

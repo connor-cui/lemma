@@ -5,6 +5,8 @@ import { basename, dirname, join } from 'node:path';
 import {
   BadFixtureSchema,
   ContentSchemaError,
+  type ContestProblem,
+  ContestProblemSchema,
   type Exam,
   ExamSchema,
   type Grant,
@@ -21,7 +23,13 @@ import {
   TaxonomySchema,
   validate,
 } from '@trainer/content-schema';
-import { type LoadedFile, prepareFields, type TierBRecord, type TierORecord } from '@trainer/render';
+import {
+  type LoadedFile,
+  prepareFields,
+  type TierBRecord,
+  type TierCRecord,
+  type TierORecord,
+} from '@trainer/render';
 import { isFixturePath, posixRel, REPO_ROOT, safeJoin } from './paths';
 
 export interface LoadError {
@@ -40,10 +48,17 @@ export interface Content extends Shared {
   fixtureMode: boolean;
   exams: TierBRecord[];
   problems: TierORecord[];
+  /** Tier C contest problems (M2): contest/<exam_id>/<n>.yaml. */
+  contest: TierCRecord[];
   idx: Record<string, number>;
   errors: LoadError[];
   /** sha256 inputs for the content hash: [relative path, bytes]. */
   files: [string, Buffer][];
+}
+
+function numberOf(f: string): number {
+  const n = Number(basename(f).replace(/\.ya?ml$/, ''));
+  return Number.isFinite(n) ? n : Number.MAX_SAFE_INTEGER;
 }
 
 function readText(file: string): string {
@@ -139,6 +154,36 @@ export function buildTierB(
   };
 }
 
+/** Tier C record: statement fields, the original figure bytes, and the exam's key answer (leak checks only). */
+export function buildTierC(
+  problem: ContestProblem,
+  file: string,
+  baseDir: string,
+  shared: Shared,
+  snapshot: Record<string, string> | null,
+  exam: TierBRecord | null,
+): TierCRecord {
+  const keyed =
+    problem.format !== 'proof' && problem.format !== 'open' && !exam?.key?.void.includes(problem.n);
+  const raw = keyed ? (exam?.key?.entries[0]?.answers[problem.n - 1] ?? null) : null;
+  const answer = raw && raw !== 'void' ? raw : null;
+  return {
+    kind: 'tier_c',
+    id: problem.id,
+    file,
+    problem,
+    fields: prepareFields(problem),
+    diagrams: problem.diagrams.map((d) => ({ meta: d, display: loadFile(baseDir, d.file), original: null })),
+    screenshots: problem.screenshots.map((s) => ({ meta: s, file: loadFile(baseDir, s.file) })),
+    grants: shared.grants,
+    fixtureMode: isFixturePath(baseDir),
+    snapshot,
+    exam: exam?.exam ?? null,
+    answer,
+    keyGrade: exam?.key?.grade ?? null,
+  };
+}
+
 function errMsg(e: unknown): string {
   if (e instanceof ContentSchemaError) return e.issues.join('; ');
   return e instanceof Error ? e.message : String(e);
@@ -197,6 +242,75 @@ export function loadContent(dir: string): Content {
     }
   }
 
+  const contest: TierCRecord[] = [];
+  const parsedC: { problem: ContestProblem; file: string; examRec: TierBRecord | null }[] = [];
+  const examById = new Map(exams.map((e) => [e.id, e]));
+  const contestRoot = join(dir, 'contest');
+  if (existsSync(contestRoot)) {
+    for (const examDir of readdirSync(contestRoot).sort()) {
+      const d = join(contestRoot, examDir);
+      if (!statSync(d).isDirectory()) continue;
+      const examRec = examById.get(examDir) ?? null;
+      const yamls = listYaml(d).sort((a, b) => numberOf(a) - numberOf(b));
+      for (const f of yamls) {
+        track(f);
+        try {
+          const problem = validate(ContestProblemSchema, parseYaml(readText(f), f), f);
+          if (problem.exam_id !== examDir)
+            errors.push({ file: f, message: `exam_id ${problem.exam_id} ≠ folder contest/${examDir}/` });
+          if (basename(f).replace(/\.ya?ml$/, '') !== String(problem.n))
+            errors.push({ file: f, message: `file name must be ${problem.n}.yaml` });
+          if (examRec && problem.n > examRec.exam.n_problems)
+            errors.push({ file: f, message: `problem ${problem.n} > n_problems ${examRec.exam.n_problems}` });
+          parsedC.push({ problem, file: f, examRec });
+        } catch (e) {
+          errors.push({ file: f, message: errMsg(e) });
+        }
+      }
+    }
+  }
+  // `dup_of` records take the canonical record's text (statement, choices, figures); the
+  // canonical record must exist and must not itself be a duplicate.
+  const byId = new Map(parsedC.map((x) => [x.problem.id, x.problem]));
+  for (const { problem, file: f, examRec } of parsedC) {
+    let resolved = problem;
+    if (problem.dup_of) {
+      const canon = byId.get(problem.dup_of);
+      if (!canon) {
+        errors.push({ file: f, message: `dup_of ${problem.dup_of} has no record` });
+        continue;
+      }
+      if (canon.dup_of) {
+        errors.push({
+          file: f,
+          message: `dup_of ${problem.dup_of} is itself a duplicate (of ${canon.dup_of})`,
+        });
+        continue;
+      }
+      if (canon.format !== problem.format) {
+        errors.push({
+          file: f,
+          message: `dup_of ${problem.dup_of} has format ${canon.format}, not ${problem.format}`,
+        });
+        continue;
+      }
+      resolved = {
+        ...problem,
+        statement: canon.statement,
+        ...(canon.processed_statement !== undefined
+          ? { processed_statement: canon.processed_statement }
+          : {}),
+        choices: canon.choices,
+        diagrams: canon.diagrams,
+      };
+    }
+    const rec = buildTierC(resolved, f, dir, shared, snapshot, examRec);
+    if (!problem.dup_of)
+      for (const x of rec.diagrams)
+        if (x.display.bytes) files.push([posixRel(dir, x.display.path), Buffer.from(x.display.bytes)]);
+    contest.push(rec);
+  }
+
   const idxFile = join(dir, 'problem_idx.json');
   let idx: Record<string, number> = {};
   if (existsSync(idxFile)) {
@@ -207,7 +321,7 @@ export function loadContent(dir: string): Content {
     }
   }
   files.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
-  return { dir, fixtureMode: isFixturePath(dir), ...shared, exams, problems, idx, errors, files };
+  return { dir, fixtureMode: isFixturePath(dir), ...shared, exams, problems, contest, idx, errors, files };
 }
 
 export interface BadRecord {

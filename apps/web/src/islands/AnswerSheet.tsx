@@ -11,6 +11,7 @@ import { changedAfterTimeUp, examRowEvent, examTotalMs } from '@trainer/core/att
 import { officialScore } from '@trainer/core/scoring';
 import type { Contest } from '@trainer/core/types';
 import type { DraftMerge } from '@trainer/local/concurrent';
+import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import SaveNotice from '../components/SaveNotice';
 import { ApiError, grade } from '../lib/api';
@@ -31,6 +32,31 @@ interface Props {
   releaseId: string;
   problems: SheetProblem[];
   solutionTemplates: { aops?: string; live?: string };
+  /**
+   * M2: the exam has text, so the running sheet is the split-screen mock exam. Given by the SplitExam
+   * island (a function prop, never serialized), so the M1 sheet pages don't download the split view.
+   */
+  split?: SplitHooks;
+}
+
+/** What the running split view needs from the sheet (SplitExam renders it). */
+export interface SplitApi {
+  responses: (string | null)[];
+  change: (i: number, v: string | null) => void;
+  /** The list's own *Submit sheet* (the header has the other). */
+  footer: ComponentChildren;
+}
+
+export interface SplitHooks {
+  render: (api: SplitApi) => ComponentChildren;
+  /** A run is on screen: `fresh` for a new start, else a resumed run (restore its place and flags). */
+  onRun: (startedAt: number, fresh: boolean) => void;
+  /** *Jump to first blank* in the ⋯ menu. */
+  jumpTo: (i: number) => void;
+  /** Added to the submit confirmation ("2 flagged for review."). */
+  confirmNote: string;
+  /** The exam's name in the sticky header while the page head is hidden (EXAM-RA-01). */
+  title?: string;
 }
 
 type Mode = 'exam' | 'practice';
@@ -101,6 +127,7 @@ export default function AnswerSheet(props: Props) {
   const [otherTab, setOtherTab] = useState<keyof typeof OTHER_TAB | null>(null);
   const [storageOk, setStorageOk] = useState(true);
   const cur = useRef<{ phase: Phase; startedAt: number | null }>({ phase: 'idle', startedAt: null });
+  const split = props.split;
   const wake = useRef<WakeLockLike | null>(null);
   const announced = useRef(new Set<number>());
   // Visible time on this sheet, summed over every visit and kept in the draft as active_ms (GRD-B-07).
@@ -121,6 +148,13 @@ export default function AnswerSheet(props: Props) {
   };
 
   cur.current = { phase, startedAt };
+  /** Start in split mode: the exam takes the screen (the page head scrolls away under the top bar). */
+  const scrollRun = useRef(false);
+  useEffect(() => {
+    if (!scrollRun.current || phase !== 'running') return;
+    scrollRun.current = false;
+    rootRef.current?.scrollIntoView({ block: 'start' });
+  });
 
   // Retried on the next few renders (the timer re-renders 4 times a second) until the target exists,
   // is enabled and actually holds focus, so a re-enable that lands a render late still gets focus.
@@ -185,6 +219,7 @@ export default function AnswerSheet(props: Props) {
           setStartedAt(d.started_at);
           setResponses(problems.map((p) => d.rows.find((r) => r.n === p.n)?.response ?? null));
           setAnsweredAt(problems.map((p) => d.rows.find((r) => r.n === p.n)?.answered_at_ms ?? null));
+          split?.onRun(d.started_at, false);
           setPhase('running');
         }
       }
@@ -392,6 +427,7 @@ export default function AnswerSheet(props: Props) {
     setAnsweredAt(at);
     dirty.current = new Set(problems.map((p) => p.n));
     setOtherTab(null);
+    split?.onRun(r.started_at, false);
     setPhase('running');
     requestFocus('sheet-h');
     void enqueue({ op: 'setting', key: runKey(r.started_at), value: null });
@@ -421,6 +457,10 @@ export default function AnswerSheet(props: Props) {
     setAnsweredAt(at);
     dirty.current = new Set(problems.map((p) => p.n));
     setOtherTab(null);
+    if (split) {
+      scrollRun.current = true;
+      split.onRun(t, true);
+    }
     setPhase('running');
     setError('');
     // Focus the sheet's heading, not whatever control now sits where *Start* was (UI-A-08).
@@ -572,6 +612,11 @@ export default function AnswerSheet(props: Props) {
     (e.currentTarget as HTMLElement).closest('details')?.removeAttribute('open');
     const i = responses.indexOf(null);
     if (i < 0) return;
+    if (split) {
+      split.jumpTo(i);
+      requestFocus('sheet-h');
+      return;
+    }
     const row = document.getElementById(`row-${problems[i]?.n}`);
     row?.querySelector<HTMLInputElement>('input')?.focus();
   }
@@ -680,7 +725,13 @@ export default function AnswerSheet(props: Props) {
   );
   const hours = minutes >= 120 && minutes % 60 === 0;
   const duration = hours ? `${minutes / 60} hours` : `${minutes} minutes`;
-  const scoring = contest === 'aime' ? '1 per correct' : '6 per correct, 1.5 per blank';
+  // CP-05: AMC 8 has no blank credit (packages/core scoring), AIME is 1 per correct.
+  const scoring =
+    contest === 'aime'
+      ? '1 per correct'
+      : contest === 'amc8'
+        ? '1 per correct, no penalty for guessing'
+        : '6 per correct, 1.5 per blank';
 
   if (phase === 'submitted' && result) {
     const reworked = Object.keys(result.rework).length > 0;
@@ -765,9 +816,11 @@ export default function AnswerSheet(props: Props) {
             </button>
           </div>
           <p class="label start-note" data-testid="save-promise">
-            {storageOk
-              ? 'Keep your paper or PDF open beside this sheet. The timer starts when you press Start timed exam, and your answers save on this device as you go.'
-              : "Keep your paper or PDF open beside this sheet. The timer starts when you press Start timed exam. This browser isn't letting the site store data, so your answers are kept only while this page stays open."}
+            {`${split ? 'The questions show one at a time once you start. ' : 'Keep your paper or PDF open beside this sheet. '}${
+              storageOk
+                ? 'The timer starts when you press Start timed exam, and your answers save on this device as you go.'
+                : "The timer starts when you press Start timed exam. This browser isn't letting the site store data, so your answers are kept only while this page stays open."
+            }`}
           </p>
         </section>
         {others.length > 0 && (
@@ -801,68 +854,71 @@ export default function AnswerSheet(props: Props) {
     );
   }
 
-  return (
-    <div class="sheet sheet-card" data-testid="sheet" key="running" ref={rootRef}>
-      {live}
-      <h2 id="sheet-h" class="sheet-h" tabIndex={-1} data-focus="sheet-h">
-        Answer sheet
-      </h2>
-      <div class="sheet-header" data-testid="sheet-header">
-        <span class="sheet-timer">
-          {mode === 'exam' && <span class="visually-hidden">Time left </span>}
-          <span data-testid="timer">{mode === 'exam' ? formatClockHms(remaining) : 'Untimed'}</span>
+  const header = (
+    <div class="sheet-header" data-testid="sheet-header">
+      <span class="sheet-timer">
+        {mode === 'exam' && <span class="visually-hidden">Time left </span>}
+        <span data-testid="timer">{mode === 'exam' ? formatClockHms(remaining) : 'Untimed'}</span>
+      </span>
+      {split?.title && (
+        <span class="sheet-title" aria-hidden="true">
+          {split.title}
         </span>
-        <span class="sheet-count" data-testid="answered-count">
-          <span class="visually-hidden">Answered </span>
-          {answered}/{n}
-          <span class="visually-hidden"> problems</span>
-          <span aria-hidden="true"> done</span>
-        </span>
-        <button
-          type="button"
-          class="btn btn-primary"
-          onClick={() => askSubmit('header')}
-          disabled={busy}
-          aria-label="Submit sheet"
-          data-focus="submit-header"
-        >
-          <span class="btn-label-long">Submit sheet</span>
-          <span class="btn-label-short">Submit</span>
-        </button>
-        <details class="overflow" ref={overflowRef}>
-          <summary aria-label="More sheet actions">⋯</summary>
-          <div class="overflow-menu">
-            <button type="button" class="link-btn" onClick={jumpToFirstBlank}>
-              Jump to first blank
-            </button>
-            <button type="button" class="link-btn menu-danger" onClick={askClear}>
-              Clear the sheet…
-            </button>
-          </div>
-        </details>
-      </div>
-      {error && errorAt === 'header' && (
+      )}
+      <span class="sheet-count" data-testid="answered-count">
+        <span class="visually-hidden">Answered </span>
+        {answered}/{n}
+        <span class="visually-hidden"> problems</span>
+        <span aria-hidden="true"> done</span>
+      </span>
+      <button
+        type="button"
+        class="btn btn-primary"
+        onClick={() => askSubmit('header')}
+        disabled={busy}
+        aria-label="Submit sheet"
+        data-focus="submit-header"
+      >
+        <span class="btn-label-long">Submit sheet</span>
+        <span class="btn-label-short">Submit</span>
+      </button>
+      <details class="overflow" ref={overflowRef}>
+        <summary aria-label="More sheet actions">⋯</summary>
+        <div class="overflow-menu">
+          <button type="button" class="link-btn" onClick={jumpToFirstBlank}>
+            Jump to first blank
+          </button>
+          <button type="button" class="link-btn menu-danger" onClick={askClear}>
+            Clear the sheet…
+          </button>
+        </div>
+      </details>
+    </div>
+  );
+  const headerError = error && errorAt === 'header' && (
+    <p class="field-error" role="alert">
+      {error}
+    </p>
+  );
+  // The split exam's list has one Submit, in the header (CMP-RA-04): its foot offers the first blank instead.
+  const firstBlank = responses.indexOf(null);
+  const footer = split ? (
+    <>
+      {error && errorAt === 'footer' && (
         <p class="field-error" role="alert">
           {error}
         </p>
       )}
-      <ol class={`sheet-rows sheet-rows-${format === 'mc5' ? 'mc5' : 'int'}`} aria-label="Answer sheet rows">
-        {problems.map((p, i) => (
-          <li key={p.n} id={`row-${p.n}`} class={`sheet-row${lastRow === i ? ' is-last' : ''}`} data-n={p.n}>
-            <span class="row-num" aria-hidden="true">
-              {p.n}
-            </span>
-            <AnswerInput
-              n={p.n}
-              format={format}
-              name={`p${p.n}`}
-              value={responses[i] ?? null}
-              label={`Problem ${p.n}`}
-              onChange={(v) => change(i, v)}
-            />
-          </li>
-        ))}
-      </ol>
+      {firstBlank >= 0 && (
+        <div class="btn-row">
+          <button type="button" class="btn-tertiary rail-first-blank" onClick={jumpToFirstBlank}>
+            Go to first blank (question {problems[firstBlank]?.n})
+          </button>
+        </div>
+      )}
+    </>
+  ) : (
+    <>
       {error && errorAt === 'footer' && (
         <p class="field-error" role="alert">
           {error}
@@ -871,7 +927,7 @@ export default function AnswerSheet(props: Props) {
       <div class="btn-row">
         <button
           type="button"
-          class="btn btn-primary"
+          class={split ? 'btn' : 'btn btn-primary'}
           onClick={() => askSubmit('footer')}
           disabled={busy}
           data-focus="submit-footer"
@@ -879,10 +935,14 @@ export default function AnswerSheet(props: Props) {
           Submit sheet
         </button>
       </div>
+    </>
+  );
+  const dialogs = (
+    <>
       <dialog ref={dialogRef} class="sheet-dialog" aria-labelledby="submit-h">
         <h2 id="submit-h">Submit your sheet?</h2>
         <p data-testid="confirm-text">
-          {answered} answered, {blanks} {blanks === 1 ? 'blank' : 'blanks'}.{' '}
+          {answered} answered, {blanks} {blanks === 1 ? 'blank' : 'blanks'}. {split?.confirmNote ?? ''}
           {blanks > 0 && (contest === 'amc10' || contest === 'amc12') ? 'Each blank scores 1.5. ' : ''}
           Your first submission is your official score.
         </p>
@@ -922,6 +982,51 @@ export default function AnswerSheet(props: Props) {
           </button>
         </div>
       </dialog>
+    </>
+  );
+
+  if (split) {
+    return (
+      <div class="sheet split-exam" data-testid="split-exam" key="running-split" ref={rootRef}>
+        {live}
+        <h2 id="sheet-h" class="visually-hidden">
+          Mock exam
+        </h2>
+        {header}
+        {headerError}
+        {split.render({ responses, change, footer })}
+        {dialogs}
+      </div>
+    );
+  }
+
+  return (
+    <div class="sheet sheet-card" data-testid="sheet" key="running" ref={rootRef}>
+      {live}
+      <h2 id="sheet-h" class="sheet-h" tabIndex={-1} data-focus="sheet-h">
+        Answer sheet
+      </h2>
+      {header}
+      {headerError}
+      <ol class={`sheet-rows sheet-rows-${format === 'mc5' ? 'mc5' : 'int'}`} aria-label="Answer sheet rows">
+        {problems.map((p, i) => (
+          <li key={p.n} id={`row-${p.n}`} class={`sheet-row${lastRow === i ? ' is-last' : ''}`} data-n={p.n}>
+            <span class="row-num" aria-hidden="true">
+              {p.n}
+            </span>
+            <AnswerInput
+              n={p.n}
+              format={format}
+              name={`p${p.n}`}
+              value={responses[i] ?? null}
+              label={`Problem ${p.n}`}
+              onChange={(v) => change(i, v)}
+            />
+          </li>
+        ))}
+      </ol>
+      {footer}
+      {dialogs}
     </div>
   );
 }

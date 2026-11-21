@@ -1,0 +1,5 @@
+# Synthetic saved pages: the importer records each page's sha256, so git must not touch the bytes.
+*.html -text
+*.png binary
+*.gif binary
+*.svg -text

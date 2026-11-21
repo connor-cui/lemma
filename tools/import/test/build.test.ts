@@ -11,7 +11,14 @@ import {
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { ackId, DOMPURIFY_VERSION, prepareFields, runChecks, type TierORecord } from '@trainer/render';
+import {
+  ackId,
+  DOMPURIFY_VERSION,
+  prepareFields,
+  runChecks,
+  type TierCRecord,
+  type TierORecord,
+} from '@trainer/render';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildFamilies, FLAG, maskOf, toTuple } from '../../index-builder/src/index';
 import { build, dMilli, equivFor, katexVersionMismatch, storedD } from '../src/build';
@@ -59,13 +66,26 @@ describe('content:build on the M1 fixtures', () => {
     expect(summary.blocked).toEqual([]);
     expect(summary.ok).toBe(true);
     const problems = readJson(join(GENERATED_DIR, 'problems.json')) as Json[];
-    expect(problems.map((p) => p.id)).toEqual(['o-0001', 'o-0002', 'o-0003', 'o-0004', 'o-0005']);
+    expect(problems.filter((p) => p.tier === 'O').map((p) => p.id)).toEqual([
+      'o-0001',
+      'o-0002',
+      'o-0003',
+      'o-0004',
+      'o-0005',
+    ]);
     const exams = readJson(join(GENERATED_DIR, 'exams.json')) as Json[];
-    expect(exams.map((e) => e.exam_id)).toEqual(['aime-2024i', 'amc10-2023a']);
+    // M2 adds the three SYNTHETIC Tier C fixture exams (variant z).
+    expect(exams.map((e) => e.exam_id)).toEqual([
+      'aime-1999z',
+      'aime-2024i',
+      'amc10-1999z',
+      'amc10-2023a',
+      'imo-1999z',
+    ]);
   });
 
   it('writes problems.json in the contract shape, without answers, hints or solutions', () => {
-    const problems = readJson(join(GENERATED_DIR, 'problems.json')) as Json[];
+    const problems = (readJson(join(GENERATED_DIR, 'problems.json')) as Json[]).filter((p) => p.tier === 'O');
     for (const p of problems) {
       expect(Object.keys(p).sort()).toEqual(
         [
@@ -120,14 +140,30 @@ describe('content:build on the M1 fixtures', () => {
     expect(Object.keys(meta).sort()).toEqual(['built_at', 'content_hash', 'idx_version', 'release_id']);
     const dir = join(PUBLIC_DIR, 'idx', String(meta.idx_version));
     expect(readdirSync(dir).sort()).toEqual([
+      'ahsme.json',
       'aime.json',
+      'ajhsme.json',
       'amc10.json',
       'amc12.json',
       'amc8.json',
+      'bmt.json',
+      'cmimc.json',
+      'cmm.json',
+      'cmwmc.json',
+      'dmm.json',
+      'gim.json',
+      'hmmt.json',
+      'imo.json',
+      'mmaths.json',
       'orig.json',
+      'pumac.json',
+      'smt.json',
+      'usajmo.json',
+      'usamo.json',
     ]);
     const amc10 = readJson(join(dir, 'amc10.json')) as number[][];
-    expect(amc10).toHaveLength(25);
+    // amc10-2023a (Tier B) + amc10-1999z (synthetic Tier C).
+    expect(amc10).toHaveLength(50);
     for (const t of amc10) expect(t).toHaveLength(9);
     expect(amc10[0]?.[1]).toBe(2023);
     expect(amc10[0]?.[2]).toBe(1); // variant a
@@ -156,7 +192,8 @@ describe('content:build on the M1 fixtures', () => {
       }
     }
     expect(n).toBe(dByIdx.size);
-    expect(n).toBe(45);
+    // 45 M1 items + 46 synthetic Tier C items (M2).
+    expect(n).toBe(91);
     const tax = readJson(join(GENERATED_DIR, 'taxonomy.json')) as Json;
     expect((tax.tuple as string[])[6]).toBe('dMilli');
     // The tie cases from the review: half-up d20 moved these across a display boundary.
@@ -197,10 +234,12 @@ describe('content:build on the M1 fixtures', () => {
   it('writes build/content.sqlite with the Appendix A.1 tables', () => {
     const db = new DatabaseSync(join(BUILD_DIR, 'content.sqlite'));
     const count = (t: string) => (db.prepare(`SELECT COUNT(*) AS n FROM ${t}`).get() as { n: number }).n;
-    expect(count('problem')).toBe(45);
-    expect(count('problem_slot')).toBe(40);
-    expect(count('answer_key')).toBe(45);
-    expect(count('contest_exam')).toBe(2);
+    // M1: 45 problems (40 exam slots + 5 originals); M2 adds the synthetic exams' 46 slots, whose
+    // keys (40; the proof exam has none) are aops_import.
+    expect(count('problem')).toBe(91);
+    expect(count('problem_slot')).toBe(86);
+    expect(count('answer_key')).toBe(85);
+    expect(count('contest_exam')).toBe(5);
     expect(count('exam_link')).toBe(2);
     expect(count('diagram')).toBe(7);
     expect(count('solution')).toBe(15);
@@ -243,7 +282,15 @@ describe('content:build on the M1 fixtures', () => {
 
   it("UI-B-07: no exam item's equiv contradicts its own contest and number", () => {
     const exams = readJson(join(GENERATED_DIR, 'exams.json')) as Json[];
-    const labels: Record<string, string> = { amc8: 'AMC 8', amc10: 'AMC 10', amc12: 'AMC 12', aime: 'AIME' };
+    const labels: Record<string, string> = {
+      amc8: 'AMC 8',
+      amc10: 'AMC 10',
+      amc12: 'AMC 12',
+      aime: 'AIME',
+      usamo: 'USAMO',
+      usajmo: 'USAJMO',
+      imo: 'IMO',
+    };
     let n = 0;
     for (const e of exams) {
       const label = labels[e.contest as string] as string;
@@ -257,7 +304,7 @@ describe('content:build on the M1 fixtures', () => {
         n += 1;
       }
     }
-    expect(n).toBe(40);
+    expect(n).toBe(86);
   });
 
   it('publishes choice diagrams in diagrams[] with their roles (DIA-A-05)', () => {
@@ -296,16 +343,20 @@ describe('content:build on the M1 fixtures', () => {
 
 describe('REN-B-05: the C15 release baseline', () => {
   const content = loadContent(FIXTURE_CONTENT_DIR);
-  const results = (rec: TierORecord) => runChecks(rec);
+  const results = (rec: TierORecord | TierCRecord) => runChecks(rec);
 
   it('is frozen for every published original, and every record is unchanged against it', () => {
     const snap = readJson(join(FIXTURE_CONTENT_DIR, 'release', 'render-snapshot.json')) as Record<
       string,
       string
     >;
-    const published = content.problems.filter((p) => p.problem.published).map((p) => p.id);
+    // M2: the baseline also covers the published Tier C records (the synthetic fixture exams).
+    const published = [
+      ...content.problems.filter((p) => p.problem.published).map((p) => p.id),
+      ...content.contest.filter((c) => !c.problem.withdrawn).map((c) => c.id),
+    ];
     expect(Object.keys(snap).sort()).toEqual(published.sort());
-    for (const rec of content.problems) {
+    for (const rec of [...content.problems, ...content.contest]) {
       expect(rec.snapshot).not.toBeNull();
       const c15 = results(rec).find((r) => r.check === 'C15');
       expect(c15?.result).toBe('pass');
@@ -445,6 +496,27 @@ describe('index builder', () => {
     );
     expect(t).toEqual([7, 2024, 6, 3, 1, 0, 2263, 0, 2]);
     const fams = buildFamilies([], [], []);
-    expect(Object.keys(fams)).toEqual(['amc8', 'amc10', 'amc12', 'aime', 'orig']);
+    expect(Object.keys(fams)).toEqual([
+      'amc8',
+      'amc10',
+      'amc12',
+      'aime',
+      'orig',
+      'usamo',
+      'usajmo',
+      'imo',
+      'ahsme',
+      'ajhsme',
+      'hmmt',
+      'pumac',
+      'smt',
+      'bmt',
+      'cmimc',
+      'cmm',
+      'cmwmc',
+      'dmm',
+      'mmaths',
+      'gim',
+    ]);
   });
 });

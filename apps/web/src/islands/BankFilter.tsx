@@ -2,6 +2,7 @@
 // the query string (pushState per change, popstate restores, so Back works) and announces the count in
 // a polite live region. Phone: "Filters (n)" opens a full-screen sheet with a sticky "Show n problems".
 import { type EquivalentsTable, positionEquivalent } from '@trainer/core/difficulty/equivalents';
+import type { Contest } from '@trainer/core/types';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import ConfidenceTag from '../components/ConfidenceTag';
 import DifficultyBadge, { rampStep } from '../components/DifficultyBadge';
@@ -18,6 +19,7 @@ import {
   type FacetKey,
   type Filters,
   isInverted,
+  loadRounds,
   parseFilters,
   type Range,
   serializeFilters,
@@ -35,6 +37,10 @@ interface Props {
   dField?: string;
   /** Rows in the whole bank, from the build: the loading skeleton reserves the first page's height (WA-02). */
   expected?: number;
+  /** Families the build published an index for (taxonomy `families`); default: all known. */
+  families?: string[];
+  /** Decoding options (M2: the `hasText` flag bit and variant codes). */
+  decode?: { textFlag?: number; variants?: string[]; labels?: Record<string, string> };
 }
 
 const PAGE = 50;
@@ -128,7 +134,10 @@ export default function BankFilter({
   origEquiv,
   dField = 'dMilli',
   expected = 6,
+  families,
+  decode = {},
 }: Props) {
+  const fams = families ? FAMILIES.filter((x) => families.includes(x)) : FAMILIES;
   const [rows, setRows] = useState<BankRow[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [f, setF] = useState<Filters>(DEFAULT_FILTERS);
@@ -144,11 +153,12 @@ export default function BankFilter({
   async function load() {
     setLoadError(false);
     try {
+      const examOf = await loadRounds(idxBase);
       const parts = await Promise.all(
-        FAMILIES.map(async (fam) => {
+        fams.map(async (fam) => {
           const res = await fetch(`${idxBase}${fam}.json`);
           if (!res.ok) throw new Error(String(res.status));
-          return decodeFamily(fam, (await res.json()) as Tuple[], dField);
+          return decodeFamily(fam, (await res.json()) as Tuple[], dField, { ...decode, examOf });
         }),
       );
       setRows(parts.flat());
@@ -202,9 +212,9 @@ export default function BankFilter({
 
   const equivFor = (r: BankRow): string => {
     if (r.family === 'orig') return origEquiv[String(r.idx)] ?? '';
-    const t = tables.get(r.family);
+    const t = tables.get(r.family as Contest);
     // The row's own position, so the text never says "above"/"below" its own number (UI-B-07).
-    return t ? positionEquivalent(r.shown, t, { contest: r.family, n: r.n, state: r.state }) : '';
+    return t ? positionEquivalent(r.shown, t, { contest: r.family as Contest, n: r.n, state: r.state }) : '';
   };
 
   function toggleList<T>(list: T[], v: T): T[] {
@@ -306,7 +316,7 @@ export default function BankFilter({
         </div>
         <fieldset>
           <legend>Contest</legend>
-          {FAMILIES.map((fam) => {
+          {fams.map((fam) => {
             const k = facetCount('c', (r) => r.family === fam);
             if (!shows(k, f.c.includes(fam))) return null;
             return (

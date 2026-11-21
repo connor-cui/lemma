@@ -19,7 +19,7 @@ import type { Locator, Page } from '@playwright/test';
 import { runC20, runC20Figure } from '../packages/render/src/checks/diagrams';
 import { PLATE_CHROME_PX } from '../packages/render/src/limits';
 import { inspectSvg } from '../packages/render/src/svg';
-import { expect, ROOT, test } from './fixtures';
+import { expect, ROOT, test, WEB } from './fixtures';
 
 interface Diagram {
   n: number;
@@ -27,14 +27,19 @@ interface Diagram {
   width: number;
   url: string;
 }
-const PROBLEMS = JSON.parse(
-  readFileSync(join(ROOT, 'apps/web/src/data/generated/problems.json'), 'utf8'),
-) as { slug: string; diagrams: Diagram[] }[];
+const PROBLEMS = JSON.parse(readFileSync(join(WEB, 'src/data/generated/problems.json'), 'utf8')) as {
+  slug: string;
+  diagrams: Diagram[];
+}[];
 const WITH_DIAGRAMS = PROBLEMS.filter((p) => p.diagrams.length > 0);
 
-/** Smallest visible label at natural size (CSS px), measured from the published SVG; null if none. */
+/**
+ * Smallest visible label at natural size (CSS px), measured from the published SVG; null if none. M2
+ * raster figures (PNG, GIF, JPEG) have pixel labels that can't be measured (label_px_natural null).
+ */
 function labelPx(url: string): number | null {
-  const svg = readFileSync(join(ROOT, 'apps/web/public', url), 'utf8');
+  if (!url.endsWith('.svg')) return null;
+  const svg = readFileSync(join(WEB, 'public', url), 'utf8');
   return inspectSvg(svg).labelPxMin;
 }
 
@@ -200,6 +205,9 @@ for (const [w, h] of [
           await openers.nth(i).click();
           const dialog = page.locator('dialog[open]');
           const zoom = dialog.getByTestId('zoom-plate');
+          // MD-R01: a raster opens at fit; its toggle (shown when the figure can grow) gives the old size.
+          const grow = dialog.locator('[data-zoom-toggle]');
+          if ((await grow.count()) > 0 && (await grow.isVisible())) await grow.click();
           const zoomed = await zoom.locator('img').evaluate((el) => el.getBoundingClientRect().width);
           expect(zoomed, `${p.slug} figure ${i}: zoom ${zoomed} vs inline ${inline}`).toBeGreaterThanOrEqual(
             Math.max(2 * d.width, 1.5 * inline) - 1,

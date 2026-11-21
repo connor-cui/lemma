@@ -1,0 +1,1735 @@
+/* M2: Tier C problem pages, the shuffler (/shuffle) and the split-screen mock exam (docs/m2/CONTRACTS.md
+   "Web"). Built from the visual spec's components: cards (3.13), buttons (3.1), choice cards (3.2), the
+   AIME field (3.4), the phone action bar material (3.6), the sheet header (3.8), dialogs (3.10), inputs
+   (3.11) and kbd (3.17). No new colours: ink selects and marks the current row, accent marks focus. */
+
+/* Top bar: About drops to the footer on narrow phones, so four links never scroll sideways at 320. */
+@media (max-width: 479px) {
+  .topnav .nav-wide {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------- self-assessment ---- */
+.assess {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.assess > legend {
+  margin-bottom: var(--sp-2);
+  padding: 0;
+}
+
+.assess-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.assess-chip {
+  position: relative;
+  display: inline-flex;
+}
+
+.assess-chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.assess-chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: 0 var(--sp-4);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  font-weight: 500;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
+}
+
+@media (hover: hover) {
+  .assess-chip input:not(:checked, :disabled):hover + span {
+    background: var(--surface-hover);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+}
+
+.assess-chip input:checked + span {
+  background: var(--action);
+  color: var(--on-action);
+  font-weight: 600;
+}
+
+.assess-chip input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.assess-compact .assess-chips {
+  gap: var(--sp-1);
+}
+
+.assess-compact .assess-chip span {
+  min-height: 32px;
+  padding: 0 var(--sp-2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.proof-panel {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.proof-note {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.solution-link {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------- shuffler ---- */
+.shuffle-lede {
+  max-width: 34rem;
+  margin: var(--sp-2) 0 0;
+  color: var(--ink-2);
+}
+
+.shuffle-page .page-head {
+  margin-bottom: var(--sp-5);
+}
+
+.shuffle-page .page-head > h1 {
+  margin: 0;
+}
+
+.shuffle-top {
+  display: grid;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-6);
+}
+
+.shuffle-filters {
+  padding: 0;
+}
+
+.shuffle-filters > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-3);
+  min-height: var(--target);
+  box-sizing: border-box;
+  padding: var(--sp-3) var(--sp-4);
+  cursor: pointer;
+  border-radius: var(--radius-lg);
+}
+
+.shuffle-filters > summary .t-h3 {
+  margin: 0;
+}
+
+.shuffle-pool {
+  color: var(--ink-2);
+}
+
+.shuffle-facets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--sp-5);
+  padding: 0 var(--sp-4) var(--sp-4);
+}
+
+@media (min-width: 640px) {
+  .shuffle-filters > summary {
+    padding-inline: var(--sp-5);
+  }
+
+  .shuffle-facets {
+    padding: 0 var(--sp-5) var(--sp-5);
+  }
+}
+
+.shuffle-facet {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.shuffle-facet > legend {
+  margin-bottom: var(--sp-2);
+  padding: 0;
+  color: var(--ink-3);
+}
+
+.shuffle-topic > .t-overline {
+  color: var(--ink-3);
+}
+
+.shuffle-topic select {
+  width: 100%;
+}
+
+.shuffle-facet .check {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--target);
+}
+
+.range-pair {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.range-pair label {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.range-pair input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.shuffle-stats {
+  margin: 0;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.shuffle-streak strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.shuffle-head {
+  margin-bottom: var(--sp-4);
+}
+
+/* One row: the filters' summary, then the streak and the round. */
+@media (min-width: 640px) {
+  .shuffle-top {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--sp-5);
+  }
+
+  .shuffle-top > .shuffle-filters[open] {
+    grid-column: 1 / -1;
+  }
+}
+
+.shuffle-head .problem-title {
+  margin: 0;
+}
+
+.shuffle-head .problem-meta {
+  margin: var(--sp-2) 0 0;
+  color: var(--ink-2);
+}
+
+.shuffle-attribution {
+  margin-top: var(--sp-5);
+}
+
+.shuffle-actions {
+  margin-top: var(--sp-5);
+}
+
+.shuffle-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-7) 0;
+  text-align: center;
+}
+
+.choices-bare .choice-text {
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+}
+
+@media (pointer: fine) {
+  .shuffler .shuffle-actions + .kbd-hints {
+    display: block;
+  }
+}
+
+/* The shuffler lists its own keys once, under Skip / Next. */
+.shuffler .answer-form .kbd-hints {
+  display: none;
+}
+
+/* ---------------------------------------------------------- split-screen mock exam ---- */
+.exam-layout:has([data-testid="split-exam"]) .sheet-preview,
+.exam-layout:has([data-testid="split-exam"]) > .exam-aside,
+.exam-layout:has([data-testid="split-exam"]) > .reading-source,
+.exam-layout:has([data-testid="proof-summary"]) .sheet-preview,
+.exam-layout:has([data-testid="proof-summary"]) > .exam-aside {
+  display: none;
+}
+
+.split-exam {
+  max-width: none;
+  container-type: normal;
+  scroll-margin-top: var(--topbar-h);
+}
+
+@media (min-width: 1024px) and (min-height: 480px) {
+  .exam-layout:has([data-testid="split-exam"]) > .exam-sheet,
+  .exam-layout:has([data-testid="proof-summary"]) > .exam-sheet {
+    grid-column: 1 / -1;
+    grid-row: 1 / span 3;
+  }
+}
+
+/* The sheet header (3.8) across the whole split, on the page tint's material. */
+.split-exam > .sheet-header {
+  margin: 0 0 var(--sp-4);
+  padding: 0;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: saturate(1.8) blur(16px);
+  -webkit-backdrop-filter: saturate(1.8) blur(16px);
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .split-exam > .sheet-header {
+    background: var(--paper);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+.split-exam > .sheet-header .sheet-count {
+  margin-right: auto;
+}
+
+.proof-day {
+  font-weight: 600;
+}
+
+.split-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-6);
+  align-items: start;
+}
+
+/* 840–1199: a 65/35 split. ≥ 1200: the question beside a 340 px list. Short screens stay one pane. */
+@media (min-width: 840px) and (min-height: 480px) {
+  .split-body {
+    grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+  }
+}
+
+@media (min-width: 1200px) and (min-height: 480px) {
+  .split-body {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+
+.split-q {
+  min-width: 0;
+}
+
+.q-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+  scroll-margin-top: calc(var(--topbar-h) + var(--sheet-header-h) + var(--sp-2));
+}
+
+.q-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--tr-h2);
+  font-variant-numeric: tabular-nums;
+}
+
+.q-of {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+.q-arrow {
+  flex: none;
+  width: var(--target);
+  padding: 0;
+  font-size: var(--fs-h3);
+}
+
+.q-flag {
+  flex: none;
+  gap: var(--sp-1);
+  padding: 0 var(--sp-3);
+}
+
+@media (max-width: 399px) {
+  .q-flag-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .q-flag {
+    width: var(--target);
+    padding: 0;
+  }
+}
+
+.flag-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.is-on > .flag-icon,
+.is-flagged .flag-icon {
+  fill: currentColor;
+}
+
+.q-flag.is-on,
+.split-flag.is-on {
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.split-qs .q-panel .statement {
+  max-width: var(--measure);
+}
+
+.q-answer {
+  margin: var(--sp-5) 0 0;
+  max-width: var(--measure);
+}
+
+.q-panel .attribution {
+  margin-top: var(--sp-5);
+}
+
+.q-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  margin-top: var(--sp-4);
+}
+
+.q-state {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.q-foot .kbd-hints {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+@media (pointer: fine) {
+  .split-exam .kbd-hints {
+    display: block;
+  }
+}
+
+.proof-assess {
+  display: block;
+  margin-top: var(--sp-5);
+}
+
+/* The stationary answer list: a card, sticky under the header, the same while questions change. */
+.split-rail {
+  display: none;
+}
+
+@media (min-width: 840px) and (min-height: 480px) {
+  .split-rail {
+    position: sticky;
+    top: calc(var(--topbar-h) + var(--sheet-header-h) + var(--sp-2));
+    display: block;
+    max-height: calc(100dvh - var(--topbar-h) - var(--sheet-header-h) - var(--sp-4));
+    overflow: auto;
+    box-sizing: border-box;
+    padding: var(--sp-3);
+    background: var(--surface);
+    border: 1px solid var(--card-edge);
+    border-radius: var(--radius-lg);
+  }
+}
+
+.rail-summary {
+  margin: 0 0 var(--sp-2);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.rail-summary strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Two columns, top to bottom as on paper: 13 + 12 (AMC) or 8 + 7 (AIME), 32 px rows. */
+.rail-rows {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rail-r13 {
+  grid-template-rows: repeat(13, auto);
+}
+
+.rail-r8 {
+  grid-template-rows: repeat(8, auto);
+}
+
+.rail-proof {
+  grid-auto-flow: row;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--sp-3);
+}
+
+.rail-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: 30px;
+  padding-left: var(--sp-1);
+  border-radius: var(--radius-sm);
+}
+
+/* The current question: a filled row with the 3 px ink bar of the sheet's "last touched" row (3.7). */
+.rail-row.is-current {
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--action);
+}
+
+.rail-num,
+.rail-ans,
+.rail-flag,
+.rail-picker button {
+  margin: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
+}
+
+.rail-num {
+  flex: none;
+  min-width: 32px;
+  height: 30px;
+  padding: 0 var(--sp-1);
+  border-radius: var(--radius-sm);
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.rail-row.is-current .rail-num {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.rail-ans {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: var(--action);
+  color: var(--on-action);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+}
+
+.rail-ans.is-blank {
+  border: 1px dashed var(--rule);
+  background: transparent;
+  color: var(--ink-3);
+}
+
+.rail-flag {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  border-radius: var(--radius-pill);
+  color: var(--ink-3);
+}
+
+.rail-flag.is-on {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .rail-num:hover,
+  .rail-flag:hover,
+  .rail-picker button:not([aria-pressed="true"]):hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+
+  .rail-ans:not(.is-blank):hover {
+    background: var(--action-hover);
+  }
+
+  .rail-ans.is-blank:hover {
+    background: var(--surface-hover);
+  }
+}
+
+.rail-num:active,
+.rail-ans:active,
+.rail-flag:active,
+.sheet-tile:active {
+  transform: scale(var(--press-scale));
+}
+
+.split-rail .rail-row .aime-field {
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  width: calc(3ch + 28px);
+  min-width: 0;
+  height: 28px;
+  min-height: 0;
+  padding: 0 var(--sp-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-ui);
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.rail-row .row-error {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  padding: var(--sp-1) var(--sp-2);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-2);
+}
+
+/* The A–E picker under a row (above it for the last rows of a column). */
+.rail-picker {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(5, 32px);
+  gap: var(--sp-1);
+  padding: var(--sp-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-2);
+}
+
+.rail-row.is-low .rail-picker {
+  top: auto;
+  bottom: calc(100% + 2px);
+}
+
+.rail-picker button {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  font-weight: 500;
+}
+
+.rail-picker button[aria-pressed="true"] {
+  background: var(--action);
+  color: var(--on-action);
+  font-weight: 600;
+}
+
+.rail-picker .rail-picker-blank {
+  grid-column: 1 / -1;
+  width: auto;
+  font-size: var(--fs-small);
+}
+
+.proof-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  padding: var(--sp-1);
+}
+
+.split-rail > .btn-row {
+  margin-top: var(--sp-3);
+}
+
+/* Phones and tablets (< 840) and short screens: a bottom bar instead of the list. */
+.split-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  box-sizing: border-box;
+  min-height: var(--actionbar-h);
+  margin: var(--sp-5) calc(-1 * var(--gutter)) 0;
+  padding: var(--sp-1) var(--gutter) calc(var(--sp-1) + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--paper) 85%, transparent);
+  backdrop-filter: saturate(1.8) blur(16px);
+  -webkit-backdrop-filter: saturate(1.8) blur(16px);
+  box-shadow: var(--edge-bottom-bar);
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .split-bar {
+    background: var(--paper);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+.split-chip {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: center;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+span.split-chip {
+  display: inline-flex;
+  color: var(--ink-2);
+}
+
+.split-prev,
+.split-next {
+  flex: none;
+  padding: 0 var(--sp-4);
+}
+
+.split-flag {
+  flex: none;
+  width: var(--target);
+  padding: 0;
+}
+
+@media (max-width: 359px) {
+  .split-prev,
+  .split-next {
+    padding: 0 var(--sp-3);
+  }
+
+  .split-bar {
+    gap: var(--sp-1);
+  }
+}
+
+@media (min-width: 840px) and (min-height: 480px) {
+  .split-bar {
+    display: none;
+  }
+}
+
+/* The list as a bottom sheet (phones): 5 × 5 tiles (AIME 5 × 3) of 48 px. */
+.split-sheet {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  max-height: 85dvh;
+  margin: auto 0 0;
+  padding: var(--sp-4) var(--sp-4) calc(var(--sp-5) + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-3);
+  transition:
+    transform var(--dur-3) var(--ease),
+    opacity var(--dur-3) var(--ease);
+}
+
+.split-sheet[open] {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+@starting-style {
+  .split-sheet[open] {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+.split-sheet::backdrop {
+  background: rgb(15 17 22 / 0.45);
+}
+
+.split-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-2);
+}
+
+.split-sheet-head h3 {
+  margin: 0;
+}
+
+.sheet-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 48px);
+  justify-content: center;
+  gap: var(--sp-2);
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheet-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--action);
+  color: var(--on-action);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sheet-tile.is-blank {
+  border: 1px dashed var(--rule);
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.sheet-tile[aria-current="true"] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--ink);
+}
+
+.sheet-tile-n {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-tile-v {
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  font-weight: 600;
+}
+
+.sheet-tile .flag-icon {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+}
+
+.exam-card-text {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+/* Proof exam summary. */
+.proof-summary-rows {
+  display: grid;
+  margin: var(--sp-4) 0 var(--sp-5);
+  padding: 0;
+  list-style: none;
+}
+
+.proof-summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-4);
+  min-height: 52px;
+  border-bottom: 1px solid var(--line);
+}
+
+.proof-summary-n {
+  min-width: 6rem;
+  font-weight: 500;
+}
+
+.proof-summary-v {
+  flex: 1 1 auto;
+  color: var(--ink-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-sheet {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .rail-ans,
+  .sheet-tile,
+  .assess-chip input:checked + span,
+  .q-flag.is-on,
+  .split-flag.is-on {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .rail-ans.is-blank,
+  .sheet-tile.is-blank {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .rail-row.is-current {
+    outline: 2px solid CanvasText;
+  }
+}
+
+@media print {
+  .split-bar,
+  .split-rail {
+    display: none;
+  }
+}
+
+/* While the split exam runs, the page head is scrolled under the top bar: its breadcrumb goes (the top
+   bar still links out), so no link sits hidden under the bar (axe target-size). */
+main:has([data-testid="split-exam"]) .exam-head nav[aria-label="Breadcrumb"] {
+  display: none;
+}
+
+/* --------------------------------------------- statement first, answer under it (M2) ---- */
+/* Contest problems (Tier C pages and the shuffler) read top to bottom at every width: the statement and
+   its figures, then the answer area directly underneath, in one column at the reading measure. */
+@media (min-width: 1024px) and (min-height: 480px) {
+  .problem-layout.is-stacked {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: calc(var(--measure) + 2 * var(--sp-1));
+  }
+
+  .problem-layout.is-stacked > .problem-main,
+  .problem-layout.is-stacked > .problem-aside {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  /* CMP-RA-01 guard: nothing in the one-column stack can open implicit tracks. */
+  .problem-layout.is-stacked > * {
+    grid-column: 1 / -1;
+  }
+
+  .problem-layout.is-stacked > .problem-aside {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    margin-top: var(--sp-5);
+  }
+}
+
+.no-text {
+  max-width: var(--measure);
+}
+
+.free-answer {
+  display: grid;
+  gap: var(--sp-2);
+  max-width: 24rem;
+}
+
+.free-answer input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.free-answer .field-hint,
+.int-answer .field-hint {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.q-label {
+  margin: 0 0 var(--sp-1);
+  color: var(--ink-2);
+}
+
+/* /exams at scale: contest headings carry the count and the year range; decades are disclosures. */
+.exams-contest-range {
+  color: var(--ink-3);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.exam-decade {
+  margin-top: var(--sp-4);
+}
+
+.exam-decade > summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  min-height: var(--target);
+  cursor: pointer;
+}
+
+.exam-decade > .exam-grid {
+  margin-top: var(--sp-3);
+}
+
+/* Exam pages that list problems (tournament rounds inline, other exams as links): the list takes the
+   sheet's columns, the aside stays on the right. */
+@media (min-width: 1024px) and (min-height: 480px) {
+  .exam-layout.is-list > .exam-sheet {
+    grid-column: 1 / span 8;
+    grid-row: 1 / span 3;
+  }
+}
+
+.inline-round {
+  display: grid;
+  gap: var(--space-section);
+  max-width: var(--measure);
+}
+
+.inline-q .q-panel {
+  scroll-margin-top: calc(var(--topbar-h) + var(--sp-8));
+}
+
+.inline-q .free-answer {
+  margin-top: var(--sp-4);
+}
+
+/* Idle exam page with text: the questions themselves, readable before starting (replaces the bubble preview). */
+.sheet-preview.q-preview {
+  pointer-events: auto;
+}
+
+.qp-list {
+  list-style: none;
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+}
+
+.qp-item {
+  padding: var(--sp-4) 0;
+  border-top: 1px solid var(--line);
+}
+
+.qp-num {
+  margin: 0 0 var(--sp-2);
+}
+
+.qp-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  margin: var(--sp-3) 0 0;
+}
+
+/* ======================================================= real-library fixes (round realA) ==== */
+/* From docs/reviews/m2/realA-*.md. Placed last so they win over the rules above at equal specificity. */
+
+/* TYPO-R01 / MD-R07: KaTeX at 1.1em everywhere. katex.min.css sets 1.21em at the same specificity and
+   lands after Base.css on exam pages, so the override must not depend on load order. */
+.katex.katex {
+  font-size: 1.1em;
+}
+
+/* MD-R03 / MOB-RA-01: nothing in a statement or a choice widens the page. The choice grid's one track
+   can shrink, a long \text run wraps inside its card, and a wide display or array scrolls in its own box. */
+.choices:not(.choices-figures) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.choice-body,
+.qp-choice,
+.statement {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.choice-text .katex .katex-base:has(> .text),
+.qp-choice .katex .katex-base:has(> .text),
+.statement .katex .katex-base:has(> .text) {
+  white-space: normal;
+  width: auto;
+}
+
+/* (an inline array or table: the one inline math wide enough to matter) */
+.statement .katex:has(.mtable) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.inline-round {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.inline-q {
+  min-width: 0;
+}
+
+/* COL-R02: a white-backed raster disappears into the plate (#fbfaf7 in both themes, so C20 holds). */
+.plate {
+  isolation: isolate;
+}
+
+.plate img {
+  mix-blend-mode: multiply;
+}
+
+/* The isolated plate is a stacking context, so a choice figure would paint over the card's invisible
+   radio and take its clicks: the radio stays on top. */
+.choice input {
+  z-index: 1;
+}
+
+/* The question list on idle exam pages (AMC/AIME, proof, AHSME). */
+.qp-day {
+  margin: var(--space-section) 0 0;
+}
+
+.qp-open {
+  margin: var(--sp-3) 0 0;
+}
+
+.qp-choices {
+  align-items: baseline;
+}
+
+.q-preview .no-text {
+  margin: 0;
+}
+
+/* ---- the running split exam (EXAM-RA-01..03, -06, -09, MOB-RA-02, -03, -06, A11Y-04, -05) ---- */
+
+/* The sticky timer header and the phone bottom bar are opaque: the build kept only the -webkit- blur,
+   so Chromium showed the statement through the clock (MOB-RA-02, EXAM-RA-02). */
+.split-exam > .sheet-header,
+.split-bar {
+  background: var(--paper);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.split-exam > .sheet-header {
+  box-shadow: 0 1px 0 var(--rule);
+}
+
+/* While the exam runs, the page head (H1 and meta line) leaves the screen but stays in the document for
+   assistive tech; the header names the exam instead (EXAM-RA-01, TYPO-R09). */
+main:has([data-testid="split-exam"]) .exam-head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sheet-title {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 599px) {
+  .sheet-title {
+    display: none;
+  }
+}
+
+/* Choices in the exam: 48 px cards with a 6 px gap, so five fit under a short stem. */
+.split-exam .choices {
+  gap: 6px;
+}
+
+.split-exam .choice,
+.split-exam .choices:not(.choices-figures) .choice {
+  min-height: 48px;
+  padding-block: var(--sp-2);
+}
+
+/* The page's top padding goes too while the exam runs: the header sits right under the top bar. */
+main:has([data-testid="split-exam"]) {
+  padding-top: var(--sp-3);
+}
+
+.split-exam .q-answer {
+  margin-top: var(--sp-4);
+}
+
+.split-exam .q-panel .attribution {
+  margin-top: var(--sp-3);
+}
+
+/* Next, right under the answer (EXAM-RA-06). */
+.q-next-big {
+  flex: none;
+}
+
+/* Phones, tablets and short screens: the bottom bar has Prev, Flag and Next, so the question header
+   keeps only its title (MOB-RA-06, EXAM-RA-09, CMP-RA-04). */
+@media (max-width: 839.98px), (max-height: 479.98px) {
+  .split-exam .q-head .q-arrow,
+  .split-exam .q-head .q-flag {
+    display: none;
+  }
+
+  .split-exam .q-head {
+    margin-bottom: var(--sp-3);
+  }
+
+  html:has(.split-bar) {
+    scroll-padding-bottom: calc(var(--actionbar-h) + env(safe-area-inset-bottom) + 16px);
+  }
+}
+
+/* Very short screens (400 % zoom): only the bottom bar stays pinned (A11Y-04). */
+@media (max-height: 479.98px) {
+  main:has([data-testid="split-exam"]) .split-exam > .sheet-header {
+    position: static;
+  }
+
+  .split-bar {
+    padding-block: 2px;
+  }
+}
+
+/* The chip never clips its text (MOB-RA-03, A11Y-05): below 400 px it takes two short lines. */
+.split-chip {
+  text-overflow: clip;
+}
+
+@media (max-width: 399.98px) {
+  button.split-chip {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    padding-inline: var(--sp-1);
+    font-size: var(--fs-small);
+    line-height: 1.15;
+  }
+
+  button.split-chip .chip-sep {
+    display: none;
+  }
+
+  .split-prev,
+  .split-next {
+    padding-inline: var(--sp-3);
+  }
+}
+
+/* Desktop (≥ 840 × 480): the exam is one fixed-height frame under the header. The question pane scrolls
+   inside it and the answer list sits beside it, so the list never slides under the header and the
+   question's title and arrows stay at the top of the pane (EXAM-RA-01, EXAM-RA-03). */
+@media (min-width: 840px) and (min-height: 480px) {
+  main:has([data-testid="split-exam"]) .split-exam > .sheet-header {
+    position: relative;
+    top: auto;
+  }
+
+  .split-exam > .split-body {
+    height: calc(100dvh - var(--topbar-h) - var(--sheet-header-h) - var(--sp-4) - var(--sp-3));
+    min-height: 0;
+    align-items: stretch;
+  }
+
+  .split-exam .split-q {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+    padding: 0 var(--sp-2) var(--sp-5) 4px;
+    scroll-padding-top: calc(var(--target) + var(--sp-4));
+  }
+
+  .split-exam .q-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: 0 0 var(--sp-3);
+    padding-block: var(--sp-1);
+    background: var(--paper);
+    box-shadow: 0 1px 0 var(--line);
+  }
+
+  /* The header already names the exam; the problem's own source stays in its attribution line. */
+  .split-exam .split-q > .q-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .split-exam .split-rail {
+    position: relative;
+    top: auto;
+    align-self: start;
+    max-height: 100%;
+  }
+}
+
+/* ---- /exams at scale: contest index plus one row per year (LAYOUT-RA-01/02, BRAND-RA-06, CP-07) ---- */
+.exams-layout {
+  margin-top: var(--sp-5);
+}
+
+/* Phones and tablets: the contest index is one row that scrolls inside itself; the page never does. */
+.contest-index {
+  display: flex;
+  gap: var(--sp-4);
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  padding-bottom: var(--sp-2);
+}
+
+.ci-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.ci-name {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.ci-list {
+  display: flex;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ci-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: var(--target);
+  padding: 0 var(--sp-3);
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  scroll-snap-align: start;
+}
+
+.ci-n {
+  color: var(--ink-3);
+  font-weight: 400;
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.ci-list a:hover,
+.ci-list a:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--ink-2);
+}
+
+/* Desktop: a sticky index column beside the tables. */
+@media (min-width: 1024px) {
+  .exams-layout {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: var(--space-section);
+    align-items: start;
+  }
+
+  .contest-index {
+    position: sticky;
+    top: calc(var(--topbar-h) + var(--sp-4));
+    flex-direction: column;
+    gap: var(--sp-4);
+    max-height: calc(100dvh - var(--topbar-h) - var(--sp-6));
+    overflow: auto;
+    padding: 0;
+  }
+
+  .ci-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ci-list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .ci-list a {
+    justify-content: space-between;
+    min-height: 32px;
+    padding: 0 var(--sp-2);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+    background: none;
+  }
+
+  .ci-list a:hover,
+  .ci-list a:focus-visible {
+    background: var(--surface-2);
+    box-shadow: none;
+  }
+}
+
+.exams-legend {
+  margin: 0 0 var(--sp-4);
+  color: var(--ink-2);
+}
+
+.exams-index-table .exams-contest {
+  margin-top: var(--space-section);
+  scroll-margin-top: calc(var(--topbar-h) + var(--sp-4));
+}
+
+.exams-index-table .exams-contest:first-of-type,
+.exams-legend + .exams-contest {
+  margin-top: 0;
+}
+
+.exams-index-table .exams-contest > h2 {
+  margin: 0 0 var(--sp-2);
+}
+
+/* Decades: a hairline row with a chevron that turns when open. */
+.exams-index-table .exam-decade {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.exams-index-table .exam-decade > summary {
+  list-style: none;
+  align-items: center;
+  padding-block: var(--sp-1);
+}
+
+.exams-index-table .exam-decade > summary::-webkit-details-marker {
+  display: none;
+}
+
+.exams-index-table .exam-decade > summary::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 var(--sp-2) 0 2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--dur-1) var(--ease);
+}
+
+.exams-index-table .exam-decade[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.exams-index-table .exam-decade > summary .t-h3 {
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  font-weight: 600;
+}
+
+.year-rows {
+  margin: 0 0 var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+
+.year-row {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--sp-3);
+  padding: 2px 0;
+  border-top: 1px solid var(--line);
+}
+
+.year-row:first-child {
+  border-top: 0;
+}
+
+.year-num {
+  padding-top: 10px;
+  color: var(--ink-2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.year-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 2px 0;
+  list-style: none;
+}
+
+.ychip,
+.ychip-demo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ychip:hover,
+.ychip:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--ink-2);
+}
+
+.ychip.is-paper,
+.ychip-demo {
+  background: transparent;
+  box-shadow: none;
+  outline: 1px dashed var(--line-strong);
+  outline-offset: -1px;
+  color: var(--ink-2);
+}
+
+.ychip-demo {
+  min-height: 24px;
+  padding: 0 var(--sp-2);
+  font-size: var(--fs-small);
+}
+
+.ychip .exam-status:not([hidden])::before {
+  content: "·";
+  margin: 0 var(--sp-1);
+  color: var(--ink-3);
+}
+
+.ychip .exam-status {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  font-weight: 400;
+}
+
+@media (pointer: coarse) {
+  .ychip {
+    min-height: var(--target);
+  }
+}
+
+@media (forced-colors: active) {
+  .ychip,
+  .ci-list a {
+    border: 1px solid LinkText;
+  }
+}
+
+/* A11Y-03: in forced colours, the border carries selection and the outline carries focus, so the two never
+   compete. At rest a choice draws no outline (the transparent rest outline was repainted as CanvasText on
+   every card). */
+.choice {
+  outline: none;
+}
+
+.choice:has(input:focus-visible) {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .choice {
+    border: 1px solid CanvasText;
+  }
+
+  .choice:has(input:checked),
+  .choice.is-selected {
+    border: 3px solid Highlight;
+    padding: calc(var(--sp-3) - 2px) calc(var(--sp-4) - 2px);
+    outline: none;
+  }
+
+  .choice:has(input:focus-visible),
+  .choice:has(input:checked:focus-visible),
+  html[data-kbd] .choice:has(input:focus) {
+    outline: 3px solid CanvasText;
+    outline-offset: 3px;
+  }
+
+  .choice-letter {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* MOB-RA-04: on touch tablets the answer list's targets are 44 px, not 28–32 px. */
+@media (pointer: coarse) and (min-width: 840px) and (min-height: 480px) {
+  .split-rail .rail-row {
+    min-height: var(--target);
+  }
+
+  .split-rail .rail-num,
+  .split-rail .rail-flag {
+    min-width: var(--target);
+    min-height: var(--target);
+  }
+
+  .split-rail .rail-ans {
+    min-height: 40px;
+    min-width: 52px;
+  }
+
+  .rail-picker {
+    grid-template-columns: repeat(5, var(--target));
+  }
+
+  .rail-picker button {
+    min-width: var(--target);
+    min-height: var(--target);
+  }
+}
+
+/* LAYOUT-RA-03 / CP-03: on desktop a contest problem keeps its one reading column, and "About this
+   problem" (difficulty, curve, source, previous and next) becomes a sticky rail beside it instead of a
+   block under it, so the right of the well isn't empty. Choice cards are a little shorter, so Submit sits
+   higher. */
+@media (min-width: 1024px) and (min-height: 480px) {
+  .container:has(> .problem-layout.is-stacked) {
+    display: grid;
+    grid-template-columns: minmax(0, calc(var(--measure) + 2 * var(--sp-1))) minmax(15rem, 21rem);
+    column-gap: var(--space-section);
+    align-items: start;
+  }
+
+  .container:has(> .problem-layout.is-stacked) > * {
+    grid-column: 1;
+  }
+
+  .container:has(> .problem-layout.is-stacked) > .problem-after {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    position: sticky;
+    top: calc(var(--topbar-h) + var(--sp-5));
+    max-height: calc(100dvh - var(--topbar-h) - var(--sp-6));
+    overflow: auto;
+    margin-top: var(--sp-5);
+    padding: 0 var(--sp-1);
+  }
+
+  .container:has(> .problem-layout.is-stacked) > .problem-after > h2:first-of-type {
+    margin-top: var(--sp-4);
+  }
+
+  .container:has(> .problem-layout.is-stacked) > .problem-after .facts {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+
+  .container:has(> .problem-layout.is-stacked) > .problem-after .pager-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-2);
+  }
+
+  .container:has(> .problem-layout.is-stacked) > .problem-after .pager-card {
+    grid-column: auto;
+  }
+
+  .problem-layout.is-stacked .choices {
+    gap: 6px;
+  }
+
+  .problem-layout.is-stacked .choice,
+  .problem-layout.is-stacked .choices:not(.choices-figures) .choice {
+    min-height: 48px;
+    padding-block: var(--sp-2);
+  }
+}
+
+.year-chips.year-flow {
+  margin: 0 0 var(--sp-3);
+  padding: var(--sp-1) 0;
+  font-variant-numeric: tabular-nums;
+}

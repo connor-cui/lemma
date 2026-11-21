@@ -6,7 +6,7 @@ import { c06, c07, c14, c19, c20 } from './diagrams';
 import { c18 } from './links';
 import { c12 } from './rights';
 import { c01, c02, c03, c04, c05, c13, c16 } from './source';
-import type { CheckId, CheckRecord, CheckResult, TierORecord } from './types';
+import type { CheckId, CheckRecord, CheckResult, TextRecord } from './types';
 import { result, sha256Hex } from './util';
 
 export * from './answers';
@@ -22,35 +22,35 @@ export interface CheckInfo {
   name: string;
   /** Strongest outcome the check can produce. */
   level: 'fail' | 'warn';
-  scope: ('B' | 'O')[];
+  scope: ('B' | 'O' | 'C')[];
 }
 
 export const CHECKS: readonly CheckInfo[] = [
-  { id: 'C01', name: 'KaTeX parse', level: 'fail', scope: ['O'] },
-  { id: 'C02', name: 'Strict warnings', level: 'fail', scope: ['O'] },
-  { id: 'C03', name: 'Delimiter balance / currency', level: 'fail', scope: ['O'] },
-  { id: 'C04', name: 'Diagram anchors', level: 'fail', scope: ['O'] },
-  { id: 'C05', name: 'Diagram implied but missing', level: 'fail', scope: ['O'] },
-  { id: 'C06', name: 'Asset integrity', level: 'fail', scope: ['O'] },
-  { id: 'C07', name: 'Label sets', level: 'fail', scope: ['O'] },
-  { id: 'C09', name: 'Answer format', level: 'fail', scope: ['B', 'O'] },
-  { id: 'C10', name: 'Answer not leaked', level: 'fail', scope: ['O'] },
-  { id: 'C11', name: 'Answer key grade and double entry', level: 'fail', scope: ['B', 'O'] },
-  { id: 'C12', name: 'Rights coverage and attribution', level: 'fail', scope: ['B', 'O'] },
-  { id: 'C13', name: 'Unsafe markup', level: 'fail', scope: ['O'] },
-  { id: 'C14', name: 'Accessibility', level: 'fail', scope: ['O'] },
-  { id: 'C15', name: 'Renderer snapshot regression', level: 'warn', scope: ['O'] },
-  { id: 'C16', name: 'Normalization round trip', level: 'fail', scope: ['O'] },
+  { id: 'C01', name: 'KaTeX parse', level: 'fail', scope: ['O', 'C'] },
+  { id: 'C02', name: 'Strict warnings', level: 'fail', scope: ['O', 'C'] },
+  { id: 'C03', name: 'Delimiter balance / currency', level: 'fail', scope: ['O', 'C'] },
+  { id: 'C04', name: 'Diagram anchors', level: 'fail', scope: ['O', 'C'] },
+  { id: 'C05', name: 'Diagram implied but missing', level: 'fail', scope: ['O', 'C'] },
+  { id: 'C06', name: 'Asset integrity', level: 'fail', scope: ['O', 'C'] },
+  { id: 'C07', name: 'Label sets', level: 'fail', scope: ['O', 'C'] },
+  { id: 'C09', name: 'Answer format', level: 'fail', scope: ['B', 'O', 'C'] },
+  { id: 'C10', name: 'Answer not leaked', level: 'fail', scope: ['O', 'C'] },
+  { id: 'C11', name: 'Answer key grade and double entry', level: 'fail', scope: ['B', 'O', 'C'] },
+  { id: 'C12', name: 'Rights coverage and attribution', level: 'fail', scope: ['B', 'O', 'C'] },
+  { id: 'C13', name: 'Unsafe markup', level: 'fail', scope: ['O', 'C'] },
+  { id: 'C14', name: 'Accessibility', level: 'fail', scope: ['O', 'C'] },
+  { id: 'C15', name: 'Renderer snapshot regression', level: 'warn', scope: ['O', 'C'] },
+  { id: 'C16', name: 'Normalization round trip', level: 'fail', scope: ['O', 'C'] },
   { id: 'C18', name: 'Link slugs', level: 'fail', scope: ['B'] },
-  { id: 'C19', name: 'Label size at 343 px', level: 'warn', scope: ['O'] },
-  { id: 'C20', name: 'Light plate in dark theme', level: 'fail', scope: ['O'] },
+  { id: 'C19', name: 'Label size at 343 px', level: 'warn', scope: ['O', 'C'] },
+  { id: 'C20', name: 'Light plate in dark theme', level: 'fail', scope: ['O', 'C'] },
 ];
 
 /**
  * C15 (warn): rendered HTML hash vs the last release's snapshot. The hash covers every sanitizer
  * output of the record (text fields, attribution, long descriptions; REN-B-11c).
  */
-export function c15(rec: TierORecord): CheckResult {
+export function c15(rec: TextRecord): CheckResult {
   const hash = recordRenderHash(rec);
   const prev = rec.snapshot?.[rec.id];
   if (!rec.snapshot) return result(rec, 'C15', 'pass', 'no release snapshot (first release)', { hash });

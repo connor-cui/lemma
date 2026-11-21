@@ -20,3 +20,12 @@ apps/web/public/d/
 
 # Review screenshots and measurements (large, regenerable; kept locally only)
 docs/reviews/**/shots/
+
+# Saved AoPS pages (user-supplied) and imported contest content: never committed
+/content-inbox/
+
+# M2 web implementation screenshots (local only)
+docs/m2/shots/
+
+# The e2e fixture site (e2e/build-fixture-site.ts)
+/.e2e-web/

@@ -1,0 +1,35 @@
+# Answer key parsed by lemma-aops-import/1 from a saved AoPS Wiki "Answer Key" page.
+# Source: 1999 AMC 10Z Answer Key - AoPS Wiki.html (sha256 28a160debb520d68...), 2026-11-19.
+# Grade aops_import: one secondary source, published on the user_decision grant. Worker only.
+exam_id: amc10-1999z
+grade: aops_import
+entries:
+  - entered_by: aops-import
+    entered_at: 2026-11-19
+    booklet_sha256: null
+    answers:
+      - C
+      - B
+      - A
+      - B
+      - E
+      - C
+      - B
+      - C
+      - D
+      - C
+      - A
+      - D
+      - B
+      - C
+      - C
+      - A
+      - D
+      - C
+      - C
+      - D
+      - B
+      - C
+      - B
+      - D
+      - E

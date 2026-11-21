@@ -1307,71 +1307,72 @@ li.is-answer .choice-mark {
   /* Resolved (VA-05, VB-04, VB-05) or figure choices (VA-06, VB-09): the panel's wrappers (and, once
      resolved, the result panel) dissolve into the problem grid, so their parts can be placed in it. The
      DOM order is unchanged. The aside is no longer a sticky scroll box. */
-  .problem-layout:has(.is-resolved),
-  .problem-layout:has(.choices-figures) {
+  .problem-layout:not(.is-stacked):has(.is-resolved),
+  .problem-layout:not(.is-stacked):has(.choices-figures) {
     grid-template-rows: auto auto auto auto auto auto 1fr;
     row-gap: 0;
   }
 
-  .problem-layout:has(.is-resolved)
+  .problem-layout:not(.is-stacked):has(.is-resolved)
     :is(.problem-aside, .problem-aside > astro-island, .answer-form, .result-panel),
-  .problem-layout:has(.choices-figures) :is(.problem-aside, .problem-aside > astro-island, .answer-form) {
+  .problem-layout:not(.is-stacked):has(.choices-figures)
+    :is(.problem-aside, .problem-aside > astro-island, .answer-form) {
     display: contents;
   }
 
   /* Anything not placed below goes to the main column, at the reading measure. (The choices arrive
      through an <astro-slot>, which is display:contents, so they are placed with descendant selectors.) */
-  .problem-layout:has(.is-resolved) .answer-form > *,
-  .problem-layout:has(.choices-figures) .answer-form > *,
-  .problem-layout:has(.is-resolved) .answer-form > astro-slot > *,
-  .problem-layout:has(.choices-figures) .answer-form > astro-slot > * {
+  .problem-layout:not(.is-stacked):has(.is-resolved) .answer-form > *,
+  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > *,
+  .problem-layout:not(.is-stacked):has(.is-resolved) .answer-form > astro-slot > *,
+  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > astro-slot > * {
     grid-column: 1 / span 7;
   }
 
   /* Resolved: the statement, then the hints and the solution, in the main column at --measure (VB-04).
      On the right: the choices with their marks, the result, the actions and the next step, so it is on
      the first screen (VB-05). */
-  .problem-layout:has(.is-resolved) > .problem-main {
+  .problem-layout:not(.is-stacked):has(.is-resolved) > .problem-main {
     grid-column: 1 / span 7;
     grid-row: 1 / span 7;
   }
 
-  .problem-layout:has(.is-resolved) .answer-form .answer-inputs {
+  .problem-layout:not(.is-stacked):has(.is-resolved) .answer-form .answer-inputs {
     grid-column: 8 / span 5;
     grid-row: 1;
   }
 
-  .problem-layout:has(.is-resolved) .answer-form > .answer-bar {
+  .problem-layout:not(.is-stacked):has(.is-resolved) .answer-form > .answer-bar {
     grid-column: 8 / span 5;
     grid-row: 2;
   }
 
-  .problem-layout:has(.is-resolved) .answer-form > .answer-secondary {
+  .problem-layout:not(.is-stacked):has(.is-resolved) .answer-form > .answer-secondary {
     grid-column: 8 / span 5;
     grid-row: 3;
     align-self: start;
   }
 
-  .problem-layout:has(.is-resolved) .result-panel > .techniques {
+  .problem-layout:not(.is-stacked):has(.is-resolved) .result-panel > .techniques {
     grid-column: 8 / span 5;
     grid-row: 4;
     margin-top: var(--sp-4);
   }
 
-  .problem-layout:has(.is-resolved) .result-panel > [data-focus="show-solution"] {
+  .problem-layout:not(.is-stacked):has(.is-resolved) .result-panel > [data-focus="show-solution"] {
     grid-column: 8 / span 5;
     grid-row: 5;
     justify-self: start;
     margin-top: var(--sp-3);
   }
 
-  .problem-layout:has(.is-resolved) .result-panel > p:last-child {
+  .problem-layout:not(.is-stacked):has(.is-resolved) .result-panel > p:last-child {
     grid-column: 8 / span 5;
     grid-row: 6;
     margin-top: var(--sp-3);
   }
 
-  .problem-layout:has(.is-resolved) :is(.hints, .solution-body) {
+  .problem-layout:not(.is-stacked):has(.is-resolved) :is(.hints, .solution-body) {
     grid-column: 1 / span 7;
     max-width: var(--measure);
     margin-top: var(--space-section);
@@ -1380,23 +1381,23 @@ li.is-answer .choice-mark {
   /* Figure choices: the tiles go under the statement in the wide column (figures ≥ 160 px, so cols 1–8);
      the right column (cols 9–12) keeps only the result and the actions, level with the first row of
      tiles and sticky, so Submit stays near the choices (VB-09). */
-  .problem-layout:has(.choices-figures) > .problem-main {
+  .problem-layout:not(.is-stacked):has(.choices-figures) > .problem-main {
     grid-column: 1 / span 8;
     grid-row: 1;
   }
 
-  .problem-layout:has(.choices-figures) .answer-form > *,
-  .problem-layout:has(.choices-figures) .answer-form > astro-slot > *,
-  .problem-layout:has(.choices-figures) :is(.hints, .solution-body) {
+  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > *,
+  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > astro-slot > *,
+  .problem-layout:not(.is-stacked):has(.choices-figures) :is(.hints, .solution-body) {
     grid-column: 1 / span 8;
   }
 
-  .problem-layout:has(.choices-figures) .answer-form .answer-inputs {
+  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form .answer-inputs {
     grid-column: 1 / span 8;
     grid-row: 2 / span 6;
   }
 
-  .problem-layout:has(.choices-figures) .answer-form > .answer-bar {
+  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > .answer-bar {
     grid-column: 9 / span 4;
     grid-row: 2;
     align-self: start;
@@ -1406,37 +1407,37 @@ li.is-answer .choice-mark {
     background: var(--paper);
   }
 
-  .problem-layout:has(.choices-figures) .answer-form > .answer-secondary {
+  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > .answer-secondary {
     grid-column: 9 / span 4;
     grid-row: 3;
     align-self: start;
   }
 
-  .problem-layout:has(.choices-figures) .result-panel > .techniques,
-  .problem-layout:has(.choices-figures) .result-panel > [data-focus="show-solution"],
-  .problem-layout:has(.choices-figures) .result-panel > p:last-child {
+  .problem-layout:not(.is-stacked):has(.choices-figures) .result-panel > .techniques,
+  .problem-layout:not(.is-stacked):has(.choices-figures) .result-panel > [data-focus="show-solution"],
+  .problem-layout:not(.is-stacked):has(.choices-figures) .result-panel > p:last-child {
     grid-column: 9 / span 4;
   }
 
-  .problem-layout:has(.choices-figures) .result-panel > .techniques {
+  .problem-layout:not(.is-stacked):has(.choices-figures) .result-panel > .techniques {
     grid-row: 4;
   }
 
-  .problem-layout:has(.choices-figures) .result-panel > [data-focus="show-solution"] {
+  .problem-layout:not(.is-stacked):has(.choices-figures) .result-panel > [data-focus="show-solution"] {
     grid-row: 5;
   }
 
-  .problem-layout:has(.choices-figures) .result-panel > p:last-child {
+  .problem-layout:not(.is-stacked):has(.choices-figures) .result-panel > p:last-child {
     grid-row: 6;
   }
 
-  .problem-layout:has(.choices-figures.choices) .answer-form > .reveal-confirm {
+  .problem-layout:not(.is-stacked):has(.choices-figures.choices) .answer-form > .reveal-confirm {
     grid-column: 9 / span 4;
     grid-row: 4;
   }
 
   /* "Choose an answer" points at the choices, which are to the left here. */
-  .problem-layout:has(.choices-figures) [data-testid="choose-answer"] > [aria-hidden] {
+  .problem-layout:not(.is-stacked):has(.choices-figures) [data-testid="choose-answer"] > [aria-hidden] {
     display: none;
   }
 }
@@ -4026,20 +4027,20 @@ thead th {
    cols 1–7, the answer column from col 8), so the two problem layouts share one aside edge. Below 1280 the
    tiles keep cols 1–8, which their 160 px floor needs at 1024 (VA-06). */
 @media (min-width: 1280px) and (min-height: 480px) {
-  .problem-layout:has(.choices-figures) > .problem-main,
-  .problem-layout:has(.choices-figures) .answer-form > *,
-  .problem-layout:has(.choices-figures) .answer-form > astro-slot > *,
-  .problem-layout:has(.choices-figures) :is(.hints, .solution-body),
-  .problem-layout:has(.choices-figures) .answer-form .answer-inputs {
+  .problem-layout:not(.is-stacked):has(.choices-figures) > .problem-main,
+  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > *,
+  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > astro-slot > *,
+  .problem-layout:not(.is-stacked):has(.choices-figures) :is(.hints, .solution-body),
+  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form .answer-inputs {
     grid-column: 1 / span 7;
   }
 
-  .problem-layout:has(.choices-figures) .answer-form > .answer-bar,
-  .problem-layout:has(.choices-figures) .answer-form > .answer-secondary,
-  .problem-layout:has(.choices-figures) .result-panel > .techniques,
-  .problem-layout:has(.choices-figures) .result-panel > [data-focus="show-solution"],
-  .problem-layout:has(.choices-figures) .result-panel > p:last-child,
-  .problem-layout:has(.choices-figures.choices) .answer-form > .reveal-confirm {
+  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > .answer-bar,
+  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > .answer-secondary,
+  .problem-layout:not(.is-stacked):has(.choices-figures) .result-panel > .techniques,
+  .problem-layout:not(.is-stacked):has(.choices-figures) .result-panel > [data-focus="show-solution"],
+  .problem-layout:not(.is-stacked):has(.choices-figures) .result-panel > p:last-child,
+  .problem-layout:not(.is-stacked):has(.choices-figures.choices) .answer-form > .reveal-confirm {
     grid-column: 8 / span 5;
   }
 }
@@ -4060,7 +4061,7 @@ thead th {
    the actions. Phones: it replaces the status text in the one-row bar and truncates instead of wrapping. */
 @media (min-width: 1024px) and (min-height: 480px) {
   .problem-aside .answer-bar .field-error,
-  .problem-layout:has(.choices-figures) .answer-bar .field-error {
+  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-bar .field-error {
     order: 2;
     flex-basis: 100%;
     margin: 0;
@@ -4173,6 +4174,33 @@ thead th {
 
 .dmeter-bar[class*="ramp-"] {
   box-shadow: none;
+}
+
+/* COL-R01: the base bar rule above shares the ramp utilities' specificity and comes later; restate the
+   ramp so a filled bar shows its colour. */
+.dmeter-bar.ramp-0 {
+  background: var(--ramp-0);
+}
+.dmeter-bar.ramp-1 {
+  background: var(--ramp-1);
+}
+.dmeter-bar.ramp-2 {
+  background: var(--ramp-2);
+}
+.dmeter-bar.ramp-3 {
+  background: var(--ramp-3);
+}
+.dmeter-bar.ramp-4 {
+  background: var(--ramp-4);
+}
+.dmeter-bar.ramp-5 {
+  background: var(--ramp-5);
+}
+.dmeter-bar.ramp-6 {
+  background: var(--ramp-6);
+}
+.dmeter-bar.ramp-7 {
+  background: var(--ramp-7);
 }
 
 .dmeter-bar.ramp-0,

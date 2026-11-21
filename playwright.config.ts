@@ -13,7 +13,9 @@ export const BASE_URL = `http://127.0.0.1:${PORT}`;
 // measurements and screenshots need one reference engine).
 // layout.spec runs in both: the layout spec's acceptance (§8) is checked in Chromium and WebKit.
 // focus.spec too since round A: WebKit dropped focus requests that Chromium kept (TA-04).
-const CROSS_ENGINE = /(determinism|grading|smoke|layout|focus|brand|visual-system)\.spec\.ts/;
+// M2: the split exam, the shuffler and proof exams run in WebKit too (keys, focus, sticky layout).
+const CROSS_ENGINE =
+  /(determinism|grading|smoke|layout|focus|brand|visual-system|split-exam|shuffle|proof-exam)\.spec\.ts/;
 
 export default defineConfig({
   testDir: 'e2e',
@@ -44,7 +46,9 @@ export default defineConfig({
     // --persist-to: its own local state (D1/rate-limit sqlite), so it can run beside another wrangler dev
     // without SQLITE_BUSY (TEC-11). .wrangler/ is git-ignored.
     command: `node node_modules/wrangler/bin/wrangler.js dev --port ${PORT} --ip 127.0.0.1 --log-level warn --persist-to ${process.env.E2E_STATE ?? '.wrangler/e2e-state'} --var TRAINER_RL_OFF:1`,
-    cwd: 'apps/web',
+    // E2E_WEB_DIR: the fixture site from e2e/build-fixture-site.ts (.e2e-web/apps/web), so apps/web
+    // keeps the real library the user's :4321 server serves.
+    cwd: process.env.E2E_WEB_DIR ?? 'apps/web',
     url: `${BASE_URL}/manifest.webmanifest`,
     reuseExistingServer: process.env.E2E_REUSE === '1',
     timeout: 120_000,

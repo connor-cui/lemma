@@ -1,0 +1,44 @@
+# SYNTHETIC fixture problem: made up for tests, NOT a real contest problem.
+# 1999 AMC 10 (synthetic) #11. Statement and choices as on the page; figures copied byte for byte.
+id: amc10-1999z-11
+tier: C
+exam_id: amc10-1999z
+n: 11
+format: mc5
+rights: aops-wiki-maa
+statement: |-
+  In the figure below, which is not drawn to scale, a circle is inscribed in a square of side length \(6\). What is the area of the region inside the square but outside the circle?
+
+  {{diagram:1}}
+choices:
+  - label: A
+    src: \(36-9\pi\)
+  - label: B
+    src: \(36-6\pi\)
+  - label: C
+    src: \(36-3\pi\)
+  - label: D
+    src: \(9\pi\)
+  - label: E
+    src: \(27\)
+diagrams:
+  - n: 1
+    role: statement
+    file: contest/amc10-1999z/img/8fff3bce1fb802b4eda4a9289275eb05b76f674d061050883f137500b969cc20.gif
+    sha256: 8fff3bce1fb802b4eda4a9289275eb05b76f674d061050883f137500b969cc20
+    mime: image/gif
+    width: 160
+    height: 160
+    source_file: c2f1d1bb4a6f3e2d0b9c8d7e6f5a4b3c2d1e0f9a.gif
+    not_to_scale: true
+    not_to_scale_evidence: the statement says the figure is not drawn to scale
+    alt: Figure not drawn to scale. Figure 1 for problem 11
+    alt_author: import_fallback
+source_url: https://example.invalid/lemma-synthetic/1999_AMC_10Z_Problems#Problem_11
+source:
+  page: 1999 AMC 10Z Problems - AoPS Wiki.html
+  page_sha256: 8bcd0769bf7678124328147700cc57a502dddb2654fa2a89c8f681bd8a551ac0
+  section: Problem_11
+  imported_at: 2026-11-19
+  importer: lemma-aops-import/1
+synthetic: true

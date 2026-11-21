@@ -73,8 +73,46 @@ const MACROS_V1: Readonly<Record<string, string>> = Object.freeze({ ...macrosV1 
 const MACRO_DEFINITION =
   /\\(def|gdef|edef|xdef|let|futurelet|global|newcommand|renewcommand|providecommand)(?![A-Za-z])/;
 
+/**
+ * Memo of renderMath results (M2 scale: ~16k imported problems, each field rendered by several
+ * checks and the build). Rendering is a pure function of the span and options, so a hit returns
+ * the same HTML and notes (or rethrows the same error). Bounded: the oldest entries go first.
+ */
+const MEMO_MAX = 10_000;
+/** Only short spans are memoized (the repeated ones: choices, small formulas); long ones would hold too much memory. */
+const MEMO_TEX_MAX = 160;
+const memo = new Map<string, { ok: MathRender } | { err: unknown }>();
+
 /** Renders one math span. Throws MathRenderError on any parse error or fatal strict code. */
 export function renderMath(tex: string, opts: RenderMathOptions): MathRender {
+  if (tex.length > MEMO_TEX_MAX) return renderMathUncached(tex, opts);
+  const key = JSON.stringify([
+    tex,
+    opts.display,
+    opts.output ?? '',
+    opts.strict ?? 'callback',
+    opts.extraMacros ?? null,
+  ]);
+  const hit = memo.get(key);
+  if (hit) {
+    if ('err' in hit) throw hit.err;
+    return { html: hit.ok.html, notes: hit.ok.notes.map((n) => ({ ...n })) };
+  }
+  let entry: { ok: MathRender } | { err: unknown };
+  try {
+    const r = renderMathUncached(tex, opts);
+    // Flat copy: KaTeX output is a concatenation tree that holds far more memory than its length.
+    entry = { ok: { html: Buffer.from(r.html, 'utf8').toString('utf8'), notes: r.notes } };
+  } catch (e) {
+    entry = { err: e };
+  }
+  if (memo.size >= MEMO_MAX) memo.delete(memo.keys().next().value as string);
+  memo.set(key, entry);
+  if ('err' in entry) throw entry.err;
+  return { html: entry.ok.html, notes: entry.ok.notes.map((n) => ({ ...n })) };
+}
+
+function renderMathUncached(tex: string, opts: RenderMathOptions): MathRender {
   const notes: StrictNote[] = [];
   const strictMode = opts.strict ?? 'callback';
   // §13.1 formula cap, checked before KaTeX sees the input.

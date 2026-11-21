@@ -3,20 +3,34 @@
 // /problems?c=aime&n=1-5. The index is static JSON under /idx/v<hash>/ (§10.4).
 import BankFilter from '../../islands/BankFilter';
 import Base from '../../layouts/Base.astro';
+import { variantsByCode } from '../../lib/bank';
+import { type ContestId, examLabel } from '../../lib/routes';
 import { EQUIVALENTS, EXAMS, META, PROBLEMS, TAXONOMY } from '../../lib/data';
 
 const origEquiv = Object.fromEntries(PROBLEMS.map((p) => [String(p.idx), p.difficulty.equiv]));
 // Every row the bank can show, so the loading skeleton has the first page's height (WA-02).
 const expected = PROBLEMS.length + EXAMS.reduce((n, e) => n + e.problems.length, 0);
 const topics = TAXONOMY.topics.map((t) => ({ id: t.id, name: t.name, bit: t.bit }));
+// M2: rows whose text is on this site link to their problem page (taxonomy flag bit `hasText`).
+const decode = {
+  ...(TAXONOMY.flag_bits.hasText !== undefined ? { textFlag: TAXONOMY.flag_bits.hasText } : {}),
+  variants: variantsByCode(TAXONOMY.variant_codes),
+  // Labels the bank can't build from the id (only where they differ, so the page stays small).
+  labels: Object.fromEntries(
+    EXAMS.filter((e) => examLabel(e.contest as ContestId, e.year, e.variant) !== e.label).map((e) => [
+      e.exam_id,
+      e.label,
+    ]),
+  ),
+};
 ---
 
-<Base title="Problems" section="problems" description="Filter past AMC and AIME problems by contest, difficulty, topic and year.">
+<Base title="Problems" section="problems" description="Filter past contest problems by contest, difficulty, topic and year.">
   <header class="page-head">
     <h1>Problems</h1>
     <p class="lede">
-      Past AMC and AIME problems to read from your own copy, plus originals shown here. Filter, then open one.
+      Past contest problems, from AMC 8 to the IMO, plus originals written for this site. Filter, then open one.
     </p>
   </header>
-  <BankFilter client:load idxBase={`/idx/${META.idx_version}/`} topics={topics} equivalents={EQUIVALENTS} origEquiv={origEquiv} dField={TAXONOMY.tuple[6]} expected={expected} />
+  <BankFilter client:load idxBase={`/idx/${META.idx_version}/`} topics={topics} equivalents={EQUIVALENTS} origEquiv={origEquiv} dField={TAXONOMY.tuple[6]} expected={expected} families={TAXONOMY.families} decode={decode} />
 </Base>

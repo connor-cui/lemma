@@ -12,14 +12,14 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
-import { expect, loadKeys, ROOT, test, wrongLetter } from './fixtures';
+import { expect, loadKeys, ROOT, test, WEB, wrongLetter } from './fixtures';
 
 // The release the served build was made for, read from the built worker (the generated data can be
 // rebuilt after the site build).
-const SW_SOURCE = readFileSync(join(ROOT, 'apps/web/dist/client/sw.js'), 'utf8');
+const SW_SOURCE = readFileSync(join(WEB, 'dist/client/sw.js'), 'utf8');
 const CACHE = /const CACHE = "([^"]+)"/.exec(SW_SOURCE)?.[1] ?? 'missing';
 const ALTS = (
-  JSON.parse(readFileSync(join(ROOT, 'apps/web/src/data/generated/problems.json'), 'utf8')) as {
+  JSON.parse(readFileSync(join(WEB, 'src/data/generated/problems.json'), 'utf8')) as {
     slug: string;
     diagrams: { role: string; alt: string }[];
   }[]

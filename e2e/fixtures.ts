@@ -2,10 +2,17 @@
 // - records `securitypolicyviolation` events and fails on any (AT-M1-08, every template);
 // - logs every network request and fails if one goes to a host other than our origin (AT-M1-23).
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test as base, expect, type Page } from '@playwright/test';
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
+/**
+ * The web app under test, with a trailing slash: apps/web, or the fixture site that
+ * e2e/build-fixture-site.ts builds in .e2e-web/apps/web (E2E_WEB_DIR), so the suite never needs
+ * apps/web to hold fixture data (M2: it holds the real library).
+ */
+export const WEB = `${resolve(ROOT, process.env.E2E_WEB_DIR ?? 'apps/web').replace(/\\/g, '/')}/`;
 
 interface CspEvent {
   url: string;
@@ -86,7 +93,7 @@ export function loadKeys(): {
   KEYS: Record<string, Key>;
   EXAMS: Record<string, { contest: string; problem_ids: string[] }>;
 } {
-  const src = readFileSync(`${ROOT}apps/web/src/lib/keys.generated.ts`, 'utf8');
+  const src = readFileSync(`${WEB}src/lib/keys.generated.ts`, 'utf8');
   const grab = (name: string) => {
     const start = src.indexOf(`export const ${name}`);
     const eq = src.indexOf('=', start);

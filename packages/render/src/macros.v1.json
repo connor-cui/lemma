@@ -5,5 +5,10 @@
   "\\Q": "\\mathbb{Q}",
   "\\C": "\\mathbb{C}",
   "\\lcm": "\\operatorname{lcm}",
-  "\\dg": "^\\circ"
+  "\\dg": "^\\circ",
+  "\\textdollar": "\\$",
+  "\\mathdollar": "\\$",
+  "\\textgreater": ">",
+  "\\textless": "<",
+  "\\overarc": "\\overgroup"
 }

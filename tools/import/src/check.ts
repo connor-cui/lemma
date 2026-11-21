@@ -13,9 +13,11 @@ export function checkContent(dir = contentDir()): {
   const content = loadContent(dir);
   const rows = [
     ...loadErrorRows(content.errors),
-    ...toRows(checkAll([...content.exams, ...content.problems]).values()),
+    ...toRows(checkAll([...content.exams, ...content.problems, ...content.contest]).values()),
   ];
-  const withDiagrams = content.problems.filter((p) => p.diagrams.length > 0).map((p) => p.id);
+  const withDiagrams = [...content.problems, ...content.contest]
+    .filter((p) => p.diagrams.length > 0)
+    .map((p) => p.id);
   return { rows, failed: rows.some((r) => r.result === 'fail'), c20: c20Notice(rows, withDiagrams) };
 }
 

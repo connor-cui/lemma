@@ -1,0 +1,25 @@
+# Answer key parsed by lemma-aops-import/1 from a saved AoPS Wiki "Answer Key" page.
+# Source: 1999 AIME Z Answer Key - AoPS Wiki.html (sha256 37e4fa948a0e6f54...), 2026-11-19.
+# Grade aops_import: one secondary source, published on the user_decision grant. Worker only.
+exam_id: aime-1999z
+grade: aops_import
+entries:
+  - entered_by: aops-import
+    entered_at: 2026-11-19
+    booklet_sha256: null
+    answers:
+      - 2
+      - 142
+      - 45
+      - 30
+      - 256
+      - 19
+      - 121
+      - 400
+      - 24
+      - 120
+      - 150
+      - 30
+      - 15
+      - 650
+      - 12

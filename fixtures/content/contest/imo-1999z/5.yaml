@@ -1,0 +1,19 @@
+# SYNTHETIC fixture problem: made up for tests, NOT a real contest problem.
+# 1999 IMO (synthetic) #5. Statement and choices as on the page; figures copied byte for byte.
+id: imo-1999z-5
+tier: C
+exam_id: imo-1999z
+n: 5
+format: proof
+rights: aops-wiki-imo
+statement: Let \(n\) be a positive integer. Prove that among any \(n+1\) integers chosen from \(\{1,2,\ldots,2n\}\), some two are coprime.
+choices: null
+diagrams: []
+source_url: https://example.invalid/lemma-synthetic/1999_IMO_Z_Problems#Problem_5
+source:
+  page: 1999 IMO Z Problems - AoPS Wiki.html
+  page_sha256: 04d1deefc2c626c3cb182a00e722bdbf596d6e71849f3643950ba392f8e483b8
+  section: Problem_5
+  imported_at: 2026-11-19
+  importer: lemma-aops-import/1
+synthetic: true

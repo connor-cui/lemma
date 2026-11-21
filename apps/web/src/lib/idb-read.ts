@@ -115,3 +115,41 @@ export function readSettingsByPrefix<T>(prefix: string): Promise<{ key: string; 
     };
   });
 }
+
+/** Every record of a store (read-only, no @trainer/local): one read for a whole page of statuses. */
+export function readAllRecords<T>(store: string): Promise<T[]> {
+  return new Promise((resolve) => {
+    let req: IDBOpenDBRequest;
+    try {
+      req = indexedDB.open(DB_NAME);
+    } catch {
+      resolve([]);
+      return;
+    }
+    req.onupgradeneeded = () => req.transaction?.abort();
+    req.onerror = () => resolve([]);
+    req.onblocked = () => resolve([]);
+    req.onsuccess = () => {
+      const db = req.result;
+      try {
+        if (!db.objectStoreNames.contains(store)) {
+          db.close();
+          resolve([]);
+          return;
+        }
+        const get = db.transaction(store, 'readonly').objectStore(store).getAll();
+        get.onsuccess = () => {
+          db.close();
+          resolve(get.result as T[]);
+        };
+        get.onerror = () => {
+          db.close();
+          resolve([]);
+        };
+      } catch {
+        db.close();
+        resolve([]);
+      }
+    };
+  });
+}

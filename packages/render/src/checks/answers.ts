@@ -2,20 +2,42 @@
 
 import { flatField, flatPlain } from '../flat';
 import { svgHiddenText } from '../svg';
-import type { CheckRecord, CheckResult, TierBRecord, TierORecord } from './types';
+import type { CheckRecord, CheckResult, TextRecord, TierBRecord, TierCRecord, TierORecord } from './types';
 import { result, summarize } from './util';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
 const INT_RE = /^(0|[1-9]\d{0,2})$/;
 
-export function validAnswer(format: 'mc5' | 'int_0_999', a: string): boolean {
-  return format === 'mc5' ? (LETTERS as readonly string[]).includes(a) : INT_RE.test(a) && Number(a) <= 999;
+/**
+ * A key answer valid for its format: mc5 A-E; int_0_999 0-999 without leading zeros; int any
+ * integer; expr a one-line expression. proof, open and mixed have no single-value key.
+ */
+export function validAnswer(format: string, a: string): boolean {
+  switch (format) {
+    case 'mc5':
+      return (LETTERS as readonly string[]).includes(a);
+    case 'int_0_999':
+      return INT_RE.test(a) && Number(a) <= 999;
+    case 'int':
+      return /^-?(0|[1-9]\d{0,30})$/.test(a);
+    case 'expr':
+      return a.trim().length > 0 && a.length <= 400 && !/[\r\n]/.test(a);
+    default:
+      return false;
+  }
+}
+
+/** Formats that are never graded (self-assessed). */
+export function ungraded(format: string): boolean {
+  return format === 'proof' || format === 'open';
 }
 
 /** C09: answer format valid (§6.9). */
 export function c09(rec: CheckRecord): CheckResult {
   const problems: string[] = [];
-  if (rec.kind === 'tier_o') {
+  if (rec.kind === 'tier_c') {
+    c09TierC(rec, problems);
+  } else if (rec.kind === 'tier_o') {
     const p = rec.problem;
     if (p.format === 'mc5') {
       const labels = (p.choices ?? []).map((c) => c.label);
@@ -34,16 +56,19 @@ export function c09(rec: CheckRecord): CheckResult {
     }
   } else {
     const { exam, key } = rec;
-    if (key) {
+    if (exam.answer_format === 'proof') {
+      if (key) problems.push('proof exams have no answer key');
+    } else if (key) {
+      const fmtOf = (i: number) => exam.problems[i]?.format ?? exam.answer_format;
       key.entries.forEach((e, k) => {
         if (e.answers.length !== exam.n_problems) {
           problems.push(`entry ${k + 1}: ${e.answers.length} answers for ${exam.n_problems} problems`);
         }
         e.answers.forEach((a, i) => {
-          if (!validAnswer(exam.answer_format, a))
-            problems.push(
-              `entry ${k + 1} #${i + 1}: ${JSON.stringify(a)} is not valid ${exam.answer_format}`,
-            );
+          // A voided problem (no correct answer) holds `void` and is never graded.
+          if (a === 'void' && key.void.includes(i + 1)) return;
+          if (!validAnswer(fmtOf(i), a))
+            problems.push(`entry ${k + 1} #${i + 1}: ${JSON.stringify(a)} is not valid ${fmtOf(i)}`);
         });
       });
     }
@@ -53,16 +78,48 @@ export function c09(rec: CheckRecord): CheckResult {
     : result(rec, 'C09', 'fail', summarize(problems));
 }
 
+/** C09 for Tier C: the record's format matches its exam, mc5 has A–E choices, the key fits. */
+function c09TierC(rec: TierCRecord, problems: string[]): void {
+  const p = rec.problem;
+  const examFormat = rec.exam
+    ? (rec.exam.problems.find((x) => x.n === p.n)?.format ?? rec.exam.answer_format)
+    : null;
+  if (rec.exam && examFormat !== p.format)
+    problems.push(`format ${p.format} ≠ exam ${rec.exam.exam_id} format ${examFormat}`);
+  if (p.format === 'mc5') {
+    const labels = (p.choices ?? []).map((c) => c.label);
+    if (labels.length !== 5 || labels.some((l, i) => l !== LETTERS[i]))
+      problems.push(`mc5 needs exactly 5 choices labelled A–E in order (got [${labels.join(', ')}])`);
+  } else if (p.choices !== null) problems.push(`${p.format} problems have no choices`);
+  if (ungraded(p.format)) {
+    if (rec.answer !== null) problems.push(`${p.format} problems have no answer key`);
+  } else if (rec.answer !== null && !validAnswer(p.format, rec.answer)) {
+    problems.push(`key answer ${JSON.stringify(rec.answer)} is not valid ${p.format}`);
+  }
+}
+
 /**
  * Forms an answer value takes as a student would read it (for leak scanning; REN-B-02). The
  * correct choice is flattened from its rendered MathML, so `\dfrac{17}{24}` and `\frac{17}{24}`
  * both read `17/24`, and `3\sqrt2` and `3\sqrt{2}` both read `3sqrt2`.
  */
-function answerForms(rec: TierORecord): { forms: string[]; numeric: string | null; nonTrivial: boolean } {
+function answerForms(rec: TextRecord): { forms: string[]; numeric: string | null; nonTrivial: boolean } {
   const p = rec.problem;
-  if (p.format === 'int_0_999')
-    return { forms: [p.answer], numeric: p.answer, nonTrivial: p.answer.length >= 3 };
-  const choice = (p.choices ?? []).find((c) => c.label === p.answer);
+  const answer = rec.kind === 'tier_o' ? rec.problem.answer : rec.answer;
+  // Proof problems (and Tier C without a key) have no answer to leak.
+  if (answer === null || ungraded(p.format)) return { forms: [], numeric: null, nonTrivial: false };
+  if (p.format === 'int_0_999' || p.format === 'int')
+    return {
+      forms: [answer],
+      numeric: answer.replace(/^-/, ''),
+      nonTrivial: answer.replace(/^-/, '').length >= 3,
+    };
+  if (p.format === 'expr') {
+    const flat = flatField(`\\(${answer}\\)`).replace(/\s+/g, '');
+    const numeric = /^-?\d+(\.\d+)?$/.test(flat) ? flat.replace(/^-/, '') : null;
+    return { forms: flat ? [flat] : [], numeric, nonTrivial: flat.replace(/^-/, '').length >= 3 };
+  }
+  const choice = (p.choices ?? []).find((c) => c.label === answer);
   if (!choice) return { forms: [], numeric: null, nonTrivial: false };
   const flat = flatField(choice.src).replace(/\s+/g, '');
   const numeric = /^-?\d+(\.\d+)?$/.test(flat) ? flat : null;
@@ -93,7 +150,7 @@ const EMPHASIS =
  * text is NFKC-normalized with invisible characters removed. No public field (statement or choice)
  * may box anything, and no emphasis may single out some choices (REN-A-02, REN-B-03).
  */
-export function c10(rec: TierORecord): CheckResult {
+export function c10(rec: TextRecord): CheckResult {
   const problems: string[] = [];
   const { forms, numeric, nonTrivial } = answerForms(rec);
   const leaksIn = (flat: string): boolean => {
@@ -103,6 +160,8 @@ export function c10(rec: TierORecord): CheckResult {
   const leaks = (t: string): boolean => leaksIn(flatPlain(t));
   for (const d of rec.problem.diagrams) {
     if (d.alt_gives_away_answer) problems.push(`diagram ${d.n}: marked alt_gives_away_answer`);
+    // The importer's generated "Figure k for problem n" carries no answer, only numbering (M2).
+    if (d.alt_author === 'import_fallback' && d.long_desc.length === 0) continue;
     if ([d.alt, ...d.long_desc].some(leaks))
       problems.push(`diagram ${d.n}: alt text or long description contains the answer`);
   }
@@ -131,11 +190,19 @@ export function c10(rec: TierORecord): CheckResult {
     }
   }
   const stmt = rec.fields.find((f) => f.name === 'statement');
-  if (stmt && nonTrivial && leaksIn(flatField(stmt.processed)))
-    problems.push('statement contains the answer');
-  return problems.length === 0
-    ? result(rec, 'C10', 'pass', 'answer not leaked')
-    : result(rec, 'C10', 'fail', summarize(problems));
+  const stmtLeak = Boolean(stmt && nonTrivial && leaksIn(flatField(stmt.processed)));
+  // Tier C statements are the contest's own text: a value that also happens to be the answer is
+  // not a giveaway we introduced, so it only warns (M2). Everything else still fails.
+  if (stmtLeak && rec.kind !== 'tier_c') problems.push('statement contains the answer');
+  if (problems.length > 0) return result(rec, 'C10', 'fail', summarize(problems));
+  if (stmtLeak)
+    return result(
+      rec,
+      'C10',
+      'warn',
+      'statement contains a value equal to the answer (contest text, kept as is)',
+    );
+  return result(rec, 'C10', 'pass', 'answer not leaked');
 }
 
 const OFFICIAL_GRADES = new Set(['official_double', 'official_booklet', 'official_key_page']);
@@ -143,7 +210,23 @@ const OFFICIAL_GRADES = new Set(['official_double', 'official_booklet', 'officia
 /** C11: key at an allowed grade with agreeing double entry (Tier B); blind solve agrees (Tier O). */
 export function c11(rec: CheckRecord): CheckResult {
   if (rec.kind === 'tier_o') return c11TierO(rec);
+  if (rec.kind === 'tier_c') return c11TierC(rec);
   return c11TierB(rec);
+}
+
+/** C11 for Tier C: the exam exists; a graded problem has a key answer (the exam's C11 checks the key). */
+function c11TierC(rec: TierCRecord): CheckResult {
+  if (!rec.exam) return result(rec, 'C11', 'fail', `exam ${rec.problem.exam_id} has no exams/ record`);
+  if (ungraded(rec.problem.format))
+    return result(rec, 'C11', 'pass', `${rec.problem.format} problem: no key, not graded`);
+  if (rec.answer === null)
+    return result(
+      rec,
+      'C11',
+      'fail',
+      `no key answer for #${rec.problem.n} (save the exam's "Answer Key" page and import again)`,
+    );
+  return result(rec, 'C11', 'pass', `key answer from ${rec.exam.exam_id} (grade ${rec.keyGrade ?? '?'})`);
 }
 
 function c11TierO(rec: TierORecord): CheckResult {
@@ -168,9 +251,14 @@ function c11TierO(rec: TierORecord): CheckResult {
 
 function c11TierB(rec: TierBRecord): CheckResult {
   const { key, exam } = rec;
+  if (exam.answer_format === 'proof')
+    return key
+      ? result(rec, 'C11', 'fail', 'proof exams have no answer key')
+      : result(rec, 'C11', 'pass', 'proof exam: no key, not graded');
   if (!key) return result(rec, 'C11', 'fail', 'no answer key');
   const problems: string[] = [];
   if (key.exam_id !== exam.exam_id) problems.push(`key is for ${key.exam_id}`);
+  if (key.grade === 'aops_import') return c11AopsImport(rec, key, problems);
   if (key.grade === 'placeholder') {
     if (!rec.fixtureMode) problems.push('placeholder key outside fixtures/');
   } else if (!OFFICIAL_GRADES.has(key.grade) && key.grade !== 'secondary_agreed') {
@@ -193,5 +281,35 @@ function c11TierB(rec: TierBRecord): CheckResult {
   }
   return problems.length === 0
     ? result(rec, 'C11', 'pass', `key grade ${key.grade}; double entry agrees`)
+    : result(rec, 'C11', 'fail', summarize(problems));
+}
+
+/**
+ * C11 for a key parsed from a saved AoPS "Answer Key" page (M2). There is one source, so one entry
+ * (or several that agree). It needs an active `user_decision` grant: importing contest content is
+ * the site owner's recorded decision, not a verified official key.
+ */
+function c11AopsImport(
+  rec: TierBRecord,
+  key: NonNullable<TierBRecord['key']>,
+  problems: string[],
+): CheckResult {
+  const today = new Date().toISOString().slice(0, 10);
+  const decision = rec.grants.some(
+    (g) => g.kind === 'user_decision' && !(g.revoked_at && g.revoked_at.slice(0, 10) <= today),
+  );
+  if (!decision) problems.push('aops_import key needs an active user_decision grant in rights/grants.yaml');
+  const [first, ...rest] = key.entries;
+  if (first) {
+    for (const [k, e] of rest.entries()) {
+      const diff: number[] = [];
+      const n = Math.max(first.answers.length, e.answers.length);
+      for (let i = 0; i < n; i++) if (first.answers[i] !== e.answers[i]) diff.push(i + 1);
+      if (diff.length > 0) problems.push(`entry ${k + 2} disagrees with entry 1 on #${diff.join(', #')}`);
+    }
+  }
+  const n = key.entries.length;
+  return problems.length === 0
+    ? result(rec, 'C11', 'pass', `key grade aops_import (${n} ${n === 1 ? 'entry' : 'entries'})`)
     : result(rec, 'C11', 'fail', summarize(problems));
 }

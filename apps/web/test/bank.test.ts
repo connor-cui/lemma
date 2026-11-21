@@ -1,7 +1,8 @@
 // Bank index decoding and URL facets (§9.4.7, AT-M1-11 logic), statement splitting and routes.
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { displayForState } from '@trainer/core/difficulty/scale';
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
 import {
   applyFilters,
   bestRemoval,
@@ -17,27 +18,20 @@ import {
 import { bandHref, bandRange, bins, equivRange, mergePairs } from '../src/lib/curve';
 import { examLabel, examPath, splitExamId } from '../src/lib/routes';
 import { splitStatement } from '../src/lib/statement';
+import { fixtureBuild } from './fixture-data';
 
-const gen = new URL('../src/data/generated/', import.meta.url);
-const meta = JSON.parse(readFileSync(new URL('meta.json', gen), 'utf8')) as { idx_version: string };
-const taxonomy = JSON.parse(readFileSync(new URL('taxonomy.json', gen), 'utf8')) as {
-  topics: { id: string; bit: number }[];
-  tuple: string[];
-};
-const problemsJson = JSON.parse(readFileSync(new URL('problems.json', gen), 'utf8')) as {
-  idx: number;
-  difficulty: { d: number; state: string };
-}[];
-const examsJson = JSON.parse(readFileSync(new URL('exams.json', gen), 'utf8')) as {
-  problems: { idx: number; difficulty: { d: number; state: string } }[];
-}[];
-const idxDir = new URL(`../public/idx/${meta.idx_version}/`, import.meta.url);
+// The fixture library, built into a scratch directory (not src/data/generated, which holds the real
+// library since M2), so these counts never depend on what the site was last built from.
+const fx = await fixtureBuild();
+afterAll(() => fx.cleanup());
+const meta = fx.json<{ idx_version: string }>('meta.json');
+const taxonomy = fx.json<{ topics: { id: string; bit: number }[]; tuple: string[] }>('taxonomy.json');
+const problemsJson = fx.json<{ idx: number; difficulty: { d: number; state: string } }[]>('problems.json');
+const examsJson =
+  fx.json<{ problems: { idx: number; difficulty: { d: number; state: string } }[] }[]>('exams.json');
+const idxDir = join(fx.publicDir, 'idx', meta.idx_version);
 const rows = (['amc8', 'amc10', 'amc12', 'aime', 'orig'] as Family[]).flatMap((f) =>
-  decodeFamily(
-    f,
-    JSON.parse(readFileSync(new URL(`${f}.json`, idxDir), 'utf8')) as Tuple[],
-    taxonomy.tuple[6],
-  ),
+  decodeFamily(f, JSON.parse(readFileSync(join(idxDir, `${f}.json`), 'utf8')) as Tuple[], taxonomy.tuple[6]),
 );
 const bits = new Map(taxonomy.topics.map((t) => [t.id, t.bit]));
 
@@ -54,9 +48,10 @@ describe('bank index', () => {
     expect(o1?.hasDiagram).toBe(true);
   });
 
+  // The M1 exams only (y=2000-): M2 adds the synthetic 1999 Tier C fixtures.
   it('c=aime&n=1-5 matches the fixture count', () => {
-    expect(applyFilters(rows, parseFilters('?c=aime&n=1-5'), bits)).toHaveLength(5);
-    expect(applyFilters(rows, parseFilters('?c=aime,amc10&n=1-5'), bits)).toHaveLength(10);
+    expect(applyFilters(rows, parseFilters('?c=aime&n=1-5&y=2000-'), bits)).toHaveLength(5);
+    expect(applyFilters(rows, parseFilters('?c=aime,amc10&n=1-5&y=2000-'), bits)).toHaveLength(10);
   });
 
   it('parses and re-serializes every facet in the §9.4.7 order', () => {
@@ -83,7 +78,8 @@ describe('bank index', () => {
   });
 
   it('suggests the removal that recovers the most', () => {
-    const f = parseFilters('?c=aime&d=9-10');
+    // The M1 exams only (y=2000-): M2 adds the synthetic 1999 Tier C fixtures.
+    const f = parseFilters('?c=aime&d=9-10&y=2000-');
     expect(applyFilters(rows, f, bits)).toHaveLength(0);
     expect(bestRemoval(rows, f, bits)).toEqual({ key: 'd', count: 15 });
   });

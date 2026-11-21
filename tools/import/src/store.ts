@@ -44,6 +44,8 @@ export interface StoreInput {
     }
   >;
   displayAssets: Map<string, string>;
+  /** Published Tier C ids (M2): their problem row is tier 'C'. */
+  publishedC?: Set<string>;
   builtAt: string;
   scale: { alpha: number; beta: number } | undefined;
 }
@@ -121,8 +123,13 @@ export function writeStore(file: string, input: StoreInput): { tables: Record<st
     for (const rec of content.problems) writeOriginal(rec);
 
     for (const [id, list] of results) {
-      const rec = [...content.exams, ...content.problems].find((r) => r.id === id);
-      const contentId = rec?.kind === 'tier_o' ? `${id}@v${rec.problem.version}` : `exam:${id}`;
+      const rec = [...content.exams, ...content.problems, ...content.contest].find((r) => r.id === id);
+      const contentId =
+        rec?.kind === 'tier_o'
+          ? `${id}@v${rec.problem.version}`
+          : rec?.kind === 'tier_c'
+            ? `${id}@c`
+            : `exam:${id}`;
       const acks = rec?.kind === 'tier_o' ? rec.problem.acks : [];
       for (const r of list) {
         const ack = acks.find((a) => a.check === r.check);
@@ -219,12 +226,17 @@ export function writeStore(file: string, input: StoreInput): { tables: Record<st
       if (rec.key && rec.keyFile) {
         const bytes = readFileSync(rec.keyFile);
         const placeholder = rec.key.grade === 'placeholder';
+        const aops = rec.key.grade === 'aops_import';
         const [a, b] = rec.key.entries;
         primary = sha(`${sha(bytes)}:1`);
         ins('source_record', {
           source_id: primary,
-          source_kind: placeholder ? 'author_yaml' : 'maa_official_pdf',
-          retrieved_from: placeholder ? 'synthetic fixture key' : `booklet ${a?.booklet_sha256 ?? ''}`,
+          source_kind: aops ? 'aops_key_page_read' : placeholder ? 'author_yaml' : 'maa_official_pdf',
+          retrieved_from: aops
+            ? 'saved AoPS Wiki Answer Key page'
+            : placeholder
+              ? 'synthetic fixture key'
+              : `booklet ${a?.booklet_sha256 ?? ''}`,
           retrieved_at: builtAt,
           payload_path: rel(rec.keyFile),
           sha256: a?.booklet_sha256 ?? sha(bytes),
@@ -235,8 +247,12 @@ export function writeStore(file: string, input: StoreInput): { tables: Record<st
           second = sha(`${sha(bytes)}:2`);
           ins('source_record', {
             source_id: second,
-            source_kind: placeholder ? 'author_yaml' : 'maa_official_pdf',
-            retrieved_from: placeholder ? 'synthetic fixture key' : `booklet ${b.booklet_sha256 ?? ''}`,
+            source_kind: aops ? 'aops_key_page_read' : placeholder ? 'author_yaml' : 'maa_official_pdf',
+            retrieved_from: aops
+              ? 'saved AoPS Wiki Answer Key page'
+              : placeholder
+                ? 'synthetic fixture key'
+                : `booklet ${b.booklet_sha256 ?? ''}`,
             retrieved_at: builtAt,
             payload_path: rel(rec.keyFile),
             sha256: b.booklet_sha256 ?? sha(bytes),
@@ -253,8 +269,8 @@ export function writeStore(file: string, input: StoreInput): { tables: Record<st
           problem_id: pid,
           problem_idx: i,
           origin: 'maa',
-          tier: 'B',
-          answer_format: e.answer_format,
+          tier: input.publishedC?.has(pid) ? 'C' : 'B',
+          answer_format: p.format ?? (e.answer_format === 'mixed' ? 'open' : e.answer_format),
           slug: pid,
           has_diagram: p.has_diagram ? 1 : 0,
           published: input.publishedB.has(e.exam_id) ? 1 : 0,
@@ -266,12 +282,20 @@ export function writeStore(file: string, input: StoreInput): { tables: Record<st
         writeTags(pid, [...p.techniques], e.tagged_by, e.tagged_at);
         const ans = rec.key?.entries[0]?.answers[p.n - 1];
         const second2 = rec.key?.entries[1];
-        if (primary && ans !== undefined && rec.key) {
+        const fmt = p.format ?? e.answer_format;
+        // Only single-letter and 0-999 keys fit the A.1 answer_key table; voided problems have none.
+        if (
+          primary &&
+          ans !== undefined &&
+          rec.key &&
+          ans !== 'void' &&
+          (fmt === 'mc5' || fmt === 'int_0_999')
+        ) {
           const grade = rec.key.grade === 'official_double' ? 'official_booklet' : rec.key.grade;
           ins('answer_key', {
             problem_id: pid,
-            answer_letter: e.answer_format === 'mc5' ? ans : null,
-            answer_int: e.answer_format === 'int_0_999' ? Number(ans) : null,
+            answer_letter: fmt === 'mc5' ? ans : null,
+            answer_int: fmt === 'int_0_999' ? Number(ans) : null,
             accepted_alt_json: JSON.stringify(rec.key.accepted_alt[String(p.n)] ?? []),
             key_source_grade: grade,
             primary_source_id: primary,

@@ -60,6 +60,8 @@ export function sniffMime(bytes: Uint8Array): string {
     return 'image/png';
   }
   if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'image/jpeg';
+  if (bytes.length >= 6 && /^GIF8[79]a$/.test(String.fromCharCode(...bytes.subarray(0, 6))))
+    return 'image/gif';
   if (sniffSvg(bytes)) return 'image/svg+xml';
   return 'application/octet-stream';
 }

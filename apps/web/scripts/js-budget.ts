@@ -92,13 +92,15 @@ if (isMain) {
   let over = false;
   console.log('page                         initial JS (gz)   inline (gz)   lazy on interaction (gz)');
   for (const r of rows) {
-    const budgeted = r.page.startsWith('/p/') || r.page.startsWith('/exams/');
+    const budgeted = r.page.startsWith('/p/') || r.page.startsWith('/exams/') || r.page === '/shuffle';
     const total = r.initialGz + r.inlineGz;
     if (budgeted && total > BUDGET) over = true;
     console.log(
       `${r.page.padEnd(28)} ${(total / 1024).toFixed(1).padStart(8)} KB${budgeted ? (total > BUDGET ? ' OVER' : ' ok  ') : '     '}   ${(r.inlineGz / 1024).toFixed(1).padStart(6)} KB   ${(r.lazyGz / 1024).toFixed(1).padStart(8)} KB`,
     );
   }
-  console.log(`Budget: ≤ ${BUDGET / 1024} KB gzipped up front on /p/* and /exams/* (§10.4, AT-M1-15).`);
+  console.log(
+    `Budget: ≤ ${BUDGET / 1024} KB gzipped up front on /p/*, /exams/* and /shuffle (§10.4, AT-M1-15; M2).`,
+  );
   if (over) process.exit(1);
 }

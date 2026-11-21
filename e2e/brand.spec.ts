@@ -2,10 +2,11 @@
 // SITE_NAME, the top bar carries the mark and the serif wordmark, the icons are the ink mark, the
 // landing specimen is inert and never shows the key answer, the display step is real, every page
 // shares one left edge, the first viewport holds the hero, and no placeholder signals show.
+import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { SITE_DESCRIPTOR, SITE_NAME } from '../apps/web/src/lib/site';
 import { decodePng } from '../packages/render/src/png';
-import { expect, loadKeys, test } from './fixtures';
+import { expect, loadKeys, test, WEB } from './fixtures';
 
 const VIEWPORTS = [
   { w: 390, h: 844, edge: 16 },
@@ -378,7 +379,15 @@ test.describe('layout (§8.4-13, -14, -19)', () => {
 
 test.describe('exams index (§4.4)', () => {
   test('one card per exam, grouped by contest, empty contests left out', async ({ page }) => {
-    const { EXAMS } = loadKeys();
+    // Every published exam (proof exams have no key, so the key list alone undercounts from M2).
+    const EXAMS = Object.fromEntries(
+      (
+        JSON.parse(readFileSync(`${WEB}src/data/generated/exams.json`, 'utf8')) as {
+          exam_id: string;
+          contest: string;
+        }[]
+      ).map((e) => [e.exam_id, e]),
+    );
     await page.goto('/exams');
     const contests = [...new Set(Object.values(EXAMS).map((e) => e.contest))];
     const perContest = contests.map((c) => Object.values(EXAMS).filter((e) => e.contest === c).length);
@@ -406,7 +415,7 @@ test.describe('exams index (§4.4)', () => {
     expect(first.meta).toMatch(/^\d+ problems · (\d+ minutes|\d+ hours)$/);
     // LAYOUT-12: a space before the sources link.
     // biome-ignore lint/performance/useDomNodeTextContent: the visible, rendered text is what is checked
-    expect(await page.locator('.exams-lede').innerText()).toMatch(/pacing\. Where to get copies/);
+    expect(await page.locator('.exams-lede').innerText()).toMatch(/pacing\. Where the problems come from/);
   });
 
   test('cards per row: 1 on a phone; from a tablet the row is filled (compact) or 2 / 3 per row', async ({
@@ -513,14 +522,14 @@ test.describe('footer (§3.14)', () => {
     await expect(f.locator('svg.mark')).toHaveCount(1);
     await expect(f).toContainText(SITE_NAME);
     await expect(f).toContainText(
-      'Free AMC and AIME practice. No account; your answers stay on this device.',
+      'Free contest math practice. No account; your answers stay on this device.',
     );
     await expect(f.getByRole('link')).toHaveText([
       'How difficulty works',
-      'Where to get the problems',
+      'Where the problems come from',
       'Settings',
     ]);
-    await expect(f).toContainText('Mathematical Association of America');
+    await expect(f).toContainText(/Mathematical Association of America|MAA/);
   });
 
   test('from 1024 the brand row and the links sit side by side', async ({ page }) => {

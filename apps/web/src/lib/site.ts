@@ -6,10 +6,21 @@
 
 /** The product name. Rename the product here and nowhere else. */
 export const SITE_NAME = 'Lemma';
-export const SITE_DESCRIPTOR = 'AMC & AIME practice';
-export const SITE_PROMISE = 'Free AMC and AIME practice. No account; your answers stay on this device.';
+export const SITE_DESCRIPTOR = 'Contest math practice';
+export const SITE_PROMISE = 'Free contest math practice. No account; your answers stay on this device.';
 export const SITE_DESCRIPTION =
-  'Practice past AMC and AIME exams from your own copy. Graded, timed, and stored on your device.';
+  'Past contest problems from AMC 8 to the IMO, with timed, graded mock exams. No account; your answers stay on this device.';
+
+/** Counts on the page use thousands separators (TYPO-R05): 16,811, not 16811. */
+const COUNT = new Intl.NumberFormat('en-US');
+export function fmtCount(n: number): string {
+  return COUNT.format(n);
+}
+
+/** "1 exam", "12 exams" (BRAND-RA-06). */
+export function plural(n: number, one: string, many = `${one}s`): string {
+  return `${fmtCount(n)} ${n === 1 ? one : many}`;
+}
 export function pageTitle(title?: string): string {
   return title ? `${title} · ${SITE_NAME}` : `${SITE_NAME}: ${SITE_DESCRIPTOR}`;
 }

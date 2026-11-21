@@ -6,23 +6,45 @@ import Specimen from '../components/Specimen.astro';
 import InstallPrompt from '../islands/InstallPrompt';
 import StorageStatus from '../islands/StorageStatus';
 import Base from '../layouts/Base.astro';
-import { SITE_DESCRIPTOR, SITE_NAME } from '../lib/site';
+import { EXAMS, TEXT_PROBLEMS } from '../lib/data';
+import { CONTEST_LABEL, CONTEST_ORDER } from '../lib/routes';
+import { fmtCount, SITE_NAME } from '../lib/site';
+
+// BRAND-RA-02: the landing pitches the real library, with numbers computed from the data at build time.
+const contests = CONTEST_ORDER.filter((c) => EXAMS.some((e) => e.contest === c));
+const years = EXAMS.map((e) => e.year);
+const yearLo = Math.min(...years);
+const yearHi = Math.max(...years);
+const nProblems = TEXT_PROBLEMS.size;
+const hasProof = EXAMS.some((e) => e.answer_format === 'proof');
+const LEAD = ['amc8', 'amc10', 'amc12', 'aime', 'usamo', 'imo', 'hmmt'];
+const lead = contests.filter((c) => LEAD.includes(c));
+const overline = lead.map((c) => CONTEST_LABEL[c]).join(' · ');
 ---
 
 <Base section="home">
   <div class="landing">
     <section class="landing-hero grid" aria-labelledby="landing-h1">
       <div class="landing-hero-text">
-        <p class="t-overline landing-overline">{SITE_DESCRIPTOR}</p>
-        <h1 id="landing-h1" class="t-display landing-h1">Past AMC and AIME exams, graded and timed.</h1>
+        <p class="t-overline landing-overline">{overline}{contests.length > lead.length ? ' and more' : ''}</p>
+        <h1 id="landing-h1" class="t-display landing-h1">Past contest problems, graded and timed.</h1>
         <p class="t-lede landing-lede">
-          Work from your own copy, on paper or a PDF. {SITE_NAME} scores it, times it and shows what to rework. No
-          account; your answers stay on this device.
+          {hasProof
+            ? 'AMC 8, 10 and 12, AIME and AHSME, the USAMO and IMO, and college tournaments.'
+            : 'Past AMC and AIME exams.'}{' '}
+          Read them here, take a timed mock exam, and {SITE_NAME} shows what to rework. No account; your answers stay
+          on this device.
         </p>
         <div class="btn-row landing-ctas">
           <a class="btn btn-primary" href="/exams">Start a past exam</a>
-          <a class="btn" href="/p/o-0001">Try a problem</a>
+          <a class="btn" href="/shuffle">Shuffle problems</a>
         </div>
+        <p class="landing-proof t-small" data-testid="landing-proof">
+          <span><strong>{fmtCount(nProblems)}</strong> problems</span>
+          <span><strong>{fmtCount(EXAMS.length)}</strong> exams</span>
+          <span><strong>{yearLo}–{yearHi}</strong></span>
+          <span><strong>{contests.length}</strong> contests</span>
+        </p>
       </div>
       <div class="landing-hero-shot">
         <Specimen />
@@ -48,7 +70,7 @@ import { SITE_DESCRIPTOR, SITE_NAME } from '../lib/site';
           </p>
           <StorageStatus client:idle variant="compact" />
           <p class="landing-feature-link">
-            <a class="btn-tertiary" href="/about/sources">How it works with your own copy <span aria-hidden="true">›</span></a>
+            <a class="btn-tertiary" href="/about/sources">Where the problems come from <span aria-hidden="true">›</span></a>
           </p>
         </li>
       </ul>
@@ -61,7 +83,7 @@ import { SITE_DESCRIPTOR, SITE_NAME } from '../lib/site';
          band is the stronger ending, and the curve lives on /about/difficulty and every problem page). -->
     <section class="landing-band landing-close" aria-labelledby="landing-close-h">
       <h2 id="landing-close-h" class="landing-close-h">Ready for a full exam?</h2>
-      <p class="t-lede landing-close-lede">Pick a past AMC or AIME, keep your copy beside you, and start the clock.</p>
+      <p class="t-lede landing-close-lede">Pick a past exam, read it on screen, and start the clock.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/exams">Start a past exam</a>
         <a class="btn-tertiary" href="/about/difficulty">How hard is each problem? <span aria-hidden="true">›</span></a>

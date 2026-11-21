@@ -13,9 +13,16 @@ function findRepoRoot(): string {
 
 export const REPO_ROOT = findRepoRoot();
 
+/**
+ * CONTENT_DIR when set; otherwise the real library in `content/` (M2: the site the user serves is
+ * built from the imported contests plus the originals) when it exists, else the fixtures. Tests
+ * and fixture builds name `fixtures/content` explicitly (`pnpm content:build:fixtures`).
+ */
 export function contentDir(): string {
   const env = process.env.CONTENT_DIR;
-  return env ? resolve(REPO_ROOT, env) : join(REPO_ROOT, 'fixtures', 'content');
+  if (env) return resolve(REPO_ROOT, env);
+  const real = join(REPO_ROOT, 'content');
+  return existsSync(join(real, 'rights', 'grants.yaml')) ? real : join(REPO_ROOT, 'fixtures', 'content');
 }
 
 export const BAD_DIR = join(REPO_ROOT, 'fixtures', 'bad');

@@ -40,7 +40,8 @@ const baseExam = (over: Record<string, unknown> = {}) => ({
 describe('eras', () => {
   it('knows which variants existed', () => {
     expect(allowedVariants('amc10', 2001)).toEqual(['']);
-    expect(allowedVariants('amc12', 2002)).toEqual(['a', 'b']);
+    expect(allowedVariants('amc12', 2002)).toEqual(['a', 'b', 'p']);
+    expect(allowedVariants('amc12', 2003)).toEqual(['a', 'b']);
     expect(allowedVariants('amc10', 2021)).toEqual(['a', 'b', 'fa', 'fb']);
     expect(allowedVariants('aime', 1999)).toEqual(['']);
     expect(allowedVariants('aime', 2000)).toEqual(['i', 'ii']);
@@ -136,7 +137,13 @@ describe('exam schema', () => {
 describe('fixture content parses', () => {
   it('grants, links and taxonomy', () => {
     const g = validate(GrantsFileSchema, readYaml('rights/grants.yaml'));
-    expect(g.grants.map((x) => x.id)).toEqual(['own', 'facts', 'own-solutions']);
+    expect(g.grants.map((x) => x.id)).toEqual([
+      'own',
+      'facts',
+      'own-solutions',
+      'aops-wiki-maa',
+      'aops-wiki-imo',
+    ]);
     expect(validate(LinksConfigSchema, readYaml('links.yaml')).aops_enabled).toBe(true);
     const t = validate(TaxonomySchema, readYaml('taxonomy.yaml'));
     expect(new Set(t.topics.map((x) => x.id)).size).toBe(t.topics.length);

@@ -22,10 +22,45 @@ export function loadErrorRows(errors: readonly LoadError[]): ReportRow[] {
   }));
 }
 
-export function checkAll(records: readonly CheckRecord[]): Map<string, CheckResult[]> {
+export function checkAll(
+  records: readonly CheckRecord[],
+  progress?: (done: number, total: number) => void,
+): Map<string, CheckResult[]> {
   const out = new Map<string, CheckResult[]>();
-  for (const r of records) out.set(r.id, runChecks(r));
+  let done = 0;
+  for (const r of records) {
+    out.set(r.id, runChecks(r));
+    done += 1;
+    if (progress && done % 1000 === 0) progress(done, records.length);
+  }
   return out;
+}
+
+/**
+ * checkAll for large content (M2): yields to the event loop every `every` records. DOMPurify on jsdom
+ * walks each fragment with a NodeIterator that jsdom tracks through a WeakRef; WeakRef targets stay
+ * alive until the current synchronous job ends, so one long synchronous loop keeps every parsed
+ * fragment in memory (about 1 MB per problem). Yielding lets them be collected.
+ */
+export async function checkAllAsync(
+  records: readonly CheckRecord[],
+  progress?: (done: number, total: number) => void,
+  every = 100,
+): Promise<Map<string, CheckResult[]>> {
+  const out = new Map<string, CheckResult[]>();
+  let done = 0;
+  for (const r of records) {
+    out.set(r.id, runChecks(r));
+    done += 1;
+    if (done % every === 0) await yieldToLoop();
+    if (progress && done % 1000 === 0) progress(done, records.length);
+  }
+  return out;
+}
+
+/** Ends the current job so WeakRef targets (jsdom's NodeIterators) can be collected. */
+export function yieldToLoop(): Promise<void> {
+  return new Promise((resolve) => setImmediate(resolve));
 }
 
 export function toRows(results: Iterable<CheckResult[]>): ReportRow[] {
@@ -64,5 +99,9 @@ export function c20Notice(rows: readonly ReportRow[], diagramRecords: readonly s
   const ran = new Set(rows.filter((r) => r.check === 'C20').map((r) => r.record));
   const notRun = diagramRecords.filter((id) => !ran.has(id));
   if (notRun.length === 0) return null;
-  return `C20 not run here for ${notRun.length} diagram record(s) (${notRun.join(', ')}): no screenshots; enforced by the web e2e (e2e/plate.spec.ts), not by this gate.`;
+  const shown =
+    notRun.length > 10
+      ? `${notRun.slice(0, 10).join(', ')}, … ${notRun.length - 10} more`
+      : notRun.join(', ');
+  return `C20 not run here for ${notRun.length} diagram record(s) (${shown}): no screenshots; enforced by the web e2e (e2e/plate.spec.ts), not by this gate.`;
 }

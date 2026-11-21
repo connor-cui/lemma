@@ -6,6 +6,8 @@ import { expect, loadKeys, test, wrongLetter } from './fixtures';
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 async function axe(page: Page, label: string) {
+  // A dialog that just opened is still fading in; axe would measure its text mid-blend.
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
   const res = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   const summary = res.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`);
   expect(summary, `${label}`).toEqual([]);
@@ -35,7 +37,7 @@ for (const scheme of ['light', 'dark'] as const) {
     }
 
     test('axe /problems (loaded, with filters)', async ({ page }) => {
-      await page.goto('/problems?c=aime&n=1-5');
+      await page.goto('/problems?c=aime&y=2000-&n=1-5');
       await expect(page.getByTestId('result-count')).toHaveText('5 problems');
       await axe(page, `${scheme} /problems`);
     });

@@ -6,23 +6,39 @@
 import { displayForState } from '@trainer/core/difficulty/scale';
 import type { RatingState } from '@trainer/core/types';
 import {
+  CONTEST_LABEL,
+  CONTEST_ORDER,
   type ContestId,
   examIdFrom,
   examLabel,
   examProblemPath,
   problemPath,
   slugFromNumber,
+  textProblemPath,
 } from './routes';
 
 export type Family = ContestId | 'orig';
-export const FAMILIES: Family[] = ['amc8', 'amc10', 'amc12', 'aime', 'orig'];
-export const FAMILY_LABEL: Record<Family, string> = {
-  amc8: 'AMC 8',
-  amc10: 'AMC 10',
-  amc12: 'AMC 12',
-  aime: 'AIME',
-  orig: 'Original problems',
-};
+export const FAMILIES: Family[] = [...CONTEST_ORDER, 'orig'];
+export const FAMILY_LABEL: Record<Family, string> = { ...CONTEST_LABEL, orig: 'Original problems' };
+
+/** Decoding options from taxonomy.json: the `hasText` flag bit (M2) and the variant codes. */
+export interface DecodeOpts {
+  /** Flag bit set on exam rows whose text is on this site: they link to /p/<exam_id>-<n>. */
+  textFlag?: number;
+  /** Variant letter per code, from taxonomy `variant_codes` (M2 fixtures add codes such as `z`). */
+  variants?: readonly string[];
+  /** problem_idx → exam_id for exams whose id the tuple can't rebuild (tournament rounds; rounds.json). */
+  examOf?: ReadonlyMap<number, string>;
+  /** exam_id → label where the build's label differs from the one built from the id (M2). */
+  labels?: Readonly<Record<string, string>>;
+}
+
+/** taxonomy `variant_codes` ({'': 0, a: 1, …}) → letters by code. */
+export function variantsByCode(codes: Record<string, number>): string[] {
+  const out: string[] = [];
+  for (const [v, c] of Object.entries(codes)) out[c] = v;
+  return out;
+}
 
 export const FLAG = { hasDiagram: 1, placeholderKey: 2, onScreen: 4, solutionLinks: 8 } as const;
 const STATES: RatingState[] = ['rough', 'early', 'solid'];
@@ -47,6 +63,10 @@ export interface BankRow {
   href: string;
   onScreen: boolean;
   hasDiagram: boolean;
+  /** The exam id ('' for originals). */
+  examId: string;
+  /** Its text is published on this site (taxonomy flag bit `hasText`, M2). */
+  hasText: boolean;
 }
 
 /**
@@ -60,12 +80,24 @@ export function dDivisor(field: string): number {
   throw new Error(`unknown bank index D field: ${field}`);
 }
 
-export function decodeFamily(family: Family, tuples: readonly Tuple[], dField = 'dMilli'): BankRow[] {
+export function decodeFamily(
+  family: Family,
+  tuples: readonly Tuple[],
+  dField = 'dMilli',
+  opts: DecodeOpts = {},
+): BankRow[] {
   const div = dDivisor(dField);
   return tuples.map(([idx, year, variantCode, n, topicMask, techMask, dq, stateCode, flags]) => {
     const orig = family === 'orig';
     const slug = orig ? slugFromNumber(n) : '';
-    const examId = orig ? '' : examIdFrom(family as ContestId, year, variantCode);
+    const examId = orig
+      ? ''
+      : opts.examOf?.get(idx)
+        ? (opts.examOf.get(idx) as string)
+        : opts.variants?.[variantCode] !== undefined
+          ? `${family}-${year}${opts.variants[variantCode]}`
+          : examIdFrom(family as ContestId, year, variantCode);
+    const text = !orig && opts.textFlag !== undefined && (flags & opts.textFlag) !== 0;
     const variant = examId.slice(examId.indexOf('-') + 1 + String(year).length);
     const state = STATES[stateCode] ?? 'rough';
     const d = dq / div;
@@ -82,10 +114,14 @@ export function decodeFamily(family: Family, tuples: readonly Tuple[], dField = 
       state,
       flags,
       // One visible name per original: "Original problem 3", as on its page (UI-B-09).
-      label: orig ? `Original problem ${n}` : `${examLabel(family as ContestId, year, variant)} #${n}`,
-      href: orig ? problemPath(slug) : examProblemPath(examId, n),
-      onScreen: (flags & FLAG.onScreen) !== 0,
+      label: orig
+        ? `Original problem ${n}`
+        : `${opts.labels?.[examId] ?? examLabel(family as ContestId, year, variant)} #${n}`,
+      href: orig ? problemPath(slug) : text ? textProblemPath(examId, n) : examProblemPath(examId, n),
+      onScreen: text || (flags & FLAG.onScreen) !== 0,
       hasDiagram: (flags & FLAG.hasDiagram) !== 0,
+      examId,
+      hasText: text,
     };
   });
 }
@@ -319,4 +355,21 @@ export function bestRemoval(
     if (count > 0 && (!best || count > best.count)) best = { key, count };
   }
   return best;
+}
+
+/** rounds.json ({exam_id: problem_idx[]}) → problem_idx → exam_id. */
+export function examOfIdx(rounds: Record<string, number[]>): Map<number, string> {
+  const m = new Map<number, string>();
+  for (const [id, idxs] of Object.entries(rounds)) for (const i of idxs) m.set(i, id);
+  return m;
+}
+
+/** Fetches rounds.json beside the family files; an index without it (older builds) maps nothing. */
+export async function loadRounds(idxBase: string): Promise<Map<number, string>> {
+  try {
+    const res = await fetch(`${idxBase}rounds.json`);
+    return res.ok ? examOfIdx((await res.json()) as Record<string, number[]>) : new Map();
+  } catch {
+    return new Map();
+  }
 }

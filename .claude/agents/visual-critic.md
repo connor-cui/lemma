@@ -22,6 +22,18 @@ not design or build it. You critique; you never edit source, tests, fixtures or 
 - **first impression and brand**: what a 14–18-year-old competition student feels in the first 10 seconds on
   the landing page, a problem page and an exam page; whether it looks trustworthy, modern and calm; what makes it
   look "unfinished" or "default"; what one change would raise perceived quality most.
+- **math and diagrams**: how real contest statements read: KaTeX against the serif, inline vs display math,
+  fractions in choices, long statements, raster diagrams from AoPS (sharpness, size, zoom, light plates in dark),
+  figure-to-text placement.
+- **exam flow**: the timed mock exam as a stressed student uses it for 75 minutes: the question/answer-list split,
+  arrows, flags, the blank count, the timer's visual weight, how fast you can answer and move on, and whether the
+  answer list ever leaves the screen.
+- **mobile and touch**: phones and tablets in both orientations: thumb reach, the bottom bar and sheets, the
+  on-screen keyboard over AIME fields, tap targets, scroll and gesture conflicts, safe areas.
+- **accessibility (visual)**: low vision at 200% and 400% zoom, forced colours, colour-blind simulation of every
+  state, focus visibility, reduced motion, text spacing; visual clarity beyond what axe checks.
+- **competitor parity**: side by side with amctrainer.com, AoPS Alcumus (public pages), LIVE, Brilliant and
+  Bluebook (from public guides): where Lemma looks or works worse, measured, and what to take.
 
 ## Benchmarks
 

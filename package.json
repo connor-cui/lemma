@@ -10,6 +10,8 @@
   },
   "scripts": {
     "content:build": "tsx tools/import/src/build.ts",
+    "content:build:fixtures": "tsx tools/import/src/build.ts --fixtures",
+    "content:import": "tsx tools/import/src/import-cli.ts",
     "check:content": "tsx tools/import/src/check.ts",
     "check:fixtures-bad": "tsx tools/import/src/check-bad.ts",
     "asy:render": "tsx tools/asy-sandbox/src/render.ts",
