@@ -16,12 +16,15 @@ const samples = [1, 2.5, 4, 6];
 ---
 
 <Base title="How difficulty works" section="about" description="What the 0 to 10 difficulty rating means and how sure each rating is.">
-  <div class="doc">
+  <div class="doc doc-wide">
     <h1>How difficulty works</h1>
     <p class="lede">
       Every problem gets a difficulty D from 0 to 10, on one scale across AMC 8, AMC 10, AMC 12 and AIME.
     </p>
 
+    <!-- Density review DENS-05: from 1024 px the curve sits in a sticky column beside the text. -->
+    <div class="doc-split">
+    <div class="doc-main">
     <h2>The scale</h2>
     <p>
       D is fixed by two anchors: the first five problems of an AMC 10 sit near 1.25, and the last five of an AMC 12 sit
@@ -65,11 +68,15 @@ const samples = [1, 2.5, 4, 6];
       </tbody>
     </table>
 
-    <h2>The curve</h2>
+    </div>
+    <section class="doc-side" aria-labelledby="curve-h">
+    <h2 id="curve-h">The curve</h2>
     <DifficultyCurve
       items={items}
       uid="about"
       caption="Published problems by difficulty. Each bar opens those problems in the bank."
     />
+    </section>
+    </div>
   </div>
 </Base>

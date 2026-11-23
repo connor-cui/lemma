@@ -151,8 +151,13 @@ test.describe('dark theme plates', () => {
     await expect(dlg).toHaveCount(0);
     await expect(page.getByTestId('q-title')).toHaveText(/Question 4/);
     // The same figure through the shuffler (fetched from its page).
-    await page.goto('/shuffle?c=aime&n=4');
-    await expect(page.getByTestId('shuffle-loading')).toHaveCount(0);
+    // The problem-number filter is gone (density review), so skip until #4 comes up.
+    await page.goto('/shuffle?c=aime');
+    for (let k = 0; k < 20; k++) {
+      await expect(page.getByTestId('shuffle-loading')).toHaveCount(0);
+      if (/#4$/.test(((await page.getByTestId('source-line').textContent()) ?? '').trim())) break;
+      await page.getByTestId('shuffle-skip').click();
+    }
     const p2 = page.getByTestId('shuffle-problem').locator('[data-testid="diagram-plate"]').first();
     await expect(p2).toBeVisible();
     expect(await p2.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(251, 250, 247)');

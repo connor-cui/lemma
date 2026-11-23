@@ -92,6 +92,12 @@ export default function SplitExam(props: Props) {
         onGo={api.onGo}
         onChange={api.onChange}
         onFlag={() => undefined}
+        footer={
+          <>
+            {api.facts}
+            {api.note}
+          </>
+        }
         review
       >
         {children}

@@ -58,10 +58,14 @@ for (const [w, h] of [
         await onScreen(page, await box(page, '.statement > :last-child'), 'last line of the statement');
         const submit = page.getByRole('button', { name: 'Submit', exact: true });
         await expect(submit).toBeInViewport({ ratio: 1 });
-        // Two panes: the panel sits beside the statement, not below it.
-        const main = await box(page, '.problem-main');
-        const aside = await box(page, '.problem-aside');
-        expect(aside.left).toBeGreaterThanOrEqual(main.right);
+        // Density review DEN-02/DEN-06: one template for every problem. The choices follow the statement
+        // text directly; the figure sits beside the text, not between the text and the answer.
+        const lastLine = await box(page, '.statement > p:last-of-type');
+        const choice = await box(page, '.choices li');
+        expect(choice.top).toBeGreaterThanOrEqual(lastLine.bottom - 1);
+        expect(choice.top - lastLine.bottom).toBeLessThan(120);
+        const fig = await box(page, '.statement [data-testid="diagram-plate"]');
+        expect(fig.left).toBeGreaterThanOrEqual(lastLine.right);
         // No bottom bar on desktop: the bar is not sticky.
         const pos = await page.locator('.answer-bar').evaluate((e) => getComputedStyle(e).position);
         expect(pos).not.toBe('sticky');
@@ -359,7 +363,7 @@ for (const [w, h] of [
   [1280, 800],
   [1440, 900],
 ] as const) {
-  test(`resolved at ${w}×${h}: the next step is on screen; the solution reads in the main column (VA-05, VB-04, VB-05)`, async ({
+  test(`resolved at ${w}×${h}: the result is on screen; the solution reads in the main column (VA-05, VB-04, VB-05)`, async ({
     page,
   }) => {
     await page.setViewportSize({ width: w, height: h });
@@ -367,13 +371,14 @@ for (const [w, h] of [
     await page.getByRole('button', { name: 'Show answer without trying' }).click();
     await page.getByRole('button', { name: 'Show the answer' }).click();
     const show = page.getByRole('button', { name: 'Show our solution' });
-    // The next step sits in the right column and is on the first screen.
-    await expect(show).toBeInViewport({ ratio: 1 });
-    const aside = await page.locator('.problem-aside').evaluate((e) => getComputedStyle(e).display);
-    expect(aside).toBe('contents');
+    // One template for every problem (density DEN-06): the result and the next step follow the choices,
+    // in the reading column; the result line is on screen.
+    await expect(page.getByTestId('result')).toBeInViewport();
     const main = await box(page, '.problem-main');
+    await show.scrollIntoViewIfNeeded();
     const showBox = await show.evaluate((e) => e.getBoundingClientRect().left);
-    expect(showBox).toBeGreaterThanOrEqual(main.right);
+    expect(showBox).toBeGreaterThanOrEqual(main.left - 1);
+    expect(showBox).toBeLessThan(main.right);
     await show.click();
     const sol = page.getByTestId('solution');
     await expect(sol).toBeVisible();

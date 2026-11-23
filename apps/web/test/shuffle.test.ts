@@ -87,7 +87,8 @@ describe('pool', () => {
     expect(ids('?c=aime')).toEqual(['aime-2020i-1', 'aime-2020i-2']);
     expect(ids('?c=amc10&text=0')).toHaveLength(3);
     expect(ids('?c=amc10')).toHaveLength(2);
-    expect(ids('?n=2-4')).toEqual(['amc10-2019b-2', 'aime-2020i-2']);
+    // The problem-number filter is gone; an old link's n= is ignored.
+    expect(ids('?n=2-4')).toEqual(ids(''));
     expect(ids('?t=t0')).toEqual(['amc10-2019b-1', 'amc12-2019b-1']);
     expect(ids('?d=3-4')).toEqual(['amc12-2019b-1', 'aime-2020i-1']);
     expect(ids('?y=2020-')).toHaveLength(2);
@@ -97,12 +98,13 @@ describe('pool', () => {
     const f = {
       ...DEFAULT_SHUFFLE,
       c: ['amc10', 'aime'],
-      n: [1, 5] as [number, number],
+      y: [2019, 2020] as [number, number],
       text: false,
       miss: true,
     };
     const qs = serializeShuffle(f);
-    expect(qs).toBe('?c=amc10,aime&n=1-5&text=0&miss=1');
+    expect(qs).toBe('?c=amc10,aime&y=2019-2020&text=0&miss=1');
+    expect(parseShuffle(`${qs}&n=1-5`, ['amc10', 'aime'])).toEqual(f);
     expect(parseShuffle(qs, ['amc10', 'aime'])).toEqual(f);
     expect(poolKey(f)).toBe(poolKey({ ...f, miss: false }));
     expect(serializeShuffle(DEFAULT_SHUFFLE)).toBe('');

@@ -29,6 +29,7 @@ import {
   topicName,
 } from '../../lib/data';
 import { examPath, problemPath } from '../../lib/routes';
+import { similarTo } from '../../lib/similar';
 import { speakableText } from '../../lib/speech';
 // Fonts the statement uses above the fold, preloaded so they don't swap in late and move the figure
 // (VB-06). Same-origin files from the build (font-src 'self').
@@ -103,6 +104,21 @@ const choices = baseChoices.map((c) => {
 // Technique tags are hint level 2 (§8.6), so they appear only once the problem is resolved (CONTRACTS
 // round-B rule 4, UI-B-02); AnswerBox shows them then.
 const techniques = p.techniques.map((t) => techniqueName(t));
+// Density review: on desktop a statement figure sits beside the text (DEN-02), and figure choices span
+// the well five across (DEN-05). Choices and the answer still follow the statement text directly.
+const hasStatementFigure = p.diagrams.some((d) => d.role === 'statement') && choiceFigures.size === 0;
+const layoutClass = [
+  'problem-layout is-stacked',
+  hasStatementFigure ? 'has-figure' : '',
+  choiceFigures.size > 0 ? 'has-figure-choices' : '',
+]
+  .filter(Boolean)
+  .join(' ');
+// "More like this" (DEN-03): three problems from the same contest, chosen at build time.
+const similar = similarTo(p, difficulty.d);
+// A short answer block (AIME, proofs, free answers) leaves the reading column short of the rail, so the list
+// goes under the answer there instead of at the rail's end.
+const similarInMain = kind !== 'mc5';
 ---
 
 <Base title={title} section="problems" description={tierC ? `${title}, on screen and graded.` : `Original practice problem ${number}, graded on screen.`}>
@@ -136,9 +152,9 @@ const techniques = p.techniques.map((t) => techniqueName(t));
     </div>
     {p.topics.length > 0 && <p class="problem-meta t-small">{p.topics.map((t) => topicName(t)).join(' · ')}</p>}
   </header>
-  <!-- M2: a contest problem reads top to bottom: statement and figures, then the answer directly under
-       them, at every width (the user's rule for every question page). Originals keep the M1 split. -->
-  <div class={tierC ? 'problem-layout is-stacked' : 'problem-layout'}>
+  <!-- M2: a problem reads top to bottom: statement and figures, then the answer directly under them, at
+       every width (the user's rule for every question page). Originals use the same template (DEN-06). -->
+  <div class={layoutClass}>
     <div class="problem-main">
     {
       hasStatement ? (
@@ -242,6 +258,25 @@ const techniques = p.techniques.map((t) => techniqueName(t));
     </div>
   </div>
 
+  {similar.length > 0 && similarInMain && (
+    <section class="similar similar-main" aria-labelledby={`similar-h-${p.slug}`} data-testid="similar">
+      <h2 class="t-overline section-label" id={`similar-h-${p.slug}`}>More like this</h2>
+      <ul class="similar-list">
+        {similar.map((x) => (
+          <li>
+            <a class="similar-link" href={problemPath(x.slug)}>
+              <span class="similar-name">{x.name}</span>
+              <span class="similar-meta t-small">
+                <DifficultyBadge d={x.d} state={x.state} />
+                {x.topics.length > 0 && <span class="similar-topics">{x.topics.map((t) => topicName(t)).join(' · ')}</span>}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   <div class="problem-after">
     <AttributionLine html={p.attribution_html} />
     <h2 class="t-overline section-label">About this problem</h2>
@@ -283,5 +318,23 @@ const techniques = p.techniques.map((t) => techniqueName(t));
         )
       }
     </nav>
+    {similar.length > 0 && !similarInMain && (
+      <section class="similar" aria-labelledby={`similar-h-${p.slug}`} data-testid="similar">
+        <h2 class="t-overline section-label" id={`similar-h-${p.slug}`}>More like this</h2>
+        <ul class="similar-list">
+          {similar.map((x) => (
+            <li>
+              <a class="similar-link" href={problemPath(x.slug)}>
+                <span class="similar-name">{x.name}</span>
+                <span class="similar-meta t-small">
+                  <DifficultyBadge d={x.d} state={x.state} />
+                  {x.topics.length > 0 && <span class="similar-topics">{x.topics.map((t) => topicName(t)).join(' · ')}</span>}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
   </div>
 </Base>

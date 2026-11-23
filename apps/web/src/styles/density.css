@@ -1,0 +1,1199 @@
+/* Density pass (docs/reviews/density/*.md). Loaded last, so these rules win ties with the sheets
+   before it. The rule throughout: fill dead zones with useful content or a wider layout, never by
+   cramming. Margins stay (24 px or more on desktop, 16 on phones); statements stay at or under 64ch. */
+
+/* ================================================================ landing (index DENS-03, -08) ==== */
+/* The specimen shows all five choices, as one compact row (they are short numbers). */
+.specimen .choices.specimen-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+.specimen-choices > li:nth-child(n + 4) {
+  display: block;
+}
+
+.specimen::after {
+  content: none;
+}
+
+.specimen .specimen-choices .choice {
+  min-height: 48px;
+  padding: var(--sp-2);
+  gap: var(--sp-2);
+}
+
+@media (min-width: 640px) {
+  .specimen .choices.specimen-choices {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing-hero {
+    margin-top: calc(var(--sp-8) - var(--space-page-top));
+  }
+}
+
+/* ============================================================ problem pages (problem DEN-01..07) ==== */
+@media (min-width: 1024px) and (min-height: 480px) {
+  /* DEN-03: the rail takes the rest of the well, flush with its right edge, with a 48 px gap. */
+  .container:has(> .problem-layout.is-stacked) {
+    grid-template-columns: minmax(0, calc(var(--measure) + 2 * var(--sp-1))) minmax(18rem, 1fr);
+    column-gap: var(--sp-7);
+  }
+
+  /* The pager cards share one row, so a title fits on one line. */
+  .container:has(> .problem-layout.is-stacked) > .problem-after .pager-card {
+    flex: 1 1 0;
+    max-width: none;
+  }
+
+  /* DEN-02 / DEN-05: a statement figure, or figure choices, need the width of the whole well. The
+     problem then spans both columns and "About this problem" becomes a band under it. */
+  .container:has(> .problem-layout.has-figure) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .container:has(> .problem-layout.has-figure) > .problem-after {
+    grid-column: 1;
+    grid-row: auto;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    margin-top: var(--sp-7);
+    padding: var(--sp-5) 0 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--sp-7);
+    align-items: start;
+  }
+
+  .container:has(> .problem-layout.has-figure) > .problem-after > * {
+    grid-column: 1;
+  }
+
+  .container:has(> .problem-layout.has-figure) > .problem-after > :is(.curve, figure, .label) {
+    grid-column: 2;
+  }
+
+  .container:has(> .problem-layout.has-figure) > .problem-after > :is(.pager-cards, .similar) {
+    grid-column: 3;
+  }
+
+  .container:has(> .problem-layout.has-figure) > .problem-after > .curve {
+    grid-row: 1 / span 4;
+  }
+
+  .container:has(> .problem-layout.has-figure) > .problem-after > .pager-cards {
+    grid-row: 1 / span 2;
+  }
+
+  .container:has(> .problem-layout.has-figure) > .problem-after > .similar {
+    grid-row: 3 / span 4;
+  }
+
+  .problem-layout.is-stacked.has-figure {
+    max-width: none;
+  }
+
+  /* The text keeps its measure; the figure floats beside it in the rest of the well, and the choices
+     and Submit follow the statement text directly, beside the figure. */
+  /* A block, not a grid: grid items are their own formatting contexts, so the choices (in the aside)
+     could not sit beside a figure floated in the statement. */
+  .problem-layout.is-stacked.has-figure {
+    display: block;
+    --fig-col: calc(100% - var(--measure) - 2 * var(--sp-1) - var(--sp-7));
+  }
+
+  .problem-layout.has-figure > .problem-main > .statement {
+    max-width: none;
+  }
+
+  .problem-layout.has-figure > .problem-main > .statement > :not(.plate-figure),
+  .problem-layout.has-figure > .problem-aside {
+    max-width: calc(var(--measure) + 2 * var(--sp-1));
+  }
+
+  .problem-layout.has-figure > .problem-main > .statement > .plate-figure {
+    float: right;
+    clear: right;
+    width: var(--fig-col);
+    margin: 0 0 var(--sp-4) var(--sp-7);
+  }
+
+  .problem-layout.has-figure::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+}
+
+/* 1024–1279: the text column narrows a little so the figure keeps a useful size. */
+@media (min-width: 1024px) and (max-width: 1279px) and (min-height: 480px) {
+  .problem-layout.is-stacked.has-figure {
+    --fig-col: 21rem;
+  }
+
+  .problem-layout.has-figure > .problem-main > .statement > :not(.plate-figure),
+  .problem-layout.has-figure > .problem-aside {
+    max-width: calc(100% - var(--fig-col) - var(--sp-7));
+  }
+}
+
+/* DEN-05: from 1024, figure choices five across the well (images of 160 px or more, VB-09's floor; 190 px
+   at 1440), with "About this problem" as a band under them. */
+@media (min-width: 1024px) and (min-height: 480px) {
+  .container:has(> .problem-layout.has-figure-choices) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .container:has(> .problem-layout.has-figure-choices) > .problem-after {
+    grid-column: 1;
+    grid-row: auto;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    margin-top: var(--sp-7);
+    padding: var(--sp-5) 0 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--sp-7);
+    align-items: start;
+  }
+
+  .container:has(> .problem-layout.has-figure-choices) > .problem-after > * {
+    grid-column: 1;
+  }
+
+  .container:has(> .problem-layout.has-figure-choices) > .problem-after > :is(.curve, figure, .label) {
+    grid-column: 2;
+  }
+
+  .container:has(> .problem-layout.has-figure-choices) > .problem-after > :is(.pager-cards, .similar) {
+    grid-column: 3;
+  }
+
+  .container:has(> .problem-layout.has-figure-choices) > .problem-after > .curve {
+    grid-row: 1 / span 4;
+  }
+
+  .container:has(> .problem-layout.has-figure-choices) > .problem-after > .pager-cards {
+    grid-row: 1 / span 2;
+  }
+
+  .container:has(> .problem-layout.has-figure-choices) > .problem-after > .similar {
+    grid-row: 3 / span 4;
+  }
+
+  .problem-layout.has-figure-choices .choices-figures {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    /* 4 px gaps keep each image at 160 px or more at 1024 (VB-09). */
+    gap: 4px;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 480px) {
+  .problem-layout.is-stacked.has-figure-choices {
+    max-width: none;
+  }
+
+  .problem-layout.has-figure-choices > .problem-main {
+    max-width: calc(var(--measure) + 2 * var(--sp-1));
+  }
+}
+
+/* "More like this" (DEN-03). */
+.similar {
+  margin-top: var(--sp-6);
+}
+
+.similar-list {
+  display: grid;
+  gap: var(--sp-2);
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.similar-link {
+  display: grid;
+  gap: 2px;
+  min-height: var(--target);
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--radius-md, 10px);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--card-edge);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .similar-link:hover {
+    background: var(--surface-hover);
+  }
+}
+
+.similar-name {
+  font-weight: 600;
+}
+
+.similar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--sp-3);
+  color: var(--ink-2);
+}
+
+.similar-topics {
+  min-width: 0;
+}
+
+/* DEN-04: the AIME answer as one row on desktop: field, Submit, Show answer; the hint under them. */
+@media (min-width: 1024px) and (min-height: 480px) {
+  .problem-layout.is-stacked .answer-form:has(.int-answer) {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    column-gap: var(--sp-3);
+    align-items: start;
+  }
+
+  .problem-layout.is-stacked .answer-form:has(.int-answer) > * {
+    grid-column: 1 / -1;
+  }
+
+  .problem-layout.is-stacked .answer-form:has(.int-answer) > :is(astro-slot, .shuffle-inputs) {
+    display: contents;
+  }
+
+  .problem-layout.is-stacked .answer-form:has(.int-answer) .int-answer {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    width: 7rem;
+    white-space: nowrap;
+  }
+
+  .problem-layout.is-stacked .answer-form:has(.int-answer) .int-answer > input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .problem-layout.is-stacked .answer-form:has(.int-answer) .int-answer > :is(label, .field-hint) {
+    display: block;
+    width: max-content;
+    max-width: 36rem;
+    margin: 0;
+  }
+
+  .problem-layout.is-stacked .answer-form:has(.int-answer) .int-answer > input {
+    margin-bottom: var(--sp-2);
+  }
+
+  /* The error stays right under the field (CMPR-03); the field's name and note follow. */
+  .problem-layout.is-stacked .answer-form:has(.int-answer) .int-answer > .field-error {
+    order: 1;
+    white-space: normal;
+    width: 30rem;
+    margin: 0 0 var(--sp-1);
+  }
+
+  .problem-layout.is-stacked .answer-form:has(.int-answer) .int-answer > label {
+    order: 2;
+  }
+
+  .problem-layout.is-stacked .answer-form:has(.int-answer) .int-answer > .field-hint {
+    order: 3;
+  }
+
+  .problem-layout.is-stacked .answer-form:has(.int-answer) > .answer-bar {
+    grid-column: 2;
+    grid-row: 1;
+    /* Level with the field: the legend (16 px + 8 px margin), then half the 4 px height difference. */
+    margin-top: 26px;
+    padding: 0;
+  }
+
+  .problem-layout.is-stacked .answer-form:has(.int-answer) > .answer-secondary {
+    grid-column: 3;
+    grid-row: 1;
+    margin-top: 26px;
+  }
+
+  .problem-layout.is-stacked .answer-form.is-resolved:has(.int-answer) > .answer-bar {
+    grid-column: 2 / -1;
+  }
+}
+
+/* DEN-04: the proof chips on one row on a phone; the AoPS link at the row's end on desktop. */
+.proof-panel .assess-chip {
+  min-width: auto;
+}
+
+@media (max-width: 639px) {
+  .assess-chips {
+    gap: var(--sp-1);
+  }
+
+  .proof-panel .assess-chip > span,
+  .assess-chip > span {
+    padding-inline: var(--sp-3);
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 480px) {
+  .problem-layout.is-stacked .proof-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-2) var(--sp-5);
+  }
+
+  .problem-layout.is-stacked .proof-panel > .proof-note {
+    flex-basis: 100%;
+  }
+
+  .problem-layout.is-stacked .proof-panel > .solution-link {
+    margin: 0;
+  }
+}
+
+/* DEN-07: phones lose some height without losing targets. */
+@media (max-width: 639px) {
+  .problem-after > h2.section-label {
+    margin-top: var(--sp-6);
+  }
+
+  .problem-layout .choices:not(.choices-figures) .choice {
+    min-height: 52px;
+    padding-block: var(--sp-2);
+  }
+}
+
+/* ===================================================== tournament rounds inline (DEN-01, DENS-02) ==== */
+.inline-round {
+  max-width: none;
+  gap: 0;
+}
+
+.inline-q {
+  padding: var(--sp-5) 0;
+  border-top: 1px solid var(--line);
+}
+
+.inline-q:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.inline-q > :is(.inline-q-head, .q-panel),
+.inline-q > astro-island {
+  max-width: calc(var(--measure) + 2 * var(--sp-1));
+}
+
+@media (min-width: 1024px) and (min-height: 480px) {
+  .inline-q {
+    display: grid;
+    grid-template-columns: minmax(0, calc(var(--measure) + 2 * var(--sp-1))) minmax(15rem, 1fr);
+    column-gap: var(--sp-7);
+    align-items: start;
+  }
+
+  .inline-q > :is(.inline-q-head, .q-panel, .no-text) {
+    grid-column: 1;
+  }
+
+  .inline-q > astro-island {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    max-width: 26rem;
+  }
+
+  .inline-q .free-answer {
+    margin-top: 0;
+    max-width: none;
+  }
+}
+
+/* ============================================================== exam pages (DENS-01..07) ==== */
+.exam-rail {
+  display: contents;
+}
+
+.exam-nav-h {
+  margin: 0 0 var(--sp-2);
+  color: var(--ink-3);
+}
+
+.exam-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exam-nav-grid a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .exam-nav-grid a:hover {
+    background: var(--surface-hover);
+  }
+}
+
+.exam-aside {
+  display: grid;
+  gap: var(--sp-4);
+  align-content: start;
+}
+
+.exam-aside > #exam-pacing-slot:empty {
+  display: none;
+}
+
+/* Results: the navigator has done its job. */
+.exam-layout:has([data-testid="results"]) .exam-nav {
+  display: none;
+}
+
+.qp-item,
+.inline-q .q-panel,
+.inline-q-head h2 {
+  scroll-margin-top: calc(var(--topbar-h) + var(--sp-5));
+}
+
+/* DENS-05: no 64 px gap before the first question. */
+.q-preview > #qp-h {
+  margin-top: 0;
+}
+
+/* Phones and tablets: head, start card, the reading line, the questions, then topics (DENS-07). */
+@media (max-width: 1023px), (max-height: 479px) {
+  .exam-layout > .exam-head {
+    order: -4;
+  }
+
+  .exam-layout:not(:has([data-testid="results"], [data-testid="sheet"])) .reading-source {
+    order: -2;
+  }
+
+  .exam-layout:not(:has([data-testid="results"], [data-testid="sheet"])):has(.q-preview) .exam-aside {
+    order: 2;
+  }
+
+  .exam-layout.is-inline .exam-aside {
+    order: -1;
+  }
+
+  .exam-layout.is-inline > .exam-sheet {
+    order: 0;
+  }
+}
+
+.exam-layout > .exam-head {
+  margin-bottom: 0;
+}
+
+@media (min-width: 1024px) and (min-height: 480px) {
+  /* Idle (nothing started): head and questions in cols 1–8, one sticky rail in cols 9–12 from the top. */
+  .exam-layout:not(:has([data-testid="sheet"], [data-testid="results"], [data-testid="split-exam"], [data-testid="proof-summary"])) {
+    grid-template-rows: auto 1fr;
+  }
+
+  .exam-layout:not(:has([data-testid="sheet"], [data-testid="results"], [data-testid="split-exam"], [data-testid="proof-summary"])) > .exam-head {
+    grid-column: 1 / span 8;
+    grid-row: 1;
+  }
+
+  .exam-layout:not(:has([data-testid="sheet"], [data-testid="results"], [data-testid="split-exam"], [data-testid="proof-summary"])) > .sheet-preview {
+    grid-column: 1 / span 8;
+    grid-row: 2;
+  }
+
+  .exam-layout:not(:has([data-testid="sheet"], [data-testid="results"], [data-testid="split-exam"], [data-testid="proof-summary"])):not(.is-inline) > .exam-rail {
+    grid-column: 9 / span 4;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: calc(var(--topbar-h) + var(--sp-4));
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-5);
+    max-height: calc(100dvh - var(--topbar-h) - var(--sp-6));
+    overflow: auto;
+    padding: 2px;
+    margin: -2px;
+  }
+
+  .exam-layout:not(.is-inline) > .exam-rail > .exam-sheet {
+    order: -1;
+  }
+
+
+  /* An idle exam without a question list (an answer sheet only): the preview sheet takes row 2. */
+
+  /* Tournament rounds (DEN-01): the rail is a row above the problems, and the problems use the well. */
+  .exam-layout.is-inline > .exam-head {
+    grid-column: 1 / -1;
+  }
+
+  .exam-layout.is-inline > .exam-rail {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--sp-3) var(--sp-7);
+  }
+
+  .exam-layout.is-inline > .exam-rail > .reading-source {
+    flex: 1 1 18rem;
+  }
+
+  .exam-layout.is-inline > .exam-rail > .exam-aside {
+    flex: 2 1 28rem;
+  }
+
+  .exam-layout.is-inline > .exam-sheet {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .exam-layout.is-inline:not(:has([data-testid="sheet"], [data-testid="results"])) {
+    grid-template-rows: auto auto 1fr;
+  }
+
+  /* Running (answer sheet without text): the head above, the sheet and rail under it. */
+  .exam-layout:has([data-testid="sheet"]) {
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .exam-layout:has([data-testid="sheet"]) > .exam-head {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .exam-layout:has([data-testid="sheet"]) .exam-sheet {
+    grid-row: 2 / span 2;
+  }
+
+  .exam-layout:has([data-testid="sheet"]) .reading-source {
+    grid-row: 2;
+  }
+
+  .exam-layout:has([data-testid="sheet"]) .exam-aside {
+    grid-row: 3;
+  }
+
+  /* Graded: the head, then the score card across, then rows | aside. */
+  .exam-layout:has([data-testid="results"]) {
+    grid-template-rows: auto auto auto auto 1fr;
+  }
+
+  .exam-layout:has([data-testid="results"]) > .exam-head {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-bottom: var(--sp-5);
+  }
+
+  .exam-layout:has([data-testid="results"]) .exam-sheet {
+    grid-row: 2 / span 4;
+  }
+
+  .exam-layout:has([data-testid="results"]) .exam-aside {
+    grid-row: 4;
+  }
+
+  .exam-layout:has([data-testid="results"]) .reading-source {
+    grid-row: 5;
+  }
+
+  .exam-layout:has([data-testid="results"]) .exam-sheet .results > .score-card {
+    margin-bottom: var(--sp-6);
+  }
+
+  /* The split exam and the proof summary span the grid under the (hidden) head. */
+  .exam-layout:has([data-testid="split-exam"]) > .exam-head,
+  .exam-layout:has([data-testid="proof-summary"]) > .exam-head {
+    grid-column: 1 / -1;
+  }
+
+  .exam-layout:has([data-testid="proof-summary"]) .exam-sheet {
+    grid-row: 2 / span 3;
+  }
+}
+
+/* DENS-04: a review keeps two columns; its note sits in the rail on wide screens. */
+.rail-r5 { grid-template-rows: repeat(5, auto); }
+.rail-r6 { grid-template-rows: repeat(6, auto); }
+.rail-r7 { grid-template-rows: repeat(7, auto); }
+.rail-r9 { grid-template-rows: repeat(9, auto); }
+.rail-r10 { grid-template-rows: repeat(10, auto); }
+.rail-r11 { grid-template-rows: repeat(11, auto); }
+.rail-r12 { grid-template-rows: repeat(12, auto); }
+
+.review-note-rail {
+  display: none;
+}
+
+@media (min-width: 840px) and (min-height: 480px) {
+  .review-note-top {
+    display: none;
+  }
+
+  .split-rail .review-note-rail {
+    display: block;
+    margin: var(--sp-3) 0 0;
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* DENS-04: AIME while running: the field and its hint on one line. */
+@media (min-width: 1024px) and (min-height: 480px) {
+  .split-q .int-answer {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    column-gap: var(--sp-4);
+    row-gap: 2px;
+    align-items: center;
+  }
+
+  .split-q .int-answer > legend {
+    grid-column: 1 / -1;
+  }
+
+  .split-q .int-answer > input {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+  }
+
+  .split-q .int-answer > :not(legend, input) {
+    margin: 0;
+  }
+
+  .split-q .int-answer > :not(legend, input) {
+    grid-column: 2;
+  }
+}
+
+/* DENS-06: the AMC result strip in rows of ten. */
+@media (min-width: 1024px) {
+  .result-strip:has(> :nth-child(16)) {
+    grid-template-columns: repeat(10, minmax(var(--target), 1fr));
+    max-width: none;
+  }
+}
+
+/* ================================================================== shuffle (index DENS-01, -02) ==== */
+.shuffle-facets {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4) var(--sp-5);
+}
+
+@media (min-width: 640px) {
+  .shuffle-facets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .shuffle-facets > :is(.shuffle-contests, .shuffle-toggles) {
+    grid-column: 1 / -1;
+  }
+}
+
+.shuffle-facet.shuffle-contests {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--sp-4);
+  row-gap: 0;
+}
+
+@media (min-width: 640px) {
+  .shuffle-facet.shuffle-contests {
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  }
+}
+
+.shuffle-facet.shuffle-contests > legend {
+  grid-column: 1 / -1;
+  float: left;
+  width: 100%;
+}
+
+.shuffle-facet.shuffle-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-5);
+}
+
+/* The rail beside a problem (DENS-02): streak, facts, Skip / Next and keys. */
+.shuffle-rail {
+  display: grid;
+  gap: var(--sp-4);
+  align-content: start;
+  margin-top: var(--sp-6);
+}
+
+.shuffle-rail .facts {
+  margin: 0;
+}
+
+.shuffle-rail .shuffle-actions,
+.shuffle-rail .kbd-hints {
+  margin: 0;
+}
+
+@media (min-width: 1024px) and (min-height: 480px) {
+  .problem-layout.is-stacked.shuffle-problem {
+    grid-template-columns: minmax(0, calc(var(--measure) + 2 * var(--sp-1))) minmax(18rem, 1fr);
+    column-gap: var(--sp-7);
+    max-width: none;
+  }
+
+  .problem-layout.is-stacked.shuffle-problem > :is(.problem-main, .problem-aside) {
+    grid-column: 1;
+  }
+
+  .problem-layout.is-stacked.shuffle-problem > .shuffle-rail {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: calc(var(--topbar-h) + var(--sp-5));
+    margin-top: 0;
+    padding: var(--sp-5);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--card-edge);
+  }
+
+  .shuffle-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================ /problems finder (index DENS-06) ==== */
+.finder-side {
+  display: contents;
+}
+
+@media (min-width: 1024px) {
+  .problems-finder .finder {
+    max-width: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .problems-finder .finder {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    column-gap: var(--sp-6);
+    align-items: start;
+  }
+
+  .problems-finder .finder > * {
+    grid-column: 1;
+  }
+
+  .problems-finder .finder > .finder-side {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    position: sticky;
+    top: calc(var(--topbar-h) + var(--sp-5));
+    display: grid;
+    gap: var(--sp-4);
+  }
+
+  .finder-side .finder-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-2);
+  }
+
+  .finder-side .finder-filters select {
+    width: 100%;
+  }
+
+  .finder-side .finder-bar {
+    display: grid;
+    gap: var(--sp-2);
+    margin: 0;
+  }
+
+  .finder-side .finder-bar .btn-row {
+    justify-content: flex-start;
+  }
+
+  .finder-side :is(.saved-entry, .finder-contests) {
+    margin: 0;
+  }
+}
+
+/* ============================================================ contest grids (index DENS-07) ==== */
+@media (min-width: 1024px) {
+  .browse {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--sp-7);
+  }
+
+  .browse > * {
+    grid-column: 1 / -1;
+  }
+
+  .browse > .browse-head {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+  }
+
+  .browse > astro-island {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    padding-top: var(--sp-6);
+  }
+
+  .browse > .browse-legend {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+    margin-top: var(--sp-3);
+  }
+
+  .browse > :not(nav, .browse-head, astro-island, .browse-legend) {
+    grid-row: auto;
+  }
+}
+
+.round-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: var(--sp-2) var(--sp-5);
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.round-card {
+  display: grid;
+  gap: var(--sp-1);
+  padding: var(--sp-2) 0;
+  border-top: 1px solid var(--line);
+}
+
+.round-card.is-long {
+  grid-column: 1 / -1;
+}
+
+.round-name {
+  justify-self: start;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-weight: 600;
+}
+
+.round-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ================================================================= /exams index (index DENS-04) ==== */
+/* Year rows flow into columns (four a line at 864 px) instead of one sparse row each; a year with four or
+   more exams (HMMT, a year with Fall exams) takes a whole line. */
+.year-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  column-gap: var(--sp-4);
+}
+
+.year-rows > .year-row {
+  grid-template-columns: 3rem minmax(0, 1fr);
+}
+
+.year-rows > .year-row:has(.year-chips > li:nth-child(4)) {
+  grid-column: 1 / -1;
+}
+
+.year-rows > .year-row:first-child,
+.year-rows > .year-row:nth-child(-n + 4) {
+  border-top: 0;
+}
+
+/* ===================================================== doc pages and settings (index DENS-05) ==== */
+@media (min-width: 1024px) {
+  .doc.doc-wide {
+    max-width: none;
+  }
+
+  .doc.doc-wide > :is(h1, .lede, p) {
+    max-width: var(--measure);
+  }
+
+  .doc-split {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--sp-7);
+    align-items: start;
+  }
+
+  .doc-split > .doc-side {
+    position: sticky;
+    top: calc(var(--topbar-h) + var(--sp-5));
+  }
+
+  .doc-split > .doc-side > h2:first-child,
+  .doc-split > .doc-main > h2:first-child {
+    margin-top: 0;
+  }
+
+  .doc-sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-7);
+    margin-top: var(--sp-7);
+  }
+
+  .doc-sections > .doc-section > h2:first-child {
+    margin-top: 0;
+  }
+
+  .doc.settings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--sp-6);
+    align-items: start;
+  }
+
+  .doc.settings > :is(h1, .lede, #move) {
+    grid-column: 1 / -1;
+  }
+
+  .doc.settings .settings-group {
+    margin-top: var(--sp-7);
+  }
+
+  .doc.settings .move-progress {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--sp-6);
+    align-items: start;
+  }
+
+  .doc.settings .move-progress > .settings-sub {
+    margin-top: 0;
+  }
+}
+
+/* ====================================================================== 404 (index DENS-08) ==== */
+.nf-browse {
+  margin-top: var(--sp-7);
+}
+
+.nf-browse > h2 {
+  margin: 0 0 var(--sp-3);
+}
+
+/* Landing closing band (index DENS-08): the call to action, with the newest exams beside it. */
+.landing-close-exams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--sp-3);
+  margin: var(--sp-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1024px) {
+  .landing-close {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    align-items: center;
+  }
+
+  .landing-close > .landing-close-text {
+    grid-column: 1 / span 5;
+  }
+
+  .landing-close > .landing-close-exams {
+    grid-column: 6 / span 7;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+  }
+}
+
+.review-facts {
+  display: none;
+}
+
+@media (min-width: 840px) and (min-height: 480px) {
+  .split-rail .review-facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-1) var(--sp-3);
+    margin: var(--sp-3) 0 0;
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
+  }
+
+  .review-facts-n {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .split-rail .review-facts + .review-note-rail {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+/* Multiple choice on desktop: Submit and "Show answer" share one row under the choices (they are 48 px
+   apart and the reveal is confirmed). A page with a Hint keeps Hint on its own row, never beside Submit. */
+@media (min-width: 1024px) and (min-height: 480px) {
+  .problem-layout.is-stacked .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty))) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--sp-7);
+    align-items: start;
+  }
+
+  .problem-layout.is-stacked .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty))) > *,
+  .problem-layout.is-stacked .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty))) > :is(astro-slot, .shuffle-inputs) > * {
+    grid-column: 1 / -1;
+  }
+
+  .problem-layout.is-stacked .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty))) > .answer-bar {
+    grid-column: 1;
+  }
+
+  .problem-layout.is-stacked .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty))) > .answer-secondary {
+    grid-column: 2;
+    grid-row: span 1;
+    align-self: end;
+    margin-top: var(--sp-4);
+  }
+
+  /* The rail's blocks sit closer together (DEN-03). */
+  .container:has(> .problem-layout.is-stacked) > .problem-after .pager-cards {
+    margin-top: var(--sp-5);
+  }
+
+  .container:has(> .problem-layout.is-stacked) > .problem-after .similar {
+    margin-top: var(--sp-5);
+  }
+}
+
+.shuffle-rail .facts dd {
+  text-align: start;
+}
+
+@media (min-width: 1024px) and (min-height: 480px) {
+  .problem-layout.is-stacked .answer-form:has(.int-answer) > .answer-bar > .bar-actions {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .doc-split > .doc-main > h2:not(:first-child) {
+    margin-top: var(--sp-7);
+  }
+}
+
+.specimen .specimen-choices > li {
+  display: flex;
+}
+
+.specimen .specimen-choices .choice {
+  flex: 1 1 auto;
+}
+
+.similar > h2.section-label {
+  margin-top: 0;
+}
+
+.round-cards.is-short {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+
+.round-cards.is-mid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr));
+}
+
+.decades {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--sp-6);
+}
+
+.decades > * {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.decades > details:not([open]) {
+  flex: 0 1 auto;
+}
+
+/* Short answer blocks: "More like this" under the answer, three across the reading column. */
+.similar.similar-main {
+  max-width: calc(var(--measure) + 2 * var(--sp-1));
+  margin-top: var(--sp-7);
+}
+
+@media (min-width: 640px) {
+  .similar-main .similar-list {
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  }
+}
+
+/* /exams: folded decades flow side by side; the open one takes the whole width (index DENS-04). */
+.exams-index-table .exams-contest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--sp-6);
+}
+
+.exams-index-table .exams-contest > * {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.exams-index-table .exams-contest > .exam-decade:not([open]) {
+  flex: 0 1 auto;
+  border-top: 0;
+}
+
+/* Blocks under the choices sit beside a floated figure as their own boxes, never underneath it, so no
+   target or text box overlaps the figure's controls. */
+@media (min-width: 1024px) and (min-height: 480px) {
+  .problem-layout.has-figure :is(.hints, .result-panel, .reveal-confirm, .kbd-hints, .save-notice) {
+    display: flow-root;
+  }
+}

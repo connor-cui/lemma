@@ -16,7 +16,7 @@ export function answerKind(format: string | null | undefined): AnswerKind {
 export const AIME_NOTE = 'Leading zeros are optional.';
 
 /** The note under a free-text answer (a format this site can't grade yet). */
-export const FREE_NOTE = 'Type your answer; it stays on this device. Check it against the official solution.';
+export const FREE_NOTE = 'Stays on this device; check it against the official solution.';
 
 /** "Statement not available" fallback copy (a problem without published text never renders as a bare row). */
 export const NO_TEXT = 'Statement not available — read it on AoPS';

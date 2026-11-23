@@ -378,7 +378,10 @@ test.describe('§8.4 layout', () => {
       const r = await page.evaluate(() => {
         const gapBefore = (el: Element) => {
           const prev = el.previousElementSibling ?? el.parentElement?.previousElementSibling;
-          return prev ? el.getBoundingClientRect().top - prev.getBoundingClientRect().bottom : null;
+          if (!prev) return null;
+          // Sections side by side in a two-column page (density review DENS-05) have no gap between them.
+          if (prev.getBoundingClientRect().bottom > el.getBoundingClientRect().top + 1) return null;
+          return el.getBoundingClientRect().top - prev.getBoundingClientRect().bottom;
         };
         const h2 = [...document.querySelectorAll('main h2')]
           .map((h) => {
@@ -432,7 +435,7 @@ test.describe('§8.4 layout', () => {
     expect([...new Set(bad)]).toEqual([]);
   });
 
-  test('/p/o-0001 at 1280 × 800: the aside starts at the stem, the question has 96 px clear (8.4-16)', async ({
+  test('/p/o-0001 at 1280 × 800: the choices follow the stem, the figure sits beside it (8.4-16, DEN-02)', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -441,19 +444,22 @@ test.describe('§8.4 layout', () => {
     const m = await page.evaluate(() => {
       const box = (s: string) => (document.querySelector(s) as HTMLElement).getBoundingClientRect();
       return {
-        stem: box('.statement > :first-child').top,
         choiceA: box('.choices li').top,
-        question: box('.statement > :last-child').bottom,
+        question: box('.statement > p:last-of-type').bottom,
+        textRight: box('.statement > p:last-of-type').right,
         figure: box('.statement [data-testid="diagram-plate"] img').height,
-        aside: box('.problem-aside').left + 4,
+        figureLeft: box('.statement [data-testid="diagram-plate"]').left,
       };
     });
-    expect(Math.abs(m.choiceA - m.stem)).toBeLessThanOrEqual(24);
+    // One template for every problem: the answer directly under the statement text.
+    expect(m.choiceA - m.question).toBeGreaterThanOrEqual(0);
+    expect(m.choiceA - m.question).toBeLessThanOrEqual(72);
     expect(m.question).toBeLessThanOrEqual(800 - 96);
     expect(m.figure).toBeLessThanOrEqual(320);
-    expect(Math.abs(m.aside - 752)).toBeLessThanOrEqual(1);
+    expect(m.figureLeft).toBeGreaterThanOrEqual(m.textRight);
     await expect(page.getByRole('button', { name: 'Submit', exact: true })).toBeInViewport({ ratio: 1 });
   });
+
 });
 
 test.describe('§8.5 components', () => {

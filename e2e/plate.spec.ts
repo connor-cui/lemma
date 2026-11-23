@@ -156,7 +156,11 @@ for (const [w, h] of [
                 letter.getBoundingClientRect().width -
                 gap;
             } else {
-              const parent = el.closest('.measure, .statement') as HTMLElement;
+              // A statement figure floated beside the text on desktop (density review DEN-02) takes the
+              // float's width as its column.
+              const fig = el.closest('.plate-figure') as HTMLElement | null;
+              const floated = fig !== null && getComputedStyle(fig).float !== 'none';
+              const parent = (floated ? fig : el.closest('.measure, .statement')) as HTMLElement;
               const cs = getComputedStyle(parent);
               column =
                 parent.getBoundingClientRect().width -

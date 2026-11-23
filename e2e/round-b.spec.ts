@@ -16,8 +16,6 @@ import { expect, loadKeys, ROOT, test, WEB, wrongLetter } from './fixtures';
 
 // The release the served build was made for, read from the built worker (the generated data can be
 // rebuilt after the site build).
-const SW_SOURCE = readFileSync(join(WEB, 'dist/client/sw.js'), 'utf8');
-const CACHE = /const CACHE = "([^"]+)"/.exec(SW_SOURCE)?.[1] ?? 'missing';
 const ALTS = (
   JSON.parse(readFileSync(join(WEB, 'src/data/generated/problems.json'), 'utf8')) as {
     slug: string;
@@ -87,76 +85,24 @@ test.describe('figures in the accessibility tree (DIA-B-01, DIA-B-05)', () => {
   });
 });
 
-test.describe('service worker and takedown (GRD-B-04, UI-B-08)', () => {
+test.describe('no service worker (offline mode off, 2026-11-22)', () => {
   test.use({ serviceWorkers: 'allow' });
 
-  test('drops a page the server now 404s, shows the offline page for uncached URLs', async ({
-    page,
-    context,
-    baseURL,
-  }) => {
+  // With no worker, a page the server now 404s is simply gone: nothing serves a cached copy (GRD-B-04).
+  test('a page the server 404s is gone at once; nothing is cached', async ({ page, context, baseURL }) => {
     const origin = baseURL ?? 'http://127.0.0.1:4321';
-    await page.goto('/');
-    await expect
-      .poll(() =>
-        page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.active?.state ?? null),
-      )
-      .toBe('activated');
-    await page.reload();
-    await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true);
-    const cacheKeys = () =>
-      page.evaluate(async () => {
-        const out: Record<string, string[]> = {};
-        for (const n of await caches.keys())
-          out[n] = (await (await caches.open(n)).keys()).map((r) => new URL(r.url).pathname);
-        return out;
-      });
-    // One cache, named after the release; the offline page and the icon are precached.
-    // One release cache, named after the release, plus the small meta cache that names it, so the next
-    // release can keep it one more time (WA-08).
-    await expect
-      .poll(async () => Object.keys(await cacheKeys()).sort())
-      .toEqual([CACHE, 'trainer-sw-meta'].sort());
-    const shell = (await cacheKeys())[CACHE] ?? [];
-    expect(shell).toContain('/offline');
-    expect(shell).toContain('/icons/icon-192.png');
-
-    // Visit a problem online: it is cached.
     await page.goto('/p/o-0002');
     await expect(page.locator('h1')).toHaveText('Original problem 2');
-    await expect.poll(async () => (await cacheKeys())[CACHE]).toContain('/p/o-0002');
-
-    // Takedown: the server answers 404 for that page (the route also covers the worker's fetches).
+    await page.waitForLoadState('load');
+    expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
+    expect(await page.evaluate(async () => (await caches.keys()).length)).toBe(0);
     await context.route(`${origin}/p/o-0002`, (r) =>
-      r.fulfill({
-        status: 404,
-        contentType: 'text/html',
-        body: '<!doctype html><title>Not found</title><h1>Gone</h1>',
-      }),
+      r.fulfill({ status: 404, contentType: 'text/html', body: '<!doctype html><title>Not found</title><h1>Gone</h1>' }),
     );
     const gone = await page.goto('/p/o-0002');
     expect(gone?.status()).toBe(404);
-    await expect.poll(async () => (await cacheKeys())[CACHE]).not.toContain('/p/o-0002');
+    await expect(page.locator('h1')).toHaveText('Gone');
     await context.unroute(`${origin}/p/o-0002`);
-    // The route fulfilled the 404 without touching Chromium's HTTP cache, which still holds the earlier
-    // 200 (HTML is max-age=300). A real 404 from the server replaces that entry, so clear it here; this
-    // test is about the service worker's own cache.
-    const cdp = await context.newCDPSession(page);
-    await cdp.send('Network.clearBrowserCache');
-    await cdp.detach();
-
-    // Offline: the withdrawn page is not served; an uncached page shows the offline page; a cached
-    // page still opens.
-    await context.setOffline(true);
-    await page.goto('/p/o-0002');
-    await expect(page.getByTestId('offline-page')).toBeVisible();
-    await expect(page.locator('.statement')).toHaveCount(0);
-    await page.goto('/about/sources');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText("You're offline");
-    await page.goto('/exams');
-    await expect(page.getByTestId('offline-page')).toHaveCount(0);
-    await context.setOffline(false);
-    await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.unregister());
   });
 });
 

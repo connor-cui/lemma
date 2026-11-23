@@ -69,6 +69,10 @@ else {
     g.label = lo === hi ? String(lo) : `${lo}–${hi}`;
   }
 }
+// Short exams (olympiads, AIME) and tournament rounds are cards that wrap, several to a line, instead of
+// a table whose rows leave most of the width empty (density review DENS-07).
+const cardLayout = inline || maxN <= 15;
+const cardSize = inline ? 'is-rounds' : maxN <= 8 ? 'is-short' : 'is-mid';
 const others = CONTEST_ORDER.filter((c) => c !== contest && EXAMS.some((e) => e.contest === c));
 ---
 
@@ -102,9 +106,37 @@ const others = CONTEST_ORDER.filter((c) => c !== contest && EXAMS.some((e) => e.
       <span class="cell-demo is-none">7</span> not on this site
     </p>
 
+    <!-- Folded decades flow side by side; an open one takes the whole width (density review DENS-07). -->
+    <div class="decades">
     {
       groups.map((g, gi) => {
-        const table = (
+        // Tournament rounds (10 to 36 problems each) are cards that wrap their cells, two or three to a line,
+        // so a Guts round never scrolls sideways and a 10-problem round doesn't leave most of a row empty
+        // (density review DENS-07).
+        const table = cardLayout ? (
+          <ul class={`round-cards ${cardSize}`}>
+            {g.exams.map((e) => (
+              <li class={inline && e.problems.length > 15 ? 'round-card is-long' : 'round-card'}>
+                <a class="round-name" href={examPath(e.exam_id)}>{rowName(e)}</a>
+                <ol class="round-cells" aria-label={`${e.label} problems`}>
+                  {cells(e).map((c) => (
+                    <li>
+                      {c.href ? (
+                        <a class="cell" href={c.href} data-pid={c.pid} title={c.title} aria-label={c.title}>
+                          {c.n}
+                        </a>
+                      ) : (
+                        <span class="cell is-none" title={c.title}>
+                          {c.n}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </li>
+            ))}
+          </ul>
+        ) : (
           <div class="pgrid-wrap">
             <table class="pgrid">
               <caption class="visually-hidden">
@@ -146,7 +178,7 @@ const others = CONTEST_ORDER.filter((c) => c !== contest && EXAMS.some((e) => e.
         return g.key === 'all' ? (
           table
         ) : (
-          <details class="exam-decade browse-decade" open={gi === 0}>
+          <details class="exam-decade browse-decade" open={gi === 0 || (cardLayout && !inline)}>
             <summary>
               <span class="t-h3">{g.label}</span>{' '}
               <span class="t-small exams-contest-range">{plural(g.exams.length, inline ? 'round' : 'exam')}</span>
@@ -156,6 +188,7 @@ const others = CONTEST_ORDER.filter((c) => c !== contest && EXAMS.some((e) => e.
         );
       })
     }
+    </div>
 
     <nav aria-label="Other contests" class="browse-others">
       <h2 class="t-h3">Other contests</h2>

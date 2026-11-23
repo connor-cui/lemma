@@ -11,7 +11,7 @@ import Base from '../layouts/Base.astro';
 <Base title="Settings" section="settings" description="Where your answers are saved, how to back them up or move them to another browser, and the colour theme.">
   <!-- Visual spec §4.6: a read template on cols 1–8, left on the grid. Grouped lists: each group is a card
        with an overline caption above it (LAYOUT-R08). -->
-  <div class="doc settings">
+  <div class="doc doc-wide settings">
     <h1>Settings</h1>
     <p class="lede">Your answers, drafts and results are stored only in this browser.</p>
     <section class="settings-group" aria-labelledby="look-h">
@@ -37,7 +37,8 @@ import Base from '../layouts/Base.astro';
       </div>
     </section>
     <section class="settings-group" aria-labelledby="move-h" id="move">
-      <h2 id="move-h" class="t-overline">Move your progress</h2>
+      <!-- Its two cards carry their own overlines, so this group heading is for screen readers only. -->
+      <h2 id="move-h" class="visually-hidden">Move your progress</h2>
       <MoveProgress client:load />
       <!-- A footnote under its cards, not an intro between groups (LB-08). -->
       <p class="settings-note">

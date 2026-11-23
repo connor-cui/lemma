@@ -45,56 +45,20 @@ function idb(page: Page) {
   );
 }
 
-async function swReady(page: Page) {
-  await page.goto('/');
-  await expect
-    .poll(() =>
-      page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.active?.state ?? null),
-    )
-    .toBe('activated');
-  await page.reload();
-  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true);
-  // Install precached every client chunk, the lazy ones included (TEC-01).
-  await expect
-    .poll(() =>
-      page.evaluate(async () => {
-        const out: string[] = [];
-        for (const n of await caches.keys())
-          for (const r of await (await caches.open(n)).keys()) out.push(new URL(r.url).pathname);
-        return out.filter((p) => p.startsWith('/_astro/') && p.endsWith('.js')).length;
-      }),
-    )
-    .toBeGreaterThan(5);
-}
-
-test.describe('with the service worker (TEC-01, TEC-04)', () => {
-  test.use({ serviceWorkers: 'allow' });
-
-  test('an exam started offline is saved and resumes after a reload', async ({ page, context }) => {
-    await swReady(page);
+test.describe('without a service worker (offline mode off, 2026-11-22)', () => {
+  // The connection can drop mid-exam: answers still save on this device and come back after a reload.
+  test('answers given while offline are saved and resume after a reload', async ({ page, context }) => {
     await page.goto(EXAM);
-    await expect(page.getByRole('button', { name: 'Fill in untimed' })).toBeEnabled();
-    await context.setOffline(true);
-    await page.reload();
     await page.getByRole('button', { name: 'Fill in untimed' }).click();
+    await context.setOffline(true);
     await answer(page, 1, 'A');
     await answer(page, 2, 'B');
     await answer(page, 3, 'C');
     await expect(page.getByTestId('answered-count')).toContainText('3/25');
     await expect.poll(async () => (await idb(page)).draftRows).toBe(3);
-    await expect(page.getByTestId('save-notice')).toHaveCount(0);
+    await context.setOffline(false);
     await page.reload();
     await expect(page.getByTestId('answered-count')).toContainText('3/25');
-    await context.setOffline(false);
-  });
-
-  test('/problems works offline after install', async ({ page, context }) => {
-    await swReady(page);
-    await context.setOffline(true);
-    await page.goto('/problems');
-    await expect(page.getByTestId('result-count')).toHaveText(/^\d+ problems?$/);
-    await expect(page.getByTestId('problem-rows').locator('li').first()).toBeVisible();
-    await context.setOffline(false);
   });
 });
 

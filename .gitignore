@@ -29,3 +29,6 @@ docs/m2/shots/
 
 # The e2e fixture site (e2e/build-fixture-site.ts)
 /.e2e-web/
+
+# Cloudflare account id for local wrangler (personal; read by tools/scripts/serve.mjs)
+/.cloudflare-account

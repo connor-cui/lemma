@@ -394,7 +394,6 @@ export default function Shuffler({
   const activeCount =
     f.c.length +
     (f.y[0] !== null || f.y[1] !== null ? 1 : 0) +
-    (f.n[0] !== null || f.n[1] !== null ? 1 : 0) +
     (f.t ? 1 : 0) +
     (f.d[0] !== null || f.d[1] !== null ? 1 : 0);
 
@@ -407,27 +406,25 @@ export default function Shuffler({
           {activeCount > 0 ? ` · ${activeCount} ${activeCount === 1 ? 'filter' : 'filters'}` : ''}
         </span>
       </summary>
+      {/* Density review DENS-01: Topic, Year and Difficulty in one row, the contests under them as a
+          compact grid, then the two toggles inline. (The problem-number filter is gone: numbers mean
+          different things across contests. An old link's n= is ignored.) */}
       <div class="shuffle-facets">
-        <fieldset class="shuffle-facet">
-          <legend class="t-overline">Contest</legend>
-          {contests.map((c) => (
-            <label class="check" key={c.id}>
-              <input
-                type="checkbox"
-                checked={contestOn(c.id)}
-                onChange={(e) =>
-                  setFilters({
-                    ...f,
-                    c: (e.currentTarget as HTMLInputElement).checked
-                      ? [...f.c, c.id]
-                      : f.c.filter((x) => x !== c.id),
-                  })
-                }
-              />
-              <span>{c.label}</span>
-            </label>
-          ))}
-        </fieldset>
+        <label class="shuffle-facet shuffle-topic">
+          <span class="t-overline">Topic</span>
+          <select
+            value={f.t}
+            onChange={(e) => setFilters({ ...f, t: (e.currentTarget as HTMLSelectElement).value })}
+            data-testid="topic"
+          >
+            <option value="">All topics</option>
+            {presentTopics.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.name}
+              </option>
+            ))}
+          </select>
+        </label>
         <fieldset class="shuffle-facet">
           <legend class="t-overline">Year</legend>
           <span class="range-pair">
@@ -460,42 +457,6 @@ export default function Shuffler({
                   setFilters({ ...f, y: [f.y[0], num((e.currentTarget as HTMLInputElement).value)] })
                 }
                 data-testid="year-to"
-              />
-            </label>
-          </span>
-        </fieldset>
-        <fieldset class="shuffle-facet">
-          <legend class="t-overline">Problem number</legend>
-          <span class="range-pair">
-            <label>
-              <span class="visually-hidden">Problem number from</span>
-              <input
-                type="number"
-                inputMode="numeric"
-                min={1}
-                max={25}
-                placeholder="1"
-                value={f.n[0] ?? ''}
-                onChange={(e) =>
-                  setFilters({ ...f, n: [num((e.currentTarget as HTMLInputElement).value), f.n[1]] })
-                }
-                data-testid="n-from"
-              />
-            </label>
-            <span aria-hidden="true">–</span>
-            <label>
-              <span class="visually-hidden">Problem number to</span>
-              <input
-                type="number"
-                inputMode="numeric"
-                min={1}
-                max={25}
-                placeholder="25"
-                value={f.n[1] ?? ''}
-                onChange={(e) =>
-                  setFilters({ ...f, n: [f.n[0], num((e.currentTarget as HTMLInputElement).value)] })
-                }
-                data-testid="n-to"
               />
             </label>
           </span>
@@ -536,21 +497,26 @@ export default function Shuffler({
             </label>
           </span>
         </fieldset>
-        <label class="shuffle-facet shuffle-topic">
-          <span class="t-overline">Topic</span>
-          <select
-            value={f.t}
-            onChange={(e) => setFilters({ ...f, t: (e.currentTarget as HTMLSelectElement).value })}
-            data-testid="topic"
-          >
-            <option value="">All topics</option>
-            {presentTopics.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <fieldset class="shuffle-facet shuffle-contests">
+          <legend class="t-overline">Contest</legend>
+          {contests.map((c) => (
+            <label class="check" key={c.id}>
+              <input
+                type="checkbox"
+                checked={contestOn(c.id)}
+                onChange={(e) =>
+                  setFilters({
+                    ...f,
+                    c: (e.currentTarget as HTMLInputElement).checked
+                      ? [...f.c, c.id]
+                      : f.c.filter((x) => x !== c.id),
+                  })
+                }
+              />
+              <span>{c.label}</span>
+            </label>
+          ))}
+        </fieldset>
         <div class="shuffle-facet shuffle-toggles">
           <label class="check">
             <input
@@ -589,6 +555,8 @@ export default function Shuffler({
   );
 
   let body = null;
+  /** The stats sit in the problem's rail when a problem shows, above the list otherwise. */
+  let statsInRail = false;
   if (loadError) {
     body = (
       <p class="notice" data-testid="shuffle-error">
@@ -626,6 +594,8 @@ export default function Shuffler({
     const kind = (ready ? loaded?.kind : undefined) ?? answerKind(current.format);
     // Tier C: the problem's own source link; otherwise the exam's per-problem link template.
     const solutionUrl = (ready ? loaded?.source : null) ?? current.solutionUrl;
+    statsInRail = true;
+    const topicNames = topics.filter((t) => (current.topicMask & (1 << t.bit)) !== 0).map((t) => t.name);
     body = (
       <article
         class="problem-layout is-stacked shuffle-problem"
@@ -724,32 +694,51 @@ export default function Shuffler({
               <div class="shuffle-inputs" dangerouslySetInnerHTML={{ __html: loaded.inputs }} />
             </AnswerBox>
           )}
-          <div class="btn-row shuffle-actions">
-            {isDone ? (
-              <button
-                type="button"
-                class="btn btn-primary"
-                onClick={() => advance(null)}
-                data-testid="shuffle-next"
-              >
-                Next problem
-              </button>
-            ) : (
-              <button type="button" class="btn" onClick={() => advance('skip')} data-testid="shuffle-skip">
-                Skip
-              </button>
-            )}
-          </div>
-          <p class="kbd-hints label muted">
-            Keys:{' '}
-            {current.format === 'mc5' && (
+        </div>
+        {/* Density review DENS-02: on desktop a rail beside the problem (the answer stays under the
+            statement): this round's streak, the problem's topics and difficulty, and Skip / Next. */}
+        <aside class="shuffle-rail" aria-label="This problem" data-testid="shuffle-rail">
+          {stats}
+          <dl class="facts shuffle-facts">
+            {topicNames.length > 0 && (
               <>
-                <kbd>A</kbd>–<kbd>E</kbd> choose ·{' '}
+                <dt>Topics</dt>
+                <dd>{topicNames.join(' · ')}</dd>
               </>
             )}
-            <kbd>Enter</kbd> submit · <kbd>N</kbd> next · <kbd>S</kbd> skip
-          </p>
+            <dt>Difficulty</dt>
+            <dd class="num">D {current.d.toFixed(1)}</dd>
+            <dt>Source</dt>
+            <dd>
+              <a href={examPath(current.examId)}>{current.label}</a>
+            </dd>
+          </dl>
+          <div class="btn-row shuffle-actions">
+          {isDone ? (
+            <button
+              type="button"
+              class="btn btn-primary"
+              onClick={() => advance(null)}
+              data-testid="shuffle-next"
+            >
+              Next problem
+            </button>
+          ) : (
+            <button type="button" class="btn" onClick={() => advance('skip')} data-testid="shuffle-skip">
+              Skip
+            </button>
+          )}
         </div>
+        <p class="kbd-hints label muted">
+          Keys:{' '}
+          {current.format === 'mc5' && (
+            <>
+              <kbd>A</kbd>–<kbd>E</kbd> choose ·{' '}
+            </>
+          )}
+          <kbd>Enter</kbd> submit · <kbd>N</kbd> next · <kbd>S</kbd> skip
+        </p>
+        </aside>
       </article>
     );
   }
@@ -768,7 +757,7 @@ export default function Shuffler({
       </p>
       <div class="shuffle-top">
         {filters}
-        {stats}
+        {!statsInRail && stats}
       </div>
       {body}
     </div>

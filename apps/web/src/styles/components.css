@@ -3107,17 +3107,17 @@ li.is-answer .choice-mark {
     grid-row: 1 / span 3;
   }
 
-  .exam-layout > .exam-sheet {
+  .exam-layout .exam-sheet {
     grid-column: 9 / span 4;
     grid-row: 1;
   }
 
-  .exam-layout > .reading-source {
+  .exam-layout .reading-source {
     grid-column: 9 / span 4;
     grid-row: 2;
   }
 
-  .exam-layout > .exam-aside {
+  .exam-layout .exam-aside {
     grid-column: 9 / span 4;
     grid-row: 3;
   }
@@ -3127,17 +3127,17 @@ li.is-answer .choice-mark {
     grid-template-rows: auto 1fr;
   }
 
-  .exam-layout:has([data-testid="sheet"]) > .exam-sheet {
+  .exam-layout:has([data-testid="sheet"]) .exam-sheet {
     grid-column: 1 / span 8;
     grid-row: 1 / span 2;
   }
 
-  .exam-layout:has([data-testid="sheet"]) > .reading-source {
+  .exam-layout:has([data-testid="sheet"]) .reading-source {
     grid-column: 9 / span 4;
     grid-row: 1;
   }
 
-  .exam-layout:has([data-testid="sheet"]) > .exam-aside {
+  .exam-layout:has([data-testid="sheet"]) .exam-aside {
     grid-column: 9 / span 4;
     grid-row: 2;
   }
@@ -3150,7 +3150,7 @@ li.is-answer .choice-mark {
     row-gap: 0;
   }
 
-  .exam-layout:has([data-testid="results"]) > .exam-sheet {
+  .exam-layout:has([data-testid="results"]) .exam-sheet {
     grid-column: 1 / -1;
     grid-row: 1 / span 4;
     display: grid;
@@ -3158,7 +3158,7 @@ li.is-answer .choice-mark {
     grid-template-rows: subgrid;
   }
 
-  .exam-layout:has([data-testid="results"]) > .exam-sheet > astro-island,
+  .exam-layout:has([data-testid="results"]) .exam-sheet > astro-island,
   .exam-layout:has([data-testid="results"]) .exam-sheet .sheet,
   .exam-layout:has([data-testid="results"]) .exam-sheet .results {
     display: contents;
@@ -3183,12 +3183,12 @@ li.is-answer .choice-mark {
     grid-row: 3 / span 2;
   }
 
-  .exam-layout:has([data-testid="results"]) > .exam-aside {
+  .exam-layout:has([data-testid="results"]) .exam-aside {
     grid-column: 9 / span 4;
     grid-row: 3;
   }
 
-  .exam-layout:has([data-testid="results"]) > .reading-source {
+  .exam-layout:has([data-testid="results"]) .reading-source {
     grid-column: 9 / span 4;
     grid-row: 4;
     margin-top: var(--sp-5);
@@ -3577,8 +3577,8 @@ main p:not(.t-lede, .lede) > a:only-child {
     grid-column: 1 / span 7;
   }
 
-  .exam-layout:has([data-testid="results"]) > .exam-aside,
-  .exam-layout:has([data-testid="results"]) > .reading-source {
+  .exam-layout:has([data-testid="results"]) .exam-aside,
+  .exam-layout:has([data-testid="results"]) .reading-source {
     grid-column: 8 / span 5;
   }
 }
@@ -3921,11 +3921,11 @@ details > summary:hover {
    pacing and topics, then the reading source and the preview. Visual order only, inside one region; the
    DOM order is unchanged. */
 @media (max-width: 1023px), (max-height: 479px) {
-  .exam-layout > .exam-sheet {
+  .exam-layout .exam-sheet {
     order: -2;
   }
 
-  .exam-layout > .exam-aside {
+  .exam-layout .exam-aside {
     order: -1;
   }
 

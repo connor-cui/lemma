@@ -237,7 +237,8 @@ test.describe('specimen (§8.7-30)', () => {
     });
   }
 
-  test('on a phone it shows choices A–C under a fade, plate at most 200 px', async ({ page }) => {
+  test('on a phone it shows all five choices (no fade), plate at most 200 px', async ({ page }) => {
+    // Density review DENS-03: a cut-off choice list looked like a broken problem, so all five show.
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
     const s = page.getByTestId('specimen');
@@ -246,11 +247,11 @@ test.describe('specimen (§8.7-30)', () => {
       .evaluateAll((els) =>
         els.filter((e) => (e as HTMLElement).offsetParent !== null).map((e) => e.getAttribute('data-choice')),
       );
-    expect(shown).toEqual(['A', 'B', 'C']);
+    expect(shown).toEqual(['A', 'B', 'C', 'D', 'E']);
     expect(await s.locator('.plate').evaluate((e) => e.getBoundingClientRect().height)).toBeLessThanOrEqual(
       200.5,
     );
-    expect(await s.evaluate((e) => getComputedStyle(e, '::after').backgroundImage)).toContain('gradient');
+    expect(await s.evaluate((e) => getComputedStyle(e, '::after').content)).toBe('none');
   });
 });
 
@@ -330,7 +331,7 @@ test.describe('layout (§8.4-13, -14, -19)', () => {
     }
   });
 
-  test('1280 x 800: overline, H1, lede, both CTAs and specimen choice C in the first viewport', async ({
+  test('1280 x 800: overline, H1, lede, both CTAs and specimen choice E in the first viewport', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -350,7 +351,7 @@ test.describe('layout (§8.4-13, -14, -19)', () => {
     ]) {
       expect(await bottom(sel), sel).toBeLessThanOrEqual(800);
     }
-    expect(await bottom('[data-testid="specimen"] li[data-choice="C"]')).toBeLessThanOrEqual(800);
+    expect(await bottom('[data-testid="specimen"] li[data-choice="E"]')).toBeLessThanOrEqual(800);
   });
 
   test('390 x 844: H1, lede and both CTAs above y = 600; the specimen starts on screen', async ({ page }) => {

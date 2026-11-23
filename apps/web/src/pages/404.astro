@@ -1,5 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import { EXAMS } from '../lib/data';
+import { CONTEST_LABEL, CONTEST_ORDER } from '../lib/routes';
+
+// A way on instead of a blank screen (density review DENS-08): every contest's problem grid.
+const contests = CONTEST_ORDER.filter((c) => EXAMS.some((e) => e.contest === c));
 ---
 
 <!-- noindex: /404 can be served with status 200 (WB-08). Same pattern as /offline (VB-19). -->
@@ -11,6 +16,16 @@ import Base from '../layouts/Base.astro';
       <a class="btn btn-primary" href="/">Go to the start page</a>
       <a class="btn" href="/problems">Problem bank</a>
     </div>
-    <p class="page-note"><a href="/exams">Exam list</a></p>
+    <p class="page-note"><a href="/exams">Exam list</a> · <a href="/shuffle">Shuffle</a></p>
+    <nav aria-labelledby="nf-browse" class="nf-browse">
+      <h2 id="nf-browse" class="t-h3">Browse a contest</h2>
+      <ul class="year-chips">
+        {contests.map((c) => (
+          <li>
+            <a class="ychip" href={`/problems/${c}`}>{CONTEST_LABEL[c]}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   </div>
 </Base>

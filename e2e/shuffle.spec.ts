@@ -22,22 +22,18 @@ test('filters live in the URL and choose the pool', async ({ page }) => {
   await expect(page.getByTestId('pool-count')).toContainText('25 problems');
   await expect(page.getByTestId('source-line')).toHaveText(/AMC 10.* #\d+/);
 
+  // The problem-number filter is gone (density review): an old link's n= is ignored.
   await page.goto('/shuffle?c=amc10&n=1-5');
   await ready(page);
-  await expect(page.getByTestId('pool-count')).toContainText('5 problems');
-  const n = Number((await current(page)).split('-').pop());
-  expect(n).toBeLessThanOrEqual(5);
+  await expect(page.getByTestId('pool-count')).toContainText('25 problems');
 
-  // Changing a filter in the form rewrites the URL.
+  // Changing a filter in the form rewrites the URL; there is no problem-number field.
   await page.getByTestId('shuffle-filters').locator('summary').click();
-  await page.getByTestId('n-to').fill('3');
-  await page.getByTestId('n-to').blur();
-  await expect(page).toHaveURL(/n=1-3/);
-  await expect(page.getByTestId('pool-count')).toContainText('3 problems');
+  await expect(page.getByTestId('n-to')).toHaveCount(0);
   // "Only problems with text" off adds the M1 exam (no text): its rows link out instead.
   await page.getByTestId('only-text').uncheck();
   await expect(page).toHaveURL(/text=0/);
-  await expect(page.getByTestId('pool-count')).toContainText('6 problems');
+  await expect(page).not.toHaveURL(/n=/);
   // Contest checkboxes.
   await page.goto('/shuffle?c=aime');
   await ready(page);
@@ -148,18 +144,18 @@ test('S skips; a proof problem gets self-assessment and Next', async ({ page }) 
 });
 
 test('more of what I missed brings skipped problems back', async ({ page }) => {
-  await page.goto('/shuffle?c=amc10&n=1-16&miss=1');
+  // The problem-number filter is gone (density review), so the pool is the whole 25-problem exam.
+  await page.goto('/shuffle?c=amc10&miss=1');
   await ready(page);
   const ids: string[] = [];
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 25; i++) {
     ids.push(await current(page));
     const before = ids[ids.length - 1] ?? '';
     await page.getByTestId('shuffle-skip').click();
     await expect(page.getByTestId('shuffle-problem')).not.toHaveAttribute('data-id', before);
     await ready(page);
   }
-  // All from the pool; with misses weighted (35 % a draw once there are any), some come back before the
-  // 16-problem round is over (no repeat in 15 weighted draws: 0.65^15 ≈ 0.2 %).
-  for (const id of ids) expect(Number(id.split('-').pop())).toBeLessThanOrEqual(16);
-  expect(new Set(ids).size).toBeLessThan(16);
+  // With misses weighted (35 % a draw once there are any), some come back before the 25-problem round is
+  // over (no repeat in 24 weighted draws: 0.65^24 < 0.01 %).
+  expect(new Set(ids).size).toBeLessThan(25);
 });

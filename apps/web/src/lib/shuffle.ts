@@ -136,7 +136,6 @@ export function dedupe(entries: readonly Entry[]): Entry[] {
 export interface ShuffleFilters {
   c: string[];
   y: Range;
-  n: Range;
   t: string;
   d: Range;
   /** Only problems with their text on screen (default on). */
@@ -148,7 +147,6 @@ export interface ShuffleFilters {
 export const DEFAULT_SHUFFLE: ShuffleFilters = {
   c: [],
   y: [null, null],
-  n: [null, null],
   t: '',
   d: [null, null],
   text: true,
@@ -164,7 +162,7 @@ export function parseShuffle(search: string, contests: readonly string[]): Shuff
   return {
     c,
     y: parseRange(p.get('y')),
-    n: parseRange(p.get('n')),
+    // An old link's problem-number range (n=) is ignored: that filter is gone (density review).
     t: p.get('t') ?? '',
     d: parseRange(p.get('d')),
     text: p.get('text') !== '0',
@@ -179,7 +177,6 @@ export function serializeShuffle(f: ShuffleFilters): string {
   };
   add('c', f.c.join(','));
   add('y', formatRange(f.y));
-  add('n', formatRange(f.n));
   add('t', f.t);
   add('d', formatRange(f.d));
   if (!f.text) add('text', '0');
@@ -207,7 +204,6 @@ export function applyShuffle(
     (e) =>
       (f.c.length === 0 || f.c.includes(e.contest)) &&
       within(e.year, f.y) &&
-      within(e.n, f.n) &&
       within(e.d, f.d) &&
       (bit === undefined || (e.topicMask & (1 << bit)) !== 0) &&
       (!f.text || e.hasText),

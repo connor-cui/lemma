@@ -75,26 +75,20 @@ test('the web app manifest validates', async ({ page, request, browserName }) =>
   }
 });
 
-test.describe('service worker (production)', () => {
+test.describe('offline mode is off (2026-11-22)', () => {
   test.use({ serviceWorkers: 'allow' });
 
-  test('registers, caches the shell and leaves /api/* alone', async ({ page, context }) => {
+  // The site no longer installs a service worker; a page load removes one an earlier visit installed, and
+  // its caches with it. Progress lives in IndexedDB, which this doesn't touch.
+  test('no worker registers, and caches from an earlier visit are removed', async ({ page }) => {
     await page.goto('/');
-    await expect
-      .poll(() =>
-        page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.active?.state ?? null),
-      )
-      .toBe('activated');
-    expect(context.serviceWorkers().length).toBeGreaterThan(0);
-    const cached = await page.evaluate(async () => {
-      const keys = await caches.keys();
-      const urls: string[] = [];
-      for (const k of keys)
-        for (const r of await (await caches.open(k)).keys()) urls.push(new URL(r.url).pathname);
-      return urls;
+    await page.evaluate(async () => {
+      await (await caches.open('old-release')).put('/', new Response('old'));
     });
-    expect(cached).toContain('/');
-    expect(cached.some((u) => u.startsWith('/api/'))).toBe(false);
-    await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.unregister());
+    await page.reload();
+    await expect
+      .poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length))
+      .toBe(0);
+    await expect.poll(() => page.evaluate(async () => (await caches.keys()).length)).toBe(0);
   });
 });

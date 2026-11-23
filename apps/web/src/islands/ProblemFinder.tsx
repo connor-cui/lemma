@@ -318,6 +318,9 @@ export default function ProblemFinder({ base, contests }: Props) {
         />
       </div>
 
+      {/* Density review DENS-06: from 1280 px the saved toggle, contests, filters and the count sit in a
+          sticky rail beside the search and the list. */}
+      <div class="finder-side">
       <div class="saved-entry">
         <button
           type="button"
@@ -420,6 +423,7 @@ export default function ProblemFinder({ base, contests }: Props) {
             Random problem
           </button>
         </div>
+      </div>
       </div>
 
       <ul class="finder-list" aria-label="Problems">

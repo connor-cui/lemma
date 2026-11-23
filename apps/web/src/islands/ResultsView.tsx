@@ -59,6 +59,10 @@ export interface ReviewApi {
   cur: number;
   onGo: (k: number) => void;
   onChange: (k: number, v: string | null) => void;
+  /** The review's explanatory note, shown in the answer list's card. */
+  note?: ComponentChildren;
+  /** The current question's topics and difficulty, under the note. */
+  facts?: ComponentChildren;
 }
 
 type ReviewKind = 'wrong' | 'blank';
@@ -330,6 +334,7 @@ export default function ResultsView(props: Props) {
     const rows = targets.map((i) => problems[i] as SheetProblem);
     const responses = targets.map((i) => draft[String(i + 1)] ?? null);
     const k = targets.length;
+    const curRow = rows[Math.min(reviewCur, Math.max(0, k - 1))];
     const done = answeredDraft.length;
     return (
       <section
@@ -366,7 +371,7 @@ export default function ResultsView(props: Props) {
             {error}
           </p>
         )}
-        <p class="review-note t-small" data-testid="review-note">
+        <p class="review-note review-note-top t-small" data-testid="review-note">
           {reviewing === 'blank'
             ? `Only the ${k === 1 ? 'question' : `${k} questions`} you left blank.`
             : `Only the ${k === 1 ? 'question' : `${k} questions`} you got wrong.`}{' '}
@@ -374,6 +379,25 @@ export default function ResultsView(props: Props) {
           Your official score stays {result.score}.
         </p>
         {props.review({
+          // On a wide screen the note sits in the answer list's card instead (density DENS-04).
+          note: (
+            <p class="review-note review-note-rail t-small" data-testid="review-note-rail">
+              {reviewing === 'blank'
+                ? `Only the ${k === 1 ? 'question' : `${k} questions`} you left blank.`
+                : `Only the ${k === 1 ? 'question' : `${k} questions`} you got wrong.`}{' '}
+              {k > 1 ? '← and → move between them. ' : ''}Each gets one graded try; a miss shows the answer.
+              Your official score stays {result.score}.
+            </p>
+          ),
+          // The current question's topics and difficulty (public once graded), so the rail carries what
+          // the question view doesn't.
+          facts: curRow ? (
+            <p class="review-facts t-small" data-testid="review-facts">
+              <span class="review-facts-n">Question {curRow.n}</span>
+              <DifficultyBadge d={curRow.d} state={curRow.state} />
+              {curRow.topics ? <span>{curRow.topics}</span> : null}
+            </p>
+          ) : null,
           problems: rows,
           responses,
           cur: Math.min(reviewCur, Math.max(0, k - 1)),

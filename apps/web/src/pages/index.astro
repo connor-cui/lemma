@@ -2,6 +2,7 @@
 // Landing (visual spec §4.1). Bands, separated by --space-landing: the hero (text, and a static
 // specimen of original problem 1 as the product shot), three features, the difficulty band and the
 // sources link. Work first: the H1, the lede and both buttons sit above the fold on a phone.
+import ExamCard from '../components/ExamCard.astro';
 import Specimen from '../components/Specimen.astro';
 import InstallPrompt from '../islands/InstallPrompt';
 import StorageStatus from '../islands/StorageStatus';
@@ -20,6 +21,15 @@ const hasProof = EXAMS.some((e) => e.answer_format === 'proof');
 const LEAD = ['amc8', 'amc10', 'amc12', 'aime', 'usamo', 'imo', 'hmmt'];
 const lead = contests.filter((c) => LEAD.includes(c));
 const overline = lead.map((c) => CONTEST_LABEL[c]).join(' · ');
+// The closing band offers the newest exam of each scored contest beside its call to action (density
+// review DENS-08), so the band's right half is a way in, not a blank.
+const newest = ['amc8', 'amc10', 'amc12', 'aime']
+  .map((c) =>
+    EXAMS.filter((e) => e.contest === c && e.has_text === true).sort(
+      (a, b) => b.year - a.year || a.variant.localeCompare(b.variant),
+    )[0],
+  )
+  .filter((e): e is (typeof EXAMS)[number] => e !== undefined);
 ---
 
 <Base section="home">
@@ -82,12 +92,23 @@ const overline = lead.map((c) => CONTEST_LABEL[c]).join(' · ');
     <!-- The landing closes on one call to action, not on a caveated chart (RB-BRAND-03, option a: a closing
          band is the stronger ending, and the curve lives on /about/difficulty and every problem page). -->
     <section class="landing-band landing-close" aria-labelledby="landing-close-h">
-      <h2 id="landing-close-h" class="landing-close-h">Ready for a full exam?</h2>
-      <p class="t-lede landing-close-lede">Pick a past exam, read it on screen, and start the clock.</p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="/exams">Start a past exam</a>
-        <a class="btn-tertiary" href="/about/difficulty">How hard is each problem? <span aria-hidden="true">›</span></a>
+      <div class="landing-close-text">
+        <h2 id="landing-close-h" class="landing-close-h">Ready for a full exam?</h2>
+        <p class="t-lede landing-close-lede">Pick a past exam, read it on screen, and start the clock.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/exams">Start a past exam</a>
+          <a class="btn-tertiary" href="/about/difficulty">How hard is each problem? <span aria-hidden="true">›</span></a>
+        </div>
       </div>
+      {newest.length > 0 && (
+        <ul class="landing-close-exams" aria-label="Newest exams">
+          {newest.map((e) => (
+            <li>
+              <ExamCard exam={e} showContest />
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
 
   </div>

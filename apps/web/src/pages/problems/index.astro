@@ -66,14 +66,6 @@ const finderContests = [
           <p class="lede">
             {fmtCount(allText)} past contest problems, AMC 8 to the IMO. Search, filter, or open a random one.
           </p>
-          <p class="saved-entry-top">
-            <a class="btn btn-reveal saved-link" href="/problems?saved=1" data-saved-entry data-testid="saved-entry">
-              <svg class="save-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
-                <path d="M4 1.75h8a.75.75 0 0 1 .75.75v11.6L8 11.1l-4.75 3V2.5A.75.75 0 0 1 4 1.75Z" />
-              </svg>
-              Saved for later<span data-saved-count></span>
-            </a>
-          </p>
         </header>
         <ProblemFinder client:only="preact" base={`/idx/${META.idx_version}/`} contests={finderContests} />
         <nav aria-label="Browse by year" class="finder-years">

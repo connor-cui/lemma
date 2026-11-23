@@ -284,10 +284,10 @@
 
 /* ---------------------------------------------------------- split-screen mock exam ---- */
 .exam-layout:has([data-testid="split-exam"]) .sheet-preview,
-.exam-layout:has([data-testid="split-exam"]) > .exam-aside,
-.exam-layout:has([data-testid="split-exam"]) > .reading-source,
+.exam-layout:has([data-testid="split-exam"]) .exam-aside,
+.exam-layout:has([data-testid="split-exam"]) .reading-source,
 .exam-layout:has([data-testid="proof-summary"]) .sheet-preview,
-.exam-layout:has([data-testid="proof-summary"]) > .exam-aside {
+.exam-layout:has([data-testid="proof-summary"]) .exam-aside {
   display: none;
 }
 
@@ -298,8 +298,8 @@
 }
 
 @media (min-width: 1024px) and (min-height: 480px) {
-  .exam-layout:has([data-testid="split-exam"]) > .exam-sheet,
-  .exam-layout:has([data-testid="proof-summary"]) > .exam-sheet {
+  .exam-layout:has([data-testid="split-exam"]) .exam-sheet,
+  .exam-layout:has([data-testid="proof-summary"]) .exam-sheet {
     grid-column: 1 / -1;
     grid-row: 1 / span 3;
   }
@@ -1041,14 +1041,9 @@ main:has([data-testid="split-exam"]) .exam-head nav[aria-label="Breadcrumb"] {
   margin-top: var(--sp-3);
 }
 
-/* Exam pages that list problems (tournament rounds inline, other exams as links): the list takes the
-   sheet's columns, the aside stays on the right. */
-@media (min-width: 1024px) and (min-height: 480px) {
-  .exam-layout.is-list > .exam-sheet {
-    grid-column: 1 / span 8;
-    grid-row: 1 / span 3;
-  }
-}
+/* Exam pages that list problems: a tournament round's problems span the well (density.css); an AHSME or
+   AJHSME page keeps its "Untimed" card in the rail beside the question list (density DENS-03: the old
+   rule here stacked the card on top of the list). */
 
 .inline-round {
   display: grid;

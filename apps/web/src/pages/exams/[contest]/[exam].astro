@@ -117,33 +117,46 @@ if (links.live_solution_url_template) templates.live = links.live_solution_url_t
 const placeholder = isPlaceholderKey(e);
 // The idle sheet preview (visual spec §4.3, LAYOUT-08): the real sheet's look, every bubble inert.
 const LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
+// The rail's question navigator (DENS-01/02): plain links to each question on this page.
+const navItems: { n: number; href: string }[] = inline
+  ? e.problems.map((p) => ({ n: p.n, href: `#iq-${p.n}` }))
+  : previewList.map((t) => ({ n: t.n, href: `#preview-${t.n}` }));
+// The topics table starts open beside the question list (a tournament round keeps it folded: its rail is
+// a row above the problems).
+const topicsOpen = navItems.length > 0 && !inline && e.problems.some((p) => p.topics.length > 0);
 ---
 
 <Base title={e.label} section="exams" fixtureKeys={placeholder} description={`${e.label} answer sheet: timed, graded, with pacing.`}>
-  <header class="exam-head">
-    <nav aria-label="Breadcrumb">
-      <ol class="breadcrumb">
-        <li><a href="/exams">Exams</a></li>
-        <li class="crumb-parent"><a href={`/exams#${e.contest}`}>{info.label}</a></li>
-        <li aria-current="page">{e.label}</li>
-      </ol>
-    </nav>
-    <h1>{e.label}</h1>
-    <p class="exam-meta t-small" data-testid="exam-header">
-      {
-        proof
-          ? `${e.n_problems} problems · two days of ${info.minutes / 60} hours · ${owner}`
-          : [`${e.n_problems} problems`, info.minutes > 0 ? `${info.minutes} minutes` : '', owner]
-              .filter(Boolean)
-              .join(' · ')
-      }
-    </p>
-  </header>
 
-  <!-- Layout spec §3, visual spec §4.3. DOM order: reading source, sheet, aside (pacing once graded,
-       topics until then), the idle preview. Phone/tablet: that order, top to bottom. Desktop and wide: the
-       sheet (or its preview, or the results body) in cols 1–8, the aside in cols 9–12 in every state. -->
-  <div class={`exam-layout${hasText ? ' has-text' : ''}${freeFormat ? ' is-list' : ''}`}>
+  <!-- Layout spec §3, visual spec §4.3, density review. DOM order: the head, the rail (reading source, sheet,
+       aside with the question navigator and topics), a tournament round's problems, the idle preview.
+       Desktop and wide: head and questions (or the running sheet, or the results body) in cols 1–8, the
+       rail or aside in cols 9–12; idle, the rail is sticky. Phones: density.css sets the visual order. -->
+  <div class={`exam-layout${hasText ? ' has-text' : ''}${freeFormat ? ' is-list' : ''}${inline ? ' is-inline' : ''}`}>
+    <header class="exam-head">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="/exams">Exams</a></li>
+          <li class="crumb-parent"><a href={`/exams#${e.contest}`}>{info.label}</a></li>
+          <li aria-current="page">{e.label}</li>
+        </ol>
+      </nav>
+      <h1>{e.label}</h1>
+      <p class="exam-meta t-small" data-testid="exam-header">
+        {
+          proof
+            ? `${e.n_problems} problems · two days of ${info.minutes / 60} hours · ${owner}`
+            : [`${e.n_problems} problems`, info.minutes > 0 ? `${info.minutes} minutes` : '', owner]
+                .filter(Boolean)
+                .join(' · ')
+        }
+      </p>
+    </header>
+    <!-- Density review (DENS-01, DENS-05): on desktop the start card, the reading source and the aside form
+         one sticky rail beside the head and the question list. In every other state the rail is
+         display:contents, so its children sit on the page grid as before. A tournament round's problems
+         come after the rail (the rail is a row above them on desktop). -->
+    <div class="exam-rail">
     <section class="reading-source" aria-labelledby="rs-h" data-testid="reading-source">
       <p class="rs-line">
         <span id="rs-h" class="rs-label">Read problems:</span>
@@ -171,41 +184,10 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
       </details>
     </section>
 
+    {!inline && (
     <div class="exam-sheet">
       {
-        inline ? (
-          <div class="inline-round" data-testid="inline-round">
-            {e.problems.map((p) => {
-              const t = TEXT_PROBLEMS.get(p.problem_id);
-              return (
-                <article class="inline-q" aria-labelledby={`iq-${p.n}`}>
-                  <div class="inline-q-head">
-                    <h2 class="q-label t-h3" id={`iq-${p.n}`}>
-                      {e.label} #{p.n}
-                    </h2>
-                    {t && <SaveToggle client:visible problemId={p.problem_id} name={`${e.label} #${p.n}`} />}
-                  </div>
-                  {t ? (
-                    <>
-                      <QuestionPanel problem={t} total={e.problems.length} first />
-                      {answerKind(t.format) === 'proof' ? (
-                        <SelfAssess client:visible problemId={p.problem_id} />
-                      ) : (
-                        <FreeAnswer client:visible problemId={p.problem_id} solutionUrl={t.source_url} />
-                      )}
-                    </>
-                  ) : (
-                    // Tournament rounds aren't on the AoPS Wiki, and the data has no other page for them, so
-                    // no link (an AoPS link here would be wrong).
-                    <p class="notice no-text" id={`question-${p.n}`}>
-                      Statement not available: this problem is missing from the source data.
-                    </p>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-        ) : freeFormat ? (
+        freeFormat ? (
           <section class="card" data-testid="free-format">
             <p>
               {answerKind(e.answer_format) === 'free'
@@ -290,10 +272,25 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
         )
       }
     </div>
-
+    )}
     <aside class="exam-aside" aria-label="Pacing and topics">
       <div id="exam-pacing-slot" data-testid="pacing-slot"></div>
-      <details class="exam-topics" data-testid="topics-details">
+      {navItems.length > 0 && (
+        <nav class="exam-nav" aria-labelledby="exam-nav-h" data-testid="exam-nav">
+          <h2 id="exam-nav-h" class="t-overline exam-nav-h">Go to a {proof ? 'problem' : 'question'}</h2>
+          <ol class="exam-nav-grid">
+            {navItems.map((x) => (
+              <li>
+                <a href={x.href}>
+                  <span class="visually-hidden">{proof ? 'Problem' : 'Question'} </span>
+                  {x.n}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <details class="exam-topics" data-testid="topics-details" open={topicsOpen}>
         <summary>Topics by problem ({e.problems.length})</summary>
         <p class="label muted">Topics only here. Each problem's difficulty shows in your results once you've graded it.</p>
         <table data-testid="problem-list" class="topics-table">
@@ -316,6 +313,42 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
         </table>
       </details>
     </aside>
+    </div>
+    {inline && (
+      <div class="exam-sheet">
+          <div class="inline-round" data-testid="inline-round">
+            {e.problems.map((p) => {
+              const t = TEXT_PROBLEMS.get(p.problem_id);
+              return (
+                <article class="inline-q" aria-labelledby={`iq-${p.n}`}>
+                  <div class="inline-q-head">
+                    <h2 class="q-label t-h3" id={`iq-${p.n}`}>
+                      {e.label} #{p.n}
+                    </h2>
+                    {t && <SaveToggle client:visible problemId={p.problem_id} name={`${e.label} #${p.n}`} />}
+                  </div>
+                  {t ? (
+                    <>
+                      <QuestionPanel problem={t} total={e.problems.length} first />
+                      {answerKind(t.format) === 'proof' ? (
+                        <SelfAssess client:visible problemId={p.problem_id} />
+                      ) : (
+                        <FreeAnswer client:visible problemId={p.problem_id} solutionUrl={t.source_url} />
+                      )}
+                    </>
+                  ) : (
+                    // Tournament rounds aren't on the AoPS Wiki, and the data has no other page for them, so
+                    // no link (an AoPS link here would be wrong).
+                    <p class="notice no-text" id={`question-${p.n}`}>
+                      Statement not available: this problem is missing from the source data.
+                    </p>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+      </div>
+    )}
 
     {previewList.length > 0 && (
       <section class="sheet-preview q-preview" aria-labelledby="qp-h" data-testid="question-preview">

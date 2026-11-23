@@ -2,7 +2,7 @@
 // The adapter writes the deployable config to dist/server/wrangler.json at build time.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "amc-problem-trainer",
+  "name": "lemma",
   "compatibility_date": "2026-11-01",
   "main": "@astrojs/cloudflare/entrypoints/server",
   "assets": {
@@ -10,13 +10,13 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  // D1 user store (Appendix A.2). M1 has no accounts and never queries it; the id is a placeholder
-  // until `wrangler d1 create` runs on the user's account.
+  // D1 user store (Appendix A.2). M1 has no accounts and never queries it. Created on the free plan
+  // with `wrangler d1 create trainer` (2026-11-23).
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "trainer",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "dc4deab8-8f67-4836-8a24-3fd0d53dfbca",
       "migrations_dir": "../../packages/db/migrations"
     }
   ],
@@ -37,7 +37,7 @@
   "ai": { "binding": "AI" },
   "env": {
     "preview": {
-      "name": "amc-problem-trainer-preview",
+      "name": "lemma-preview",
       "d1_databases": [
         {
           "binding": "DB",

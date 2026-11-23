@@ -251,7 +251,9 @@ export default function SplitView(props: Props) {
   }
 
   const shown = (v: string | null) => (v === null ? 'blank' : format === 'mc5' ? v : v);
-  const rowsPerCol = review ? n : Math.ceil(n / 2);
+  // A review of more than 8 questions keeps the two-column list of the running exam (density DENS-04).
+  const reviewOneCol = review && n <= 8;
+  const rowsPerCol = reviewOneCol ? n : Math.ceil(n / 2);
   const flagLabel = flags[cur] ? 'Flagged' : 'Flag';
 
   return (
@@ -348,7 +350,7 @@ export default function SplitView(props: Props) {
           <span>{answered} answered</span> · <strong data-testid="blank-count">{blanks} blank</strong>
           {flagged > 0 && <span> · {flagged} flagged</span>}
         </p>
-        <ol class={`rail-rows rail-${format === 'mc5' ? 'mc5' : 'int'} ${review ? 'rail-review' : `rail-r${rowsPerCol}`}`}>
+        <ol class={`rail-rows rail-${format === 'mc5' ? 'mc5' : 'int'} ${reviewOneCol ? 'rail-review' : `rail-r${rowsPerCol}`}`}>
           {problems.map((p, i) => {
             const v = responses[i] ?? null;
             const f = flags[i] === true;
