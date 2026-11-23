@@ -80,6 +80,23 @@ export default function SplitExam(props: Props) {
     jumpTo: go,
     confirmNote: k > 0 ? `${k} flagged for review. ` : '',
     title: props.label,
+    // After grading: only the questions under review, in the same question view (UX round 2).
+    renderReview: (api) => (
+      <SplitView
+        label={props.label}
+        problems={api.problems}
+        format={format}
+        responses={api.responses}
+        flags={api.problems.map(() => false)}
+        cur={api.cur}
+        onGo={api.onGo}
+        onChange={api.onChange}
+        onFlag={() => undefined}
+        review
+      >
+        {children}
+      </SplitView>
+    ),
     render: ({ responses, change, footer }) => (
       <SplitView
         label={props.label}

@@ -165,12 +165,38 @@ const IMPLIED = /\b(shown|figure|figures|diagram|diagrams|pictured)\b/i;
 const NEAR =
   /\b(below|above)\b(\W+\w+){0,3}?\W+\b(figure|diagram)\b|\b(figure|diagram)\b(\W+\w+){0,3}?\W+\b(below|above)\b/i;
 
+/**
+ * Phrases that use the trigger words without pointing at a picture: the verb "figure out", "it can
+ * be shown that", and "figure" as a plain noun for a shape ("the resulting figure", "a convex figure",
+ * "the area of figure X"). They are removed before C05 looks for an implied diagram.
+ */
+const NOT_A_PICTURE: readonly RegExp[] = [
+  /\bfigur(?:e|es|ed|ing)\s+out\b/gi,
+  /\b(?:can|could|may|might|will|must|is|are|be|been|was)\s+(?:be\s+|easily\s+)?shown\s+that\b/gi,
+  /\b(?:resulting|geometric|geometrical|convex|closed|plane|new)\s+figures?\b/gi,
+  /\barea\s+of\s+(?:the\s+)?figures?\b/gi,
+];
+
+/** A display formula that is itself the "figure": a table, array, grid or aligned layout. */
+const DISPLAY_TABLE = /\\begin\{(?:array|tabular|matrix|[pbBvV]matrix|aligned|alignedat|gathered)\}/;
+
 /** C05: a diagram is implied by the statement but none is attached. */
 export function c05(rec: TextRecord): CheckResult {
   if (rec.problem.diagrams.length > 0) return result(rec, 'C05', 'pass', 'diagram attached');
   const stmt = rec.fields.find((f) => f.name === 'statement');
-  const prose = stmt ? proseOf(tokenize(stmt.processed).tokens) : '';
+  const tokens = stmt ? tokenize(stmt.processed).tokens : [];
+  let prose = proseOf(tokens);
+  for (const re of NOT_A_PICTURE) prose = prose.replace(re, ' ');
   const m = IMPLIED.exec(prose) ?? NEAR.exec(prose);
+  // "the table shown", "one such grid is shown below": the statement draws it as a display array.
+  // Not when the prose also names a diagram, a picture, or "the figure below/above".
+  if (
+    m &&
+    !/\b(?:diagrams?|pictured)\b/i.test(prose) &&
+    !NEAR.exec(prose) &&
+    tokens.some((t) => t.type === 'math' && t.display && DISPLAY_TABLE.test(t.body))
+  )
+    return result(rec, 'C05', 'pass', 'the statement shows its table or array as a display formula');
   if (!m) return result(rec, 'C05', 'pass', 'no diagram implied');
   const ov = rec.problem.c05_override;
   if (ov) return result(rec, 'C05', 'pass', `overridden by ${ov.by}: ${ov.note}`);

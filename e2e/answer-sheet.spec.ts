@@ -160,7 +160,7 @@ test('sheet: timer on Start, draft survives reload, one batched grade, pacing, r
 
   // Rework: only the 5 ✕ rows reopen; fix 3 of them; one request; the official score stays 75.
   grades.length = 0;
-  await page.getByRole('button', { name: /Rework my misses/ }).click();
+  await page.getByRole('button', { name: /Rework mistakes/ }).click();
   await expect(page.locator('.rework-field')).toHaveCount(5);
   for (const n of [11, 12, 13, 14, 15]) {
     const a = answers[n - 1] ?? '';
@@ -173,7 +173,7 @@ test('sheet: timer on Start, draft survives reload, one batched grade, pacing, r
   await page.getByRole('button', { name: 'Grade reworked answers' }).click();
   await expect(page.getByTestId('results-status')).toContainText('Reworked: 3 of 5 fixed');
   // One rework per row (GRD-B-06): nothing is left to rework.
-  await expect(page.getByRole('button', { name: /Rework my misses/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Rework mistakes/ })).toHaveCount(0);
   expect(grades).toHaveLength(1);
   // A rework is the row's one retry: it is graded with reveal (REWORK_REVEAL, GRD-B-06), so the 2 rows
   // still wrong show their answers, as the card does after a second miss.

@@ -39,6 +39,9 @@ interface Props {
   /** Contest whose positions label the secondary tick row. */
   equivContest?: ContestId;
   caption?: string;
+  /** Say which bars are early estimates (dashed edges). Off on problem pages (UX round 2): no estimate
+   *  wording there, and the bars are all drawn solid. */
+  legendNote?: boolean;
 }
 
 const {
@@ -49,6 +52,7 @@ const {
   marker,
   equivContest = 'amc10',
   caption,
+  legendNote = true,
 } = Astro.props;
 
 const markerD = marker ? displayForState(marker.d, marker.state) : undefined;
@@ -109,7 +113,7 @@ const secondary = secondaryContests.flatMap((c) => {
 const tableBins = fineRows[0]?.bins ?? [];
 // When every bar is an early estimate, the dash would be on every bar and mark nothing: draw them solid and
 // say it once in the legend (RB-COL-02, RB-BRAND-03).
-const allRough = tableBins.filter((b) => b.count > 0).every((b) => b.unsure * 2 > b.count);
+const allRough = !legendNote || tableBins.filter((b) => b.count > 0).every((b) => b.unsure * 2 > b.count);
 ---
 
 <figure class={`curve curve-${variant}${linkBars ? ' curve-linked' : ''}`} data-testid="difficulty-curve">
@@ -206,7 +210,7 @@ const allRough = tableBins.filter((b) => b.count > 0).every((b) => b.unsure * 2 
   <p class="curve-legend label muted">
     Difficulty runs from 0 (easiest) to 10. The rows under the axis show where typical AMC 10 and AIME problem
     numbers fall.{' '}
-    {allRough ? 'All ratings are early estimates for now.' : 'Bars with a dashed edge are early estimates.'}
+    {legendNote ? (allRough ? 'All ratings are early estimates for now.' : 'Bars with a dashed edge are early estimates.') : ''}
   </p>
   <details class="curve-table">
     <summary>Curve as a table</summary>

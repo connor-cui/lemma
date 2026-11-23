@@ -34,7 +34,7 @@ Build is in `apps/web/dist` (rebuild with `npx tsx tools/import/src/build.ts` th
 `cd apps/web && node node_modules/astro/bin/astro.mjs build` if needed). Serve it on your port (default 4620):
 
 ```bash
-cd apps/web && node node_modules/wrangler/bin/wrangler.js dev --port 4620 --ip 127.0.0.1 --var TRAINER_RL_OFF:1 --persist-to .wrangler/state-<port>
+cd apps/web && node node_modules/wrangler/bin/wrangler.js dev --local --port 4620 --ip 127.0.0.1 --var TRAINER_RL_OFF:1 --persist-to .wrangler/state-<port>
 ```
 
 Run it in the background, drive it with Playwright scripts kept in your scratchpad, and **stop every server

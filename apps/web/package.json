@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/check-dist.ts",
-    "preview": "wrangler dev --port 4321 --ip 127.0.0.1",
+    "preview": "wrangler dev --local --port 4321 --ip 127.0.0.1",
+    "preview:ai": "wrangler dev --port 4321 --ip 127.0.0.1",
     "check:dist": "node scripts/check-dist.ts",
     "icons": "node scripts/gen-icons.mjs",
     "deploy:preview": "wrangler deploy --env preview"

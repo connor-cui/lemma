@@ -32,7 +32,7 @@ The build is in `apps/web/dist` (rebuild with `npx tsx tools/import/src/build.ts
 the port you were given (default 4610):
 
 ```bash
-cd apps/web && node node_modules/wrangler/bin/wrangler.js dev --port 4610 --ip 127.0.0.1 --var TRAINER_RL_OFF:1 --persist-to .wrangler/state-<port>
+cd apps/web && node node_modules/wrangler/bin/wrangler.js dev --local --port 4610 --ip 127.0.0.1 --var TRAINER_RL_OFF:1 --persist-to .wrangler/state-<port>
 ```
 
 Run that in the background, drive it with Playwright scripts (`@playwright/test` is installed; Chromium and

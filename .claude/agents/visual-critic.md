@@ -52,7 +52,7 @@ not imitation.
 The build is in `apps/web/dist`. Serve it on the port you were given:
 
 ```bash
-cd apps/web && node node_modules/wrangler/bin/wrangler.js dev --port <port> --ip 127.0.0.1 --var TRAINER_RL_OFF:1 --persist-to .wrangler/state-<port>
+cd apps/web && node node_modules/wrangler/bin/wrangler.js dev --local --port <port> --ip 127.0.0.1 --var TRAINER_RL_OFF:1 --persist-to .wrangler/state-<port>
 ```
 
 Run it in the background. Drive it with Playwright at 390×844, 768×1024, 1280×800 and 1440×900, light and dark,

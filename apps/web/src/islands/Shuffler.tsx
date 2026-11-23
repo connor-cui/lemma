@@ -47,8 +47,8 @@ import {
 import { isTextField } from '../lib/textfield';
 import { onZoomClick } from '../lib/zoom';
 import AnswerBox from './AnswerBox';
-import FreeAnswer from './FreeAnswer';
-import SelfAssess from './SelfAssess';
+import { LazyFreeAnswer as FreeAnswer, LazySelfAssess as SelfAssess } from './LazyAnswer';
+import SaveToggle from './SaveToggle';
 
 interface Props {
   /** The bank index directory (/idx/v<hash>/): the pool is its per-family files (M2 scale). */
@@ -635,9 +635,12 @@ export default function Shuffler({
       >
         <div class="problem-main">
           <header class="problem-head shuffle-head">
-            <h2 class="problem-title t-h2" tabIndex={-1} ref={headRef} data-testid="source-line">
-              {current.label} #{current.n}
-            </h2>
+            <div class="problem-title-row">
+              <h2 class="problem-title t-h2" tabIndex={-1} ref={headRef} data-testid="source-line">
+                {current.label} #{current.n}
+              </h2>
+              <SaveToggle problemId={current.id} />
+            </div>
             <p class="problem-meta t-small">
               {kind === 'mc5'
                 ? 'Multiple choice'

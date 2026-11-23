@@ -57,14 +57,12 @@ test('/p: focus after submit, retry, show answer, hint, solution and the reveal 
     await expect(box.locator('.hints li').first()).toBeFocused();
   }
 
-  // A miss → Try again.
+  // A miss: focus stays on Submit and the choices stay live for the retry (UX round 2).
   await box.getByRole('radio', { name: choice(first) }).check();
   await box.getByRole('button', { name: 'Submit' }).click();
   await expect(page.getByTestId('result')).toHaveText(/Not \([A-E]\)\./);
-  await expect(box.getByRole('button', { name: 'Try again' })).toBeFocused();
-  // Try again → the first choice.
-  await page.keyboard.press('Enter');
-  await expect.poll(() => focused(page)).toMatch(/^INPUT/);
+  await expect(box.getByRole('button', { name: 'Submit' })).toBeFocused();
+  await expect(box.getByRole('radio').first()).toBeEnabled();
   // Show answer → the result line, which now carries the answer.
   // After a miss, Show answer goes through the confirm (VB-01): its first button, then the result line.
   await box.getByRole('button', { name: 'Show answer', exact: true }).click();
@@ -95,12 +93,14 @@ test('/p: a reload after one miss resumes "Not (X)." with no fresh try (GRD-A-12
   await expect(box.getByRole('button', { name: 'Submit' })).toBeEnabled();
   await box.getByRole('radio', { name: choice(wrongLetter(answer)) }).check();
   await box.getByRole('button', { name: 'Submit' }).click();
-  await expect(box.getByRole('button', { name: 'Try again' })).toBeFocused();
+  await expect(page.getByTestId('result')).toHaveText(/Not \([A-E]\)\./);
   await expect(box).toHaveAttribute('data-local', 'idle');
   await page.reload();
-  await expect(page.getByTestId('result')).toHaveText(/Not \([A-E]\)\./);
-  await expect(box.getByRole('button', { name: 'Try again' })).toBeVisible();
-  await expect(box.getByRole('button', { name: 'Submit' })).toHaveCount(0);
+  // One try left, not two: the miss stays marked and the next Submit is the retry.
+  await expect(page.getByTestId('result')).toHaveText(/Not \([A-E]\)\. One try left\./);
+  await expect(page.getByTestId('retry-note')).toBeVisible();
+  await expect(page.locator('li.is-tried')).toHaveCount(1);
+  await expect(box.getByRole('radio', { checked: true })).toHaveCount(0);
 });
 
 test('/p: a server error is in plain words and focus stays on Submit (UI-A-03, UI-A-12)', async ({
@@ -231,7 +231,7 @@ test.describe('exam sheet', () => {
     await expect(page.getByRole('heading', { name: 'Results' })).toBeFocused();
     await expect(page.getByTestId('score')).toContainText('34.5');
 
-    await page.getByRole('button', { name: /Rework my misses/ }).click();
+    await page.getByRole('button', { name: /Rework mistakes/ }).click();
     await expect.poll(() => focused(page)).toMatch(/^INPUT/);
     // *Grade reworked answers* waits for at least one reworked answer (UI-B-14).
     await expect(page.getByRole('button', { name: 'Grade reworked answers' })).toBeDisabled();

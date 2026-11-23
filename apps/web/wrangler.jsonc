@@ -25,7 +25,16 @@
   // §13.1 rate limit: 30 requests a minute per client on /api/grade and /api/solution (keys
   // "grade:<ip>" / "solution:<ip>"). namespace_id is an account-chosen integer; verify the limit on
   // first deploy. Not inherited by named environments, so env.preview repeats it.
-  "ratelimits": [{ "name": "API_RL", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } }],
+  // ASK_RL (docs/m2/chatbot.md): 4 tutor replies a minute per client on /api/ask (key "ask:<ip>"), so one
+  // visitor can't spend the whole free Workers AI allocation in a burst.
+  "ratelimits": [
+    { "name": "API_RL", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } },
+    { "name": "ASK_RL", "namespace_id": "1003", "simple": { "limit": 4, "period": 60 } }
+  ],
+  // Workers AI for the Ask Lemma tutor (/api/ask, docs/m2/chatbot.md). Free plan: 10,000 neurons a day,
+  // and past that requests fail instead of billing. `wrangler dev` calls the real service, so it needs
+  // `wrangler login`; without it the tutor says it is resting and the rest of the site works.
+  "ai": { "binding": "AI" },
   "env": {
     "preview": {
       "name": "amc-problem-trainer-preview",
@@ -38,7 +47,11 @@
         }
       ],
       "observability": { "enabled": false, "logs": { "enabled": false } },
-      "ratelimits": [{ "name": "API_RL", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } }]
+      "ratelimits": [
+        { "name": "API_RL", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } },
+        { "name": "ASK_RL", "namespace_id": "1004", "simple": { "limit": 4, "period": 60 } }
+      ],
+      "ai": { "binding": "AI" }
     }
   }
 }

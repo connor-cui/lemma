@@ -38,6 +38,8 @@ export type WriteOp =
   | { op: 'sheet'; key: string; value: { submitted_at: number } }
   | { op: 'clearSheet'; key: string }
   | { op: 'card'; key: string; value: unknown }
+  /** Save for later (the `bookmarks` store): on adds the problem, off removes it. */
+  | { op: 'bookmark'; id: string; on: boolean; at?: number }
   | { op: 'log'; items: LogItem[]; releaseId: string; sessionId?: string | null }
   | { op: 'examSaved' };
 
@@ -146,6 +148,8 @@ async function run(local: Local, job: Job): Promise<unknown> {
       return local.clearSheet(w.key);
     case 'card':
       return local.putCard(w.key, w.value);
+    case 'bookmark':
+      return w.on ? local.putBookmark(w.id, w.at ?? Date.now()) : local.deleteBookmark(w.id);
     case 'log':
       return local.logAttempts(w.items, {
         releaseId: w.releaseId,

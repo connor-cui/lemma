@@ -44,8 +44,9 @@ export default defineConfig({
     // TRAINER_RL_OFF:1 turns the /api rate limit off for the suite's hundreds of requests (GRD-B-11:
     // an explicit dev-only variable, not a hostname exemption). It is never set in wrangler.jsonc.
     // --persist-to: its own local state (D1/rate-limit sqlite), so it can run beside another wrangler dev
-    // without SQLITE_BUSY (TEC-11). .wrangler/ is git-ignored.
-    command: `node node_modules/wrangler/bin/wrangler.js dev --port ${PORT} --ip 127.0.0.1 --log-level warn --persist-to ${process.env.E2E_STATE ?? '.wrangler/e2e-state'} --var TRAINER_RL_OFF:1`,
+    // without SQLITE_BUSY (TEC-11). .wrangler/ is git-ignored. --local: the Workers AI binding (/api/ask) is
+    // remote-only and would make wrangler dev demand a Cloudflare login; locally the tutor reports "resting".
+    command: `node node_modules/wrangler/bin/wrangler.js dev --local --port ${PORT} --ip 127.0.0.1 --log-level warn --persist-to ${process.env.E2E_STATE ?? '.wrangler/e2e-state'} --var TRAINER_RL_OFF:1`,
     // E2E_WEB_DIR: the fixture site from e2e/build-fixture-site.ts (.e2e-web/apps/web), so apps/web
     // keeps the real library the user's :4321 server serves.
     cwd: process.env.E2E_WEB_DIR ?? 'apps/web',

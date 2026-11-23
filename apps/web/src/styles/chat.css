@@ -1,0 +1,382 @@
+/* Ask Lemma (docs/m2/chatbot.md): the floating button and the tutor panel (MathChat, chat/ChatPanel).
+   Tokens only, so light and dark follow tokens.css. Phones: a bottom sheet; from 840 px: a side panel. */
+
+.ask-fab {
+  position: fixed;
+  right: calc(var(--gutter) + env(safe-area-inset-right));
+  bottom: calc(var(--sp-4) + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--target);
+  padding: 0 18px 0 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--action);
+  color: var(--on-action);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  font-weight: 600;
+  box-shadow: var(--shadow-2);
+  cursor: pointer;
+}
+
+.ask-fab[hidden] {
+  display: none;
+}
+
+@media (hover: hover) {
+  .ask-fab:hover {
+    background: var(--action-hover);
+  }
+}
+
+.ask-fab:active {
+  background: var(--action-press);
+}
+
+.ask-fab-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.ask-fab-error {
+  position: fixed;
+  right: calc(var(--gutter) + env(safe-area-inset-right));
+  bottom: calc(var(--sp-4) + var(--target) + var(--sp-2) + env(safe-area-inset-bottom));
+  z-index: 20;
+  max-width: min(320px, calc(100vw - 2 * var(--gutter)));
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  box-shadow: var(--shadow-2);
+}
+
+/* Where the answer bar is sticky at the bottom (phones, tablets, short screens), sit above it. */
+@media (max-width: 1023px), (max-height: 479px) {
+  body:has([data-testid="answer-bar"]) .ask-fab {
+    bottom: calc(var(--actionbar-h) + var(--sp-3) + env(safe-area-inset-bottom));
+  }
+
+  body:has([data-testid="answer-bar"]) .ask-fab-error {
+    bottom: calc(
+      var(--actionbar-h) +
+      var(--sp-3) +
+      var(--target) +
+      var(--sp-2) +
+      env(safe-area-inset-bottom)
+    );
+  }
+}
+
+/* Small phones: the icon alone keeps the button off the content; the name stays for screen readers. */
+@media (max-width: 399px) {
+  .ask-fab {
+    padding: 0 12px;
+  }
+
+  .ask-fab > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+/* The panel: a native modal dialog. */
+.chat-panel {
+  position: fixed;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  height: min(85dvh, 720px);
+  max-height: 85dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  box-shadow: var(--shadow-3);
+}
+
+.chat-panel:not([open]) {
+  display: none;
+}
+
+.chat-panel::backdrop {
+  background: rgb(16 18 24 / 0.36);
+}
+
+@media (min-width: 840px) {
+  .chat-panel {
+    inset: 0 0 0 auto;
+    width: min(440px, 100vw);
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .chat-panel::backdrop {
+    background: rgb(16 18 24 / 0.18);
+  }
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.chat-title {
+  margin: 0;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: 600;
+}
+
+.chat-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.chat-close svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@media (hover: hover) {
+  .chat-close:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+}
+
+.chat-log {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.chat-empty p {
+  margin: 0 0 var(--sp-3);
+  color: var(--ink-2);
+}
+
+.chat-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chat-chip {
+  min-height: var(--target);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-small);
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .chat-chip:hover {
+    background: var(--surface-hover);
+  }
+}
+
+.chat-msg {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.chat-msg.is-user {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-md) var(--radius-md) var(--radius-xs) var(--radius-md);
+  background: var(--accent-wash);
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.chat-msg.is-tutor {
+  align-self: stretch;
+}
+
+.chat-reply > :first-child {
+  margin-top: 0;
+}
+
+.chat-reply > :last-child {
+  margin-bottom: 0;
+}
+
+.chat-reply p,
+.chat-reply ul,
+.chat-reply ol {
+  margin: 0 0 var(--sp-3);
+}
+
+.chat-reply ul,
+.chat-reply ol {
+  padding-left: var(--sp-5);
+}
+
+.chat-reply code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 0 var(--sp-1);
+  border-radius: var(--radius-xs);
+  background: var(--surface-2);
+}
+
+.chat-reply .chat-code {
+  margin: 0 0 var(--sp-3);
+  padding: var(--sp-3);
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.chat-reply .chat-code code {
+  padding: 0;
+  background: none;
+}
+
+.chat-reply .chat-math-display {
+  display: block;
+  margin: var(--sp-2) 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.chat-reply .chat-tex.is-display {
+  display: block;
+  white-space: pre-wrap;
+}
+
+.chat-thinking {
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+.chat-error {
+  padding: var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: var(--warn-wash);
+  color: var(--ink);
+}
+
+.chat-error p {
+  margin: 0 0 var(--sp-2);
+}
+
+.chat-form {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4) 0;
+  border-top: 1px solid var(--line);
+}
+
+.chat-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--target);
+  max-height: 160px;
+  box-sizing: border-box;
+  padding: 10px var(--sp-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px; /* 16 px stops iOS zooming into the field. */
+  line-height: var(--lh-body);
+  resize: none;
+}
+
+.chat-send {
+  flex: none;
+}
+
+.chat-note {
+  margin: 0;
+  padding: var(--sp-2) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom));
+  color: var(--ink-3);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chat-panel[open] {
+    animation: chat-in var(--dur-2, 200ms) var(--ease, ease-out);
+  }
+}
+
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (forced-colors: active) {
+  .ask-fab,
+  .chat-panel,
+  .chat-msg.is-user {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media print {
+  .ask-fab,
+  .ask-fab-error,
+  .chat-panel,
+  .chat-panel[open] {
+    display: none;
+  }
+}

@@ -125,6 +125,20 @@ export async function putSetting(key: string, value: unknown): Promise<void> {
   await (await db()).put('settings', { key, value: value as never, updated_at: Date.now() });
 }
 
+/* ---------------------------------------------------------- bookmarks --- */
+
+/** Save for later: one record per problem in the `bookmarks` store (kept on this device only). */
+export async function putBookmark(problemId: string, at: number): Promise<void> {
+  const d = await db();
+  // Saving again keeps the first date and any note.
+  if (await d.get('bookmarks', problemId)) return;
+  await d.put('bookmarks', { problem_id: problemId, note: null, created_at: at });
+}
+
+export async function deleteBookmark(problemId: string): Promise<void> {
+  await (await db()).delete('bookmarks', problemId);
+}
+
 /* ----------------------------------------------------------- attempts --- */
 
 export interface LogItem {

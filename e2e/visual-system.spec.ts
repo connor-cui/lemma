@@ -212,7 +212,7 @@ for (const scheme of ['light', 'dark'] as const) {
       await hydrated(page);
       await page.getByRole('radio', { name: new RegExp(`^\\(${WRONG1}\\)`) }).check();
       await page.getByRole('button', { name: 'Submit', exact: true }).click();
-      await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
+      await expect(page.getByTestId('retry-note')).toBeVisible();
       await expect(page.locator(`li[data-choice="${WRONG1}"] .choice-letter`)).toHaveCSS(
         'background-color',
         'rgba(0, 0, 0, 0)',
@@ -527,7 +527,7 @@ test.describe('§8.5 components', () => {
     expect(Math.abs((await busy.evaluate((e) => e.getBoundingClientRect().width)) - w)).toBeLessThanOrEqual(
       1,
     );
-    await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
+    await expect(page.getByTestId('retry-note')).toBeVisible();
   });
 
   test('radii stay on the scale; dialogs have a shadow and 16 px corners (8.5-22, 8.5-23)', async ({
@@ -706,7 +706,7 @@ test('CMPR-03: an out-of-range AIME answer marks the field invalid, with the mes
   const key = KEYS['o-0002']?.answer ?? '0';
   await field.fill(key === '12' ? '13' : '12');
   await page.getByRole('button', { name: 'Submit', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
+  await expect(page.getByTestId('retry-note')).toBeVisible();
   await expect(field).toHaveCSS('border-top-color', LIGHT.wrong as string);
   await expect(field).toHaveCSS('background-color', LIGHT.surface as string);
 });
@@ -719,7 +719,6 @@ test('CMPR-05: a miss keeps its "Tried" mark after the card is solved on the sec
   await page.getByRole('radio', { name: new RegExp(`^\\(${WRONG1}\\)`) }).check();
   await page.getByRole('button', { name: 'Submit', exact: true }).click();
   await page.waitForTimeout(550);
-  await page.getByRole('button', { name: 'Try again' }).click();
   await page.getByRole('radio', { name: new RegExp(`^\\(${ANSWER1}\\)`) }).check();
   await page.getByRole('button', { name: 'Submit', exact: true }).click();
   await expect(page.locator(`li[data-choice="${ANSWER1}"] .choice-mark`)).toHaveText('Correct answer');

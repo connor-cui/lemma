@@ -21,7 +21,7 @@ import { enqueue, enqueueDraft, resumeStashed, saveStatus, warmSaver } from '../
 import { formatClockHms, isSheetResult } from '../lib/sheet';
 import { onTabMessage, tellTabs } from '../lib/tabsync';
 import AnswerInput from './AnswerInput';
-import ResultsView, { type SheetProblem, type SheetResult } from './ResultsView';
+import ResultsView, { type ReviewApi, type SheetProblem, type SheetResult } from './ResultsView';
 
 interface Props {
   examId: string;
@@ -57,6 +57,8 @@ export interface SplitHooks {
   confirmNote: string;
   /** The exam's name in the sticky header while the page head is hidden (EXAM-RA-01). */
   title?: string;
+  /** The graded sheet's *Rework mistakes* / *Review skipped problems*: the question view of those rows. */
+  renderReview?: (api: ReviewApi) => ComponentChildren;
 }
 
 type Mode = 'exam' | 'practice';
@@ -748,6 +750,7 @@ export default function AnswerSheet(props: Props) {
           solutionTemplates={props.solutionTemplates}
           onChange={onResultChange}
           onRestart={askAgain}
+          review={split?.renderReview}
         />
         <dialog ref={againRef} class="sheet-dialog" aria-labelledby="again-h">
           <h2 id="again-h">Take this exam again?</h2>

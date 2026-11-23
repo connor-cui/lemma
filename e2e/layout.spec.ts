@@ -91,7 +91,7 @@ test.describe('/p at 390×844', () => {
     });
   }
 
-  test('after a miss the result line is on screen, with Try again beside it', async ({ page }) => {
+  test('after a miss the result line is on screen, with Submit beside it for the retry', async ({ page }) => {
     const { KEYS } = loadKeys();
     const answer = KEYS['o-0001']?.answer ?? 'A';
     const wrong = LETTERS.find((l) => l !== answer) ?? 'A';
@@ -101,7 +101,7 @@ test.describe('/p at 390×844', () => {
     const result = page.getByTestId('result');
     await expect(result).toHaveText(/Not \([A-E]\)\./);
     await expect(result).toBeInViewport({ ratio: 1 });
-    await expect(page.getByRole('button', { name: 'Try again' })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('button', { name: 'Submit', exact: true })).toBeInViewport({ ratio: 1 });
     // The bar never covers the focused control.
     const covered = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement;
@@ -302,7 +302,7 @@ for (const [w, h] of [
   test.describe(`round A at ${w}×${h}`, () => {
     test.use({ viewport: { width: w, height: h } });
 
-    test('the action bar is one 56 px row in every state (VA-01), and Try again does not submit (VA-02)', async ({
+    test('the action bar is one 56 px row in every state (VA-01), and the retry is live at once', async ({
       page,
     }) => {
       const { KEYS } = loadKeys();
@@ -320,12 +320,10 @@ for (const [w, h] of [
       await page.getByRole('button', { name: 'Submit', exact: true }).click();
       await expect(page.getByTestId('result')).toHaveText(/Not \([A-E]\)\./);
       await height('miss');
-      // A click within 500 ms of the grade is taken as the second tap of a double tap (VB-01).
-      await page.waitForTimeout(500);
-      await page.getByRole('button', { name: 'Try again' }).click();
       await expect(page.locator('.field-error')).toHaveCount(0);
-      await expect(page.locator('fieldset.answer-inputs input').first()).toBeFocused();
       await expect(page.getByTestId('retry-note')).toBeVisible();
+      // A tap within 500 ms of the grade is taken as the second tap of a double tap (VB-01).
+      await page.waitForTimeout(500);
       await height('retry');
       await page.getByRole('radio', { name: new RegExp(`^\\(${wrong[1]}\\)`) }).check();
       await page.getByRole('button', { name: 'Submit', exact: true }).click();
@@ -344,7 +342,8 @@ for (const [w, h] of [
       await page.keyboard.press('h');
       await expect(page.locator('[data-focus="hint-1"]')).toBeFocused();
       await page.getByRole('button', { name: 'Submit', exact: true }).click();
-      await expect(page.getByRole('button', { name: 'Try again' })).toBeFocused();
+      await expect(page.getByTestId('result')).toHaveText(/Not \([A-E]\)\./);
+      await expect(page.getByRole('button', { name: 'Submit', exact: true })).toBeFocused();
       await page.getByRole('button', { name: 'Show answer', exact: true }).click();
       await expect(page.getByRole('button', { name: 'Show the answer' })).toBeFocused();
       await page.getByRole('button', { name: 'Show the answer' }).click();
@@ -453,7 +452,8 @@ test('VB-01: a double tap on Submit after a wrong choice leaves the card in its 
   await expect(page.getByTestId('result')).toHaveText(/Not \([A-E]\)\./);
   await page.waitForTimeout(600);
   await expect(page.getByTestId('answer')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
+  await expect(page.getByTestId('result')).toHaveText(/One try left\./);
+  await expect(page.getByTestId('retry-note')).toBeVisible();
   // Show answer is not in the bar, and it asks first.
   await expect(page.getByTestId('answer-actions').getByRole('button', { name: 'Show answer' })).toHaveCount(
     0,
@@ -467,7 +467,7 @@ for (const [w, h] of [
   [768, 1024],
   [844, 390],
 ] as const) {
-  test(`VB-02: the action bar doesn't jump after Submit or Try again at ${w}×${h}`, async ({ page }) => {
+  test(`VB-02: the action bar doesn't jump after a miss or a new pick at ${w}×${h}`, async ({ page }) => {
     const { KEYS } = loadKeys();
     const answer = KEYS['o-0001']?.answer ?? 'A';
     const wrong = LETTERS.find((l) => l !== answer) ?? 'A';
@@ -485,12 +485,9 @@ for (const [w, h] of [
     };
     const before = await barTop();
     await tap('Submit');
-    await expect(page.getByRole('button', { name: 'Try again' })).toBeFocused();
-    expect(await barTop()).toBe(before);
-    // A click within 500 ms of the grade is taken as the second tap of a double tap (VB-01).
-    await page.waitForTimeout(500);
-    await tap('Try again');
     await expect(page.getByTestId('retry-note')).toBeVisible();
+    expect(await barTop()).toBe(before);
+    await page.waitForTimeout(300);
     expect(Math.abs((await barTop()) - before)).toBeLessThanOrEqual(1);
   });
 }

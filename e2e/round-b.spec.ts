@@ -235,6 +235,8 @@ test('one name per original problem (UI-B-09), and the rough detail fits origina
   await expect(page.getByRole('link', { name: 'Previous: Original problem 1' })).toBeVisible();
   await expect(page.locator('body')).not.toContainText('o-0002');
   await expect(page.getByTestId('difficulty')).not.toContainText('where it sits in the exam');
+  // UX round 2: the D number only, no "Rough guess" or estimate wording.
+  await expect(page.locator('.problem-after')).not.toContainText(/Rough guess|estimate/i);
 });
 
 test.describe('iOS Safari install card (UI-B-01, UI-B-10)', () => {

@@ -1,11 +1,16 @@
 ---
-// Bank (§9.4.7): a static shell plus the BankFilter island. Filters live in the query string, e.g.
-// /problems?c=aime&n=1-5. The index is static JSON under /idx/v<hash>/ (§10.4).
+// Problems. At real-library scale (browse redesign) this is a hub: go straight to a problem, shuffle, or
+// pick a contest (each opens /problems/<contest>, a year × number grid). Nobody pages through 16,000 rows,
+// so the full filter list (BankFilter, §9.4.7) is the second view: any query string (/problems?c=aime&n=1-5,
+// difficulty-curve links, "Filter by topic or difficulty") opens it. The small fixture library keeps the
+// list as the page (a build-time switch, like /exams).
 import BankFilter from '../../islands/BankFilter';
+import ProblemFinder from '../../islands/ProblemFinder';
 import Base from '../../layouts/Base.astro';
 import { variantsByCode } from '../../lib/bank';
-import { type ContestId, examLabel } from '../../lib/routes';
-import { EQUIVALENTS, EXAMS, META, PROBLEMS, TAXONOMY } from '../../lib/data';
+import { EQUIVALENTS, EXAMS, META, PROBLEMS, TAXONOMY, TEXT_PROBLEMS } from '../../lib/data';
+import { CONTEST_LABEL, CONTEST_ORDER, type ContestId, examLabel, isInline } from '../../lib/routes';
+import { fmtCount } from '../../lib/site';
 
 const origEquiv = Object.fromEntries(PROBLEMS.map((p) => [String(p.idx), p.difficulty.equiv]));
 // Every row the bank can show, so the loading skeleton has the first page's height (WA-02).
@@ -23,14 +28,79 @@ const decode = {
     ]),
   ),
 };
+
+const hub = EXAMS.length > 40;
+const stats = CONTEST_ORDER.map((c) => {
+  const exams = EXAMS.filter((e) => e.contest === c);
+  const ys = exams.map((e) => e.year);
+  const total = exams.reduce((k, e) => k + e.problems.filter((p) => TEXT_PROBLEMS.has(p.problem_id)).length, 0);
+  return {
+    id: c,
+    label: CONTEST_LABEL[c],
+    exams: exams.length,
+    total,
+    years: exams.length ? (Math.min(...ys) === Math.max(...ys) ? `${ys[0]}` : `${Math.min(...ys)}–${Math.max(...ys)}`) : '',
+  };
+}).filter((s) => s.total > 0);
+const GROUPS = [
+  { name: 'AMC and AIME', ids: ['amc8', 'amc10', 'amc12', 'aime'] },
+  { name: 'Olympiads', ids: ['usajmo', 'usamo', 'imo'] },
+  { name: 'Older AMC', ids: ['ajhsme', 'ahsme'] },
+  { name: 'Tournaments', ids: CONTEST_ORDER.filter((c) => isInline(c)) as string[] },
+]
+  .map((g) => ({ name: g.name, items: stats.filter((s) => g.ids.includes(s.id)) }))
+  .filter((g) => g.items.length > 0);
+const allText = stats.reduce((k, s) => k + s.total, 0);
+const finderContests = [
+  ...GROUPS.flatMap((g) => g.items.map((s) => ({ id: s.id, label: s.label, n: s.total, group: g.name }))),
+  ...(PROBLEMS.length ? [{ id: 'orig', label: 'Originals', n: PROBLEMS.length, group: 'Originals' }] : []),
+];
 ---
 
-<Base title="Problems" section="problems" description="Filter past contest problems by contest, difficulty, topic and year.">
-  <header class="page-head">
-    <h1>Problems</h1>
-    <p class="lede">
-      Past contest problems, from AMC 8 to the IMO, plus originals written for this site. Filter, then open one.
-    </p>
-  </header>
-  <BankFilter client:load idxBase={`/idx/${META.idx_version}/`} topics={topics} equivalents={EQUIVALENTS} origEquiv={origEquiv} dField={TAXONOMY.tuple[6]} expected={expected} families={TAXONOMY.families} decode={decode} />
+<Base title="Problems" section="problems" description="Every past AMC, AIME, USAMO and IMO problem by contest, year and number, plus a shuffler and filters.">
+  {
+    hub ? (
+      <div class="problems-finder" data-testid="problems-finder">
+        <header class="page-head finder-head">
+          <h1>Problems</h1>
+          <p class="lede">
+            {fmtCount(allText)} past contest problems, AMC 8 to the IMO. Search, filter, or open a random one.
+          </p>
+          <p class="saved-entry-top">
+            <a class="btn btn-reveal saved-link" href="/problems?saved=1" data-saved-entry data-testid="saved-entry">
+              <svg class="save-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+                <path d="M4 1.75h8a.75.75 0 0 1 .75.75v11.6L8 11.1l-4.75 3V2.5A.75.75 0 0 1 4 1.75Z" />
+              </svg>
+              Saved for later<span data-saved-count></span>
+            </a>
+          </p>
+        </header>
+        <ProblemFinder client:only="preact" base={`/idx/${META.idx_version}/`} contests={finderContests} />
+        <nav aria-label="Browse by year" class="finder-years">
+          <h2 class="t-h3">Browse by year</h2>
+          <p class="t-small muted">Every exam as a grid of problem numbers, coloured by what you've solved.</p>
+          <ul class="year-chips">
+            {stats.map((s) => (
+              <li>
+                <a class="ychip" href={`/problems/${s.id}`}>
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    ) : (
+      <>
+        <header class="page-head">
+          <h1>Problems</h1>
+          <p class="lede">
+            Past contest problems, from AMC 8 to the IMO, plus originals written for this site. Filter, then open one.
+          </p>
+        </header>
+        <BankFilter client:load idxBase={`/idx/${META.idx_version}/`} topics={topics} equivalents={EQUIVALENTS} origEquiv={origEquiv} dField={TAXONOMY.tuple[6]} expected={expected} families={TAXONOMY.families} decode={decode} />
+      </>
+    )
+  }
 </Base>
+

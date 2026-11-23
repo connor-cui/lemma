@@ -1,5 +1,5 @@
-// AT-M1-04: on-screen grading with retry. A wrong choice shows "Not (X)." with *Try again* and *Show
-// answer*, and the response JSON has no `answer`; a second miss reveals the answer; the AIME field
+// AT-M1-04: on-screen grading with retry. A wrong choice shows "Not (X). One try left." with the choices
+// still live (UX round 2: no *Try again* step) and *Show answer*, and the response JSON has no `answer`; a second miss reveals the answer; the AIME field
 // treats "7" and "007" as equal. Runs in every engine.
 import { expect, loadKeys, test, wrongLetter } from './fixtures';
 
@@ -22,14 +22,21 @@ test('a miss offers retry; the second miss reveals the answer', async ({ page })
   expect(body1.results[0].correct).toBe(false);
   expect(JSON.stringify(body1)).not.toContain('answer');
   expect(res1.request().postDataJSON().reveal).toBe(false);
-  await expect(page.getByTestId('result')).toHaveText(/Not \([A-E]\)\./);
-  await expect(box.getByRole('button', { name: 'Try again' })).toBeVisible();
+  await expect(page.getByTestId('result')).toHaveText(/Not \([A-E]\)\. One try left\./);
+  await expect(box.getByRole('button', { name: 'Try again' })).toHaveCount(0);
   await expect(box.getByRole('button', { name: 'Show answer', exact: true })).toBeVisible();
   await expect(page.getByTestId('answer')).toHaveCount(0);
+  // The choices stay live, nothing is picked, and the miss is marked.
+  await expect(box.getByRole('radio', { name: choice(second) })).toBeEnabled();
+  await expect(box.getByRole('radio', { name: choice(first) })).not.toBeChecked();
+  await expect(page.locator(`li[data-choice="${first}"] .choice-mark`)).toHaveText('Tried');
+  await expect(page.getByTestId('retry-note')).toBeVisible();
 
-  // A click within 500 ms of the grade is taken as the second tap of a double tap (VB-01).
+  // Submitting the missed answer again doesn't spend the retry.
   await page.waitForTimeout(500);
-  await box.getByRole('button', { name: 'Try again' }).click();
+  await box.getByRole('radio', { name: choice(first) }).check();
+  await box.getByRole('button', { name: 'Submit' }).click();
+  await expect(box.getByRole('alert')).toContainText('You already tried');
   await box.getByRole('radio', { name: choice(second) }).check();
   const r2 = page.waitForResponse((r) => r.url().endsWith('/api/grade'));
   await box.getByRole('button', { name: 'Submit' }).click();
@@ -105,4 +112,35 @@ test('the grader refuses cross-origin and malformed requests', async ({ request,
   expect(good.headers()['cache-control']).toContain('no-store');
   expect(good.headers()['x-content-type-options']).toBe('nosniff');
   expect(good.headers()['content-security-policy']).toContain("default-src 'none'");
+});
+
+test('Save for later: the toggle on /p is kept on this device across a reload (UX round 2)', async ({
+  page,
+}) => {
+  await page.goto('/p/o-0003');
+  const save = page.getByTestId('save-toggle');
+  await expect(save).toBeEnabled();
+  await expect(save).toHaveAttribute('aria-pressed', 'false');
+  await expect(save).toHaveText('Save');
+  await save.click();
+  await expect(save).toHaveAttribute('aria-pressed', 'true');
+  await expect(save).toHaveText('Saved');
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          new Promise<number>((res) => {
+            const r = indexedDB.open('trainer');
+            r.onsuccess = () => {
+              const g = r.result.transaction('bookmarks').objectStore('bookmarks').count();
+              g.onsuccess = () => res(g.result);
+            };
+          }),
+      ),
+    )
+    .toBe(1);
+  await page.reload();
+  await expect(page.getByTestId('save-toggle')).toHaveAttribute('aria-pressed', 'true');
+  await page.getByTestId('save-toggle').click();
+  await expect(page.getByTestId('save-toggle')).toHaveAttribute('aria-pressed', 'false');
 });

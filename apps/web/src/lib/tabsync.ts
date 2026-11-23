@@ -1,7 +1,7 @@
 // Tells the other tabs of this site that a draft, a graded sheet or a card changed (TEC-03), so a tab
 // showing the same exam can pick up the rows or say that it is out of date. Missing BroadcastChannel
 // (old browsers) just means no message; the merged writes in lib/saver still keep every row.
-export type TabMessage = { kind: 'draft' | 'sheet' | 'card'; id: string };
+export type TabMessage = { kind: 'draft' | 'sheet' | 'card' | 'bookmark'; id: string };
 
 let ch: BroadcastChannel | null | undefined;
 function channel(): BroadcastChannel | null {

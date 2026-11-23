@@ -4,7 +4,6 @@
 // island grades through /api/grade. Tier C renders exactly like Tier O except: no hint ladder, "Solution
 // on AoPS ↗" links to the source page's problem section, and a proof problem gets self-assessment.
 import AttributionLine from '../../components/AttributionLine.astro';
-import ConfidenceTag from '../../components/ConfidenceTag';
 import DiagramPlate from '../../components/DiagramPlate.astro';
 import DifficultyBadge from '../../components/DifficultyBadge';
 import DifficultyCurve from '../../components/DifficultyCurve.astro';
@@ -13,6 +12,7 @@ import PositionEquiv from '../../components/PositionEquiv';
 import ProblemStatement from '../../components/ProblemStatement.astro';
 import AnswerBox from '../../islands/AnswerBox';
 import FreeAnswer from '../../islands/FreeAnswer';
+import SaveToggle from '../../islands/SaveToggle';
 import SelfAssess from '../../islands/SelfAssess';
 import { AIME_NOTE, answerKind, NO_TEXT_LEAD, noTextLink, solutionLinkText } from '../../lib/formats';
 import Base from '../../layouts/Base.astro';
@@ -130,7 +130,10 @@ const techniques = p.techniques.map((t) => techniqueName(t));
         <li aria-current="page">{tierC ? `#${tierC.n}` : title}</li>
       </ol>
     </nav>
-    <h1 class="problem-title">{title}</h1>
+    <div class="problem-title-row">
+      <h1 class="problem-title">{title}</h1>
+      <SaveToggle client:load problemId={p.id} />
+    </div>
     {p.topics.length > 0 && <p class="problem-meta t-small">{p.topics.map((t) => topicName(t)).join(' · ')}</p>}
   </header>
   <!-- M2: a contest problem reads top to bottom: statement and figures, then the answer directly under
@@ -254,12 +257,12 @@ const techniques = p.techniques.map((t) => techniqueName(t));
       )}
       <dt>Difficulty</dt>
       <dd class="difficulty-line" data-testid="difficulty">
+        {/* UX round 2: the D number and its position only, no "Rough guess" / estimate wording. */}
         <DifficultyBadge d={difficulty.d} state={difficulty.state} />
-        <ConfidenceTag state={difficulty.state} detail original={!tierC} />
         <PositionEquiv text={difficulty.equiv} />
       </dd>
     </dl>
-    <DifficultyCurve items={allCurveItems()} uid={`spark-${p.slug}`} variant="single" marker={{ d: difficulty.d, state: difficulty.state }} linkBars={false} />
+    <DifficultyCurve items={allCurveItems()} uid={`spark-${p.slug}`} variant="single" legendNote={false} marker={{ d: difficulty.d, state: difficulty.state }} linkBars={false} />
     <p class="label muted"><a href="/about/difficulty">How difficulty ratings work</a></p>
 
     <nav aria-label="Other problems" class="pager-cards">

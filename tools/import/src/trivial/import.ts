@@ -48,13 +48,14 @@ import {
   yamlText,
 } from '../aops/import';
 import { identifyTitle } from '../aops/page';
-import { type ParsedProblem, parseKeyItem, parseSection } from '../aops/parse';
+import { type ParsedProblem, type ProblemFailure, parseKeyItem, parseSection } from '../aops/parse';
 import { loadContent } from '../content';
 import { gateTierB, gateTierC } from '../gate';
 import { statementHashOf } from '../hash';
 import { appendIds } from '../idx';
 import { BUILD_DIR, posixRel, REPO_ROOT } from '../paths';
 import { yieldToLoop } from '../report';
+import { repairSource } from './repair';
 
 export const TRIVIAL_IMPORTER_ID = 'lemma-trivial-import/1';
 export const DEFAULT_DATA = 'content-inbox/trivial/public/data';
@@ -102,7 +103,38 @@ export interface TrivialOptions {
  * Per-test parse cache. Bump CACHE_VERSION whenever parsing, KaTeX checks or figure handling
  * change, so stale results are never reused. The key is the test file's sha256.
  */
-const CACHE_VERSION = `${TRIVIAL_IMPORTER_ID}+cache-2`;
+const CACHE_VERSION = `${TRIVIAL_IMPORTER_ID}+cache-3`;
+
+/**
+ * mc5 problems whose five answer choices exist only as pictures inside the problem's figures (each
+ * labelled (A)–(E) in the image; checked by eye on 2026-11-22), with no choice text in the data.
+ * They import with letter-only choices and every figure in the statement. Add an id only after
+ * looking at its figures: a problem whose choices are simply missing must stay skipped.
+ */
+export const CHOICES_IN_FIGURE: ReadonlySet<string> = new Set([
+  'ahsme-1969-31',
+  'ajhsme-1988-24',
+  'ajhsme-1989-11',
+  'ajhsme-1992-16',
+  'ajhsme-1992-20',
+  'ajhsme-1993-5',
+  'ajhsme-1994-4',
+  'ajhsme-1994-15',
+  'ajhsme-1994-18',
+  'ajhsme-1998-18',
+  'amc8-1999-20',
+  'amc8-2000-4',
+  'amc8-2001-19',
+  'amc12-2002a-25',
+  'amc8-2003-23',
+  'amc8-2003-24',
+  'amc10-2015b-8',
+  'amc8-2019-5',
+  'amc8-2022-4',
+  'amc8-2022-10',
+  'amc8-2023-2',
+  'amc8-2025-13',
+]);
 
 interface CacheEntry {
   version: string;
@@ -390,6 +422,48 @@ export function katexFailures(p: Pick<ParsedProblem, 'statement' | 'choices'>): 
   field('statement', p.statement, false);
   for (const c of p.choices ?? []) field(`choice_${c.label}`, c.src, true);
   return out;
+}
+
+/**
+ * Parses one Trivial problem (HTML with \( \) math) into statement, choices and figures: the
+ * choice split, the CHOICES_IN_FIGURE letters-only path, then the KaTeX source repairs. reportNotes
+ * go to the import report.
+ */
+export function parseTrivialProblem(
+  pid: string,
+  n: number,
+  html: string,
+  format: ProblemAnswerFormat,
+): { result: ParsedProblem | ProblemFailure; reportNotes: string[] } {
+  const reportNotes: string[] = [];
+  const parseFormat = format === 'mc5' ? 'mc5' : format === 'proof' ? 'proof' : 'int_0_999';
+  const nodes = parseHtml(html).children;
+  let r = parseSection(n, `Problem_${n}`, nodes, parseFormat, { texInText: true });
+  // Choices drawn inside the problem's figures (checked by eye): letters only, figures kept.
+  if ('reason' in r && format === 'mc5' && CHOICES_IN_FIGURE.has(pid)) {
+    const whole = parseSection(n, `Problem_${n}`, nodes, 'int_0_999', { texInText: true });
+    if (!('reason' in whole) && whole.figures.length > 0) {
+      r = {
+        ...whole,
+        choices: ['A', 'B', 'C', 'D', 'E'].map((label) => ({ label, src: '' })),
+        notes: [...whole.notes, 'the answer choices are drawn in the figure (letters only)'],
+      };
+      reportNotes.push('answer choices are drawn in the figure; imported with letters only');
+    }
+  }
+  if ('reason' in r) return { result: r, reportNotes };
+  const st = repairSource(r.statement);
+  const applied = new Set(st.applied);
+  const choices = r.choices?.map((c) => {
+    const x = repairSource(c.src);
+    for (const a of x.applied) applied.add(a);
+    return { ...c, src: x.out };
+  });
+  if (applied.size > 0) {
+    r = { ...r, statement: st.out, choices: choices ?? null };
+    reportNotes.push(`TeX repaired for KaTeX (${[...applied].join(', ')})`);
+  }
+  return { result: r, reportNotes };
 }
 
 function grantOf(contest: Contest): string {
@@ -697,10 +771,9 @@ export async function runTrivialImport(opts: TrivialOptions = {}): Promise<Trivi
         outcome.reason = `no https source URL in the data (${JSON.stringify(t.url ?? null)})`;
         continue;
       }
-      const parseFormat = format === 'mc5' ? 'mc5' : format === 'proof' ? 'proof' : 'int_0_999';
-      const r = parseSection(n, `Problem_${n}`, parseHtml(p.problem).children, parseFormat, {
-        texInText: true,
-      });
+      const parsedT = parseTrivialProblem(pid, n, p.problem, format);
+      for (const note of parsedT.reportNotes) report.notes.push(`#${n}: ${note}`);
+      const r = parsedT.result;
       if ('reason' in r) {
         outcome.status = 'skipped';
         outcome.reason = r.reason;

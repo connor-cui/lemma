@@ -115,7 +115,9 @@ export default defineConfig({
   build: { format: 'file' },
   // M1 has no accounts and no sessions; this also stops the adapter from adding a KV binding.
   session: false,
-  adapter: cloudflare({ imageService: 'passthrough', prerenderEnvironment: 'node' }),
+  // remoteBindings: false: the Workers AI binding (/api/ask, docs/m2/chatbot.md) is remote-only, and
+  // with remote bindings on, `astro dev` would demand a Cloudflare login. Off, the tutor says "resting".
+  adapter: cloudflare({ imageService: 'passthrough', prerenderEnvironment: 'node', remoteBindings: false }),
   // Order matters (M2): the precache list is written first, so a file-budget failure can never leave
   // sw.js with its marker unfilled; the budget then counts the finished output (_redirects included).
   integrations: [preact(), precacheList(), staticBudget()],

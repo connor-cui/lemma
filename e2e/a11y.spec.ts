@@ -124,7 +124,7 @@ for (const scheme of ['light', 'dark'] as const) {
       await page.getByTestId('sheet-header').getByRole('button', { name: 'Submit sheet' }).click();
       await page.getByRole('dialog').getByRole('button', { name: 'Submit sheet' }).click();
       await expect(page.getByTestId('score')).toBeVisible();
-      await page.getByRole('button', { name: /Rework my misses/ }).click();
+      await page.getByRole('button', { name: /Rework mistakes/ }).click();
       await expect(page.locator('.rework-field')).toHaveCount(1);
       await axe(page, `${scheme} rework`);
     });

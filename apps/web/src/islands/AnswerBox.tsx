@@ -1,7 +1,8 @@
 // AnswerBox (§9.4.5, §8.6): on-screen grading with retry before reveal. The choices (or the AIME
 // field) arrive as static slot HTML; this island owns submit, the result panel and the reveal gate.
-// A miss shows "Not quite." with *Try again* and *Show answer*; the answer appears after a second miss
-// or on request. Grades come from /api/grade (reveal:false on the first try, so no answer in the JSON).
+// A miss shows "Not (C). One try left." with the choices (or the field) still live and the missed one
+// marked "Tried": the next pick plus Submit grades the retry, with no extra *Try again* step (UX round 2).
+// The answer appears after a second miss or on request. Grades come from /api/grade (reveal:false on the first try, so no answer in the JSON).
 //
 // Focus (§9.9 keyboard paths, UI-A-03): every action that removes or disables the control it was
 // started from moves focus on purpose, to the next thing to act on or to the line that reports what
@@ -11,7 +12,7 @@
 // unanswered but has hints is restored, and the hints shown are fetched again.
 //
 // Technique tags are hint level 2 (§8.6), so they appear only after resolution (CONTRACTS round-B
-// rule 4). The result line sits above the action row, so on a phone it is in view next to *Try again*
+// rule 4). The result line sits above the action row, so on a phone it is in view next to Submit
 // (UI-B-03).
 import { type CardState, cardReducer, gradeRevealFlag, initialCard } from '@trainer/core/attempt/flow';
 import type { AttemptEvent } from '@trainer/core/attempt/outcome';
@@ -131,7 +132,6 @@ export default function AnswerBox({
   const [hints, setHints] = useState<string[]>([]);
   const [hintLevels, setHintLevels] = useState(levels);
   const [solutionHtml, setSolutionHtml] = useState<string | null>(null);
-  const [retrying, setRetrying] = useState(false);
   const epochRef = useRef(0);
   /** The choice (or integer) currently entered, for the action bar's "(B) selected". */
   const [selected, setSelected] = useState<string | null>(null);
@@ -193,15 +193,16 @@ export default function AnswerBox({
     setResponse(saved.response);
     setMessage(saved.message);
     setTried(saved.tried ?? (saved.card.phase === 'retry_offered' ? saved.response : null));
-    setRetrying(false);
+    // A card waiting for its retry comes back with nothing picked: the missed choice is marked "Tried".
+    const shownResponse = saved.card.phase === 'retry_offered' ? null : saved.response;
     const form = formRef.current;
     if (form) {
       for (const el of form.querySelectorAll<HTMLInputElement>('fieldset.answer-inputs input')) {
-        if (el.type === 'radio') el.checked = saved.response !== null && el.value === saved.response;
+        if (el.type === 'radio') el.checked = shownResponse !== null && el.value === shownResponse;
         else el.value = saved.response ?? '';
       }
     }
-    setSelected(saved.response);
+    setSelected(shownResponse);
     if ((saved.hints ?? saved.card.hintsUsed) === 0) setHints([]);
     // Fetch the hints the student had already seen, so they are still on screen.
     const shownHints = Math.min(2, saved.hints ?? saved.card.hintsUsed);
@@ -286,8 +287,8 @@ export default function AnswerBox({
 
   const resolved = card.phase === 'resolved';
   mineRef.current = { epoch: epochRef.current, card, hints: hints.length };
-  // After a miss the inputs stay locked until *Try again* (§8.6 step 1).
-  const locked = resolved || (card.phase === 'retry_offered' && !retrying);
+  // After a miss the inputs stay live for the one retry (§8.6 step 1, UX round 2); only resolution locks.
+  const locked = resolved;
 
   useEffect(() => {
     const form = formRef.current;
@@ -455,6 +456,8 @@ export default function AnswerBox({
   async function onSubmit(e: Event) {
     e.preventDefault();
     if (busy || locked || gradingRef.current) return;
+    // The second tap of a double tap on Submit must not grade the retry (VB-01).
+    if (card.phase === 'retry_offered' && performance.now() - gradedAt.current < 500) return;
     // NFKC first, so full-width digits and letters from an IME are read as ASCII (GRD-A-05).
     const raw = readResponse().normalize('NFKC');
     const check = validateResponse(format, raw);
@@ -472,7 +475,20 @@ export default function AnswerBox({
       return;
     }
     if (check.value === null) {
-      fail(format === 'mc5' ? 'Choose an answer first.' : 'Enter your answer first.');
+      fail(
+        card.phase === 'retry_offered'
+          ? format === 'mc5'
+            ? 'Choose another answer first.'
+            : 'Enter another answer first.'
+          : format === 'mc5'
+            ? 'Choose an answer first.'
+            : 'Enter your answer first.',
+      );
+      return;
+    }
+    // The retry is never spent on the answer that just missed.
+    if (card.phase === 'retry_offered' && tried !== null && check.value === tried) {
+      fail(`You already tried ${shown(format, tried)}. ${format === 'mc5' ? 'Choose' : 'Enter'} a different answer.`);
       return;
     }
     const persist = persistInGesture();
@@ -490,7 +506,7 @@ export default function AnswerBox({
       requestFocus('result');
       return;
     }
-    const submitKey = card.phase === 'retry_offered' ? 'submit-retry' : 'submit';
+    const submitKey = 'submit';
     try {
       const reveal = gradeRevealFlag(card, OPTS);
       const reply = await grade([{ problem_id: problemId, response: check.value }], { reveal });
@@ -510,15 +526,24 @@ export default function AnswerBox({
         requestFocus('result');
       } else {
         msg = `Not ${shown(format, check.value)}. One try left.`;
-        requestFocus('try-again');
+        // Focus stays where it is (Submit, or the field after Enter): the next pick grades the retry.
       }
       gradedAt.current = performance.now();
       if (state.phase === 'resolved') onResolved?.({ correct, revealed: false });
       setCard(state);
-      setRetrying(false);
       setAnswer(a);
       setResponse(check.value);
       setMessage(msg);
+      if (!correct && state.phase === 'retry_offered') {
+        // The miss stays marked ("Tried"); the choices are cleared for the retry. The field keeps the
+        // number, selected, so typing replaces it.
+        const form = formRef.current;
+        for (const el of form?.querySelectorAll<HTMLInputElement>('fieldset.answer-inputs input') ?? []) {
+          if (el.type === 'radio') el.checked = false;
+          else if (document.activeElement === el) el.select();
+        }
+        setSelected(format === 'mc5' ? null : check.value);
+      }
       void log(event, check.value, persist);
       const firstMiss = !correct && state.phase === 'retry_offered' ? check.value : tried;
       setTried(firstMiss);
@@ -539,25 +564,6 @@ export default function AnswerBox({
       setGrading(false);
       gradingRef.current = false;
     }
-  }
-
-  function onTryAgain(e?: Event) {
-    // The Submit that replaces this button must not get this click's activation (VA-02).
-    e?.preventDefault();
-    // The second tap of a double tap on Submit lands here: ignore a pointer click within 500 ms of the
-    // grade (VB-01). Keyboard activation (detail 0) is never a mis-tap.
-    if ((e as MouseEvent | undefined)?.detail && performance.now() - gradedAt.current < 500) return;
-    const form = formRef.current;
-    if (!form) return;
-    setRetrying(true);
-    for (const el of form.querySelectorAll<HTMLInputElement>('fieldset.answer-inputs input')) {
-      if (el.type === 'radio') el.checked = false;
-      else el.value = '';
-    }
-    setSelected(null);
-    // Short, so the bar stays one row; the full sentence is the note under it (VA-01).
-    setMessage('One try left.');
-    requestFocus('first-input');
   }
 
   async function showAnswer(from: string) {
@@ -601,7 +607,7 @@ export default function AnswerBox({
         // Only when the server says there is no such level does the *Hint* button go (UI-B-13).
         setHintLevels(hints.length);
         setError('There are no more hints for this problem.');
-        requestFocus(card.phase === 'retry_offered' ? (retrying ? 'submit-retry' : 'try-again') : 'submit');
+        requestFocus('submit');
       } else {
         // The button stays, so "try again" has something to try again with.
         setError(err instanceof ApiError ? err.message : `The hint could not be loaded.${SAVED_ERROR}`);
@@ -694,7 +700,6 @@ export default function AnswerBox({
     setHints([]);
     setSolutionHtml(null);
     setTried(null);
-    setRetrying(false);
     setSelected(null);
     epochRef.current += 1;
     requestFocus('first-input');
@@ -737,7 +742,9 @@ export default function AnswerBox({
             {error}
           </p>
         )}
-        {!error && !resolved && card.phase === 'unanswered' && (
+        {!error &&
+          !resolved &&
+          (card.phase === 'unanswered' || (selected !== null && selected !== response)) && (
           <p class="answer-bar-status" data-testid="bar-status">
             {selected ? (
               <span data-testid="selected">{shown(format, selected)} selected</span>
@@ -785,7 +792,7 @@ export default function AnswerBox({
           )}
         </p>
         <div class="btn-row bar-actions" data-testid="answer-actions">
-          {!resolved && card.phase === 'unanswered' && (
+          {!resolved && (
             <button
               type="submit"
               class="btn btn-primary btn-submit"
@@ -798,37 +805,11 @@ export default function AnswerBox({
               {grading ? 'Checking…' : 'Submit'}
             </button>
           )}
-          {!resolved &&
-            card.phase === 'retry_offered' &&
-            (retrying ? (
-              <button
-                type="submit"
-                class="btn btn-primary btn-submit"
-                disabled={!hydrated}
-                data-empty={hydrated && !hasSelection ? 'true' : undefined}
-                aria-busy={grading ? 'true' : undefined}
-                data-focus="submit-retry"
-                key="submit-retry"
-              >
-                {grading ? 'Checking…' : 'Submit'}
-              </button>
-            ) : (
-              <button
-                type="button"
-                class="btn btn-primary btn-submit"
-                onClick={onTryAgain}
-                disabled={busy}
-                data-focus="try-again"
-                key="try-again"
-              >
-                Try again
-              </button>
-            ))}
         </div>
       </div>
       {/* Hint and the reveal live apart from Submit, so a miss-tap can't take a hint (layout spec §2). */}
       <div class="btn-row answer-secondary">
-        {retrying && !resolved && (
+        {card.phase === 'retry_offered' && !resolved && (
           <p class="retry-note label muted" data-testid="retry-note">
             One more answer, then the answer is shown.
           </p>
@@ -842,7 +823,7 @@ export default function AnswerBox({
         {!resolved && !confirmReveal && (
           <button
             type="button"
-            class="btn-tertiary"
+            class="btn btn-reveal"
             disabled={!hydrated}
             onClick={() => {
               setConfirmReveal(true);

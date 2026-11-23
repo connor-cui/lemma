@@ -1733,3 +1733,697 @@ main:has([data-testid="split-exam"]) {
   padding: var(--sp-1) 0;
   font-variant-numeric: tabular-nums;
 }
+
+/* ------------------------------------------------ problems hub and contest grids (browse) ---- */
+.problems-list {
+  display: none;
+}
+.problems-filter-mode .problems-list {
+  display: block;
+}
+.problems-filter-mode .problems-hub {
+  display: none;
+}
+
+.hub-top {
+  display: grid;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-6);
+}
+@media (min-width: 840px) {
+  .hub-top {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+.hub-top .card {
+  padding: var(--sp-5);
+}
+.hub-shuffle .btn {
+  margin-top: var(--sp-3);
+}
+
+.jump-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--sp-2);
+}
+.jump-row {
+  display: flex;
+  gap: var(--sp-2);
+}
+.jump-row .input {
+  flex: 1;
+  min-width: 0;
+  height: var(--target);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.jump-msg {
+  margin: var(--sp-2) 0 0;
+}
+.jump .year-chips {
+  margin-top: var(--sp-2);
+}
+
+.hub-group {
+  margin-bottom: var(--sp-6);
+}
+.hub-group > h2 {
+  margin: 0 0 var(--sp-3);
+}
+.contest-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+}
+.contest-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  min-height: 100%;
+}
+.contest-card:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-hover);
+}
+.cc-name {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: 600;
+}
+.cc-meta,
+.cc-solved {
+  color: var(--ink-3);
+}
+.cc-bar {
+  display: block;
+  height: 4px;
+  margin-top: var(--sp-2);
+  border-radius: 2px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.cc-bar > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--correct);
+}
+.hub-filter {
+  margin: 0 0 var(--sp-7);
+}
+.cc-bar > .w-5 { width: 5%; }
+.cc-bar > .w-10 { width: 10%; }
+.cc-bar > .w-15 { width: 15%; }
+.cc-bar > .w-20 { width: 20%; }
+.cc-bar > .w-25 { width: 25%; }
+.cc-bar > .w-30 { width: 30%; }
+.cc-bar > .w-35 { width: 35%; }
+.cc-bar > .w-40 { width: 40%; }
+.cc-bar > .w-45 { width: 45%; }
+.cc-bar > .w-50 { width: 50%; }
+.cc-bar > .w-55 { width: 55%; }
+.cc-bar > .w-60 { width: 60%; }
+.cc-bar > .w-65 { width: 65%; }
+.cc-bar > .w-70 { width: 70%; }
+.cc-bar > .w-75 { width: 75%; }
+.cc-bar > .w-80 { width: 80%; }
+.cc-bar > .w-85 { width: 85%; }
+.cc-bar > .w-90 { width: 90%; }
+.cc-bar > .w-95 { width: 95%; }
+.cc-bar > .w-100 { width: 100%; }
+
+.browse-head h1 {
+  margin-bottom: var(--sp-2);
+}
+.browse-actions {
+  margin: var(--sp-4) 0 var(--sp-5);
+}
+.browse-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-5);
+  margin-bottom: var(--sp-2);
+}
+.browse-status p {
+  margin: 0;
+  color: var(--ink-2);
+}
+.browse-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-3);
+  color: var(--ink-3);
+  margin: 0 0 var(--sp-4);
+}
+.browse-decade {
+  margin-bottom: var(--sp-3);
+}
+
+.pgrid-wrap {
+  overflow-x: auto;
+  margin: var(--sp-2) 0 var(--sp-4);
+}
+.pgrid {
+  border-collapse: separate;
+  border-spacing: 3px;
+}
+.pgrid th {
+  font-weight: 500;
+  color: var(--ink-3);
+  font-size: 12px;
+  text-align: center;
+}
+.pgrid th.pgrid-exam {
+  text-align: left;
+  white-space: nowrap;
+  padding-right: var(--sp-3);
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+  z-index: 1;
+}
+.pgrid tbody th.pgrid-exam a {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.pgrid td {
+  padding: 0;
+}
+
+.cell,
+.cell-demo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.cell-demo {
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+}
+a.cell:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.cell.is-solved {
+  background: var(--correct);
+  border-color: var(--correct);
+  color: var(--on-correct);
+}
+.cell.is-missed {
+  background: var(--wrong-wash);
+  border-color: var(--wrong);
+  color: var(--wrong);
+  font-weight: 600;
+}
+.cell.is-tried {
+  border: 2px dashed var(--wrong);
+}
+.cell.is-none {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--line);
+  color: var(--ink-3);
+  opacity: 0.6;
+}
+.hide-solved .cell.is-solved {
+  visibility: hidden;
+}
+@media (pointer: coarse) {
+  .cell {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.browse-others {
+  margin: var(--sp-7) 0;
+}
+.browse-others h2 {
+  margin-bottom: var(--sp-3);
+}
+
+/* ---------------------------------------------------------------- problem finder (/problems) ---- */
+.finder-head {
+  margin-bottom: var(--sp-5);
+}
+.finder {
+  max-width: 960px;
+}
+.finder-search .input {
+  width: 100%;
+  height: 52px;
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+}
+.finder-search .input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.finder-contests {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--sp-2) var(--sp-4);
+  margin: var(--sp-4) 0 var(--sp-3);
+}
+.fchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.fchip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  list-style: none;
+}
+.fchip::-webkit-details-marker {
+  display: none;
+}
+.fchip[aria-pressed="true"] {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-action);
+}
+.fchip:hover {
+  border-color: var(--ink);
+}
+.finder-more {
+  position: relative;
+}
+.finder-more > summary::after {
+  content: " ▾";
+  margin-left: 4px;
+}
+.finder-more[open] > .fchips {
+  margin-top: var(--sp-2);
+}
+.finder-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.finder-filters .select {
+  height: 40px;
+  padding: 0 var(--sp-6) 0 var(--sp-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+.finder-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin: var(--sp-5) 0 var(--sp-2);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--line);
+}
+.finder-count {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.finder-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.frow {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: var(--sp-3);
+  align-items: center;
+  padding: var(--sp-3) var(--sp-2);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+.frow:hover {
+  background: var(--surface-hover);
+}
+.frow-mark {
+  text-align: center;
+  font-weight: 700;
+}
+.frow.is-solved .frow-mark {
+  color: var(--correct);
+}
+.frow.is-missed .frow-mark,
+.frow.is-tried .frow-mark {
+  color: var(--wrong);
+}
+.frow-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.frow-label {
+  font-weight: 600;
+  font-size: 15px;
+}
+.frow-preview {
+  color: var(--ink-2);
+  font-family: var(--font-statement);
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.frow-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--ink-3);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.frow-fig {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+}
+.dchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 64px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+.dchip-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  outline: 1px solid var(--line-strong);
+}
+.finder-empty,
+.finder-more-row {
+  margin: var(--sp-5) 0;
+  text-align: center;
+}
+.finder-years {
+  margin: var(--sp-7) 0;
+  max-width: 960px;
+}
+.finder-years .year-chips {
+  margin-top: var(--sp-3);
+}
+@media (max-width: 639px) {
+  .frow {
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: var(--sp-2);
+  }
+  .frow-meta {
+    grid-column: 2;
+  }
+  .frow-preview {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .finder-filters .select {
+    flex: 1 1 45%;
+  }
+}
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+fieldset.finder-contests {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+/* ================================================================ UX round 2 ==== */
+
+/* Save / Saved (bookmark) toggle: a compact bordered pill, beside the title on /p, in the shuffler's
+   action row and next to each inline tournament problem. */
+.problem-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.problem-title-row .problem-title {
+  min-width: 0;
+}
+
+.save-toggle-wrap {
+  display: inline-flex;
+  flex: none;
+}
+
+.btn.save-toggle {
+  min-height: 36px;
+  margin-block: -4px;
+  padding: 0 var(--sp-3) 0 10px;
+  gap: 6px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+/* The hit area stays 44 px tall without growing the row. */
+.btn.save-toggle {
+  position: relative;
+}
+
+.btn.save-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+.save-icon path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.btn.save-toggle.is-on {
+  background: var(--accent-wash);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--accent);
+}
+
+.btn.save-toggle.is-on .save-icon path {
+  fill: currentColor;
+}
+
+@media (hover: hover) {
+  .btn.save-toggle:hover {
+    background: var(--surface-hover);
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+
+  .btn.save-toggle.is-on:hover {
+    background: var(--accent-wash);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+}
+
+.btn.save-toggle[disabled] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.inline-q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.inline-q-head .q-label {
+  margin: 0;
+}
+
+/* "Show answer without trying" / "Show answer": a secondary pill with a visible edge, quieter than Hint. */
+.btn.btn-reveal {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink-2);
+}
+
+@media (hover: hover) {
+  .btn.btn-reveal:hover {
+    background: var(--surface-hover);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    color: var(--ink);
+  }
+}
+
+.btn.btn-reveal[disabled] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* Prev / Next on /p: compact link cards sized to their text, Previous at the start and Next at the end,
+   at every width (they used to stretch over half or all of the column with the text in one corner). */
+.problem-after .pager-cards,
+.container:has(> .problem-layout.is-stacked) > .problem-after .pager-cards {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-3);
+}
+
+.problem-after .pager-card,
+.container:has(> .problem-layout.is-stacked) > .problem-after .pager-card {
+  flex: 0 1 15rem;
+  gap: 2px;
+  min-width: 0;
+  max-width: calc(50% - var(--sp-3) / 2);
+  min-height: 56px;
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.problem-after .pager-card.is-next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.problem-after .pager-card .card-title {
+  overflow-wrap: anywhere;
+}
+
+/* The finder's saved view. */
+.saved-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  margin: var(--sp-3) 0 0;
+}
+
+.saved-entry .save-icon {
+  flex: none;
+}
+
+.fchip.fchip-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fchip.fchip-saved[aria-pressed="true"] .save-icon path {
+  fill: currentColor;
+}
+
+.finder-saved-note {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+/* The review of a graded exam (Rework mistakes / Review skipped problems) in the question view. */
+.review-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+}
+
+.review-head .review-title {
+  margin: 0 auto 0 0;
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  font-weight: 600;
+}
+
+.review-note {
+  margin: 0 0 var(--sp-3);
+  color: var(--ink-2);
+}
+
+.saved-entry-top {
+  margin: var(--sp-3) 0 0;
+}
+
+.saved-link .save-icon path {
+  fill: currentColor;
+}
+
+/* A review lists only its questions: one column, top to bottom. */
+.rail-rows.rail-review {
+  grid-auto-flow: row;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+main p.saved-entry-top > a.saved-link {
+  display: inline-flex;
+  min-height: var(--target);
+  line-height: var(--lh-ui);
+}
+
+/* Audit: a long unbreakable inline formula (e.g. /exams/amc12/2010a at 390 px) scrolls inside its own
+   paragraph on phones instead of widening the page. */
+@media (max-width: 639px) {
+  .statement p,
+  .qp-choices {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 2px;
+  }
+}

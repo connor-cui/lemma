@@ -7,7 +7,7 @@ const base = `http://127.0.0.1:${PORT}`;
 module.exports = {
   ci: {
     collect: {
-      startServerCommand: `node apps/web/node_modules/wrangler/bin/wrangler.js dev --cwd apps/web --port ${PORT} --ip 127.0.0.1`,
+      startServerCommand: `node apps/web/node_modules/wrangler/bin/wrangler.js dev --local --cwd apps/web --port ${PORT} --ip 127.0.0.1`,
       startServerReadyPattern: 'Ready on',
       startServerReadyTimeout: 120000,
       url: [`${base}/p/o-0001`, `${base}/p/o-0003`, `${base}/exams/amc10/2023a`, `${base}/exams/aime/2024i`],

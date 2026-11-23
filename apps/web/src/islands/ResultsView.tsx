@@ -1,5 +1,8 @@
 // ResultsView (§9.4.3, §8.6): official score from the first submission, ✓ / ✕ / – rows with answers
-// hidden, *Rework my misses* (only ✕ rows, one batched grade, score unchanged) and *Reveal all answers*.
+// hidden, *Rework mistakes* (only ✕ rows, one batched grade, score unchanged), *Review skipped problems*
+// (the same for blank rows) and *Reveal all answers*. On an exam with text (SplitExam passes `review`),
+// both reviews open the split-exam question view with only those questions, ← → moving between just
+// them (UX round 2); the answer-sheet-only exams keep the fields in the rows.
 // A resolved row shows its answer, difficulty with position equivalent and "See solutions" links; before
 // resolution those links do not exist in the DOM (§8.6 step 3). Focus moves on purpose after every
 // action that removes the button it came from (UI-A-03).
@@ -7,7 +10,7 @@ import { openReworkTargets, REWORK_REVEAL, reworkSummaryLine } from '@trainer/co
 import { normalizeResponse } from '@trainer/core/grading';
 import { resultsSummaryLine, scoreBreakdown } from '@trainer/core/scoring';
 import type { Contest, RatingState } from '@trainer/core/types';
-import { render } from 'preact';
+import { type ComponentChildren, render } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import DifficultyBadge from '../components/DifficultyBadge';
 import ExternalLink from '../components/ExternalLink';
@@ -49,7 +52,20 @@ export interface SheetResult {
   score_with_late?: number;
 }
 
+/** What the question view of a review needs (SplitExam renders it with SplitView). */
+export interface ReviewApi {
+  problems: SheetProblem[];
+  responses: (string | null)[];
+  cur: number;
+  onGo: (k: number) => void;
+  onChange: (k: number, v: string | null) => void;
+}
+
+type ReviewKind = 'wrong' | 'blank';
+
 interface Props {
+  /** The question view for *Rework mistakes* and *Review skipped problems* (exams with text). */
+  review?: (api: ReviewApi) => ComponentChildren;
   examId: string;
   contest: Contest;
   format: 'mc5' | 'int_0_999';
@@ -67,7 +83,9 @@ function fmtAnswer(format: Props['format'], a: string): string {
 
 export default function ResultsView(props: Props) {
   const { examId, contest, format, problems, result, solutionTemplates, onChange, releaseId } = props;
-  const [reworking, setReworking] = useState(false);
+  const [reviewing, setReviewing] = useState<ReviewKind | null>(null);
+  const reworking = reviewing !== null;
+  const [reviewCur, setReviewCur] = useState(0);
   const [draft, setDraft] = useState<Record<string, string | null>>({});
   const [confirmReveal, setConfirmReveal] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -112,8 +130,42 @@ export default function ResultsView(props: Props) {
   // step 1): a rework that misses again shows the answer, so the sheet can't be used to find an answer
   // by elimination.
   const open = openReworkTargets(result.results, result.rework, result.answers);
+  // Blank rows not yet answered in a review or revealed: the same one graded try each (UX round 2).
+  const skipped = result.results.flatMap((r, i) => {
+    const key = String(i + 1);
+    const rw = result.rework[key];
+    return r === null && result.answers[key] === undefined && (rw === undefined || rw.correct === null)
+      ? [i]
+      : [];
+  });
+  const targets = reviewing === 'blank' ? skipped : open;
   // Only rows with an answer are graded; *Grade reworked answers* waits for one (UI-B-14).
-  const answeredDraft = open.filter((i) => normalizeResponse(format, draft[String(i + 1)] ?? null) !== null);
+  const answeredDraft = targets.filter(
+    (i) => normalizeResponse(format, draft[String(i + 1)] ?? null) !== null,
+  );
+  const inView = reviewing !== null && props.review !== undefined;
+
+  function startReview(kind: ReviewKind) {
+    setReviewing(kind);
+    setReviewCur(0);
+    setError('');
+    setStatus('');
+    if (props.review) {
+      requestFocus('review-h');
+      requestAnimationFrame(() => rootRef.current?.scrollIntoView({ block: 'start' }));
+    } else {
+      if (kind === 'blank') setShowAll(true);
+      requestFocus('rework-first');
+    }
+  }
+
+  function endReview() {
+    const kind = reviewing;
+    setReviewing(null);
+    setDraft({});
+    requestFocus(kind === 'blank' ? 'skipped-open' : 'rework-open');
+    if (props.review) requestAnimationFrame(() => rootRef.current?.scrollIntoView({ block: 'start' }));
+  }
 
   async function gradeRework() {
     setBusy(true);
@@ -144,14 +196,19 @@ export default function ResultsView(props: Props) {
           shownNow++;
         }
       });
-      const line = reworkSummaryLine(regrades);
+      const fixed = regrades.filter((r) => r === true).length;
+      const line =
+        reviewing === 'blank'
+          ? `Skipped problems: ${fixed} of ${regrades.length} right`
+          : reworkSummaryLine(regrades);
       onChange({ ...result, rework, answers, reworkLine: line });
       const shownText =
         shownNow > 0 ? ` The answer${shownNow === 1 ? ' is' : 's are'} shown for the rest.` : '';
       setStatus(`${line}.${shownText} Your official score stays ${result.score}.`);
-      setReworking(false);
+      setReviewing(null);
       setDraft({});
       requestFocus('status');
+      if (props.review) requestAnimationFrame(() => rootRef.current?.scrollIntoView({ block: 'start' }));
       void logRework(items, regrades);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Something went wrong. Try again.');
@@ -269,6 +326,68 @@ export default function ResultsView(props: Props) {
     });
   }
 
+  if (inView && props.review) {
+    const rows = targets.map((i) => problems[i] as SheetProblem);
+    const responses = targets.map((i) => draft[String(i + 1)] ?? null);
+    const k = targets.length;
+    const done = answeredDraft.length;
+    return (
+      <section
+        class="split-exam split-review"
+        aria-labelledby="review-h"
+        data-testid="split-exam"
+        data-review={reviewing}
+        ref={rootRef}
+      >
+        <div class="sheet-header review-head" data-testid="review-head">
+          <h2 id="review-h" class="review-title" tabIndex={-1} data-focus="review-h">
+            {reviewing === 'blank' ? 'Skipped problems' : 'Rework mistakes'}
+          </h2>
+          <span class="sheet-count" data-testid="review-count">
+            {done}/{k}
+            <span aria-hidden="true"> answered</span>
+            <span class="visually-hidden"> answered</span>
+          </span>
+          <button
+            type="button"
+            class="btn btn-primary"
+            onClick={gradeRework}
+            disabled={busy || done === 0}
+            data-focus="grade-rework"
+          >
+            Grade answers
+          </button>
+          <button type="button" class="btn" onClick={endReview} disabled={busy} data-testid="review-back">
+            Back to results
+          </button>
+        </div>
+        {error && (
+          <p class="field-error" role="alert">
+            {error}
+          </p>
+        )}
+        <p class="review-note t-small" data-testid="review-note">
+          {reviewing === 'blank'
+            ? `Only the ${k === 1 ? 'question' : `${k} questions`} you left blank.`
+            : `Only the ${k === 1 ? 'question' : `${k} questions`} you got wrong.`}{' '}
+          {k > 1 ? '← and → move between them. ' : ''}Each gets one graded try; a miss shows the answer.
+          Your official score stays {result.score}.
+        </p>
+        {props.review({
+          problems: rows,
+          responses,
+          cur: Math.min(reviewCur, Math.max(0, k - 1)),
+          onGo: setReviewCur,
+          onChange: (j, v) => {
+            const i = targets[j];
+            if (i === undefined) return;
+            setDraft((d) => ({ ...d, [String(i + 1)]: v }));
+          },
+        })}
+      </section>
+    );
+  }
+
   return (
     <section class="results" aria-labelledby="results-h" data-testid="results" ref={rootRef}>
       {/* The score card (§3.9): the score, the summary, a proportion bar, the actions; the strip beside it. */}
@@ -318,14 +437,24 @@ export default function ResultsView(props: Props) {
               <button
                 type="button"
                 class="btn btn-primary"
-                onClick={() => {
-                  setReworking(true);
-                  requestFocus('rework-first');
-                }}
+                onClick={() => startReview('wrong')}
                 disabled={busy}
                 data-focus="rework-open"
+                data-testid="rework-open"
               >
-                Rework my misses ({open.length})
+                Rework mistakes ({open.length})
+              </button>
+            )}
+            {skipped.length > 0 && !reworking && (
+              <button
+                type="button"
+                class={open.length > 0 ? 'btn' : 'btn btn-primary'}
+                onClick={() => startReview('blank')}
+                disabled={busy}
+                data-focus="skipped-open"
+                data-testid="skipped-open"
+              >
+                Review skipped problems ({skipped.length})
               </button>
             )}
             {reworking && (
@@ -339,15 +468,7 @@ export default function ResultsView(props: Props) {
                 >
                   Grade reworked answers
                 </button>
-                <button
-                  type="button"
-                  class="btn"
-                  onClick={() => {
-                    setReworking(false);
-                    requestFocus('rework-open');
-                  }}
-                  disabled={busy}
-                >
+                <button type="button" class="btn" onClick={endReview} disabled={busy}>
                   Cancel
                 </button>
               </>
@@ -453,7 +574,7 @@ export default function ResultsView(props: Props) {
             const ans = resolvedAnswer(i);
             const rw = result.rework[String(p.n)];
             const yours = result.rows[i]?.response ?? null;
-            const isOpen = reworking && open.includes(i);
+            const isOpen = reworking && targets.includes(i);
             const mark = first === true ? '✓' : first === false ? '✕' : '–';
             const word = first === true ? 'Correct' : first === false ? 'Incorrect' : 'Blank';
             const cls = first === true ? 'status-correct' : first === false ? 'status-wrong' : 'muted';

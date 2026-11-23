@@ -19,7 +19,10 @@ import '../styles/components.css';
 import '../styles/m2.css';
 import '../styles/chrome.css';
 import '../styles/landing.css';
+// Ask Lemma, the math tutor (docs/m2/chatbot.md): its own sheet, last, so it never shifts other rules.
+import '../styles/chat.css';
 import Mark from '../components/Mark.astro';
+import MathChat from '../islands/MathChat';
 import { TEXT_PROBLEMS } from '../lib/data';
 import { THEME_BOOT } from '../lib/theme-boot.mjs';
 import {
@@ -59,6 +62,10 @@ const HAS_TEXT = TEXT_PROBLEMS.size > 0;
 // WEB-10: canonical only with a real site address (omitted while `site` is trainer.invalid).
 const pub = publicSite(Astro.site);
 const canonical = pub && !noindex ? new URL(Astro.url.pathname, pub).href : null;
+// Ask Lemma reads the problem on screen: on /p/<id> pages the slug is the problem id.
+const chatProblemId = /^\/p\/([a-z0-9]+(?:-[a-z0-9]+)+)$/.exec(
+  Astro.url.pathname.replace(/\.html$/, ''),
+)?.[1];
 ---
 
 <!doctype html>
@@ -164,11 +171,25 @@ const canonical = pub && !noindex ? new URL(Astro.url.pathname, pub).href : null
         </p>
       </div>
     </footer>
+    <!-- Ask Lemma (docs/m2/chatbot.md): a small launcher; the panel and KaTeX load on first open. It hides
+         itself while a mock exam runs. -->
+    <MathChat client:idle problemId={chatProblemId} />
     <script>
-      // Minimal service worker, production only (§10.11). Never caches /api/*.
-      if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+      // Offline mode is off (the user's decision, 2026-11-22): a cached copy showed stale pages and an
+      // "offline" page whenever the server restarted. Remove any worker and caches an earlier visit
+      // installed. Progress lives in IndexedDB, which this doesn't touch.
+      if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+          navigator.serviceWorker
+            .getRegistrations()
+            .then((regs) => Promise.all(regs.map((r) => r.unregister())))
+            .catch(() => undefined);
+          if ('caches' in window) {
+            caches
+              .keys()
+              .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+              .catch(() => undefined);
+          }
         });
       }
     </script>

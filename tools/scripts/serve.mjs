@@ -11,6 +11,8 @@ const child = spawn(
   [
     join(web, 'node_modules', 'wrangler', 'bin', 'wrangler.js'),
     'dev',
+    // Local bindings only: the Workers AI binding (Ask Lemma) needs a Cloudflare login otherwise.
+    '--local',
     '--port',
     port,
     '--ip',

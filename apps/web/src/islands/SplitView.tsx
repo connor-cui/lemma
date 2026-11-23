@@ -40,6 +40,11 @@ interface Props {
   children?: ComponentChildren;
   /** The submit control at the end of the list (the header has the other). */
   footer?: ComponentChildren;
+  /**
+   * A review of a graded sheet (Rework mistakes / Review skipped problems): `problems` holds only the
+   * questions under review, so ← → and the list move between just those. No flags.
+   */
+  review?: boolean;
 }
 
 function FlagIcon() {
@@ -51,7 +56,7 @@ function FlagIcon() {
 }
 
 export default function SplitView(props: Props) {
-  const { problems, format, responses, flags, cur, onGo, onChange, onFlag } = props;
+  const { problems, format, responses, flags, cur, onGo, onChange, onFlag, review = false } = props;
   const n = problems.length;
   const qsRef = useRef<HTMLDivElement>(null);
   const paneRef = useRef<HTMLElement>(null);
@@ -189,7 +194,7 @@ export default function SplitView(props: Props) {
         }
         return;
       }
-      if (k === 'F' && target >= 0) {
+      if (k === 'F' && target >= 0 && !review) {
         e.preventDefault();
         L.onFlag(target);
         return;
@@ -210,7 +215,7 @@ export default function SplitView(props: Props) {
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('pointerdown', onDown);
     };
-  }, [problems]);
+  }, [problems, review]);
 
   function onQChange(e: Event) {
     const t = e.target as HTMLInputElement;
@@ -246,7 +251,7 @@ export default function SplitView(props: Props) {
   }
 
   const shown = (v: string | null) => (v === null ? 'blank' : format === 'mc5' ? v : v);
-  const rowsPerCol = Math.ceil(n / 2);
+  const rowsPerCol = review ? n : Math.ceil(n / 2);
   const flagLabel = flags[cur] ? 'Flagged' : 'Flag';
 
   return (
@@ -267,19 +272,22 @@ export default function SplitView(props: Props) {
             <span class="visually-hidden">Previous question</span>
           </button>
           <h3 id="q-h" class="q-title" tabIndex={-1} ref={headRef} data-focus="sheet-h" data-testid="q-title">
-            Question {curP?.n} <span class="q-of">of {n}</span>
+            Question {curP?.n}{' '}
+            <span class="q-of">{review ? `· ${cur + 1} of ${n}` : `of ${n}`}</span>
           </h3>
-          <button
-            type="button"
-            class={`btn q-flag${flags[cur] ? ' is-on' : ''}`}
-            aria-pressed={flags[cur] ? 'true' : 'false'}
-            onClick={() => onFlag(cur)}
-            data-testid="q-flag"
-          >
-            <FlagIcon />
-            <span class="q-flag-label">{flagLabel}</span>
-            <span class="visually-hidden"> for review</span>
-          </button>
+          {!review && (
+            <button
+              type="button"
+              class={`btn q-flag${flags[cur] ? ' is-on' : ''}`}
+              aria-pressed={flags[cur] ? 'true' : 'false'}
+              onClick={() => onFlag(cur)}
+              data-testid="q-flag"
+            >
+              <FlagIcon />
+              <span class="q-flag-label">{flagLabel}</span>
+              <span class="visually-hidden"> for review</span>
+            </button>
+          )}
           <button
             type="button"
             class="btn q-arrow"
@@ -292,7 +300,8 @@ export default function SplitView(props: Props) {
           </button>
         </div>
         <p class="visually-hidden" aria-live="polite" data-testid="q-announce">
-          Question {curP?.n} of {n}, {curV === null ? 'blank' : `answer ${shown(curV)}`}
+          Question {curP?.n}{review ? `, ${cur + 1} of ${n} to review` : ` of ${n}`},{' '}
+          {curV === null ? 'blank' : `answer ${shown(curV)}`}
           {flags[cur] ? ', flagged' : ''}.
         </p>
         {/* biome-ignore lint/a11y/noStaticElementInteractions: delegated from the panels' own fields */}
@@ -325,7 +334,11 @@ export default function SplitView(props: Props) {
                 <kbd>A</kbd>–<kbd>E</kbd> answer
               </>
             )}{' '}
-            · <kbd>F</kbd> flag
+            {!review && (
+              <>
+                · <kbd>F</kbd> flag
+              </>
+            )}
           </p>
         </div>
       </section>
@@ -335,7 +348,7 @@ export default function SplitView(props: Props) {
           <span>{answered} answered</span> · <strong data-testid="blank-count">{blanks} blank</strong>
           {flagged > 0 && <span> · {flagged} flagged</span>}
         </p>
-        <ol class={`rail-rows rail-${format === 'mc5' ? 'mc5' : 'int'} rail-r${rowsPerCol}`}>
+        <ol class={`rail-rows rail-${format === 'mc5' ? 'mc5' : 'int'} ${review ? 'rail-review' : `rail-r${rowsPerCol}`}`}>
           {problems.map((p, i) => {
             const v = responses[i] ?? null;
             const f = flags[i] === true;
@@ -375,16 +388,18 @@ export default function SplitView(props: Props) {
                     onChange={(x) => onChange(i, x)}
                   />
                 )}
-                <button
-                  type="button"
-                  class={`rail-flag${f ? ' is-on' : ''}`}
-                  aria-pressed={f ? 'true' : 'false'}
-                  aria-label={`Flag question ${p.n} for review`}
-                  onClick={() => onFlag(i)}
-                  data-testid={`rail-flag-${p.n}`}
-                >
-                  <FlagIcon />
-                </button>
+                {!review && (
+                  <button
+                    type="button"
+                    class={`rail-flag${f ? ' is-on' : ''}`}
+                    aria-pressed={f ? 'true' : 'false'}
+                    aria-label={`Flag question ${p.n} for review`}
+                    onClick={() => onFlag(i)}
+                    data-testid={`rail-flag-${p.n}`}
+                  >
+                    <FlagIcon />
+                  </button>
+                )}
                 {pick === i && (
                   // biome-ignore lint/a11y/useSemanticElements: a small button group, not a form fieldset
                   <div
@@ -436,21 +451,21 @@ export default function SplitView(props: Props) {
           onClick={openSheet}
           data-testid="split-chip"
         >
-          <span class="chip-q">
-            Q {curP?.n}/{n}
-          </span>
+          <span class="chip-q">{review ? `Q ${curP?.n} · ${cur + 1}/${n}` : `Q ${curP?.n}/${n}`}</span>
           <span class="chip-sep"> · </span>
           <span class="chip-blank">{blanks} blank</span>
         </button>
-        <button
-          type="button"
-          class={`btn split-flag${flags[cur] ? ' is-on' : ''}`}
-          aria-pressed={flags[cur] ? 'true' : 'false'}
-          onClick={() => onFlag(cur)}
-        >
-          <FlagIcon />
-          <span class="visually-hidden">Flag for review</span>
-        </button>
+        {!review && (
+          <button
+            type="button"
+            class={`btn split-flag${flags[cur] ? ' is-on' : ''}`}
+            aria-pressed={flags[cur] ? 'true' : 'false'}
+            onClick={() => onFlag(cur)}
+          >
+            <FlagIcon />
+            <span class="visually-hidden">Flag for review</span>
+          </button>
+        )}
         <button type="button" class="btn split-next" onClick={() => go(cur + 1)} disabled={cur === n - 1}>
           Next<span aria-hidden="true"> →</span>
         </button>

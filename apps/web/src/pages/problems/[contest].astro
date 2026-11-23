@@ -1,0 +1,171 @@
+---
+// One contest's problems as a grid (browse redesign): a row per exam (newest first), a column per problem
+// number, each cell a link to that problem. Decades fold, newest open. ProblemStatuses colours each cell by
+// this device's attempt (solved / missed / tried) and can hide solved ones. Research: students navigate
+// contest → year → number, and every problem keeps its source line (reports/Study app color and layout.md).
+import ProblemStatuses from '../../islands/ProblemStatuses';
+import Base from '../../layouts/Base.astro';
+import { EXAMS, type Exam, TEXT_PROBLEMS } from '../../lib/data';
+import { CONTEST_LABEL, CONTEST_ORDER, type ContestId, examPath, isInline } from '../../lib/routes';
+import { fmtCount, plural } from '../../lib/site';
+
+export function getStaticPaths() {
+  return CONTEST_ORDER.filter((c) => EXAMS.some((e) => e.contest === c)).map((c) => ({ params: { contest: c } }));
+}
+
+const contest = Astro.params.contest as ContestId;
+const label = CONTEST_LABEL[contest];
+const inline = isInline(contest);
+const exams: Exam[] = EXAMS.filter((e) => e.contest === contest).sort(
+  (a, b) => b.year - a.year || a.variant.localeCompare(b.variant) || a.label.localeCompare(b.label),
+);
+const maxN = Math.max(...exams.map((e) => e.problems.length));
+const withText = exams.reduce((k, e) => k + e.problems.filter((p) => TEXT_PROBLEMS.has(p.problem_id)).length, 0);
+const ys = exams.map((e) => e.year);
+const span = Math.min(...ys) === Math.max(...ys) ? String(ys[0]) : `${Math.min(...ys)}–${Math.max(...ys)}`;
+
+/** The row's name without the contest ("2023 A", "2005 February Algebra"). */
+function rowName(e: Exam): string {
+  // "2023 AMC 10A" → "2023 A"; "2021 Fall AMC 10A" → "2021 Fall A".
+  const rest = e.label.replace(String(e.year), '').replace(label, '').replace(/\s+/g, ' ').trim();
+  return rest ? `${e.year} ${rest}` : String(e.year);
+}
+
+interface Cell {
+  n: number;
+  href: string | null;
+  pid: string;
+  title: string;
+}
+function cells(e: Exam): Cell[] {
+  return e.problems.map((p) => {
+    const t = TEXT_PROBLEMS.get(p.problem_id);
+    const d = p.difficulty?.d;
+    const diff = typeof d === 'number' ? ` · D≈${d.toFixed(1)}` : '';
+    if (!t) return { n: p.n, href: null, pid: p.problem_id, title: `${e.label} #${p.n} · statement not on this site` };
+    return {
+      n: p.n,
+      href: inline ? `${examPath(e.exam_id)}#iq-${p.n}` : `/p/${p.problem_id}`,
+      // A shared AMC 10/12 problem is saved under its canonical id (its page redirects there).
+      pid: t.dup_of ?? p.problem_id,
+      title: `${e.label} #${p.n}${diff}`,
+    };
+  });
+}
+
+// Decades, newest open; small contests are one block.
+const groups: { key: string; label: string; exams: Exam[] }[] = [];
+if (exams.length <= 12) groups.push({ key: 'all', label: '', exams });
+else {
+  for (const e of exams) {
+    const key = String(Math.floor(e.year / 10) * 10);
+    let g = groups.find((x) => x.key === key);
+    if (!g) groups.push((g = { key, label: '', exams: [] }));
+    g.exams.push(e);
+  }
+  for (const g of groups) {
+    const lo = Math.min(...g.exams.map((e) => e.year));
+    const hi = Math.max(...g.exams.map((e) => e.year));
+    g.label = lo === hi ? String(lo) : `${lo}–${hi}`;
+  }
+}
+const others = CONTEST_ORDER.filter((c) => c !== contest && EXAMS.some((e) => e.contest === c));
+---
+
+<Base title={`${label} problems`} section="problems" description={`Every ${label} problem, ${span}, by year and problem number.`}>
+  <div class="browse" data-contest={contest}>
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="/problems">Problems</a></li>
+        <li aria-current="page">{label}</li>
+      </ol>
+    </nav>
+    <header class="browse-head">
+      <h1>{label}</h1>
+      <p class="t-lede">
+        {plural(withText, 'problem')} from {plural(exams.length, inline ? 'round' : 'exam')}, {span}. Pick a
+        square to open that problem.
+      </p>
+      <div class="btn-row browse-actions">
+        <a class="btn btn-primary" href={`/shuffle?c=${contest}`}>Shuffle {label}</a>
+        <a class="btn" href={`/problems?c=${contest}`}>Search and filter {label}</a>
+      </div>
+    </header>
+
+    <ProblemStatuses client:idle mode="grid" />
+
+    <p class="browse-legend t-small" aria-hidden="true">
+      <span class="cell-demo">7</span> not tried
+      <span class="cell-demo is-solved">7</span> solved
+      <span class="cell-demo is-missed">7</span> missed
+      <span class="cell-demo is-tried">7</span> tried
+      <span class="cell-demo is-none">7</span> not on this site
+    </p>
+
+    {
+      groups.map((g, gi) => {
+        const table = (
+          <div class="pgrid-wrap">
+            <table class="pgrid">
+              <caption class="visually-hidden">
+                {label} {g.label} problems by exam and number
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="pgrid-exam">Exam</th>
+                  {Array.from({ length: maxN }, (_, i) => (
+                    <th scope="col" class="pgrid-n">{i + 1}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {g.exams.map((e) => (
+                  <tr>
+                    <th scope="row" class="pgrid-exam">
+                      <a href={examPath(e.exam_id)}>{rowName(e)}</a>
+                    </th>
+                    {cells(e).map((c) => (
+                      <td>
+                        {c.href ? (
+                          <a class="cell" href={c.href} data-pid={c.pid} title={c.title} aria-label={c.title}>
+                            {c.n}
+                          </a>
+                        ) : (
+                          <span class="cell is-none" title={c.title}>
+                            {c.n}
+                          </span>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+        return g.key === 'all' ? (
+          table
+        ) : (
+          <details class="exam-decade browse-decade" open={gi === 0}>
+            <summary>
+              <span class="t-h3">{g.label}</span>{' '}
+              <span class="t-small exams-contest-range">{plural(g.exams.length, inline ? 'round' : 'exam')}</span>
+            </summary>
+            {table}
+          </details>
+        );
+      })
+    }
+
+    <nav aria-label="Other contests" class="browse-others">
+      <h2 class="t-h3">Other contests</h2>
+      <ul class="year-chips">
+        {others.map((c) => (
+          <li>
+            <a class="ychip" href={`/problems/${c}`}>{CONTEST_LABEL[c]}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</Base>

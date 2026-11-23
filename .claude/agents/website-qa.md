@@ -33,7 +33,7 @@ Build is in `apps/web/dist` (rebuild with `npx tsx tools/import/src/build.ts` th
 `cd apps/web && node node_modules/astro/bin/astro.mjs build` if needed). Serve on your port (default 4630):
 
 ```bash
-cd apps/web && node node_modules/wrangler/bin/wrangler.js dev --port 4630 --ip 127.0.0.1 --var TRAINER_RL_OFF:1 --persist-to .wrangler/state-<port>
+cd apps/web && node node_modules/wrangler/bin/wrangler.js dev --local --port 4630 --ip 127.0.0.1 --var TRAINER_RL_OFF:1 --persist-to .wrangler/state-<port>
 ```
 
 To test LAN-style access you may also bind `--ip 0.0.0.0` on another port and open it via the machine's LAN

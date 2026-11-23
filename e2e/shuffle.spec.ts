@@ -112,8 +112,10 @@ test('retry before reveal, the streak, the source line and the AoPS solution lin
   await ready(page);
   expect(await current(page)).toBe(id);
   await expect(page.getByTestId('streak')).toContainText('2');
-  await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
-  await page.getByRole('button', { name: 'Try again' }).click();
+  // The retry is live at once (UX round 2): no Try again step.
+  await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
+  await expect(page.getByTestId('result')).toContainText('One try left');
+  await page.waitForTimeout(500);
   await box.locator(`input[value="${w2}"]`).locator('xpath=ancestor::label').click();
   await box.getByRole('button', { name: 'Submit' }).click();
   await expect(page.getByTestId('answer')).toHaveText(`(${ans})`);

@@ -227,3 +227,55 @@ test('an exam without text keeps the M1 answer sheet', async ({ page }) => {
   await expect(page.getByTestId('sheet')).toBeVisible();
   await expect(page.getByTestId('split-exam')).toHaveCount(0);
 });
+
+test('graded split exam: Rework mistakes and Review skipped problems open just those questions (UX round 2)', async ({
+  page,
+}) => {
+  const { KEYS } = loadKeys();
+  const key = (n: number) => KEYS[`${AMC}-${n}`]?.answer ?? 'A';
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await startExam(page, '/exams/amc10/1999z');
+  // Q1 right, Q3 and Q5 wrong, the rest blank.
+  const pick = async (n: number, letter: string) => {
+    await page.getByTestId(`rail-ans-${n}`).click();
+    await page.getByTestId('rail-picker').getByRole('button', { name: letter, exact: true }).click();
+  };
+  await pick(1, key(1));
+  await pick(3, wrongLetter(key(3)));
+  await pick(5, wrongLetter(key(5)));
+  await page.getByTestId('sheet-header').getByRole('button', { name: 'Submit sheet' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Submit sheet' }).click();
+  await expect(page.getByTestId('score')).toBeVisible();
+
+  // Rework mistakes: the question view with only #3 and #5; → and ← move between just those.
+  await page.getByRole('button', { name: 'Rework mistakes (2)' }).click();
+  const review = page.locator('[data-review="wrong"]');
+  await expect(review).toBeVisible();
+  await expect(page.getByTestId('q-title')).toHaveText(/Question 3\s*· 1 of 2/);
+  await expect(page.locator('.q-panel:not([hidden])')).toHaveCount(1);
+  await expect(page.locator('.q-panel:not([hidden])')).toHaveAttribute('data-q', '3');
+  await expect(page.getByTestId('answer-list').locator('.rail-row')).toHaveCount(2);
+  await expect(page.getByTestId('q-flag')).toHaveCount(0);
+  await page.getByTestId('q-next').click();
+  await expect(page.getByTestId('q-title')).toHaveText(/Question 5\s*· 2 of 2/);
+  await expect(page.getByTestId('q-next')).toBeDisabled();
+  await page.getByTestId('q-title').focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.getByTestId('q-title')).toHaveText(/Question 3/);
+  // Answer #3 right in the question view, then grade.
+  await page.locator('.q-panel:not([hidden])').locator(`input[value="${key(3)}"]`).locator('xpath=ancestor::label').click();
+  await review.getByRole('button', { name: 'Grade answers' }).click();
+  await expect(page.getByTestId('results')).toBeVisible();
+  await expect(page.getByTestId('results-status')).toContainText('Reworked: 1 of 1 fixed');
+  await expect(page.getByTestId('score')).toContainText(String(officialScore('amc10', [true, null, false, null, false, ...Array(20).fill(null)])));
+
+  // Review skipped problems: the 22 blanks, the same way.
+  await page.getByRole('button', { name: 'Review skipped problems (22)' }).click();
+  await expect(page.locator('[data-review="blank"]')).toBeVisible();
+  await expect(page.getByTestId('q-title')).toHaveText(/Question 2\s*· 1 of 22/);
+  await page.getByTestId('q-next').click();
+  await expect(page.getByTestId('q-title')).toHaveText(/Question 4\s*· 2 of 22/);
+  await page.getByTestId('review-back').click();
+  await expect(page.getByTestId('results')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Review skipped problems (22)' })).toBeFocused();
+});
