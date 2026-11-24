@@ -117,8 +117,14 @@ export type LinksConfig = z.infer<typeof LinksConfigSchema>;
 // ---------------------------------------------------------------------------------------------
 // Tier B exams (metadata only; no problem text, §5.2)
 
+/** Primary subject of a contest problem (one per problem; topics refine it). */
+export const SubjectSchema = z.enum(['algebra', 'geometry', 'number_theory', 'combinatorics']);
+export type Subject = z.infer<typeof SubjectSchema>;
+
 export const ExamProblemSchema = z.object({
   n: z.number().int().positive(),
+  /** Primary subject. Usually merged at build time from content/topics.json (tools/import/src/topics.ts). */
+  subject: SubjectSchema.optional(),
   topics: z.array(z.string()).default([]),
   techniques: z.array(z.string()).default([]),
   has_diagram: z.boolean().default(false),

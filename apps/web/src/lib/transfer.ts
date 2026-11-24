@@ -18,6 +18,7 @@ import {
   previewTransferCode,
   TransferCodeError,
 } from '@trainer/local/transfer';
+import { readSettingsByPrefix } from './idb-read';
 import { db } from './local';
 import type { SummaryLike } from './transfer-text';
 
@@ -67,9 +68,29 @@ export interface Preview {
   conflict: string | null;
 }
 
-function preview(what: string, s: ImportSummary): Preview {
+/**
+ * Names the diagnostics in an import plan (DQ-12): new `diag:res:` results are counted as diagnostics;
+ * other new `diag:` records (a test in progress, review progress) are left out of "other saved items".
+ * Results have unique keys, so a result this device lacks is always added.
+ */
+async function withDiagnostics(
+  s: ImportSummary,
+  incoming: readonly { key: string; value: unknown }[],
+): Promise<SummaryLike> {
+  const here = new Set((await readSettingsByPrefix<unknown>('diag:')).map((x) => x.key));
+  let diagnostics = 0;
+  let other = 0;
+  for (const r of incoming) {
+    if (!r.key.startsWith('diag:') || here.has(r.key)) continue;
+    if (r.key.startsWith('diag:res:')) diagnostics++;
+    else other++;
+  }
+  return { ...(s as SummaryLike), diagnostics, diag_other: other };
+}
+
+function preview(what: string, s: ImportSummary, summary: SummaryLike = s as SummaryLike): Preview {
   return {
-    summary: s as SummaryLike,
+    summary,
     conflict:
       s.conflicts > 0
         ? refusalMessage(what, refusalReason(s), s).replace(/ Nothing was changed\.$/, '')
@@ -78,7 +99,8 @@ function preview(what: string, s: ImportSummary): Preview {
 }
 
 export async function previewCode(code: string): Promise<Preview> {
-  return preview('This code', (await previewTransferCode(await openDb(), code)).summary);
+  const r = await previewTransferCode(await openDb(), code);
+  return preview('This code', r.summary, await withDiagnostics(r.summary, r.payload.settings));
 }
 
 export async function applyCode(code: string, force: boolean): Promise<SummaryLike> {
@@ -92,7 +114,8 @@ export async function readBackup(file: File): Promise<ParsedBackup> {
 }
 
 export async function previewBackupFile(b: ParsedBackup): Promise<Preview> {
-  return preview('This backup', await previewBackup(await openDb(), b, { mode: 'merge' }));
+  const s = await previewBackup(await openDb(), b, { mode: 'merge' });
+  return preview('This backup', s, await withDiagnostics(s, b.settings));
 }
 
 export async function importBackupFile(b: ParsedBackup, force: boolean): Promise<SummaryLike> {

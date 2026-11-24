@@ -273,22 +273,6 @@ small,
   border: 0;
 }
 
-.skip-link {
-  position: absolute;
-  left: var(--sp-2);
-  top: -100px;
-  z-index: 100;
-  background: var(--surface);
-  color: var(--ink);
-  padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-2);
-}
-
-.skip-link:focus {
-  top: var(--sp-2);
-}
-
 /* ------------------------------------------------------------- container, grid ---- */
 /* §2.1: one left edge, one well. 16 px on phones, 32 from 640, a 1120 px centred well from 1280. */
 .container {

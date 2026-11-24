@@ -126,6 +126,11 @@ for (const scheme of ['light', 'dark'] as const) {
       await expect(page.getByTestId('score')).toBeVisible();
       await page.getByRole('button', { name: /Rework mistakes/ }).click();
       await expect(page.locator('.rework-field')).toHaveCount(1);
+      // Rework centres its field, which can leave the result strip half under the sticky top bar; where it
+      // lands depends on the height of every row above (2026-11-24 density fix: shorter exam choices moved it
+      // from fully hidden to half hidden). Bring the strip fully into view so target-size measures the strip
+      // itself, not its overlap with the bar. The rework field stays rendered for every other rule.
+      await page.evaluate(() => window.scrollTo(0, 0));
       await axe(page, `${scheme} rework`);
     });
 

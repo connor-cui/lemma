@@ -63,6 +63,8 @@ interface Props {
   decode: { textFlag?: number; variants?: string[] };
   contests: { id: string; label: string }[];
   topics: { id: string; name: string; bit: number }[];
+  /** Subject groups of the topic list ([prefix, name]): `t=geo` is every geometry topic. */
+  groups: readonly (readonly [string, string])[];
   years: [number, number];
   releaseId: string;
 }
@@ -154,7 +156,7 @@ function bareInputs(e: Entry): string | null {
       (l) =>
         `<li data-choice="${l}"><label class="choice"><input type="radio" name="answer" value="${l}" aria-label="(${l})"><span class="choice-letter" aria-hidden="true">${l}</span><span class="choice-body"></span><span class="choice-mark" data-choice-mark="${l}"></span></label></li>`,
     ).join('');
-    return `<fieldset class="answer-inputs"><legend>Your answer</legend><ul class="choices choices-bare">${items}</ul></fieldset>`;
+    return `<fieldset class="answer-inputs"><legend>Your answer</legend><ul class="choices choices-bare choices-row">${items}</ul></fieldset>`;
   }
   const fid = `answer-${e.id}`;
   return `<fieldset class="answer-inputs int-answer"><legend>Your answer</legend><input id="${fid}" name="answer" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="go" aria-describedby="${fid}-hint"><label for="${fid}">A whole number from 0 to 999</label><p class="field-error" id="${fid}-err" role="alert" hidden data-field-error></p><span id="${fid}-hint" class="field-hint">${AIME_NOTE}</span></fieldset>`;
@@ -188,6 +190,7 @@ export default function Shuffler({
   decode,
   contests,
   topics,
+  groups,
   years,
   releaseId,
 }: Props) {
@@ -426,10 +429,18 @@ export default function Shuffler({
             data-testid="topic"
           >
             <option value="">All topics</option>
-            {presentTopics.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name}
-              </option>
+            {groups.map((g) => (
+              // Whole subjects (t=geo), then their topics: the diagnostic links to both.
+              <optgroup key={g[0]} label={g[1]}>
+                <option value={g[0]}>All of {g[1]}</option>
+                {presentTopics
+                  .filter((t) => t.id.startsWith(`${g[0]}.`))
+                  .map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.name}
+                    </option>
+                  ))}
+              </optgroup>
             ))}
           </select>
         </label>
@@ -667,9 +678,6 @@ export default function Shuffler({
               </button>
             </div>
           )}
-          {ready && loaded?.attribution && (
-            <div class="shuffle-attribution" dangerouslySetInnerHTML={{ __html: loaded.attribution }} />
-          )}
         </div>
         <div class="problem-aside">
           {ready && !textMissing && kind === 'free' && (
@@ -709,6 +717,11 @@ export default function Shuffler({
             </AnswerBox>
           )}
         </div>
+        {/* Density fix: the attribution reads under the answer, so nothing sits between the stem and its
+            choices (as on /p phones). */}
+        {ready && loaded?.attribution && (
+          <div class="shuffle-attribution" dangerouslySetInnerHTML={{ __html: loaded.attribution }} />
+        )}
         {/* Density review DENS-02: on desktop a rail beside the problem (the answer stays under the
             statement): this round's streak, the problem's topics and difficulty, and Skip / Next. */}
         <aside class="shuffle-rail" aria-label="This problem" data-testid="shuffle-rail">

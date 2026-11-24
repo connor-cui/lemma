@@ -60,11 +60,9 @@
   box-shadow: var(--shadow-2);
 }
 
-/* Where the answer bar is sticky at the bottom (phones, tablets, short screens), sit above it. */
+/* Where the answer bar is sticky at the bottom (phones, tablets, short screens), the button docks into it
+   (density round 2, below). The error note still sits above the bar. */
 @media (max-width: 1023px), (max-height: 479px) {
-  body:has([data-testid="answer-bar"]) .ask-fab {
-    bottom: calc(var(--actionbar-h) + var(--sp-3) + env(safe-area-inset-bottom));
-  }
 
   body:has([data-testid="answer-bar"]) .ask-fab-error {
     bottom: calc(
@@ -77,8 +75,9 @@
   }
 }
 
-/* Small phones: the icon alone keeps the button off the content; the name stays for screen readers. */
-@media (max-width: 399px) {
+/* Phones: the icon alone (a 44 px circle) keeps the button off the content; the name stays for screen
+   readers. Round 2: below 640 px (it was 400), and in the answer bar below 1024 px (below). */
+@media (max-width: 639px) {
   .ask-fab {
     padding: 0 12px;
   }
@@ -189,7 +188,7 @@
   padding: var(--sp-4);
   display: flex;
   flex-direction: column;
-  gap: var(--sp-3);
+  gap: var(--sp-5);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
 }
@@ -378,5 +377,151 @@
   .chat-panel,
   .chat-panel[open] {
     display: none;
+  }
+}
+
+/* ============================================================ density round 2: never over content ==== */
+/* docs/reviews/density/round2-fixes.md. The floating button covered the landing specimen's Submit and
+   tile E on tablets, tile A on a phone /shuffle, text at 320 and the settings field at 1280. A fixed button
+   can't avoid in-flow content by spacing, so it docks into a bar instead:
+
+   - Below 1024 px on a page with an answer bar: in the bar's left slot (the bar reserves it), carried with
+     the bar by anchor positioning whether the bar is stuck or in flow. Once the bar has scrolled away, the
+     button falls back to the corner. Browsers without anchor positioning keep the corner, at the bar's
+     height, so it sits in the slot whenever the bar is stuck.
+   - From 640 px elsewhere (and from 1024 px everywhere): in the top bar, left of the links.
+   - Phones without an answer bar: the corner, with the footer padded so the page end scrolls clear. */
+.ask-fab {
+  z-index: 21;
+}
+
+.topnav {
+  anchor-name: --topnav;
+}
+
+@position-try --ask-corner {
+  inset: auto calc(var(--gutter) + env(safe-area-inset-right)) calc(var(--sp-4) + env(safe-area-inset-bottom)) auto;
+}
+
+@media (max-width: 1023px), (max-height: 479px) {
+  .answer-bar {
+    anchor-name: --answer-bar;
+    padding-left: calc(var(--gutter) + var(--target) + var(--sp-3) + env(safe-area-inset-left));
+  }
+
+  body:has(.answer-bar) .ask-fab {
+    left: calc(var(--gutter) + env(safe-area-inset-left));
+    right: auto;
+    bottom: calc((var(--actionbar-h) - var(--target)) / 2 + env(safe-area-inset-bottom));
+    padding: 0 12px;
+  }
+
+  body:has(.answer-bar) .ask-fab > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+/* The landing specimen's answers sit in a static action row from 640 px (density.css): no bar to dock to. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .specimen .answer-bar {
+    anchor-name: none;
+    padding-left: 0;
+  }
+
+  body:has(.specimen .answer-bar) .ask-fab {
+    left: auto;
+    right: calc(var(--gutter) + env(safe-area-inset-right));
+    bottom: calc(var(--sp-4) + env(safe-area-inset-bottom));
+  }
+}
+
+@supports (anchor-name: --a) {
+  @media (min-width: 640px) and (min-height: 480px) {
+    .ask-fab {
+      position-anchor: --topnav;
+      inset: auto;
+      top: anchor(top);
+      right: calc(anchor(left) + var(--sp-2));
+      position-try-fallbacks: --ask-corner;
+      position-visibility: always;
+    }
+
+    /* In the top bar it is a quiet grey button like the site's .btn, so it doesn't compete with the
+       page's one black primary action. */
+    body:not(:has(.answer-bar)) .ask-fab {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+  }
+
+  @media (min-width: 1024px) and (min-height: 480px) {
+    .ask-fab {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+  }
+
+  @media (min-width: 640px) and (min-height: 480px) and (hover: hover) {
+    body:not(:has(.answer-bar)) .ask-fab:hover {
+      background: var(--surface-hover);
+      box-shadow: inset 0 0 0 1px var(--line-strong);
+    }
+  }
+
+  @media (min-width: 1024px) and (min-height: 480px) and (hover: hover) {
+    .ask-fab:hover {
+      background: var(--surface-hover);
+      box-shadow: inset 0 0 0 1px var(--line-strong);
+    }
+  }
+
+  /* 640–1023: a 44 px circle in the top bar, where the links leave about 90 px (the links are 44 px tall, so the
+     button lines up with their top). */
+  @media (min-width: 640px) and (max-width: 1023px) and (min-height: 480px) {
+    .ask-fab {
+      padding: 0 12px;
+    }
+
+    .ask-fab > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 1023px), (max-height: 479px) {
+    body:has(.answer-bar) .ask-fab {
+      position-anchor: --answer-bar;
+      inset: auto;
+      top: calc(anchor(top) + (var(--actionbar-h) - var(--target)) / 2);
+      left: calc(anchor(left) + var(--gutter) + env(safe-area-inset-left));
+      position-try-fallbacks: --ask-corner;
+      position-visibility: always;
+    }
+  }
+
+  /* 640–1023 on the landing page: the specimen has no bar to dock to, so the top bar, as elsewhere. */
+  @media (min-width: 640px) and (max-width: 1023px) and (min-height: 480px) {
+    body:has(.specimen .answer-bar) .ask-fab {
+      position-anchor: --topnav;
+      inset: auto;
+      top: anchor(top);
+      right: calc(anchor(left) + var(--sp-2));
+    }
+  }
+}
+
+/* Phones: the page end scrolls clear of the corner button. */
+@media (max-width: 639px) {
+  .footer {
+    padding-bottom: calc(var(--target) + 2 * var(--sp-4) + env(safe-area-inset-bottom));
   }
 }

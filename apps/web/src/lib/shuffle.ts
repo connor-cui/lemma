@@ -194,18 +194,36 @@ function within(v: number, r: Range): boolean {
   return (a === null || v >= a) && (b === null || v <= b);
 }
 
+/** Subject groups of the topic filter: `t=geo` matches any geometry topic (the diagnostic links here). */
+export const SUBJECT_GROUPS = [
+  ['alg', 'Algebra'],
+  ['geo', 'Geometry'],
+  ['nt', 'Number theory'],
+  ['comb', 'Combinatorics'],
+] as const;
+
+/**
+ * The topic filter as a bit mask: one topic (`t=geo.circles`), or a whole subject (`t=geo`, every
+ * topic id under `geo.`). Undefined for no filter or an unknown value (an old link is ignored).
+ */
+export function topicFilterMask(t: string, topicBits: ReadonlyMap<string, number>): number | undefined {
+  let mask = 0;
+  for (const [id, b] of topicBits) if (id === t || id.startsWith(`${t}.`)) mask |= 1 << b;
+  return t && mask ? mask : undefined;
+}
+
 export function applyShuffle(
   entries: readonly Entry[],
   f: ShuffleFilters,
   topicBits: ReadonlyMap<string, number>,
 ): Entry[] {
-  const bit = f.t ? topicBits.get(f.t) : undefined;
+  const mask = topicFilterMask(f.t, topicBits);
   return entries.filter(
     (e) =>
       (f.c.length === 0 || f.c.includes(e.contest)) &&
       within(e.year, f.y) &&
       within(e.d, f.d) &&
-      (bit === undefined || (e.topicMask & (1 << bit)) !== 0) &&
+      (mask === undefined || (e.topicMask & mask) !== 0) &&
       (!f.text || e.hasText),
   );
 }

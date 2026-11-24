@@ -1,0 +1,38 @@
+---
+// The diagnostic test (docs/m2/diagnostic.md): a 25-problem baseline in AMC format, and retests on
+// demand, scored on one scale. The page is a small shell: the island reads this device's diagnostics
+// and loads the item pool (/idx/v<hash>/diagnostic.json, ids and difficulty only) when a test starts.
+// Problem text comes from each problem's own page. No answers are in the page or the pool.
+import 'katex/dist/katex.min.css';
+import katexMain from 'katex/dist/fonts/KaTeX_Main-Regular.woff2?url';
+import katexMath from 'katex/dist/fonts/KaTeX_Math-Italic.woff2?url';
+import serif400 from '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2?url';
+import '../styles/diagnostic.css';
+import Diagnostic from '../islands/Diagnostic';
+import Base from '../layouts/Base.astro';
+import { EQUIVALENTS, META, TAXONOMY } from '../lib/data';
+
+const equiv = JSON.stringify(
+  EQUIVALENTS.map((t) => ({ contest: t.contest, n: t.n, d: t.d.map((x) => Math.round(x * 1000) / 1000) })),
+);
+const topics = TAXONOMY.topics.map((t) => ({ id: t.id, name: t.name, bit: t.bit }));
+---
+
+<Base
+  title="Diagnostic"
+  section="diagnostic"
+  description="Find your level: a free 25-question diagnostic in AMC format, scored with harder problems counting more, by subject, with every mistake to rework."
+>
+  <Fragment slot="head">
+    <link rel="preload" as="font" type="font/woff2" href={serif400} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={katexMain} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={katexMath} crossorigin />
+  </Fragment>
+  <div class="diag-page">
+    <header class="page-head diag-head">
+      <h1>Diagnostic</h1>
+      <p class="t-lede">Find your level in 25 problems, see your weakest subjects, then retest whenever you're ready.</p>
+    </header>
+    <Diagnostic client:load idxBase={`/idx/${META.idx_version}/`} releaseId={META.release_id} equiv={equiv} topics={topics} />
+  </div>
+</Base>

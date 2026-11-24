@@ -129,7 +129,7 @@
   --sp-9: 96px;
   --sp-10: 128px;
   --space-section: var(--sp-7);
-  --space-landing: var(--sp-8);
+  --space-landing: var(--sp-7);
   --space-page-top: var(--sp-6);
 
   /* §2.5 radii */
@@ -211,8 +211,7 @@
   :root {
     --cols: 12;
     --topbar-h: 52px;
-    --space-section: var(--sp-8);
-    --space-landing: var(--sp-9);
+    --space-landing: var(--sp-8);
     --space-page-top: var(--sp-7);
     /* Height-aware on desktop (LAYOUT-02 option A, LAYOUT-R05): 288 px at 800 tall, 256 px at 768, so the
        question after the figure sits near the last choice. */

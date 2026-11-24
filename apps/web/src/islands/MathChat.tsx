@@ -13,7 +13,7 @@ interface Props {
 
 /** True while an exam is running: the split-screen exam is on screen, or a timed sheet is counting. */
 export function examRunning(doc: Document = document): boolean {
-  if (doc.querySelector('[data-testid="split-exam"]')) return true;
+  if (doc.querySelector('[data-testid="split-exam"], [data-testid="diag-exam"]')) return true;
   for (const t of doc.querySelectorAll('[data-testid="sheet"] [data-testid="timer"]')) {
     if ((t.textContent ?? '').trim() !== 'Untimed') return true;
   }

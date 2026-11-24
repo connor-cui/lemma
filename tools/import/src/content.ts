@@ -19,6 +19,8 @@ import {
   ProblemIdxSchema,
   ProblemSchema,
   parseYaml,
+  type Subject,
+  SubjectSchema,
   type Taxonomy,
   TaxonomySchema,
   validate,
@@ -30,6 +32,7 @@ import {
   type TierCRecord,
   type TierORecord,
 } from '@trainer/render';
+import { z } from 'zod';
 import { isFixturePath, posixRel, REPO_ROOT, safeJoin } from './paths';
 
 export interface LoadError {
@@ -184,6 +187,44 @@ export function buildTierC(
   };
 }
 
+/**
+ * content/topics.json (written by tools/import/src/topics.ts): problem id -> primary subject and
+ * taxonomy topics for contest problems. Kept outside the exam YAMLs so a re-import never loses it.
+ */
+const TopicMapSchema = z.object({
+  version: z.number().int().positive(),
+  problems: z.record(
+    z.string(),
+    z.looseObject({ subject: SubjectSchema, topics: z.array(z.string()) }),
+  ),
+});
+type TopicMap = Map<string, { subject: Subject; topics: string[] }>;
+
+function loadTopicMap(file: string, errors: LoadError[]): TopicMap {
+  const map: TopicMap = new Map();
+  if (!existsSync(file)) return map;
+  try {
+    const raw = validate(TopicMapSchema, JSON.parse(readText(file)), file);
+    for (const [id, e] of Object.entries(raw.problems)) map.set(id, { subject: e.subject, topics: e.topics });
+  } catch (e) {
+    errors.push({ file, message: errMsg(e) });
+  }
+  return map;
+}
+
+/** Fills each problem slot's subject and (when the YAML has none, i.e. no hand tags) its topics. */
+function applyTopicMap(exam: Exam, map: TopicMap): Exam {
+  if (map.size === 0) return exam;
+  return {
+    ...exam,
+    problems: exam.problems.map((p) => {
+      const t = map.get(`${exam.exam_id}-${p.n}`);
+      if (!t) return p;
+      return { ...p, subject: p.subject ?? t.subject, topics: p.topics.length ? p.topics : t.topics };
+    }),
+  };
+}
+
 function errMsg(e: unknown): string {
   if (e instanceof ContentSchemaError) return e.issues.join('; ');
   return e instanceof Error ? e.message : String(e);
@@ -199,11 +240,15 @@ export function loadContent(dir: string): Content {
   for (const f of ['rights/grants.yaml', 'links.yaml', 'taxonomy.yaml']) track(join(dir, f));
   const snapshot = loadSnapshot(dir);
 
+  const tagFile = join(dir, 'topics.json');
+  track(tagFile);
+  const tagMap = loadTopicMap(tagFile, errors);
+
   const exams: TierBRecord[] = [];
   for (const f of listYaml(join(dir, 'exams'))) {
     track(f);
     try {
-      const exam = validate(ExamSchema, parseYaml(readText(f), f), f);
+      const exam = applyTopicMap(validate(ExamSchema, parseYaml(readText(f), f), f), tagMap);
       if (basename(f).replace(/\.ya?ml$/, '') !== exam.exam_id) {
         errors.push({ file: f, message: `file name must be ${exam.exam_id}.yaml` });
       }

@@ -3,8 +3,15 @@
 // block-level <div class="diagram-anchor" data-diagram="n"></div> after the sentence that names the
 // diagram, so the page splits on the anchor and inserts the plate between pieces without touching the
 // sanitized markup. Unanchored statement diagrams follow the statement.
+//
+// figureFirst (density round 2): on /p, a statement with one figure puts the plate first and keeps an
+// empty anchor where it was. From 1024 px the figure floats from the top of the statement, so the text
+// wraps beside it from its first line (no empty band beside the stem). Narrower, the statement is a flex
+// column and CSS orders the plate back under its sentence (styles/density.css). Only when every top-level
+// node is an element, so no loose text could be ordered wrongly.
 import 'katex/dist/katex.min.css';
 import type { DiagramRef } from '../lib/data';
+import { parseHtml } from '../lib/speech';
 import { splitStatement } from '../lib/statement';
 import DiagramPlate from './DiagramPlate.astro';
 
@@ -12,23 +19,41 @@ interface Props {
   html: string;
   diagrams: DiagramRef[];
   id: string;
+  figureFirst?: boolean;
 }
-const { html, diagrams, id } = Astro.props;
+const { html, diagrams, id, figureFirst = false } = Astro.props;
 const statementDiagrams = diagrams.filter((d) => d.role === 'statement');
 const parts = splitStatement(html);
 const anchored = new Set(
   parts.filter((p) => p.kind === 'diagram').map((p) => (p.kind === 'diagram' ? p.n : 0)),
 );
 const trailing = statementDiagrams.filter((d) => !anchored.has(d.n));
+const onlyElements = parts.every(
+  (p) => p.kind !== 'html' || parseHtml(p.html).children.every((c) => typeof c !== 'string' || c.trim() === ''),
+);
+const hoist = figureFirst && statementDiagrams.length === 1 && anchored.size === 1 && onlyElements;
 ---
 
-<div class="statement" id={id}>
-  {
-    parts.map((p) => {
-      if (p.kind === 'html') return <Fragment set:html={p.html} />;
-      const d = statementDiagrams.find((x) => x.n === p.n);
-      return d ? <DiagramPlate diagram={d} uid={`${id}-${d.n}`} /> : null;
-    })
-  }
-  {trailing.map((d) => <DiagramPlate diagram={d} uid={`${id}-${d.n}`} />)}
-</div>
+{
+  hoist ? (
+    <div class="statement fig-first" id={id}>
+      {statementDiagrams.map((d) => (
+        <DiagramPlate diagram={d} uid={`${id}-${d.n}`} />
+      ))}
+      {parts.map((p) =>
+        p.kind === 'html' ? <Fragment set:html={p.html} /> : <div class="diagram-anchor" data-diagram={p.n} hidden />,
+      )}
+    </div>
+  ) : (
+    <div class="statement" id={id}>
+      {parts.map((p) => {
+        if (p.kind === 'html') return <Fragment set:html={p.html} />;
+        const d = statementDiagrams.find((x) => x.n === p.n);
+        return d ? <DiagramPlate diagram={d} uid={`${id}-${d.n}`} /> : null;
+      })}
+      {trailing.map((d) => (
+        <DiagramPlate diagram={d} uid={`${id}-${d.n}`} />
+      ))}
+    </div>
+  )
+}

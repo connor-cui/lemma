@@ -14,7 +14,9 @@ export const SITE_GUIDE = `About Lemma (the site you are part of):
   - After an exam: the official score, a pacing chart for timed exams, and "Rework my misses" to try missed problems again before revealing the answers (the score does not change).
   - "Save for later" keeps a problem on this device to come back to.
   - /about/difficulty: every problem has a difficulty D from 0 to 10 on one scale across AMC 8, 10, 12 and AIME. The first five AMC 10 problems sit near 1.25 and the last five AMC 12 problems near 4; higher D means fewer students solve it. Ratings are marked rough, early or solid.
-  - /settings: theme (Light, Dark, System), local data, and moving progress.
+  - /diagnostic: a free 25-question diagnostic to find your level. 21 AMC 8/10/12 multiple-choice problems in rising difficulty, then 4 AIME short-answer problems; algebra, geometry, number theory and combinatorics with the same difficulty mix in each. Timed (75 minutes) or untimed; flag and move back and forth; "I don't know" counts as a miss (guessing doesn't raise the rating). Results: points (Easy 1, Medium 2, Hard 3, AIME 4), a rating on the D scale with a likely range, the contest level it matches ("about AMC 10 #12"), a verdict per subject (Strength, On par, Likely weakness, or Not enough evidence yet), what to work on with Shuffle links, and every miss to try again with its solution. Retests on demand: 25 new problems, about 10 aimed at past mistakes, scored on the same scale; a change is called real only when it is bigger than the combined margin.
+  - /progress: the ratings of past diagnostics over time, by subject. Only diagnostics move this rating.
+  - /settings: theme (Light, Dark, System), local data, and moving progress (diagnostics move with it).
 - Scoring: AMC 8 is one point per correct answer, no penalty. AMC 10/12: 6 points correct, 1.5 blank, 0 wrong (out of 150). AIME: answers are integers 0 to 999, one point each, out of 15. Proof contests are self-assessed (not tried / idea / solved / written up).
 - Lemma does not show the official answer key through you. Checking an answer happens in the answer panel.`;
 

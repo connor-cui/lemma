@@ -108,6 +108,10 @@ describe('import summaries (UI-B-01)', () => {
     );
     expect(conflictText(s)).toBeNull();
     expect(incomingText({ state: 'same', attempts: store(), conflicts: 0 })).toMatch(/^Nothing new/);
+    // Diagnostics are named, and a test-in-progress record isn't counted as "other saved items" (DQ-12).
+    expect(incomingText({ ...s, settings: store(4), diagnostics: 2, diag_other: 1 })).toBe(
+      'It brings 12 answers, 1 graded exam, 2 diagnostics and your ratings. Nothing on this device is deleted.',
+    );
   });
 
   it('explains an older-progress refusal and an over-cap refusal', () => {

@@ -92,7 +92,10 @@ if (isMain) {
   let over = false;
   console.log('page                         initial JS (gz)   inline (gz)   lazy on interaction (gz)');
   for (const r of rows) {
-    const budgeted = r.page.startsWith('/p/') || r.page.startsWith('/exams/') || r.page === '/shuffle';
+    const budgeted =
+      r.page.startsWith('/p/') ||
+      r.page.startsWith('/exams/') ||
+      ['/shuffle', '/diagnostic', '/progress'].includes(r.page.replace(/\/$/, ''));
     const total = r.initialGz + r.inlineGz;
     if (budgeted && total > BUDGET) over = true;
     console.log(
@@ -100,7 +103,7 @@ if (isMain) {
     );
   }
   console.log(
-    `Budget: ≤ ${BUDGET / 1024} KB gzipped up front on /p/*, /exams/* and /shuffle (§10.4, AT-M1-15; M2).`,
+    `Budget: ≤ ${BUDGET / 1024} KB gzipped up front on /p/*, /exams/*, /shuffle, /diagnostic and /progress (§10.4, AT-M1-15; M2).`,
   );
   if (over) process.exit(1);
 }

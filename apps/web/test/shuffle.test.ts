@@ -186,3 +186,20 @@ describe('streak', () => {
     expect(s.missed).toEqual(['d']);
   });
 });
+
+describe('subject filter (t=geo): every topic of the subject', async () => {
+  const { topicFilterMask } = await import('../src/lib/shuffle');
+  const bits = new Map([
+    ['alg.linear', 0],
+    ['geo.triangles', 14],
+    ['geo.circles', 15],
+    ['nt.primes', 10],
+  ]);
+  it('maps a subject prefix to all its topic bits, a topic to its bit, and ignores unknown values', () => {
+    expect(topicFilterMask('geo', bits)).toBe((1 << 14) | (1 << 15));
+    expect(topicFilterMask('geo.circles', bits)).toBe(1 << 15);
+    expect(topicFilterMask('', bits)).toBeUndefined();
+    expect(topicFilterMask('geo.nothing', bits)).toBeUndefined();
+    expect(topicFilterMask('chem', bits)).toBeUndefined();
+  });
+});

@@ -81,9 +81,13 @@ export function stripInvisible(s: string): { out: string; removed: number } {
   return { out, removed };
 }
 
-/** Escapes plain page text for the statement source: `\`, `$`, `{` and `}` are TeX-special there. */
+/**
+ * Escapes plain page text for the statement source: `\`, `$`, `{` and `}` are TeX-special there.
+ * A dollar the text already escapes (`\$`, as TeX-in-text sources write money) stays one `\$`:
+ * escaping its backslash too would show a backslash before the dollar.
+ */
 export function escapeProse(s: string): string {
-  return s.replace(/\\/g, '\\\\').replace(/\$/g, '\\$').replace(/\{/g, '\\{').replace(/\}/g, '\\}');
+  return s.replace(/\\\$|[\\${}]/g, (m) => (m === '\\$' ? '\\$' : `\\${m}`));
 }
 
 // ------------------------------------------------------------------------------------------------

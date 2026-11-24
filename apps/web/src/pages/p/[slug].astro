@@ -32,6 +32,7 @@ import {
 import { examPath, problemPath } from '../../lib/routes';
 import { similarTo } from '../../lib/similar';
 import { speakableText } from '../../lib/speech';
+import { CHOICE_LAYOUT_CLASS, choiceLayout } from '../../lib/choice-width';
 // Fonts the statement uses above the fold, preloaded so they don't swap in late and move the figure
 // (VB-06). Same-origin files from the build (font-src 'self').
 import katexMain from 'katex/dist/fonts/KaTeX_Main-Regular.woff2?url';
@@ -105,6 +106,11 @@ const choices = baseChoices.map((c) => {
       .join(' '),
   };
 });
+// Density fix: five short answers (letters-only rows too) sit in one row of tiles from 640 px, 3 + 2 on
+// phones. Round 2: from 1024 px slightly longer answers also tile five across, and mid-length ones take two
+// columns. The width estimate is calibrated against rendered choices, KaTeX fractions included.
+const choiceClass =
+  kind === 'mc5' && choiceFigures.size === 0 ? CHOICE_LAYOUT_CLASS[choiceLayout(baseChoices.map((c) => c.html))] : '';
 // Technique tags are hint level 2 (§8.6), so they appear only once the problem is resolved (CONTRACTS
 // round-B rule 4, UI-B-02); AnswerBox shows them then.
 const techniques = p.techniques.map((t) => techniqueName(t));
@@ -162,7 +168,7 @@ const similarInMain = kind !== 'mc5';
     <div class="problem-main">
     {
       hasStatement ? (
-        <ProblemStatement html={p.statement_html} diagrams={p.diagrams} id={`st-${p.slug}`} />
+        <ProblemStatement html={p.statement_html} diagrams={p.diagrams} id={`st-${p.slug}`} figureFirst={hasStatementFigure} />
       ) : (
         <p class="notice no-text" data-testid="no-text">
           {NO_TEXT_LEAD}{' '}
@@ -202,7 +208,7 @@ const similarInMain = kind !== 'mc5';
         kind === 'mc5' ? (
           <fieldset class="answer-inputs" id={`choices-${p.slug}`}>
             <legend>Your answer</legend>
-            <ul class={choiceFigures.size > 0 ? 'choices choices-figures' : 'choices'}>
+            <ul class={choiceFigures.size > 0 ? 'choices choices-figures' : choiceClass ? `choices ${choiceClass}` : 'choices'}>
               {choices.map((c) => (
                 <li data-choice={c.label}>
                   <label class="choice">

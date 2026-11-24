@@ -22,6 +22,13 @@ export interface SummaryLike {
   library?: StoreCounts;
   attempts_over_cap?: number;
   conflicts?: number;
+  /**
+   * Of the incoming settings: diagnostics this device doesn't have yet (`diag:res:` keys), and other
+   * diagnostic records (a test in progress, review progress) that shouldn't read as "other saved items"
+   * (DQ-12). Set by lib/transfer.ts from the incoming data.
+   */
+  diagnostics?: number;
+  diag_other?: number;
 }
 
 const n = (v: number | undefined) => v ?? 0;
@@ -34,8 +41,15 @@ export function incomingText(s: SummaryLike): string {
   if (answers > 0) parts.push(plural(answers, 'answer', 'answers'));
   const sheets = n(s.sheets?.added) + n(s.sheets?.updated) + n(s.sheets?.kept_alongside);
   if (sheets > 0) parts.push(plural(sheets, 'graded exam', 'graded exams'));
+  const diags = n(s.diagnostics);
+  if (diags > 0) parts.push(plural(diags, 'diagnostic', 'diagnostics'));
   const otherSettings =
-    n(s.settings?.added) + n(s.settings?.updated) + n(s.settings?.kept_alongside) - sheets;
+    n(s.settings?.added) +
+    n(s.settings?.updated) +
+    n(s.settings?.kept_alongside) -
+    sheets -
+    diags -
+    n(s.diag_other);
   const other =
     Math.max(0, otherSettings) +
     n(s.notes?.added) +

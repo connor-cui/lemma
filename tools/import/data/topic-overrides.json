@@ -1,0 +1,7433 @@
+{
+ "note": "Hand decisions for the topic classifier (tools/import/src/topics.ts): canonical problem id -> primary subject and, optionally, taxonomy topics. review = corrected (the rules got it wrong) or confirmed (read and agreed, frozen against rule changes). Ids and labels only; no problem text. Without topics, the classifier picks its strongest topic inside the given subject.",
+ "problems": {
+  "ahsme-1950-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1950-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1950-11": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1950-17": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1950-19": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1950-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1950-20": {
+   "subject": "algebra",
+   "topics": [
+    "alg.polynomials"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1950-25": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1950-30": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1950-31": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1950-32": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1950-48": {
+   "subject": "geometry",
+   "topics": [
+    "geo.triangles"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1951-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1951-12": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1951-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1951-15": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1951-2": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1951-28": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1951-30": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1951-36": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "ahsme-1951-41": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1951-43": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1951-44": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1951-50": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1951-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1952-20": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1952-26": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1952-28": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1952-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1952-31": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1952-35": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1952-38": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1952-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1952-42": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1952-45": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1952-5": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1952-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1952-9": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1953-14": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1953-15": {
+   "subject": "geometry",
+   "topics": [
+    "geo.area"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1953-18": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1953-22": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1953-24": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1953-31": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1953-36": {
+   "subject": "algebra",
+   "topics": [
+    "alg.polynomials"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1953-40": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1953-41": {
+   "subject": "geometry",
+   "topics": [
+    "geo.triangles"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1953-45": {
+   "subject": "algebra",
+   "topics": [
+    "alg.inequalities"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1953-47": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1953-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1953-9": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1954-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1954-28": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1954-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1954-30": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1954-32": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1954-34": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1954-40": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1954-46": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "ahsme-1954-48": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1954-50": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1954-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1954-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1954-8": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1955-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1955-11": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1955-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1955-16": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1955-20": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1955-35": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1955-38": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1955-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1955-40": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1955-42": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1955-47": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1955-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1955-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1956-10": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1956-11": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1956-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1956-16": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1956-18": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1956-19": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1956-25": {
+   "subject": "algebra",
+   "topics": [
+    "alg.sequences"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1956-26": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1956-28": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1956-32": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1956-33": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1956-40": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1956-41": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1956-44": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1956-47": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1956-48": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1956-6": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1956-9": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1957-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1957-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1957-15": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1957-22": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1957-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1957-30": {
+   "subject": "algebra",
+   "topics": [
+    "alg.sequences"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1957-32": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1957-36": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1957-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1958-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1958-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1958-14": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1958-19": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1958-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1958-20": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1958-26": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1958-27": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1958-28": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1958-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1958-32": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1958-34": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1958-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1958-44": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1958-45": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1958-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1958-7": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1958-8": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1959-11": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1959-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1959-17": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1959-18": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1959-19": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1959-20": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1959-22": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1959-24": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1959-38": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1959-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1959-46": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1959-47": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1959-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1959-6": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1960-10": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1960-13": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1960-16": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1960-17": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1960-19": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1960-2": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1960-22": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1960-30": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1960-32": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1960-33": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1960-34": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1960-35": {
+   "subject": "geometry",
+   "topics": [
+    "geo.circles"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1961-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1961-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1961-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1961-15": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1961-16": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1961-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1961-22": {
+   "subject": "algebra",
+   "topics": [
+    "alg.polynomials"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1961-24": {
+   "subject": "algebra",
+   "topics": [
+    "alg.sequences"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1961-28": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1961-35": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1961-39": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1961-4": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1961-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1962-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1962-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1962-19": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1962-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1962-23": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1962-27": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1962-35": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1962-36": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1962-5": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1963-17": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1963-19": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1963-23": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1963-26": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ahsme-1963-27": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ahsme-1963-29": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1963-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1963-33": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1963-37": {
+   "subject": "algebra",
+   "topics": [
+    "alg.inequalities"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1963-7": {
+   "subject": "geometry",
+   "topics": [
+    "geo.coordinate"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1964-12": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1964-18": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1964-23": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1964-26": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1964-3": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1964-32": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1964-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1964-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1964-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1965-11": {
+   "subject": "algebra",
+   "topics": [
+    "alg.complex"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1965-17": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1965-19": {
+   "subject": "algebra",
+   "topics": [
+    "alg.polynomials"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1965-26": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1965-27": {
+   "subject": "algebra",
+   "topics": [
+    "alg.polynomials"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1965-28": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1965-29": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1965-33": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1965-4": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1965-5": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1966-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1966-13": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ahsme-1966-15": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1966-20": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ahsme-1966-21": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1966-22": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1966-23": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1966-24": {
+   "subject": "algebra",
+   "topics": [
+    "alg.logs"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1966-27": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1966-33": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1966-37": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1966-39": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1966-6": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1967-16": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1967-24": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1967-25": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1967-26": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1967-28": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1967-38": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1968-10": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1968-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1968-15": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1968-16": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1968-21": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1968-23": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1968-26": {
+   "subject": "algebra",
+   "topics": [
+    "alg.sequences"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1968-29": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1968-3": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1968-34": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1969-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1969-10": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1969-11": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1969-19": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1969-26": {
+   "subject": "algebra",
+   "topics": [
+    "alg.quadratics"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1969-27": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1969-33": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1969-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1969-9": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1970-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1970-10": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1970-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1970-17": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1970-18": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1970-22": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1970-23": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1970-26": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1970-32": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1970-33": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1970-4": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1971-1": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1971-10": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1971-11": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1971-14": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1971-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1971-27": {
+   "subject": "algebra",
+   "topics": [
+    "alg.inequalities"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1971-29": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1971-32": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1971-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1971-6": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1971-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1972-20": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1972-31": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1972-33": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1972-34": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1972-4": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ahsme-1972-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1972-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1973-11": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1973-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1973-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1973-21": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1973-28": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1973-29": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1973-31": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1973-34": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1973-5": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1973-7": {
+   "subject": "algebra",
+   "topics": [
+    "alg.sequences"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1973-8": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1974-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1974-13": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1974-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1974-15": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1974-18": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1974-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1974-20": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1974-22": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1974-27": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1974-4": {
+   "subject": "algebra",
+   "topics": [
+    "alg.polynomials"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1974-8": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1974-9": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1975-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1975-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1975-18": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ahsme-1975-25": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1975-29": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1975-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1975-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1975-8": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1976-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1976-11": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1976-12": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1976-13": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1976-19": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1976-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1976-27": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1976-29": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1976-5": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1977-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1977-11": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1977-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1977-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1977-20": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ahsme-1977-23": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1977-25": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1977-27": {
+   "subject": "geometry",
+   "topics": [
+    "geo.solid"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1977-3": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1977-5": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "ahsme-1977-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1978-11": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "ahsme-1978-14": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1978-15": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1978-16": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1978-18": {
+   "subject": "algebra",
+   "topics": [
+    "alg.inequalities"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1978-25": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1978-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1978-30": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1978-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1979-15": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1979-22": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1979-25": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1979-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1980-1": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1980-10": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1980-12": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1980-18": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1980-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1980-25": {
+   "subject": "algebra",
+   "topics": [
+    "alg.sequences"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1980-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1980-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1980-9": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "ahsme-1981-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1981-10": {
+   "subject": "geometry",
+   "topics": [
+    "geo.coordinate"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1981-18": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1981-22": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1981-28": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1981-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1981-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1981-9": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1982-15": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1982-19": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1982-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1982-20": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1982-22": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1982-28": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1982-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1982-8": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1983-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1983-2": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1983-21": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1983-29": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1983-3": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1984-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1984-10": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "ahsme-1984-11": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1984-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1984-18": {
+   "subject": "geometry",
+   "topics": [
+    "geo.coordinate"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1984-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1984-28": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1984-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1984-9": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1985-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1985-18": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1985-20": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1985-26": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1985-29": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1985-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1985-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1985-9": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1986-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1986-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1986-14": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1986-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1986-21": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1986-29": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1986-30": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1986-6": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1986-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1987-10": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1987-12": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1987-13": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1987-14": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1987-18": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1987-19": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1987-20": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1987-23": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1987-26": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ahsme-1987-27": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "ahsme-1987-29": {
+   "subject": "algebra",
+   "topics": [
+    "alg.sequences"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1987-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1987-6": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1987-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1988-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1988-11": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1988-12": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.probability"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1988-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1988-15": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1988-26": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1988-29": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1988-4": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1988-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1989-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1989-11": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1989-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1989-13": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1989-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1989-24": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ahsme-1989-25": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1989-26": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1989-28": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1989-29": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1989-5": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1989-6": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1989-9": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1990-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1990-15": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1990-17": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1990-18": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ahsme-1990-19": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1990-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1990-24": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1990-29": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ahsme-1990-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1990-6": {
+   "subject": "geometry",
+   "topics": [
+    "geo.circles"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1990-9": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1991-12": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "ahsme-1991-15": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ahsme-1991-21": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1991-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1991-30": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ahsme-1991-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1991-9": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1992-10": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1992-12": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "ahsme-1992-16": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1992-17": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1992-19": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1992-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1992-23": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1992-3": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1992-4": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1992-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1992-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1992-8": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1993-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1993-11": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1993-30": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1994-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1994-16": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1994-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1994-9": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1995-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1995-23": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1995-25": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1995-29": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1995-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1995-30": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1995-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1995-7": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "ahsme-1996-12": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1996-14": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1996-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1996-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1996-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1996-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1997-11": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1997-12": {
+   "subject": "geometry",
+   "topics": [
+    "geo.coordinate"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1997-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1997-16": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ahsme-1997-18": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1997-20": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1997-22": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1997-28": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1997-29": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1997-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1997-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1998-20": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ahsme-1998-21": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1998-24": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1998-6": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ahsme-1999-10": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ahsme-1999-11": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ahsme-1999-14": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ahsme-1999-15": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "ahsme-1999-17": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1999-2": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ahsme-1999-29": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1999-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ahsme-1999-30": {
+   "subject": "algebra",
+   "topics": [
+    "alg.polynomials"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1999-6": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "ahsme-1999-7": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ahsme-1999-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-1983-10": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-1983-13": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "aime-1983-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-1983-9": {
+   "subject": "algebra",
+   "topics": [
+    "alg.inequalities"
+   ],
+   "review": "corrected"
+  },
+  "aime-1984-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-1984-14": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-1984-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-1985-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-1985-13": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-1985-14": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-1985-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-1985-7": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-1986-10": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-1986-12": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-1986-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-1986-5": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "aime-1986-6": {
+   "subject": "algebra",
+   "topics": [
+    "alg.sequences"
+   ],
+   "review": "corrected"
+  },
+  "aime-1986-7": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "aime-1987-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-1987-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-1987-3": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-1987-4": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-1987-8": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-1988-15": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "aime-1988-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-1988-5": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-1988-6": {
+   "subject": "algebra",
+   "topics": [
+    "alg.sequences"
+   ],
+   "review": "corrected"
+  },
+  "aime-1988-8": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-1989-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-1989-13": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-1989-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-1989-3": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-1989-6": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-1989-9": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-1990-11": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-1990-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-1990-3": {
+   "subject": "geometry",
+   "topics": [
+    "geo.polygons"
+   ],
+   "review": "corrected"
+  },
+  "aime-1990-6": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "aime-1991-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-1991-4": {
+   "subject": "algebra",
+   "topics": [
+    "alg.functions"
+   ],
+   "review": "corrected"
+  },
+  "aime-1991-5": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.primes"
+   ],
+   "review": "corrected"
+  },
+  "aime-1992-1": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-1992-10": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "aime-1992-3": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "aime-1992-5": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-1993-1": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-1993-11": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.probability"
+   ],
+   "review": "corrected"
+  },
+  "aime-1993-4": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-1993-6": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-1994-1": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-1994-6": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-1994-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-1994-8": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-1995-11": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-1995-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-1995-3": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-1995-6": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-1995-7": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-1996-8": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-1996-9": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "aime-1997-1": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-1997-10": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-1997-11": {
+   "subject": "geometry",
+   "topics": [
+    "geo.trig"
+   ],
+   "review": "corrected"
+  },
+  "aime-1997-13": {
+   "subject": "geometry",
+   "topics": [
+    "geo.coordinate"
+   ],
+   "review": "corrected"
+  },
+  "aime-1997-2": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-1997-3": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-1997-7": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-1998-1": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-1998-15": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-1998-7": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-1999-1": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-1999-10": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-1999-11": {
+   "subject": "geometry",
+   "topics": [
+    "geo.trig"
+   ],
+   "review": "corrected"
+  },
+  "aime-1999-8": {
+   "subject": "geometry",
+   "topics": [
+    "geo.area"
+   ],
+   "review": "corrected"
+  },
+  "aime-2000i-1": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2000i-13": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2000i-14": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2000i-15": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "aime-2000i-6": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2000i-8": {
+   "subject": "geometry",
+   "topics": [
+    "geo.solid"
+   ],
+   "review": "corrected"
+  },
+  "aime-2000ii-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2000ii-14": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2000ii-2": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "aime-2000ii-5": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2000ii-7": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2000ii-9": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2001i-11": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "aime-2001i-14": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2001ii-15": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2001ii-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2002i-5": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2002i-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2002i-9": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2002ii-1": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2002ii-12": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "aime-2002ii-5": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2002ii-8": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2002ii-9": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2003i-1": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2003i-11": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2003i-14": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2003i-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2003i-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2003ii-1": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2003ii-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2003ii-12": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "aime-2003ii-13": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.probability"
+   ],
+   "review": "corrected"
+  },
+  "aime-2003ii-3": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2004i-10": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2004i-14": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2004i-15": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2004i-6": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2004i-8": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "aime-2004ii-14": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "aime-2004ii-15": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "aime-2004ii-5": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "aime-2004ii-6": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2004ii-8": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2004ii-9": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2005i-12": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2005i-13": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2005i-2": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "aime-2005i-4": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "aime-2005i-5": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2005ii-10": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2005ii-11": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2005ii-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2005ii-15": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2005ii-4": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2005ii-5": {
+   "subject": "algebra",
+   "topics": [
+    "alg.logs"
+   ],
+   "review": "corrected"
+  },
+  "aime-2005ii-6": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2006i-11": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2006i-13": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2006i-14": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "aime-2006i-2": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2006i-3": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2006i-4": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2006i-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2006i-6": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2006ii-11": {
+   "subject": "algebra",
+   "topics": [
+    "alg.sequences"
+   ],
+   "review": "corrected"
+  },
+  "aime-2006ii-13": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2006ii-3": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2006ii-4": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2007i-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2007i-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2007i-4": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2007i-5": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2007i-6": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2007ii-1": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2007ii-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2007ii-5": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2007ii-6": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2008i-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2008i-11": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2008i-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2008i-7": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2008ii-10": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2008ii-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2008ii-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2008ii-8": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2009i-1": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2009i-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2009i-9": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2009ii-1": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "aime-2009ii-10": {
+   "subject": "geometry",
+   "topics": [
+    "geo.triangles"
+   ],
+   "review": "corrected"
+  },
+  "aime-2009ii-11": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2009ii-9": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2010i-1": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2010i-10": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2010i-12": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "aime-2010i-2": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2010i-8": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2011i-1": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "aime-2011i-11": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2011i-15": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2011ii-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2011ii-14": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2011ii-15": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2011ii-3": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2011ii-6": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2011ii-7": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2011ii-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2012i-11": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2012i-14": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "aime-2012i-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2012i-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2012ii-12": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2012ii-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2012ii-9": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "aime-2013i-14": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2013i-4": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2013i-7": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2013i-9": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2013ii-1": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "aime-2013ii-14": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "aime-2013ii-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2013ii-6": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2013ii-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2014i-3": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.primes"
+   ],
+   "review": "corrected"
+  },
+  "aime-2014i-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2014i-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2014i-8": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2014ii-4": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2014ii-9": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2015i-12": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "aime-2015i-13": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "aime-2015ii-1": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2015ii-10": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2015ii-12": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "aime-2016i-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2016i-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2016i-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2016i-8": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2016i-9": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2016ii-11": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2016ii-12": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2016ii-13": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2016ii-8": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2017i-11": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2017i-5": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "aime-2017i-6": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2017i-7": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2017i-8": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2017ii-11": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2017ii-15": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2017ii-3": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2017ii-7": {
+   "subject": "algebra",
+   "topics": [
+    "alg.logs"
+   ],
+   "review": "corrected"
+  },
+  "aime-2018i-10": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2018i-11": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2018i-14": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2018i-3": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2018i-9": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2018ii-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2018ii-11": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2018ii-2": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2018ii-6": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2018ii-8": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2019i-1": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2019i-12": {
+   "subject": "algebra",
+   "topics": [
+    "alg.complex"
+   ],
+   "review": "corrected"
+  },
+  "aime-2019i-7": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2019ii-10": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2019ii-12": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2019ii-14": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2019ii-3": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.primes"
+   ],
+   "review": "corrected"
+  },
+  "aime-2019ii-5": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2020i-12": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2020ii-12": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2020ii-2": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2020ii-5": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2021i-15": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2021i-3": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2021ii-1": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2021ii-13": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2021ii-15": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2021ii-6": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2021ii-9": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2022i-12": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2022i-6": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2022ii-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2022ii-10": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2022ii-9": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2023i-11": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2023i-14": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2023i-15": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.primes"
+   ],
+   "review": "corrected"
+  },
+  "aime-2023i-3": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2023ii-15": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2023ii-5": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2023ii-7": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "aime-2023ii-9": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2024i-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2024i-12": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2024i-9": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2024ii-1": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2024ii-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "aime-2024ii-3": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2024ii-6": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "aime-2025i-12": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2025i-13": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2025i-3": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2025i-4": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "aime-2025i-9": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "aime-2025ii-11": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2025ii-8": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "aime-2026i-11": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "aime-2026i-13": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2026i-15": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2026i-4": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2026i-7": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2026ii-1": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "aime-2026ii-13": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "aime-2026ii-14": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2026ii-15": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2026ii-2": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "aime-2026ii-4": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "aime-2026ii-6": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "aime-2026ii-7": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ajhsme-1985-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1985-10": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1985-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1985-16": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1985-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1985-20": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "ajhsme-1985-23": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1985-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1985-5": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1985-6": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1985-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1986-10": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1986-11": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1986-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1986-16": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1986-17": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ajhsme-1986-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1986-22": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ajhsme-1986-25": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1986-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1986-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1986-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1986-7": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1986-8": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ajhsme-1987-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1987-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1987-11": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1987-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1987-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1987-18": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ajhsme-1987-19": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1987-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1987-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1987-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1987-9": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1988-1": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1988-10": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "ajhsme-1988-11": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1988-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1988-15": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1988-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1988-21": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1988-22": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ajhsme-1988-23": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ajhsme-1988-25": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "ajhsme-1988-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1988-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1988-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1988-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1989-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1989-10": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1989-11": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ajhsme-1989-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1989-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1989-18": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1989-19": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1989-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1989-21": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1989-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1989-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1989-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1989-6": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1989-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1989-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1990-10": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1990-21": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1990-22": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "ajhsme-1990-24": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ajhsme-1990-3": {
+   "subject": "geometry",
+   "topics": [
+    "geo.area"
+   ],
+   "review": "corrected"
+  },
+  "ajhsme-1990-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1990-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1990-9": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1991-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1991-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1991-13": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "ajhsme-1991-16": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "ajhsme-1991-17": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1991-18": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1991-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1991-20": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ajhsme-1991-21": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ajhsme-1991-23": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ajhsme-1991-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1991-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1991-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1991-7": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1992-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1992-11": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1992-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1992-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1992-19": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1992-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1992-21": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1992-5": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ajhsme-1992-6": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1992-7": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "ajhsme-1992-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1992-9": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1993-1": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1993-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1993-11": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1993-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1993-14": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ajhsme-1993-16": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1993-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1993-20": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ajhsme-1993-23": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ajhsme-1993-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1993-6": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1993-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1993-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1993-9": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1994-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1994-11": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ajhsme-1994-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1994-14": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1994-18": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1994-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1994-20": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1994-21": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ajhsme-1994-23": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ajhsme-1994-25": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "ajhsme-1994-5": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1995-11": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ajhsme-1995-14": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1995-19": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1995-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1995-25": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1995-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1995-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1995-5": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1996-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1996-11": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1996-13": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1996-14": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "ajhsme-1996-19": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1996-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1996-20": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1996-3": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1996-5": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1996-8": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1996-9": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1997-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1997-11": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "ajhsme-1997-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1997-16": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ajhsme-1997-18": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1997-2": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "ajhsme-1997-20": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "ajhsme-1997-22": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "ajhsme-1997-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1997-4": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "ajhsme-1997-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1998-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1998-11": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1998-18": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "ajhsme-1998-22": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1998-25": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1998-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1998-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "ajhsme-1998-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2000-13": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2000-17": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2000-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2001-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2001-19": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2001-5": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc10-2001-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2002a-16": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2002a-18": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2002b-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2002b-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2002b-14": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc10-2002b-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2002b-24": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc10-2002p-15": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc10-2002p-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2002p-3": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2002p-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2002p-6": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc10-2002p-8": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc10-2003a-12": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2003a-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2003b-10": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2003b-15": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2003b-16": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2004a-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2004b-13": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc10-2004b-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2004b-2": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2004b-21": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2004b-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2005a-15": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2005b-18": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2005b-20": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2005b-24": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2005b-25": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2006a-15": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2006b-16": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2006b-22": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc10-2006b-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2006b-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2006b-9": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2007a-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2007a-3": {
+   "subject": "geometry",
+   "topics": [
+    "geo.solid"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2007b-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2008a-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2008b-15": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc10-2008b-18": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2008b-8": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc10-2009a-19": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2009b-10": {
+   "subject": "geometry",
+   "topics": [
+    "geo.triangles"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2009b-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2009b-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2009b-7": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2010a-10": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2010a-25": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc10-2010a-3": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2010a-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2010b-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2010b-3": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2011a-13": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2011a-19": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc10-2011a-23": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2011a-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2011b-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2011b-11": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2011b-16": {
+   "subject": "geometry",
+   "topics": [
+    "geo.area"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2011b-21": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2011b-23": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2011b-24": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2011b-5": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc10-2011b-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2011b-8": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc10-2012a-11": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc10-2012a-17": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc10-2012a-19": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2012a-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2012a-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2012a-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2012a-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2012b-15": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc10-2012b-21": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "amc10-2012b-25": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2012b-4": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2012b-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2012b-9": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc10-2013a-17": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc10-2013a-19": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2013a-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2013a-25": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc10-2013b-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2013b-10": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc10-2013b-16": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc10-2013b-25": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc10-2013b-9": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc10-2014a-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2014a-16": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc10-2014a-25": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2014b-10": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc10-2014b-17": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc10-2014b-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2014b-24": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2014b-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2015a-10": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2015a-23": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2015a-3": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc10-2015a-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2015b-11": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2015b-15": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc10-2015b-2": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc10-2015b-20": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2015b-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2015b-5": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc10-2015b-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2016a-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2016a-23": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc10-2016a-5": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc10-2016a-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2016a-9": {
+   "subject": "algebra",
+   "topics": [
+    "alg.sequences"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2016b-12": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2016b-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2016b-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2016b-24": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2016b-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2016b-8": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2017a-12": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc10-2017a-16": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2017a-17": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc10-2017a-25": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc10-2017a-6": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc10-2017b-13": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2017b-16": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2017b-17": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2017b-21": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc10-2017b-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2018a-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2018a-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2018a-17": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2018a-25": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2018a-5": {
+   "subject": "algebra",
+   "topics": [
+    "alg.inequalities"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2018a-7": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.primes"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2018b-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2018b-13": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2018b-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2018b-16": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2018b-21": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc10-2018b-25": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2018b-3": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc10-2018b-5": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2018b-7": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc10-2018b-8": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc10-2019a-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2019a-14": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2019a-2": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc10-2019a-23": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc10-2019a-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2019b-1": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc10-2019b-11": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2020a-13": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.probability"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2020a-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2020a-15": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc10-2020a-16": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc10-2020a-18": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc10-2020a-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2020a-22": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc10-2020a-7": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc10-2020a-9": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2020b-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2020b-15": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc10-2020b-17": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2020b-19": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc10-2020b-20": {
+   "subject": "geometry",
+   "topics": [
+    "geo.solid"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2020b-22": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2020b-9": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2021a-15": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2021a-19": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc10-2021a-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2021a-20": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2021a-24": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc10-2021b-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2021b-7": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc10-2021fb-23": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2022a-17": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2022a-22": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2022a-24": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2022a-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2022b-14": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc10-2022b-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2022b-6": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.primes"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2022b-7": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc10-2022b-8": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc10-2023a-13": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc10-2023a-21": {
+   "subject": "algebra",
+   "topics": [
+    "alg.polynomials"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2023b-14": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc10-2023b-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2024a-11": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc10-2024a-16": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc10-2024a-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2024a-20": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc10-2024a-21": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2024a-25": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2024a-6": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc10-2024b-14": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc10-2024b-16": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc10-2024b-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2024b-4": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2024b-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2024b-7": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2025a-19": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2025a-25": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2025b-1": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc10-2025b-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc10-2025b-16": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2025b-18": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc10-2025b-22": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc10-2025b-3": {
+   "subject": "algebra",
+   "topics": [
+    "alg.sequences"
+   ],
+   "review": "corrected"
+  },
+  "amc10-2025b-7": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "amc10-2025b-9": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2000-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2000-18": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2000-20": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2000-23": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2000-4": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2001-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2001-21": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc12-2001-23": {
+   "subject": "algebra",
+   "topics": [
+    "alg.polynomials"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2001-25": {
+   "subject": "algebra",
+   "topics": [
+    "alg.sequences"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2001-5": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2002a-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2002a-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2002a-20": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2002a-4": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2002a-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2002b-12": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc12-2002b-14": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2002b-17": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2002b-18": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2002b-21": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc12-2002b-24": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2002b-5": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2002b-7": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc12-2002b-8": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2002p-10": {
+   "subject": "geometry",
+   "topics": [
+    "geo.trig"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2002p-13": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2002p-17": {
+   "subject": "geometry",
+   "topics": [
+    "geo.trig"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2002p-25": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2002p-3": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc12-2002p-5": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2002p-9": {
+   "subject": "geometry",
+   "topics": [
+    "geo.solid"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2003a-12": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc12-2003a-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2003a-23": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2003b-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2003b-23": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2003b-24": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2003b-7": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc12-2004a-13": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2004a-21": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2004a-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2004a-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2004a-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2004a-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2004b-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2004b-15": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2004b-18": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2004b-19": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2004b-5": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc12-2004b-6": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "amc12-2004b-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2005a-19": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2005b-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2005b-10": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2005b-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2005b-18": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2005b-19": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2005b-21": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2005b-25": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2006a-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2006a-15": {
+   "subject": "geometry",
+   "topics": [
+    "geo.trig"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2006a-22": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2006a-25": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2006a-5": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc12-2006a-8": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2006b-14": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc12-2006b-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2006b-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2006b-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2007a-14": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc12-2007a-2": {
+   "subject": "geometry",
+   "topics": [
+    "geo.solid"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2007a-3": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2007b-16": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2007b-25": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2008a-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2008a-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2008a-16": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2008a-21": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2008a-23": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2008a-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2008a-9": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2008b-1": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2008b-11": {
+   "subject": "geometry",
+   "topics": [
+    "geo.solid"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2008b-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2008b-2": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc12-2008b-21": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2008b-23": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2008b-24": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "amc12-2008b-5": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc12-2009a-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2009a-12": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2009a-18": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2009a-24": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2009a-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2009b-19": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2009b-20": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2010a-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2010a-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2010a-18": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2010a-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2010a-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2010b-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2010b-17": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2010b-19": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2010b-25": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2010b-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2010b-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2011a-10": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2011a-16": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2011a-2": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2011a-20": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2011a-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2011b-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2011b-12": {
+   "subject": "geometry",
+   "topics": [
+    "geo.area"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2011b-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2011b-19": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2011b-21": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc12-2011b-4": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2012a-12": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2012a-22": {
+   "subject": "geometry",
+   "topics": [
+    "geo.solid"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2012a-3": {
+   "subject": "geometry",
+   "topics": [
+    "geo.solid"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2012a-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2012b-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2012b-11": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2012b-14": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2012b-24": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2012b-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2012b-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2013a-10": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2013a-20": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2013a-24": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.probability"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2013b-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2013b-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2013b-12": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2013b-21": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2013b-22": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2013b-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2013b-7": {
+   "subject": "algebra",
+   "topics": [
+    "alg.sequences"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2013b-9": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.primes"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2014a-10": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2014a-13": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2014a-23": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2014a-25": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2014b-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2014b-11": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2014b-15": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc12-2014b-18": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2014b-23": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2014b-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2014b-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2014b-7": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2014b-8": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2015a-11": {
+   "subject": "geometry",
+   "topics": [
+    "geo.circles"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2015a-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2015b-2": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc12-2015b-23": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc12-2015b-25": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2015b-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2015b-4": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc12-2015b-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2016a-11": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2016a-23": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2016a-25": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2016b-10": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2016b-12": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc12-2016b-16": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc12-2016b-20": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2016b-23": {
+   "subject": "geometry",
+   "topics": [
+    "geo.solid"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2016b-24": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2016b-4": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "amc12-2016b-5": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2016b-6": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2017a-20": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2017a-22": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.probability"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2017a-25": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2017a-3": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc12-2017a-4": {
+   "subject": "geometry",
+   "topics": [
+    "geo.triangles"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2017a-9": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2017b-19": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2017b-20": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2017b-23": {
+   "subject": "algebra",
+   "topics": [
+    "alg.polynomials"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2017b-25": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2018a-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2018a-19": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2018a-22": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2018b-17": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2018b-22": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2018b-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2019a-13": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2019b-24": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2020a-1": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc12-2020a-10": {
+   "subject": "algebra",
+   "topics": [
+    "alg.logs"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2020a-13": {
+   "subject": "algebra",
+   "topics": [
+    "alg.logs"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2020b-5": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2020b-7": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2021a-11": {
+   "subject": "geometry",
+   "topics": [
+    "geo.coordinate"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2021a-18": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.primes"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2021a-4": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2021a-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2021b-1": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc12-2021b-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2021b-16": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2021b-2": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2021fa-11": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2021fa-13": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2021fa-15": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2021fa-17": {
+   "subject": "algebra",
+   "topics": [
+    "alg.quadratics"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2021fa-19": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2021fb-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2021fb-12": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2021fb-17": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2021fb-20": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2021fb-21": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2021fb-3": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2021fb-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2021fb-5": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc12-2022a-13": {
+   "subject": "geometry",
+   "topics": [
+    "geo.area"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2022a-23": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2022a-25": {
+   "subject": "geometry",
+   "topics": [
+    "geo.circles"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2022a-5": {
+   "subject": "geometry",
+   "topics": [
+    "geo.coordinate"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2022b-14": {
+   "subject": "geometry",
+   "topics": [
+    "geo.trig"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2023a-11": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2023a-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2023a-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2023a-17": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2023a-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2023a-23": {
+   "subject": "algebra",
+   "topics": [
+    "alg.inequalities"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2023a-4": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2023a-6": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2023b-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2023b-16": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc12-2023b-18": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc12-2023b-8": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2024a-25": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2024b-11": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2024b-12": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2024b-17": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2024b-25": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2025a-15": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2025a-17": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2025a-18": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2025a-19": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc12-2025a-2": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "amc12-2025b-13": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc12-2025b-19": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc12-2025b-24": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc12-2025b-4": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc12-2025b-6": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc8-1999-1": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-1999-11": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-1999-15": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc8-1999-16": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-1999-22": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-1999-24": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc8-1999-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-1999-6": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc8-1999-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-1999-9": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2000-12": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2000-13": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2000-17": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2000-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2000-20": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2000-22": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2000-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2000-8": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2000-9": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc8-2001-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2001-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2001-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2001-13": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2001-16": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2001-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2001-24": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2001-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2001-4": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc8-2001-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2001-6": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2002-1": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2002-11": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2002-13": {
+   "subject": "geometry",
+   "topics": [
+    "geo.solid"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2002-19": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2002-25": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2002-5": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2003-19": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2003-21": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2003-23": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2003-25": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2003-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2004-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2004-13": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc8-2004-18": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc8-2004-2": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2004-23": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2004-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2004-5": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc8-2005-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2005-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2005-20": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2005-24": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2005-3": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "amc8-2005-8": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc8-2006-10": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2006-14": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2006-15": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2006-16": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2006-20": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc8-2006-23": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2006-25": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.primes"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2007-13": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2007-15": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2007-19": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2007-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2007-20": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2007-22": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2007-24": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc8-2007-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2007-9": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc8-2008-11": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2008-12": {
+   "subject": "algebra",
+   "topics": [
+    "alg.sequences"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2008-13": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2008-15": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2008-2": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2008-21": {
+   "subject": "geometry",
+   "topics": [
+    "geo.solid"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2008-24": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc8-2008-3": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2008-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2009-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2009-12": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc8-2009-13": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.probability"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2009-15": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2009-18": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2009-23": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2009-4": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "amc8-2010-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2010-10": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2010-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2010-15": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2010-2": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2010-21": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2010-6": {
+   "subject": "geometry",
+   "review": "corrected"
+  },
+  "amc8-2010-7": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc8-2011-15": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2011-21": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc8-2011-22": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2011-3": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2011-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2011-6": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2012-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2012-10": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc8-2012-14": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc8-2012-16": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc8-2012-19": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2012-20": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2012-22": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2012-5": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2012-9": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2013-1": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc8-2013-10": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc8-2013-16": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2013-17": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2013-18": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2013-21": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc8-2013-22": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2013-23": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2013-9": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2014-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2014-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2014-16": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc8-2014-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2014-25": {
+   "subject": "geometry",
+   "topics": [
+    "geo.circles"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2014-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2014-8": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc8-2015-1": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2015-10": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2015-14": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc8-2015-15": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2015-16": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2015-18": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2015-23": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2016-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2016-11": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc8-2016-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2016-18": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2016-19": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2016-20": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2017-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2017-11": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2017-13": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc8-2017-17": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2017-19": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc8-2017-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2017-24": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2017-9": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2018-18": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2018-23": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc8-2018-25": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc8-2019-11": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2019-19": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2019-20": {
+   "subject": "algebra",
+   "topics": [
+    "alg.polynomials"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2019-23": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2019-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2020-1": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2020-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2020-16": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc8-2020-19": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc8-2020-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2020-22": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2020-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2020-6": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc8-2022-11": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2022-13": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc8-2022-15": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2022-19": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2022-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2022-6": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2022-9": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2023-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2023-13": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2023-16": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc8-2023-18": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2023-20": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2023-25": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2023-3": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2023-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2023-6": {
+   "subject": "algebra",
+   "review": "corrected"
+  },
+  "amc8-2023-8": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc8-2023-9": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2024-10": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2024-12": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2024-13": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc8-2024-14": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2024-15": {
+   "subject": "number_theory",
+   "review": "corrected"
+  },
+  "amc8-2024-17": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc8-2024-21": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2024-23": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2024-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2024-8": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2024-9": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2025-1": {
+   "subject": "geometry",
+   "topics": [
+    "geo.area"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2025-11": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2025-13": {
+   "subject": "number_theory",
+   "review": "confirmed"
+  },
+  "amc8-2025-16": {
+   "subject": "combinatorics",
+   "review": "confirmed"
+  },
+  "amc8-2025-17": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2025-18": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2025-20": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2025-21": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc8-2025-22": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2025-25": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2025-3": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "review": "corrected"
+  },
+  "amc8-2025-4": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2025-5": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2025-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2025-8": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2026-2": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2026-22": {
+   "subject": "combinatorics",
+   "review": "corrected"
+  },
+  "amc8-2026-23": {
+   "subject": "geometry",
+   "review": "confirmed"
+  },
+  "amc8-2026-7": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2026-8": {
+   "subject": "algebra",
+   "review": "confirmed"
+  },
+  "amc8-2026-9": {
+   "subject": "algebra",
+   "review": "confirmed"
+  }
+ }
+}

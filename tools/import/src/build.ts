@@ -527,6 +527,8 @@ export async function build(opts: BuildOptions = {}): Promise<BuildSummary> {
       statement_html: pass.statement_html,
       choices,
       diagrams,
+      // Primary subject (algebra | geometry | number_theory | combinatorics), from content/topics.json.
+      ...(slot?.subject ? { subject: slot.subject } : {}),
       topics: slot?.topics ?? [],
       techniques: slot?.techniques ?? [],
       difficulty: difficulty.get(rec.id),
@@ -593,6 +595,7 @@ export async function build(opts: BuildOptions = {}): Promise<BuildSummary> {
             n: p.n,
             format: p.format ?? e.answer_format,
             has_text: publishedC.has(id),
+            ...(p.subject ? { subject: p.subject } : {}),
             topics: p.topics,
             techniques: p.techniques,
             difficulty: difficulty.get(id),

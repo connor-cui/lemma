@@ -1,0 +1,22 @@
+---
+// Progress (docs/m2/diagnostic.md): the diagnostics this device holds, on one rating scale, with the
+// subjects and links to each result. Local only, like everything else on the site.
+import '../styles/diagnostic.css';
+import Progress from '../islands/Progress';
+import Base from '../layouts/Base.astro';
+import { EQUIVALENTS } from '../lib/data';
+
+const equiv = JSON.stringify(
+  EQUIVALENTS.map((t) => ({ contest: t.contest, n: t.n, d: t.d.map((x) => Math.round(x * 1000) / 1000) })),
+);
+---
+
+<Base title="Progress" section="diagnostic" description="Your diagnostic ratings over time, by subject, kept on this device.">
+  <div class="diag-page">
+    <header class="page-head diag-head">
+      <h1>Progress</h1>
+      <p class="t-lede">Your diagnostics on one scale. Only diagnostics move this rating; practice elsewhere doesn't.</p>
+    </header>
+    <Progress client:load equiv={equiv} />
+  </div>
+</Base>

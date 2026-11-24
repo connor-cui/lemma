@@ -149,21 +149,6 @@
   margin: var(--sp-4) 0 0;
 }
 
-/* Statement, plate and choices A–C, then a fade into the card, at every width, so the whole card and the
-   link after it fit above the fold (RA-BRAND-01). */
-.specimen-choices > li:nth-child(n + 4) {
-  display: none;
-}
-
-.specimen::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 48px;
-  background: linear-gradient(to bottom, transparent, var(--surface));
-  pointer-events: none;
-}
-
 .specimen-link {
   margin-top: var(--sp-3);
 }
@@ -262,45 +247,8 @@
   margin: 0 0 var(--sp-3);
 }
 
-/* ---- Difficulty band. D/W: curve in cols 1–8, the note in 9–12. P/T: stacked. */
-.landing-difficulty {
-  align-items: start;
-}
-
-.landing-difficulty > * {
-  grid-column: 1 / -1;
-  min-width: 0;
-}
-
-.landing-difficulty-h {
-  margin: 0 0 var(--sp-3);
-}
-
-.landing-curve-note {
-  margin: var(--sp-3) 0 0;
-  color: var(--ink-3);
-}
-
-@media (min-width: 1024px) {
-  .landing-difficulty > .landing-curve {
-    grid-column: 1 / span 8;
-  }
-
-  .landing-difficulty > .landing-curve-note {
-    grid-column: 9 / span 4;
-    margin-top: 0;
-  }
-}
-
 .landing-sources {
   margin-bottom: 0;
-}
-
-/* The landing page ends after a longer pause from 1280 (§3.14). */
-@media (min-width: 1280px) {
-  main:has(.landing) + .footer {
-    margin-top: var(--sp-10);
-  }
 }
 
 /* =========================================================== exams index ==== */
@@ -339,7 +287,6 @@
   align-items: stretch;
   gap: var(--sp-1);
   width: 100%;
-  min-height: 120px;
   color: var(--ink);
   text-decoration: none;
   font-weight: 400;
@@ -447,14 +394,6 @@
   margin: var(--sp-3) 0 0;
 }
 
-/* The note sits under the chart at every width (RA-BRAND-07). */
-@media (min-width: 1024px) {
-  .landing-difficulty > .landing-curve-note {
-    grid-column: 1 / span 8;
-    margin-top: var(--sp-3);
-  }
-}
-
 /* Compact exams index: one grid of cards with the contest above each name (LAYOUT-R01, RA-BRAND-04). */
 .exam-grid-all {
   margin-top: var(--sp-6);
@@ -549,4 +488,17 @@
 .landing-proof strong {
   color: var(--ink);
   font-weight: 600;
+}
+
+/* The diagnostic call to action (docs/m2/diagnostic.md): its full label from 420 px, "Find your level"
+   below, so the three hero actions stay above the fold on a phone. From 1024 the hero text column is about
+   544 px, too narrow for the long label and two more actions in one row (density fix), so it is short there too. */
+@media (max-width: 419px), (min-width: 1024px) {
+  .landing-ctas .btn-label-long {
+    display: none;
+  }
+
+  .landing-ctas .btn-label-short {
+    display: inline;
+  }
 }

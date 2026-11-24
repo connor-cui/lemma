@@ -45,9 +45,14 @@ const newest = ['amc8', 'amc10', 'amc12', 'aime']
           Read them here, take a timed mock exam, and {SITE_NAME} shows what to rework. No account; your answers stay
           on this device.
         </p>
+        <!-- First visit: find your level first (docs/m2/diagnostic.md); then exams and the shuffler. -->
         <div class="btn-row landing-ctas">
-          <a class="btn btn-primary" href="/exams">Start a past exam</a>
-          <a class="btn" href="/shuffle">Shuffle problems</a>
+          <a class="btn btn-primary" href="/diagnostic" data-testid="landing-diagnostic">
+            <span class="btn-label-long">Find your level: 25-question diagnostic</span>
+            <span class="btn-label-short">Find your level</span>
+          </a>
+          <a class="btn" href="/exams">Start a past exam</a>
+          <a class="btn-tertiary landing-shuffle" href="/shuffle">Shuffle problems <span aria-hidden="true">›</span></a>
         </div>
         <p class="landing-proof t-small" data-testid="landing-proof">
           <span><strong>{fmtCount(nProblems)}</strong> problems</span>

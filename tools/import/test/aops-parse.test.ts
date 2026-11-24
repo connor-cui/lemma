@@ -188,6 +188,10 @@ describe('LaTeX alt text', () => {
   it('escapes prose specials', () => {
     expect(escapeProse('costs $5 {x} a\\b')).toBe('costs \\$5 \\{x\\} a\\\\b');
   });
+  it('keeps an already escaped dollar in prose as one \\$ (no backslash shown before it)', () => {
+    expect(escapeProse(String.raw`paid \$4 and $3`)).toBe(String.raw`paid \$4 and \$3`);
+    expect(escapeProse(String.raw`a\b \$1`)).toBe(String.raw`a\\b \$1`);
+  });
 });
 
 describe('answer choices', () => {

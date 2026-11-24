@@ -10,14 +10,6 @@
   gap: var(--sp-2);
 }
 
-.specimen-choices > li:nth-child(n + 4) {
-  display: block;
-}
-
-.specimen::after {
-  content: none;
-}
-
 /* The landing problem is answerable (2026-11-23). Its tiles are too narrow for the "Correct" / "Tried"
    word beside the number: the letter disc already turns into ✓ or ✕, so the word stays for screen
    readers only. */
@@ -35,6 +27,11 @@
 
 .specimen .answer-form {
   margin-top: var(--sp-3);
+}
+
+/* The five choices sit right above the bar, so its "Choose ↓" jump has nothing to bring into view. */
+.specimen [data-testid='choose-answer'] {
+  display: none;
 }
 
 .specimen .specimen-choices .choice {
@@ -482,8 +479,8 @@
   justify-content: center;
   min-height: 40px;
   border-radius: var(--radius-sm);
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
   color: var(--ink);
   font-variant-numeric: tabular-nums;
   text-decoration: none;
@@ -804,13 +801,13 @@
     max-width: none;
   }
 
-  .problem-layout.is-stacked.shuffle-problem > :is(.problem-main, .problem-aside) {
+  .problem-layout.is-stacked.shuffle-problem > :is(.problem-main, .problem-aside, .shuffle-attribution) {
     grid-column: 1;
   }
 
   .problem-layout.is-stacked.shuffle-problem > .shuffle-rail {
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 1 / span 3;
     position: sticky;
     top: calc(var(--topbar-h) + var(--sp-5));
     margin-top: 0;
@@ -836,11 +833,11 @@
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .problems-finder .finder {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 18rem;
-    column-gap: var(--sp-6);
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    column-gap: var(--sp-5);
     align-items: start;
   }
 
@@ -1026,10 +1023,6 @@
     grid-column: 1 / -1;
   }
 
-  .doc.settings .settings-group {
-    margin-top: var(--sp-7);
-  }
-
   .doc.settings .move-progress {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1150,12 +1143,6 @@
 @media (min-width: 1024px) and (min-height: 480px) {
   .problem-layout.is-stacked .answer-form:has(.int-answer) > .answer-bar > .bar-actions {
     margin-top: 0;
-  }
-}
-
-@media (min-width: 1024px) {
-  .doc-split > .doc-main > h2:not(:first-child) {
-    margin-top: var(--sp-7);
   }
 }
 
@@ -1318,5 +1305,517 @@
 
   .answer-secondary {
     align-items: center;
+  }
+}
+
+/* ======================================================== spacing and density fixes (2026-11-24) ==== */
+/* docs/reviews/density/spacing-fixes.md. Groups sit 32 px apart, 16 inside (the 2x rule), and nothing
+   waits between a stem and its choices. */
+
+/* §2 Short answers: one row of five tiles from 640 px, 3 + 2 on phones. pages/p/[slug].astro adds
+   .choices-row when every choice fits (lib/choice-width.ts); the shuffler's letters-only rows have it too. */
+.choices.choices-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+@media (min-width: 640px) {
+  .choices.choices-row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.problem-layout.is-stacked .choices.choices-row .choice {
+  min-height: 48px;
+  padding: var(--sp-2) 6px;
+  gap: 6px;
+}
+
+/* 640–767 px has the narrowest five-across tiles: 2 px more room each side for the answer. */
+@media (min-width: 640px) and (max-width: 767px) {
+  .problem-layout.is-stacked .choices.choices-row .choice {
+    padding-inline: var(--sp-1);
+    gap: var(--sp-1);
+  }
+}
+
+/* The tiles are too narrow for the "Correct" / "Your answer" word: the letter disc turns into ✓ or ✕,
+   and the word stays for screen readers (as on the landing card). */
+.choices.choices-row .choice-mark {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Under 360 px a tile is too narrow for the disc and the answer side by side: the disc goes on top. */
+@media (max-width: 359px) {
+  .problem-layout.is-stacked .choices.choices-row .choice {
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--sp-1);
+    text-align: center;
+  }
+}
+
+/* §6 Topics once: the rail's facts list them, so the head's meta line goes (the shuffler keeps its own). */
+.problem-head:not(.shuffle-head) .problem-meta {
+  display: none;
+}
+
+/* §7 The question paragraph is spaced like the others; the answer starts one group gap below. */
+.statement > p:last-child {
+  margin-top: var(--sp-4);
+}
+
+@media (min-width: 1024px) and (min-height: 480px) {
+  .problem-layout.is-stacked > .problem-aside {
+    margin-top: var(--sp-6);
+  }
+}
+
+@media (max-width: 1023px), (max-height: 479px) {
+  .problem-aside .answer-inputs {
+    margin-top: var(--sp-6);
+  }
+}
+
+/* §8 The solution is a new reading group: a rule and a group gap above it, statement-like paragraphs
+   inside, and "Try again" a group gap below. */
+.result-panel > .btn {
+  margin-top: var(--sp-3);
+}
+
+.result-panel > .solution-body {
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--line);
+}
+
+.solution-body .solution-text :is(p, ul, ol, blockquote, div) {
+  margin: var(--sp-4) 0 0;
+}
+
+.solution-body .solution-text > :first-child {
+  margin-top: 0;
+}
+
+.result-panel > .solution-body + p {
+  margin-top: var(--sp-6);
+}
+
+.solution-toggle .solution-body {
+  margin-top: var(--sp-5);
+}
+
+/* §13 "About this problem", the pager and "More like this": 16 inside a group, 32 between groups. */
+.problem-after .facts + .curve {
+  margin-top: var(--sp-4);
+}
+
+.problem-after .pager-cards,
+.problem-after > .similar {
+  margin-top: var(--sp-6);
+}
+
+@media (max-width: 1023px), (max-height: 479px) {
+  .problem-after > h2.section-label {
+    margin-top: var(--sp-6);
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 480px) {
+  .container:has(> .problem-layout.is-stacked) > .problem-after .facts + .curve {
+    margin-top: var(--sp-4);
+  }
+
+  .container:has(> .problem-layout.is-stacked) > .problem-after :is(.pager-cards, .similar) {
+    margin-top: var(--sp-6);
+  }
+}
+
+/* §1 /shuffle on desktop: a one-line page head (the lede beside the H1, at UI size), so Submit reaches
+   the first viewport. */
+@media (min-width: 1024px) and (min-height: 480px) {
+  .shuffle-page .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--sp-4);
+    margin-bottom: var(--sp-4);
+  }
+
+  .shuffle-page .page-head > .shuffle-lede {
+    margin: 0;
+    max-width: none;
+    font-size: var(--fs-ui);
+    line-height: var(--lh-ui);
+  }
+
+  .shuffler > .shuffle-top {
+    margin-bottom: var(--sp-5);
+  }
+}
+
+/* §10 Landing: the newest-exam cards in the closing band show the contest, title and meta only; two on
+   a phone. */
+.landing-close-exams :is(.exam-card-blurb, .exam-card-text) {
+  display: none;
+}
+
+.landing-close-exams .exam-card {
+  min-height: 0;
+}
+
+@media (max-width: 639px) {
+  .landing-close-exams > li:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+/* §11 Settings on desktop: 48 px under the lede (grid items don't collapse margins). Round 2 reverted the
+   equal-height cards: stretching Theme to match Local data left a 200 px empty card. Each card is as tall
+   as its content. */
+@media (min-width: 1024px) {
+  .doc.settings > .lede {
+    margin-bottom: 0;
+  }
+
+  .doc.settings {
+    align-items: start;
+  }
+}
+
+.doc.settings > :last-child {
+  margin-bottom: 0;
+}
+
+/* §14 /problems from 1024: 64 px rows (the side rail starts at 1024, above). */
+@media (min-width: 1024px) {
+  .frow {
+    padding-block: var(--sp-2);
+  }
+}
+
+@media (min-width: 1280px) {
+  .problems-finder .finder {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    column-gap: var(--sp-6);
+  }
+}
+
+/* ============================================================== density round 2 (2026-11-24) ==== */
+/* docs/reviews/density/round2-fixes.md (fixes from visual-review-after.md). */
+
+/* R2-2 Landing closing band: "Open ›" / "Start ›" sits on its own line under the meta (it overlapped
+   "40 minutes"), and tablets get 2 + 2 instead of 3 + 1. */
+.landing-close-exams .exam-card {
+  padding-bottom: calc(var(--sp-4) + var(--lh-ui) + var(--sp-2));
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .landing-close-exams {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* R2-4 Graded tiles keep their A–E letter, so "Not (B). The answer is (D)." points at letters on screen.
+   The state moves to the tile: the disc is filled blue for the answer and ringed orange for a miss, and a
+   16 px badge on the tile's corner carries ✓ or ✕. "Your answer" has a solid edge and a filled ✕ badge;
+   "Tried" a dashed edge and a hollow ✕ badge, so the two differ by more than fill. Every text tile (rows
+   and stacked), the landing card and the diagnostic review share it. */
+li:is(.is-tried, .is-yours, .is-answer) .choice-letter,
+li:is(.is-tried, .is-yours, .is-answer) .choice:has(input:checked) .choice-letter {
+  position: static;
+}
+
+li.is-answer .choice-letter,
+li.is-answer .choice:has(input:checked) .choice-letter {
+  color: var(--on-correct);
+  font-weight: 600;
+}
+
+li:is(.is-tried, .is-yours) .choice-letter,
+li:is(.is-tried, .is-yours) .choice:has(input:checked) .choice-letter {
+  color: var(--wrong);
+  font-weight: 600;
+}
+
+li:is(.is-tried, .is-yours, .is-answer) .choice-letter::after {
+  inset: auto;
+  top: -6px;
+  right: -6px;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 16px;
+  pointer-events: none;
+}
+
+li.is-answer .choice-letter::after {
+  background: var(--correct);
+  color: var(--on-correct);
+}
+
+li.is-yours .choice-letter::after {
+  background: var(--wrong);
+  color: var(--paper);
+}
+
+li.is-tried .choice-letter::after {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--wrong);
+  color: var(--wrong);
+}
+
+li.is-tried .choice,
+li.is-tried .choice:has(input:checked) {
+  border-style: dashed;
+  box-shadow: none;
+}
+
+/* Once solved, the earlier miss is a quiet record (RB-COL-05): grey letter and ring; the dashed edge stays. */
+.answer-form.is-resolved li.is-tried .choice-letter {
+  color: var(--ink-2);
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+}
+
+.answer-form.is-resolved li.is-tried .choice-letter::after {
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  color: var(--ink-2);
+}
+
+@media (forced-colors: active) {
+  li:is(.is-answer, .is-tried, .is-yours) .choice-letter {
+    color: CanvasText;
+  }
+
+  li:is(.is-answer, .is-tried, .is-yours) .choice-letter::after {
+    forced-color-adjust: none;
+    background: Canvas;
+    box-shadow: inset 0 0 0 1px CanvasText;
+    color: CanvasText;
+  }
+}
+
+/* R2-5 / R2-6a Two wider tiers from 1024 px (lib/choice-width.ts): answers up to 4.5 em tile five across
+   with the letter above the answer, and answers up to 9 em take two columns. Below 1024 both stack. */
+@media (min-width: 1024px) and (min-height: 480px) {
+  .choices.choices-row-wide {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--sp-2);
+  }
+
+  .choices.choices-row-wide .choice {
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--sp-1);
+    min-height: 48px;
+    padding: var(--sp-2) 6px;
+    text-align: center;
+  }
+
+  .choices.choices-row-wide .choice-mark {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .choices.choices-2col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-2);
+  }
+}
+
+/* R2-6 /shuffle on desktop: Submit in the first screen for mid-length answers (1975 AHSME #8 at 1280×800).
+   The head is one line (title, kind, Save), and the answer bar sticks to the window bottom while the
+   choices run past it, as it does on tablets, so a longer problem still shows Submit. */
+@media (min-width: 1024px) and (min-height: 480px) {
+  .shuffle-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--sp-3);
+  }
+
+  .shuffle-head > .problem-title-row {
+    display: contents;
+  }
+
+  .shuffle-head .problem-meta {
+    order: 1;
+    margin: 0;
+  }
+
+  .shuffle-head .save-toggle-wrap {
+    order: 2;
+    margin-left: auto;
+    align-self: center;
+  }
+
+  .shuffler > .shuffle-top {
+    margin-bottom: var(--sp-4);
+  }
+
+  .shuffle-problem .answer-form > .answer-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    background: var(--paper);
+    box-shadow: 0 0 0 var(--sp-2) var(--paper);
+  }
+}
+
+/* R2-7 Figure pages: the figure is the statement's first child (components/ProblemStatement.astro), so
+   from 1024 px it floats from the statement's top and the text wraps beside it. Narrower, the statement is
+   a column and the figure goes back under its sentence (the empty anchor marks the spot). The margins
+   give the same 16 px gaps as the block layout's collapsed ones. */
+.statement.fig-first {
+  display: flex;
+  flex-direction: column;
+}
+
+.statement.fig-first > .plate-figure {
+  order: 1;
+  margin-top: 0;
+}
+
+.statement.fig-first > .diagram-anchor ~ * {
+  order: 2;
+}
+
+.statement.fig-first > p:last-child {
+  margin-top: 0;
+}
+
+@media (min-width: 1024px) and (min-height: 480px) {
+  .problem-layout.has-figure > .problem-main > .statement.fig-first {
+    display: block;
+  }
+}
+
+/* R2-8 Landing card from 640 px: the problem page's desktop action row (Submit, then "Show answer without
+   trying" and "Show solution"), 16 px under the tiles, not the phone bar. */
+@media (min-width: 640px) {
+  .specimen .answer-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    column-gap: var(--sp-2);
+  }
+
+  /* The three buttons fit the card's 494 px row at 1280: Submit at its label width, the others a little tighter. */
+  .specimen .btn-submit {
+    min-width: 6.5rem;
+  }
+
+  .specimen .answer-secondary {
+    column-gap: var(--sp-2);
+  }
+
+  .specimen .answer-secondary > .btn {
+    padding-inline: var(--sp-4);
+  }
+
+  .specimen .answer-form > * {
+    flex-basis: 100%;
+  }
+
+  .specimen .answer-form > :is(.answer-bar, .answer-secondary) {
+    flex-basis: auto;
+    margin-top: var(--sp-4);
+  }
+
+  .specimen .answer-form > .answer-bar:has(.result-line:not(:empty)) {
+    flex-basis: 100%;
+  }
+
+  .specimen .answer-bar {
+    position: static;
+    min-height: 0;
+    margin-inline: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .specimen .answer-bar .bar-actions {
+    margin-left: 0;
+  }
+
+  .specimen .answer-bar-status {
+    display: none;
+  }
+}
+
+/* R2-10 AIME on desktop: the field and Submit on one row, "Show answer without trying" and "Show solution"
+   together on the row under them (Show solution used to wrap onto a line of its own). */
+@media (min-width: 1024px) and (min-height: 480px) {
+  .problem-layout.is-stacked .answer-form:has(.int-answer):not(.is-resolved) > .answer-secondary {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: var(--sp-4);
+  }
+}
+
+/* R2-12 Nice-to-haves. */
+/* AIME and MC on phones: "Show answer without trying" and "Show solution" share one row at 360 px and up. */
+@media (max-width: 639px) {
+  .answer-secondary {
+    column-gap: var(--sp-2);
+  }
+
+  .answer-secondary > .btn {
+    padding-inline: var(--sp-3);
+  }
+}
+
+/* Phone landing: the four numbers as a 2 × 2 grid, so "19 contests" doesn't wrap alone. */
+@media (max-width: 479px) {
+  .landing-proof {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    column-gap: var(--sp-5);
+  }
+}
+
+/* Figure choices: "Labels are small…" once, on the first tile, not under all five. */
+.choices-figures > li:not(:first-child) .plate-hint {
+  display: none;
+}
+
+/* No sideways scroll at 320: the longest tournament chips ("February Algebra and Number Theory", 299 px)
+   wrap inside the 244 px chip column instead of running past the screen edge. */
+@media (max-width: 399px) {
+  .year-chips > li {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .year-chips .ychip {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+/* /exams below 1024 px: the scrolling contest strip sat flush on the first contest heading (0 px). A
+   between-groups gap separates the strip from the tables. */
+@media (max-width: 1023px) {
+  .contest-index {
+    margin-bottom: var(--sp-5);
   }
 }

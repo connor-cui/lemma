@@ -14,7 +14,7 @@ import Base from '../layouts/Base.astro';
 import { variantsByCode } from '../lib/bank';
 import { contestFacts, EXAMS, META, TAXONOMY, TEXT_PROBLEMS } from '../lib/data';
 import { CONTEST_ORDER, type ContestId, examLabel } from '../lib/routes';
-import { AOPS_PREFIX, familyFormat, type PoolMeta } from '../lib/shuffle';
+import { AOPS_PREFIX, familyFormat, type PoolMeta, SUBJECT_GROUPS } from '../lib/shuffle';
 
 const labels: Record<string, string> = {};
 const formats: Record<string, string> = {};
@@ -89,6 +89,7 @@ const decode = {
       decode={decode}
       contests={contests}
       topics={topics}
+      groups={SUBJECT_GROUPS}
       years={years}
       releaseId={META.release_id}
     />

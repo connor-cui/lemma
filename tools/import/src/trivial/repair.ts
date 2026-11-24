@@ -123,6 +123,39 @@ function convertTabularBody(body: string): string {
   return out;
 }
 
+/** The cell with its inline `$…$` math removed (escaped `\$` is text, not a delimiter). */
+function outsideInlineMath(cell: string): string {
+  let out = '';
+  let inMath = false;
+  for (let i = 0; i < cell.length; i++) {
+    const c = cell[i] as string;
+    if (c === '\\') {
+      if (!inMath) out += cell.slice(i, i + 2);
+      i += 1;
+      continue;
+    }
+    if (c === '$') {
+      inMath = !inMath;
+      continue;
+    }
+    if (!inMath) out += c;
+  }
+  return out;
+}
+
+/** Removes the `$` delimiters of a cell's inline math; a literal `\$` (money) stays. */
+export function stripMathDollars(cell: string): string {
+  let out = '';
+  for (let i = 0; i < cell.length; i++) {
+    const c = cell[i] as string;
+    if (c === '\\') {
+      out += cell.slice(i, i + 2);
+      i += 1;
+    } else if (c !== '$') out += c;
+  }
+  return out;
+}
+
 function convertCell(raw: string): string {
   let cell = raw.trim();
   // Keep a trailing control space (`\ `): trimming its space would leave a backslash that escapes `}`.
@@ -132,8 +165,9 @@ function convertCell(raw: string): string {
   // Already a single text group: leave it.
   if (/^\\text\{/.test(cell) && closeBrace(cell, 5) === cell.length - 1) return cell;
   // Text cells are text mode in tabular; inline `$…$` inside \text{} is math again (KaTeX supports it).
-  const outside = cell.replace(/\$[^$]*\$/g, '');
-  if (MATH_ONLY.test(outside)) return cell.replace(/\$/g, '');
+  // A literal `\$` (money) is neither a delimiter nor dropped.
+  const outside = outsideInlineMath(cell);
+  if (MATH_ONLY.test(outside)) return stripMathDollars(cell);
   return `\\text{${cell}}`;
 }
 

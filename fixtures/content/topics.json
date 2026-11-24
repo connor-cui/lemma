@@ -1,0 +1,327 @@
+{
+ "version": 1,
+ "generated_by": "hand (synthetic fixtures)",
+ "generated_at": "2026-11-23",
+ "problems": {
+  "amc10-1999z-1": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-2": {
+   "subject": "geometry",
+   "topics": [
+    "geo.polygons"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-3": {
+   "subject": "algebra",
+   "topics": [
+    "alg.logs"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-4": {
+   "subject": "geometry",
+   "topics": [
+    "geo.triangles"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-5": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-6": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.probability"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-7": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-8": {
+   "subject": "geometry",
+   "topics": [
+    "geo.polygons"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-9": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-10": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-11": {
+   "subject": "geometry",
+   "topics": [
+    "geo.circles"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-12": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-13": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.primes"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-14": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-15": {
+   "subject": "algebra",
+   "topics": [
+    "alg.sequences"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-16": {
+   "subject": "algebra",
+   "topics": [
+    "alg.logs"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-17": {
+   "subject": "geometry",
+   "topics": [
+    "geo.polygons"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-18": {
+   "subject": "algebra",
+   "topics": [
+    "alg.functions"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-19": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-20": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-21": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-22": {
+   "subject": "algebra",
+   "topics": [
+    "alg.linear"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-23": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.probability"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-24": {
+   "subject": "algebra",
+   "topics": [
+    "alg.logs"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "amc10-1999z-25": {
+   "subject": "geometry",
+   "topics": [
+    "geo.coordinate"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "aime-1999z-1": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.modular"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "aime-1999z-2": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "aime-1999z-3": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.digits"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "aime-1999z-4": {
+   "subject": "geometry",
+   "topics": [
+    "geo.triangles"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "aime-1999z-5": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "aime-1999z-6": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "aime-1999z-7": {
+   "subject": "algebra",
+   "topics": [
+    "alg.quadratics"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "aime-1999z-8": {
+   "subject": "algebra",
+   "topics": [
+    "alg.sequences"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "aime-1999z-9": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.primes"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "aime-1999z-10": {
+   "subject": "combinatorics",
+   "topics": [
+    "comb.counting"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "aime-1999z-11": {
+   "subject": "geometry",
+   "topics": [
+    "geo.coordinate"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "aime-1999z-12": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.divisibility"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "aime-1999z-13": {
+   "subject": "number_theory",
+   "topics": [
+    "nt.primes"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "aime-1999z-14": {
+   "subject": "algebra",
+   "topics": [
+    "alg.sequences"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  },
+  "aime-1999z-15": {
+   "subject": "geometry",
+   "topics": [
+    "geo.circles"
+   ],
+   "confidence": 1,
+   "source": "hand"
+  }
+ }
+}

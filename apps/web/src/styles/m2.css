@@ -1458,7 +1458,7 @@ main:has([data-testid="split-exam"]) {
 }
 
 .exams-index-table .exams-contest {
-  margin-top: var(--space-section);
+  margin-top: var(--sp-6);
   scroll-margin-top: calc(var(--topbar-h) + var(--sp-4));
 }
 
@@ -1979,7 +1979,7 @@ a.cell:hover {
 }
 
 .browse-others {
-  margin: var(--sp-7) 0;
+  margin: var(--sp-7) 0 0;
 }
 .browse-others h2 {
   margin-bottom: var(--sp-3);
@@ -2166,7 +2166,7 @@ a.cell:hover {
   text-align: center;
 }
 .finder-years {
-  margin: var(--sp-7) 0;
+  margin: var(--sp-7) 0 0;
   max-width: 960px;
 }
 .finder-years .year-chips {

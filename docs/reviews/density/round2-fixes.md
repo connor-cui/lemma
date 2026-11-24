@@ -1,0 +1,50 @@
+# Density round 2: fixes
+
+Fixes for `visual-review-after.md`, measured before and after on the real build (`node tools/scripts/serve.mjs`,
+headless Chromium, one browser per pass, shuffle order seeded so both passes load 1975 AHSME #8). Scripts and
+JSON: `D:\claude\scratch\spacing2` (`r2.mjs`, `overflow.mjs`, `before-*.json`, `after-*.json`). Screenshots:
+`shots/round2-before-*.png` and `shots/round2-after-*.png`, light and dark, at the widths that changed. All
+values are px.
+
+The three source fixes already in place were kept: the specimen's "Choose ↓" is hidden, `.choices-row` is
+3 columns in the open-miss grid, and the Results wording ("Likely below X", "With only 5–7 problems per
+subject…") is confirmed in the after pass.
+
+| # | Item | Done? | Before → after (measured) | Files |
+|---|---|---|---|---|
+| 1 | Wordmark touching the nav | Done | The overlap ran from 360 to 515, not only at 360: gap −10 @360, 0 @370, −29 @400–480, −9 @440, and the page scrolled sideways by 4 @400. **After:** the name is hidden below 380 (mark and 44 px target stay, name kept for screen readers). The wordmark never shrinks, and the compact 14 px nav now runs up to 559 instead of 399. Gap ≥ 10 at every width from 320 to 639; no sideways scroll. | `styles/chrome.css` |
+| 2 | Tablet exam cards: "Open ›" over the meta | Done | The cue overlapped the meta on every card at every width (390–1440). Cards fell 3 + 1 at 768/900. **After:** no overlap anywhere (card bottom padding 16 + 20 + 8; card height 122 → 142), and 2 + 2 from 640 to 1023. | `styles/density.css` |
+| 3 | Ask Lemma over answers and content | Done (one deviation, below) | **605 checks** (19 pages × 7 widths, 320–1440, at 5 scroll positions each; text nodes and controls under the button). Checks with anything under it: **387 → 84**. Controls under it: **217 → 48**. Answer controls (choices, Submit, reveal buttons, settings fields): **22 → 1**. Hits at scroll 0: 70 → 17. **No hits at all from 768 up** (before: 38–70 per width). The 84 left are all at 320–390 on pages with no answer bar (lists, exam sheets, about pages, the proof page), at mid-scroll. At the real page end the footer is clear on every page (re-checked the 6 the probe flagged; it had sampled the end before images loaded). The one answer hit left is the settings transfer field at 360, mid-scroll. Each measured case: specimen Submit at 768, tile E on the 768 figure page, tile A on phone /shuffle, text at 320, the settings textarea at 1280. All are clear. | `styles/chat.css` |
+| 4 | State discs lose the letter; "Tried" vs "Your answer" | Done | Disc letter colour was `transparent` in every graded state. **After:** the letter shows: tried in `--ink-2`, your answer in `--wrong`, the answer in `--on-correct` on the filled blue disc. ✓/✕ moved to a 16 px badge at the tile's corner (−6/−6). "Your answer" has a solid orange edge and a filled ✕ badge. "Tried" has a **dashed** edge and a hollow ✕ badge. The same applies on stacked tiles, row tiles, the landing card and the diagnostic review. Checked at 1280/390/768, light and dark; landing card at 1280 light/dark and 390. | `styles/density.css` |
+| 5 | Short fractions and surds stack on desktop | Done | 2020 AMC 12A #14 (√2/4, √2/2, 3/4, 3√2/5, 2√2/3): **5 rows, 364 tall → 1 row, 68 tall** at 1280; Submit bottom 736 → 440 (1280) and 717 → 432 (1024). Root cause: KaTeX draws √ as an `<svg>` in its visual copy, and the width estimator treated every surd as a figure. It now walks the tree and skips `katex-html`. Surd choices estimate well (rendered/estimate at most 1.12 on 142 surd choices), so they join the existing row tier. New wider tier `choices-row-wide` (≤ 4.5 em, five across from 1024 with the letter above the answer): 694 pages. **Overflow check, every page with the class:** row-wide at 1024 and 1920: 0 of 694 overflow. The 142 new surd row pages at 320, 360, 640 and 1024: 0 overflow. Unit tests added. | `lib/choice-width.ts`, `test/choice-width.test.ts`, `pages/p/[slug].astro`, `styles/density.css` |
+| 6 | /shuffle long choices at 1280×800 | Done | 1975 AHSME #8: **Submit bottom 948 → 796** (in view, with nothing hidden: the last choice ends at 736 and the bar is not stuck). At 1024×768: 924 → 768. Three changes: a two-column tier `choices-2col` (≤ 9 em; 592 pages; 0 overflow at 1024 and 1920; this problem's choices go from 274 to 162 tall). A one-line problem head (title · kind · Save, −26). The filters gap 24 → 16. The answer bar also sticks to the window bottom on /shuffle desktop, so a longer problem still shows Submit. It is not applied on /p: `e2e/layout.spec.ts` requires a non-sticky bar there. | `lib/choice-width.ts`, `styles/density.css` |
+| 7 | Figure pages: 390×300 empty band | Done | 2000 AMC 10 #5: figure top − statement top **304 → 0** (1280/1440), 282 → 0 (1024); page 1413 → 1322 tall. o-0001/o-0004 74–80 → 0. The figure is now the statement's first child (single-figure statements whose top level is all elements: 843 pages). Below 1024 the statement is a flex column and the figure goes back under its sentence via an empty anchor. Phone order is unchanged (figure after item (d): y 474 → 482). The gaps match the block layout's 16. | `components/ProblemStatement.astro`, `pages/p/[slug].astro`, `styles/density.css` |
+| 8 | Landing card used the phone bar on desktop | Done | Before: Submit flush right (x 1031 at 1280), 0 px under the tiles, the "Choose ↓" bar layout, reveal buttons on the next row. **After:** from 640, the /p action row: Submit first at the card's left edge, 16 under the tiles, with "Show answer without trying" and "Show solution" on the same row (tops equal at 768, 1024, 1280, 1440). Phones keep the bar. | `styles/density.css` |
+| 9 | Settings: stretched Theme card | Done | Card heights 286/286 → **102/286** (1280, 1440), 342/342 → 102/342 (1024). Lede → groups stays 48. | `styles/density.css` |
+| 10 | AIME: "Show solution" on its own line | Done | 1024–1440: [field, Submit, Show answer] + [Show solution] → [field, Submit] + [Show answer, Show solution]. At 390 "Show solution" also wrapped alone, and now shares the row (phone secondary buttons: 8 gap, 12 side padding). 768 was already fine. | `styles/density.css` |
+| 11 | Diagnostic pages on the shared patterns | Done | **Tiles:** the runner lifts the /p fieldset, so it already had `choices-row`. It now also gets `choices-2col` (a 5-row question at 1280 goes to 3 rows). The open-miss 5/12 column maps row-wide to 3 columns and 2col to 1 column. **Keyboard hints:** shown at 390 → hidden below 1024 and on coarse/no-hover pointers. "Next question →" is hidden below 840, where the bottom bar has Next. **Rules:** question head and foot 736 wide (84–820) → 622 (84–706), against the 614 column. **Card widths:** start 704 → 768; retake, progress and grading cards 1120 → 768 (one 48rem text-card width; the headline and subject grids keep the well). Start-card bullets: 538 → 718 wide. **Progress table:** 1120 → 576, value column at x 835 → 673. Miss rows: topic → "Try again" 1120 → 768. **Fit:** "I don't know" bottom 522/748 ≤ 800 at 1280×800 and within 768 at 1024×768. The e2e fit test passes. Also fixed the Progress line "You're at about below AMC 8 #1 level" → "You're below AMC 8 #1 level". | `styles/diagnostic.css`, `islands/Progress.tsx` |
+| 12 | Nice-to-haves | Partly | **Done:** 14 (phone landing stats as 2 × 2: two rows at 390); 15 ("Labels are small…" only on the first figure tile); phone secondary buttons on one row (see 10). **Skipped:** 12 (/p title gap): desktop already uses 24; the rest is the title's line box, and the head rule I tried widened the phone gap, so I removed it. 13 (rail order): a markup change across /p and its rail tests. 16 (38vh phone figures): DiagramPlate sizes the plate in an inline style, and the C19 plate-width guard tests it. 17 (tablet bar width = 612 column): the bar now also holds the Ask slot, and matching the column needs per-width math. 18 (/problems/amc10 band): cause not found in CSS. 19 (chat Send alignment): `.chat-form` is already `align-items: flex-end`. 20 (difficulty line nowrap at 1024): would overflow the 16rem rail. | `styles/density.css` |
+| — | 320 px sideways scroll | Done (found here) | /exams at 320 scrolled 47 px: "February Algebra and Number Theory" (299) in a 244 px chip column. It now wraps below 400. 0 sideways scroll on all 17 checked pages at 320. | `styles/density.css` |
+
+## Ask Lemma: what changed, and the deviation
+
+- **Below 1024 with an answer bar** (/p, /shuffle, the landing card on phones), the button is a 44 px circle in
+  the bar's left slot, and the bar reserves `gutter + 44 + 12`. CSS anchor positioning keeps it in the slot
+  whether the bar is stuck or in flow (measured on /p at 390: bar 574–630 in flow, button 580–624). Once the bar
+  scrolls away it falls back to the corner (`@position-try`). Without anchor support it sits at the bar's
+  height in the corner slot. The bar still fits one row at 320 with "(C) selected" and Submit.
+- **From 640 everywhere else (and from 1024 on every page)**, it sits in the top bar, left of the links: a
+  circle below 1024, the labelled pill from 1024. The review proposed the outer margin at ≥ 1366 and a corner
+  circle below that. Measured, a corner circle at 1024–1279 still sat 28 px into the rail and lists. The top
+  bar is the only spot that clears content at every scroll position, so I chose it. On screens under
+  480 px tall the top bar scrolls away, and the button falls back to the corner.
+- **Phones without a bar**: the corner circle, with 76 px of footer padding so the page end scrolls clear.
+- No JS changed for this: /shuffle stays 35.0 KB.
+
+## Checks
+
+- `npx vitest run`: 46 files, 975 tests passed.
+- Real build: clean. `check-dist`: clean (11,328 files). `js-budget`: all within 35 KB (/shuffle 35.0 KB, unchanged).
+- Fixture e2e (`--project=chromium`): 312 passed, 1 skipped, 0 failed. No e2e expectation was changed.
+- The last build added only the 320 px chip wrap and dropped the ineffective title-gap rule. Neither appears
+  in the after shots, so those match the final CSS.

@@ -1303,143 +1303,6 @@ li.is-answer .choice-mark {
   .answer-form.is-resolved .kbd-hints {
     display: none;
   }
-
-  /* Resolved (VA-05, VB-04, VB-05) or figure choices (VA-06, VB-09): the panel's wrappers (and, once
-     resolved, the result panel) dissolve into the problem grid, so their parts can be placed in it. The
-     DOM order is unchanged. The aside is no longer a sticky scroll box. */
-  .problem-layout:not(.is-stacked):has(.is-resolved),
-  .problem-layout:not(.is-stacked):has(.choices-figures) {
-    grid-template-rows: auto auto auto auto auto auto 1fr;
-    row-gap: 0;
-  }
-
-  .problem-layout:not(.is-stacked):has(.is-resolved)
-    :is(.problem-aside, .problem-aside > astro-island, .answer-form, .result-panel),
-  .problem-layout:not(.is-stacked):has(.choices-figures)
-    :is(.problem-aside, .problem-aside > astro-island, .answer-form) {
-    display: contents;
-  }
-
-  /* Anything not placed below goes to the main column, at the reading measure. (The choices arrive
-     through an <astro-slot>, which is display:contents, so they are placed with descendant selectors.) */
-  .problem-layout:not(.is-stacked):has(.is-resolved) .answer-form > *,
-  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > *,
-  .problem-layout:not(.is-stacked):has(.is-resolved) .answer-form > astro-slot > *,
-  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > astro-slot > * {
-    grid-column: 1 / span 7;
-  }
-
-  /* Resolved: the statement, then the hints and the solution, in the main column at --measure (VB-04).
-     On the right: the choices with their marks, the result, the actions and the next step, so it is on
-     the first screen (VB-05). */
-  .problem-layout:not(.is-stacked):has(.is-resolved) > .problem-main {
-    grid-column: 1 / span 7;
-    grid-row: 1 / span 7;
-  }
-
-  .problem-layout:not(.is-stacked):has(.is-resolved) .answer-form .answer-inputs {
-    grid-column: 8 / span 5;
-    grid-row: 1;
-  }
-
-  .problem-layout:not(.is-stacked):has(.is-resolved) .answer-form > .answer-bar {
-    grid-column: 8 / span 5;
-    grid-row: 2;
-  }
-
-  .problem-layout:not(.is-stacked):has(.is-resolved) .answer-form > .answer-secondary {
-    grid-column: 8 / span 5;
-    grid-row: 3;
-    align-self: start;
-  }
-
-  .problem-layout:not(.is-stacked):has(.is-resolved) .result-panel > .techniques {
-    grid-column: 8 / span 5;
-    grid-row: 4;
-    margin-top: var(--sp-4);
-  }
-
-  .problem-layout:not(.is-stacked):has(.is-resolved) .result-panel > [data-focus="show-solution"] {
-    grid-column: 8 / span 5;
-    grid-row: 5;
-    justify-self: start;
-    margin-top: var(--sp-3);
-  }
-
-  .problem-layout:not(.is-stacked):has(.is-resolved) .result-panel > p:last-child {
-    grid-column: 8 / span 5;
-    grid-row: 6;
-    margin-top: var(--sp-3);
-  }
-
-  .problem-layout:not(.is-stacked):has(.is-resolved) :is(.hints, .solution-body) {
-    grid-column: 1 / span 7;
-    max-width: var(--measure);
-    margin-top: var(--space-section);
-  }
-
-  /* Figure choices: the tiles go under the statement in the wide column (figures ≥ 160 px, so cols 1–8);
-     the right column (cols 9–12) keeps only the result and the actions, level with the first row of
-     tiles and sticky, so Submit stays near the choices (VB-09). */
-  .problem-layout:not(.is-stacked):has(.choices-figures) > .problem-main {
-    grid-column: 1 / span 8;
-    grid-row: 1;
-  }
-
-  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > *,
-  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > astro-slot > *,
-  .problem-layout:not(.is-stacked):has(.choices-figures) :is(.hints, .solution-body) {
-    grid-column: 1 / span 8;
-  }
-
-  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form .answer-inputs {
-    grid-column: 1 / span 8;
-    grid-row: 2 / span 6;
-  }
-
-  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > .answer-bar {
-    grid-column: 9 / span 4;
-    grid-row: 2;
-    align-self: start;
-    margin-top: var(--sp-6);
-    position: sticky;
-    top: calc(var(--topbar-h) + var(--sp-4));
-    background: var(--paper);
-  }
-
-  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > .answer-secondary {
-    grid-column: 9 / span 4;
-    grid-row: 3;
-    align-self: start;
-  }
-
-  .problem-layout:not(.is-stacked):has(.choices-figures) .result-panel > .techniques,
-  .problem-layout:not(.is-stacked):has(.choices-figures) .result-panel > [data-focus="show-solution"],
-  .problem-layout:not(.is-stacked):has(.choices-figures) .result-panel > p:last-child {
-    grid-column: 9 / span 4;
-  }
-
-  .problem-layout:not(.is-stacked):has(.choices-figures) .result-panel > .techniques {
-    grid-row: 4;
-  }
-
-  .problem-layout:not(.is-stacked):has(.choices-figures) .result-panel > [data-focus="show-solution"] {
-    grid-row: 5;
-  }
-
-  .problem-layout:not(.is-stacked):has(.choices-figures) .result-panel > p:last-child {
-    grid-row: 6;
-  }
-
-  .problem-layout:not(.is-stacked):has(.choices-figures.choices) .answer-form > .reveal-confirm {
-    grid-column: 9 / span 4;
-    grid-row: 4;
-  }
-
-  /* "Choose an answer" points at the choices, which are to the left here. */
-  .problem-layout:not(.is-stacked):has(.choices-figures) [data-testid="choose-answer"] > [aria-hidden] {
-    display: none;
-  }
 }
 
 /* "About this problem": a two-column list (§3.16). */
@@ -3355,11 +3218,6 @@ li.is-answer .choice-mark {
   color: var(--ink-2);
 }
 
-@media (min-width: 1024px) {
-  .doc.is-short {
-    padding-top: calc(var(--sp-9) - var(--space-page-top));
-  }
-}
 
 /* "Not saved yet" and the other-tab notice (TEC-01..03, TEC-07): the info notice, entering softly. */
 .notice-save {
@@ -3635,9 +3493,20 @@ main p:not(.t-lede, .lede) > a:only-child {
   cursor: default;
 }
 
-/* CMPR-10: one height for every card in a set, so a fraction doesn't make one choice taller. */
-.choices:not(.choices-figures) .choice {
-  min-height: 64px;
+/* CMPR-10: one height for every card in a set, so a fraction doesn't make one choice taller. Equal rows do
+   that without a fixed 64 px floor (density fix: tablets matched phones' 52 and desktop's 48). */
+.choices:not(.choices-figures) {
+  grid-auto-rows: 1fr;
+}
+
+.choices:not(.choices-figures) > li {
+  display: flex;
+  flex-direction: column;
+}
+
+.choices:not(.choices-figures) > li > .choice {
+  flex: 1 1 auto;
+  min-height: 52px;
 }
 
 @media (min-width: 1024px) and (min-height: 480px) {
@@ -3953,10 +3822,6 @@ thead th {
 }
 
 /* LAYOUT-R08: Settings as grouped lists of cards, with the theme choice (COL-12). */
-.settings-sub {
-  margin-top: var(--sp-6);
-}
-
 .theme-choice {
   display: flex;
   flex-wrap: wrap;
@@ -4023,28 +3888,6 @@ thead th {
   margin: 0 0 var(--sp-3);
 }
 
-/* LAYOUT-R06: from 1280 the figure-choice page uses the same split as text choices (statement and tiles in
-   cols 1–7, the answer column from col 8), so the two problem layouts share one aside edge. Below 1280 the
-   tiles keep cols 1–8, which their 160 px floor needs at 1024 (VA-06). */
-@media (min-width: 1280px) and (min-height: 480px) {
-  .problem-layout:not(.is-stacked):has(.choices-figures) > .problem-main,
-  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > *,
-  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > astro-slot > *,
-  .problem-layout:not(.is-stacked):has(.choices-figures) :is(.hints, .solution-body),
-  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form .answer-inputs {
-    grid-column: 1 / span 7;
-  }
-
-  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > .answer-bar,
-  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-form > .answer-secondary,
-  .problem-layout:not(.is-stacked):has(.choices-figures) .result-panel > .techniques,
-  .problem-layout:not(.is-stacked):has(.choices-figures) .result-panel > [data-focus="show-solution"],
-  .problem-layout:not(.is-stacked):has(.choices-figures) .result-panel > p:last-child,
-  .problem-layout:not(.is-stacked):has(.choices-figures.choices) .answer-form > .reveal-confirm {
-    grid-column: 8 / span 5;
-  }
-}
-
 /* ================================================================ round B fixes ==== */
 /* Fixes from docs/reviews/visual/roundB-*.md, recorded in fixes-B.md. */
 
@@ -4060,8 +3903,7 @@ thead th {
 /* CMPB-02: a prompt never moves the button that raised it. Desktop: the message takes its own row under
    the actions. Phones: it replaces the status text in the one-row bar and truncates instead of wrapping. */
 @media (min-width: 1024px) and (min-height: 480px) {
-  .problem-aside .answer-bar .field-error,
-  .problem-layout:not(.is-stacked):has(.choices-figures) .answer-bar .field-error {
+  .problem-aside .answer-bar .field-error {
     order: 2;
     flex-basis: 100%;
     margin: 0;

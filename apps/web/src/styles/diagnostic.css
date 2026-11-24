@@ -1,0 +1,1000 @@
+/* The diagnostic (/diagnostic) and progress (/progress) pages (docs/m2/diagnostic.md). The running test
+   reuses the split-screen mock exam's classes (m2.css); this sheet adds the start card, the results and
+   the progress chart. Tokens only; light and dark come from tokens.css. No inline styles: the SVG
+   charts are drawn with attributes and classed here. */
+
+.diag-page {
+  max-width: 1120px;
+}
+
+.diag-head {
+  margin-bottom: var(--sp-5);
+}
+
+.diag-head .t-lede {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------------------------------------- start --- */
+.diag-home {
+  display: grid;
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .diag-home:has(.diag-last) {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .diag-home .diag-last {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .diag-home .diag-start {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+.diag-start > h2,
+.diag-last > h2 {
+  margin: 0 0 var(--sp-2);
+}
+
+.diag-start > .t-prose {
+  max-width: var(--measure);
+  margin: 0 0 var(--sp-3);
+}
+
+.diag-rules {
+  margin: 0 0 var(--sp-4);
+  padding-left: 1.2em;
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+.diag-rules li + li {
+  margin-top: var(--sp-1);
+}
+
+.diag-timing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-5);
+  margin: 0 0 var(--sp-4);
+  padding: 0;
+  border: 0;
+}
+
+.diag-timing legend {
+  width: 100%;
+  margin-bottom: var(--sp-1);
+  padding: 0;
+}
+
+.diag-timing .check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--target);
+}
+
+/* Without a "last diagnostic" card the start card keeps a reading width instead of spanning 1120 px. */
+.diag-home:not(:has(.diag-last)) .diag-start {
+  max-width: 44rem;
+}
+
+.diag-soon {
+  margin: 0 0 var(--sp-4);
+  max-width: var(--measure);
+}
+
+.diag-last-line {
+  margin: 0 0 var(--sp-3);
+}
+
+/* --------------------------------------------------------------------------- the test --- */
+.diag-run .q-label {
+  margin: calc(-1 * var(--sp-2)) 0 var(--sp-3);
+  color: var(--ink-3);
+}
+
+.diag-statement {
+  max-width: var(--measure);
+}
+
+.diag-short {
+  max-width: var(--measure);
+  margin: 0 0 var(--sp-3);
+}
+
+.diag-answer {
+  margin-top: var(--sp-5);
+}
+
+.diag-answer fieldset {
+  margin: 0;
+}
+
+.diag-idk.is-on {
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.diag-tiles {
+  justify-content: start;
+  margin-top: var(--sp-2);
+}
+
+.sheet-tile.is-idk {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+
+.diag-rail > .btn-row {
+  margin-top: var(--sp-3);
+}
+
+.diag-grading {
+  max-width: 40rem;
+}
+
+.diag-grading > h2 {
+  margin: 0 0 var(--sp-2);
+}
+
+/* ---------------------------------------------------------------------------- results --- */
+.diag-results {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.card.diag-headline {
+  display: grid;
+  gap: var(--sp-2) var(--sp-6);
+  align-items: start;
+}
+
+.diag-headline > * {
+  margin: 0;
+}
+
+/* Desktop: the level, points and next milestone on the left, the rating and its range bar on the right. */
+@media (min-width: 840px) {
+  .card.diag-headline {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .diag-headline > * {
+    grid-column: 1 / -1;
+  }
+
+  .diag-headline > .diag-level {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .diag-headline > .diag-counts {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .diag-headline > .diag-bands {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .diag-headline > .diag-milestone {
+    grid-column: 1;
+    grid-row: 5;
+  }
+
+  .diag-headline > .diag-gloss {
+    grid-column: 1;
+    grid-row: 6;
+  }
+
+  /* The rating spans the left column's rows; the last (1fr) row takes up its extra height, so the
+     left lines stay together instead of spreading out. */
+  .card.diag-headline {
+    grid-template-rows: auto auto auto auto auto auto 1fr;
+  }
+
+  .diag-headline > .diag-rating {
+    grid-column: 2;
+    grid-row: 2 / 8;
+  }
+}
+
+.diag-rating > .diag-fit {
+  margin: var(--sp-3) 0 0;
+}
+
+.diag-level {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--tr-h2);
+  font-weight: 500;
+  outline: none;
+}
+
+.diag-level strong {
+  font-weight: 650;
+}
+
+.diag-counts {
+  color: var(--ink);
+}
+
+.diag-bands {
+  color: var(--ink-2);
+}
+
+.diag-rating-line {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+}
+
+.diag-rating-line strong {
+  font-size: var(--fs-score);
+  line-height: var(--lh-score);
+  letter-spacing: var(--tr-score);
+  font-weight: 600;
+}
+
+.diag-range-legend {
+  margin: var(--sp-1) 0 0;
+  max-width: 420px;
+}
+
+.diag-fit {
+  max-width: 72ch;
+}
+
+.diag-gloss {
+  max-width: 72ch;
+}
+
+.diag-how-link {
+  white-space: nowrap;
+}
+
+.diag-range {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
+.diag-range-track {
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+.diag-range-90 {
+  fill: var(--accent-wash);
+  stroke: color-mix(in srgb, var(--accent) 35%, transparent);
+  stroke-width: 1;
+}
+
+.diag-range-68 {
+  fill: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.diag-range-dot {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.diag-range-tick {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.diag-range-num {
+  fill: var(--ink-3);
+  font-family: var(--font-ui);
+  font-size: 10px;
+}
+
+.diag-range-anchor {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+
+.diag-range-label {
+  fill: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 9px;
+}
+
+.diag-milestone,
+.diag-change,
+.diag-targeted {
+  max-width: 72ch;
+}
+
+.diag-change,
+.diag-targeted {
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--line);
+}
+
+.diag-targeted + .diag-familiar,
+.diag-change + .diag-targeted {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.diag-section > h2 {
+  margin: 0 0 var(--sp-3);
+}
+
+.diag-section > .t-prose,
+.diag-section > p {
+  max-width: var(--measure);
+}
+
+/* What to work on: numbered first steps, then the subjects as one compact 2 × 2 group. */
+.diag-steps {
+  display: grid;
+  gap: var(--sp-4);
+  max-width: var(--measure);
+  margin: 0 0 var(--sp-5);
+  padding-left: 1.4em;
+}
+
+.diag-steps > li > p {
+  margin: 0;
+}
+
+.diag-subj-lead {
+  margin: 0 0 var(--sp-2);
+}
+
+.diag-subjects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1100px) {
+  .diag-subjects {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.diag-subj {
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.diag-subj.is-weakness {
+  border-color: color-mix(in srgb, var(--wrong) 45%, var(--line));
+}
+
+.diag-subj.is-strength {
+  border-color: color-mix(in srgb, var(--correct) 45%, var(--line));
+}
+
+.diag-subj.is-lowest {
+  border-color: var(--line-strong);
+}
+
+.diag-subj-note {
+  margin: var(--sp-2) 0 0;
+}
+
+.diag-subj > p:not(.diag-subj-head) {
+  margin: 0;
+}
+
+.diag-subj-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-2);
+  margin: 0 0 var(--sp-1);
+}
+
+.diag-subj-name {
+  font-weight: 600;
+}
+
+.diag-subj-count {
+  color: var(--ink);
+}
+
+.diag-chip {
+  display: inline-block;
+  padding: 2px var(--sp-2);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.chip-weakness {
+  background: var(--wrong-wash);
+  color: var(--wrong);
+}
+
+.chip-strength {
+  background: var(--correct-wash);
+  color: var(--correct);
+}
+
+.chip-lowest {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.diag-work .btn-row {
+  margin-top: var(--sp-2);
+}
+
+.diag-topics-lead {
+  margin: var(--sp-4) 0 0;
+  color: var(--ink-2);
+}
+
+.diag-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-2);
+  margin: var(--sp-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diag-topic {
+  text-decoration: none;
+  padding-right: var(--sp-3);
+}
+
+.diag-review-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  margin: 0 0 var(--sp-2);
+}
+
+.diag-review-count {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.diag-group-h {
+  margin: var(--sp-5) 0 0;
+}
+
+.diag-misses {
+  margin: var(--sp-2) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.diag-miss {
+  border-bottom: 1px solid var(--line);
+}
+
+.diag-miss > details > summary {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-3);
+  min-height: 52px;
+  padding: var(--sp-2) 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.diag-miss > details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.diag-miss-n {
+  font-weight: 600;
+}
+
+.diag-miss-yours {
+  grid-column: 2;
+  color: var(--ink-2);
+}
+
+.diag-miss.is-fixed .diag-miss-yours {
+  color: var(--correct);
+}
+
+.diag-miss-go {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+@media (min-width: 720px) {
+  .diag-miss > details > summary {
+    grid-template-columns: 3rem minmax(0, 1fr) 14rem 5rem;
+  }
+
+  .diag-miss-yours {
+    grid-column: 3;
+  }
+
+  .diag-miss-go {
+    grid-column: 4;
+    grid-row: 1;
+    text-align: right;
+  }
+}
+
+.diag-miss > details > summary:hover .diag-miss-go {
+  text-decoration: underline;
+}
+
+/* The bottom padding keeps the last line of an open row clear of the Ask Lemma button (S6). */
+.diag-miss-body {
+  padding: 0 0 calc(var(--target) + var(--sp-5));
+}
+
+.diag-miss-after {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  margin-top: var(--sp-4);
+}
+
+.diag-miss-was {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+/* In the review the choices sit right above the bar, so its "Choose ↓" jump isn't needed (S5). */
+.diag-miss [data-testid="choose-answer"] {
+  display: none;
+}
+
+/* Key hints are no use on touch, and below 1024 px they sit where Ask Lemma floats (S6). */
+@media (max-width: 1023px), (hover: none) {
+  .diag-miss .kbd-hints {
+    display: none;
+  }
+}
+
+.diag-miss-src {
+  margin: 0 0 var(--sp-3);
+}
+
+.diag-miss-grid {
+  display: grid;
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .diag-miss-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--sp-6);
+  }
+
+  /* Once its solution is open, a miss stacks: the answer and the solution go under the statement at
+     reading width (the problem page's .inline-q rule in density.css), not squeezed into 5/12 (M1). */
+  .diag-miss-grid:has(.solution-body) {
+    grid-template-columns: minmax(0, calc(var(--measure) + 2 * var(--sp-1)));
+    gap: var(--sp-4);
+  }
+
+  /* The 5/12 answer column is too narrow for five short-answer tiles (a fraction spilled past the edge):
+     3 + 2, as on phones (density.css §2). Once stacked, the full row fits again. */
+  .diag-miss-grid:not(:has(.solution-body)) .choices.choices-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.diag-how-text p {
+  margin: 0 0 var(--sp-3);
+}
+
+.diag-strip-lead {
+  margin: var(--sp-2) 0 var(--sp-1);
+}
+
+/* 25 marks along the difficulty axis: filled for right, a cross for wrong, hollow for skipped. */
+.diag-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 0 0 var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+
+.diag-strip > li {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.diag-strip > li.is-right {
+  background: var(--correct);
+  color: var(--surface);
+}
+
+.diag-strip > li.is-wrong {
+  background: var(--wrong-wash);
+  color: var(--wrong);
+}
+
+.diag-strip > li.is-skip {
+  border: 1px solid var(--line-strong);
+  color: var(--ink-3);
+}
+
+.diag-more {
+  margin: 0 0 var(--sp-2);
+}
+
+.diag-more > summary {
+  cursor: pointer;
+  min-height: var(--target);
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.diag-more > p {
+  max-width: var(--measure);
+  margin: 0 0 var(--sp-3);
+}
+
+.diag-ladder {
+  width: 100%;
+  margin: var(--sp-3) 0;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.diag-ladder caption {
+  text-align: left;
+  padding-bottom: var(--sp-1);
+}
+
+.diag-more .diag-ladder {
+  margin-top: 0;
+}
+
+.diag-ladder th,
+.diag-ladder td {
+  padding: var(--sp-1) var(--sp-2);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.diag-ladder th:first-child,
+.diag-ladder td:first-child {
+  padding-left: 0;
+}
+
+.diag-ladder thead th {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.diag-ladder .num {
+  font-variant-numeric: tabular-nums;
+}
+
+.diag-ok {
+  color: var(--correct);
+  font-weight: 500;
+}
+
+.diag-x {
+  color: var(--wrong);
+  font-weight: 500;
+}
+
+.diag-res-cell {
+  white-space: nowrap;
+}
+
+@media (max-width: 599px) {
+  .diag-ladder th:nth-child(3),
+  .diag-ladder td:nth-child(3) {
+    display: none;
+  }
+}
+
+.diag-next > h2 {
+  margin: 0 0 var(--sp-2);
+}
+
+.diag-next > .t-prose {
+  max-width: var(--measure);
+  margin: 0 0 var(--sp-3);
+}
+
+/* --------------------------------------------------------------------------- progress --- */
+.prog {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.prog-summary > h2,
+.prog-section > h2,
+.prog-empty > h2 {
+  margin: 0 0 var(--sp-2);
+}
+
+.prog-line-text {
+  margin: 0 0 var(--sp-3);
+}
+
+.prog-chart {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+}
+
+.prog-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.prog-axis {
+  fill: var(--ink-3);
+  font-family: var(--font-ui);
+  font-size: 11px;
+}
+
+.prog-band {
+  fill: var(--accent-wash);
+  stroke: color-mix(in srgb, var(--accent) 30%, transparent);
+  stroke-width: 1;
+}
+
+.prog-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.prog-dot {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.prog-dot.is-odd {
+  fill: var(--surface);
+  stroke: var(--accent);
+}
+
+.prog-goal {
+  stroke: var(--ink-3);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.prog-goal-label {
+  fill: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 11px;
+}
+
+.prog-goal-text {
+  margin: 0 0 var(--sp-3);
+  color: var(--ink-2);
+}
+
+.prog-one {
+  margin: 0 0 var(--sp-1);
+}
+
+.prog-next {
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line);
+}
+
+.prog-next > p {
+  margin: 0;
+  max-width: var(--measure);
+}
+
+.prog-th-date {
+  display: block;
+  font-weight: 400;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.prog-table-wrap {
+  overflow-x: auto;
+}
+
+.prog-table {
+  width: auto;
+  min-width: 100%;
+}
+
+.prog-table th[scope="row"] {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.prog-table td {
+  white-space: nowrap;
+}
+
+.prog-flag {
+  color: var(--wrong);
+}
+
+.prog-flag.is-up {
+  color: var(--correct);
+}
+
+.prog-list {
+  margin: 0 0 var(--sp-4);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.prog-list > li {
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.prog-section > p {
+  max-width: var(--measure);
+}
+
+@media (forced-colors: active) {
+  .diag-range-68,
+  .diag-range-dot,
+  .prog-dot {
+    fill: Highlight;
+  }
+
+  .prog-line {
+    stroke: Highlight;
+  }
+}
+
+/* While the test runs (and while it is graded), the page head (H1 and lede) leaves the screen but stays
+   in the document for assistive tech; the sheet header names the test instead. These mirror the split
+   mock exam's rules in m2.css (EXAM-RA-01), which are keyed on its own data-testid (DQ-02, S8). */
+.diag-page:has([data-testid="diag-exam"]) .diag-head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+main:has([data-testid="diag-exam"]) {
+  padding-top: var(--sp-3);
+}
+
+@media (max-height: 479.98px) {
+  main:has([data-testid="diag-exam"]) .split-exam > .sheet-header {
+    position: static;
+  }
+}
+
+@media (min-width: 840px) and (min-height: 480px) {
+  main:has([data-testid="diag-exam"]) .split-exam > .sheet-header {
+    position: relative;
+    top: auto;
+  }
+
+  /* "I don't know", Next and Clear stay at the bottom of the question pane, so a long statement or a
+     tall figure scrolls under them instead of pushing them off the screen (DQ-02). */
+  .diag-run .split-q > .q-foot {
+    position: sticky;
+    bottom: calc(-1 * var(--sp-5));
+    z-index: 2;
+    margin-bottom: calc(-1 * var(--sp-5));
+    padding-block: var(--sp-2) var(--sp-5);
+    background: var(--paper);
+    box-shadow: 0 -1px 0 var(--line);
+  }
+}
+
+/* ----------------------------------------------------- density round 2 (shared patterns) --- */
+/* docs/reviews/density/round2-fixes.md. One card width for text cards (start, retake, progress, grading):
+   48rem. Cards that hold a grid (the results headline, the subject verdicts) keep the well. */
+.diag-home:not(:has(.diag-last)) .diag-start,
+.card.diag-next,
+.card.prog-summary,
+.card.prog-empty,
+.diag-grading {
+  max-width: 48rem;
+}
+
+/* The start card's rules read at the card's width, not at a 14 px "ch" measure narrower than its lede. */
+.diag-start .diag-rules {
+  max-width: none;
+}
+
+/* The question head and foot rules stop where the question column stops (the statement and the tiles
+   are 64ch); the column's font is the UI font, whose ch matches the statement's at these sizes. */
+.diag-run .split-q > :is(.q-head, .q-foot) {
+  max-width: calc(var(--measure) + 2 * var(--sp-1));
+}
+
+/* Keyboard hints only where there is a keyboard: not on phones, tablets or touch screens. */
+@media (max-width: 1023px), (pointer: coarse), (hover: none) {
+  .diag-run .q-foot .kbd-hints,
+  .diag-miss .kbd-hints {
+    display: none;
+  }
+}
+
+/* Phones and tablets: the bottom bar already has Next, so the question doesn't repeat it. */
+@media (max-width: 839.98px), (max-height: 479.98px) {
+  .diag-run .q-next-big {
+    display: none;
+  }
+}
+
+/* The misses list: the row's topic, answer and "Try again" sit within 48rem instead of 1120 px apart.
+   An open miss keeps the well for its statement and answer columns; its row stays put. */
+.diag-miss > details > summary {
+  max-width: 48rem;
+}
+
+/* Progress: the subject table is as wide as its columns, at most 36rem, not 1120 px with its only value
+   column 600 px from the labels. */
+.prog-table-wrap {
+  max-width: 36rem;
+}
+
+.prog-table th[scope="row"] {
+  width: 100%;
+}
+
+/* The 5/12 answer column of an open miss: longer tile tiers fall back to what fits there. */
+@media (min-width: 1024px) {
+  .diag-miss-grid:not(:has(.solution-body)) .choices.choices-row-wide {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .diag-miss-grid:not(:has(.solution-body)) .choices.choices-2col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

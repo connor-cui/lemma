@@ -8,6 +8,9 @@ import problemsJson from '../data/generated/problems.json';
 import taxonomyJson from '../data/generated/taxonomy.json';
 import { CONTEST_LABEL, type ContestId, isInline } from './routes';
 
+/** Primary subject of a contest problem (one per problem; `topics` refine it). */
+export type Subject = 'algebra' | 'geometry' | 'number_theory' | 'combinatorics';
+
 export interface Difficulty {
   b: number;
   sd: number;
@@ -65,6 +68,8 @@ export interface ProblemC extends Omit<ProblemO, 'tier' | 'format'> {
   dup_of?: string | null;
   /** A community solution is served by /api/solution (D1); the text is never in static files. */
   has_solution?: boolean;
+  /** Primary subject (AMC 8/10/12, AIME, AHSME, AJHSME), from content/topics.json. */
+  subject?: Subject;
 }
 
 export type ProblemAny = ProblemO | ProblemC;
@@ -73,6 +78,8 @@ export interface ExamProblem {
   problem_id: string;
   idx: number;
   n: number;
+  /** Primary subject, when the problem is tagged (content/topics.json). */
+  subject?: Subject;
   topics: string[];
   techniques: string[];
   difficulty: Difficulty;
