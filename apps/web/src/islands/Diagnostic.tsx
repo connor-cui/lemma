@@ -65,6 +65,8 @@ export default function Diagnostic({ idxBase, releaseId, equiv, topics }: Props)
   const [runNote, setRunNote] = useState('');
   const [Runner, setRunner] = useState<FunctionComponent<RunnerProps> | null>(null);
   const [Results, setResults] = useState<FunctionComponent<ResultsProps> | null>(null);
+  /** A part of the page failed to download (offline, or a deploy rolling out): say so, never spin forever. */
+  const [partFailed, setPartFailed] = useState(false);
 
   // What this device holds.
   useEffect(() => {
@@ -114,10 +116,14 @@ export default function Diagnostic({ idxBase, releaseId, equiv, topics }: Props)
   // The heavy parts, loaded once they are needed.
   useEffect(() => {
     if ((view.k === 'running' || view.k === 'starting') && !Runner) {
-      void import('./diagnostic/Runner').then((m) => setRunner(() => m.default));
+      import('./diagnostic/Runner')
+        .then((m) => setRunner(() => m.default))
+        .catch(() => setPartFailed(true));
     }
     if (view.k === 'results' && !Results) {
-      void import('./diagnostic/Results').then((m) => setResults(() => m.default));
+      import('./diagnostic/Results')
+        .then((m) => setResults(() => m.default))
+        .catch(() => setPartFailed(true));
     }
   }, [view.k]);
 
@@ -174,7 +180,18 @@ export default function Diagnostic({ idxBase, releaseId, equiv, topics }: Props)
     );
   }
 
+  // Answers and results are already saved on this device, so a reload loses nothing.
+  const failedNote = (
+    <div class="diag-part-failed" role="alert" data-testid="diag-part-failed">
+      <p>Part of this page couldn't be loaded. Your answers and results are saved on this device.</p>
+      <button type="button" class="btn" onClick={() => location.reload()}>
+        Try again
+      </button>
+    </div>
+  );
+
   if (view.k === 'running') {
+    if (!Runner && partFailed) return failedNote;
     return Runner ? (
       <Runner
         run={view.run}
@@ -193,6 +210,7 @@ export default function Diagnostic({ idxBase, releaseId, equiv, topics }: Props)
   if (view.k === 'results') {
     const res = history.find((r) => r.id === view.id);
     if (!res) return null;
+    if (!Results && partFailed) return failedNote;
     return Results ? (
       <Results
         result={res}

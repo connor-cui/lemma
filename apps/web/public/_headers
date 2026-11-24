@@ -36,3 +36,14 @@
   X-Content-Type-Options: nosniff
   Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox; frame-ancestors 'none'
   Cache-Control: public, max-age=31536000, immutable
+
+# Not-found responses are never cached (2026-11-24). While a deploy rolls out, a page can briefly ask for a
+# new /_astro/ file that this edge doesn't have yet; a cached 404 then kept the page broken for minutes.
+# Cloudflare serves every miss as /404.html, so its headers decide how a 404 is cached.
+/404.html
+  ! Cache-Control
+  Cache-Control: no-store
+
+/404
+  ! Cache-Control
+  Cache-Control: no-store

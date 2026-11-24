@@ -225,6 +225,31 @@ test('a second tab on a submitted test stops instead of overwriting the result',
   await other.close();
 });
 
+test('a results part that fails to download says so and retries, never spins', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/diagnostic');
+  await page.getByTestId('diag-untimed').check();
+  await page.getByTestId('diag-begin').click();
+  await expect(page.getByTestId('diag-exam')).toBeVisible();
+  await q(page);
+  await page.getByTestId('diag-idk').click();
+  await page.getByTestId('diag-submit').click();
+  await page.getByTestId('diag-confirm').click();
+  await expect(page.getByTestId('diag-results')).toBeVisible({ timeout: 30_000 });
+
+  // As during a deploy's rollout: the results chunk 404s on the next load.
+  const chunk = /\/_astro\/Results\.[\w-]+\.js/;
+  await page.route(chunk, (r) => r.fulfill({ status: 404, body: 'Not found' }));
+  await page.reload();
+  await expect(page.getByTestId('diag-part-failed')).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByTestId('diag-part-failed')).toContainText('saved on this device');
+
+  await page.unroute(chunk);
+  await page.getByTestId('diag-part-failed').getByRole('button', { name: 'Try again' }).click();
+  await expect(page.getByTestId('diag-results')).toBeVisible({ timeout: 15_000 });
+});
+
 test('the pool and the page carry no answers', async ({ page, request }) => {
   await page.goto('/diagnostic');
   const html = await page.content();

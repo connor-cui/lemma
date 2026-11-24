@@ -998,3 +998,8 @@ main:has([data-testid="diag-exam"]) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* A part of the page failed to download: the message, then its retry button. */
+.diag-part-failed p {
+  margin: 0 0 var(--sp-3);
+}
