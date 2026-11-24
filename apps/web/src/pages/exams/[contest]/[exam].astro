@@ -22,6 +22,7 @@ import {
 } from '../../../lib/data';
 import { isInline, MAA_CONTESTS, SCORED_CONTESTS, splitExamId } from '../../../lib/routes';
 import FreeAnswer from '../../../islands/FreeAnswer';
+import SolutionToggle from '../../../islands/SolutionToggle';
 import SaveToggle from '../../../islands/SaveToggle';
 import SelfAssess from '../../../islands/SelfAssess';
 
@@ -320,7 +321,7 @@ const topicsOpen = navItems.length > 0 && !inline && e.problems.some((p) => p.to
             {e.problems.map((p) => {
               const t = TEXT_PROBLEMS.get(p.problem_id);
               return (
-                <article class="inline-q" aria-labelledby={`iq-${p.n}`}>
+                <article class="inline-q" aria-labelledby={`iq-${p.n}`} data-solution={t?.has_solution ? '' : undefined}>
                   <div class="inline-q-head">
                     <h2 class="q-label t-h3" id={`iq-${p.n}`}>
                       {e.label} #{p.n}
@@ -331,9 +332,17 @@ const topicsOpen = navItems.length > 0 && !inline && e.problems.some((p) => p.to
                     <>
                       <QuestionPanel problem={t} total={e.problems.length} first />
                       {answerKind(t.format) === 'proof' ? (
-                        <SelfAssess client:visible problemId={p.problem_id} />
+                        <>
+                          <SelfAssess client:visible problemId={p.problem_id} />
+                          {t.has_solution && <SolutionToggle client:visible problemId={p.problem_id} />}
+                        </>
                       ) : (
-                        <FreeAnswer client:visible problemId={p.problem_id} solutionUrl={t.source_url} />
+                        <FreeAnswer
+                          client:visible
+                          problemId={p.problem_id}
+                          solutionUrl={t.source_url}
+                          hasSolution={t.has_solution === true}
+                        />
                       )}
                     </>
                   ) : (

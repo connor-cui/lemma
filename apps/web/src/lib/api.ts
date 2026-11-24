@@ -66,9 +66,16 @@ export interface SolutionReply {
   level: number;
   html: string;
   levels?: number;
+  /** A contest solution from D1: the html still holds TeX source (render with lib/solution-render). */
+  tex?: boolean;
+  /** Who to credit ("the AoPS Wiki", "HMMT"): shown as "Solution from …". */
+  source?: string;
+  heading?: string | null;
+  /** Where to read more solutions. */
+  more_url?: string | null;
 }
 
-/** Tier O hint (level 1, 2) or written solution (level 0). */
+/** Tier O hint (level 1, 2) or written solution (level 0); a contest problem's solution (level 0). */
 export function solution(problemId: string, level: number): Promise<SolutionReply> {
   return post<SolutionReply>('/api/solution', { problem_id: problemId, level });
 }

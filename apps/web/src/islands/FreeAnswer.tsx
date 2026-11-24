@@ -1,19 +1,22 @@
 // FreeAnswer (M2 user request): a problem whose answer format this site can't grade yet (any format the
 // pipeline adds beyond mc5, int_0_999 and proof) gets a free-text field with a short note. The answer is
 // kept on this device (settings `free:<problem_id>`, through the saver) and checked by the student
-// against the source's solution.
+// against the source's solution, or against the solution shown on request (SolutionToggle).
 import { useEffect, useState } from 'preact/hooks';
 import ExternalLink from '../components/ExternalLink';
 import { FREE_NOTE, solutionLinkText } from '../lib/formats';
 import { readRecord } from '../lib/idb-read';
 import { enqueue, resumeStashed } from '../lib/saver';
+import SolutionToggle from './SolutionToggle';
 
 interface Props {
   problemId: string;
   solutionUrl?: string | null;
+  /** The build's has_solution flag: a *Show solution* button loads it from /api/solution. */
+  hasSolution?: boolean;
 }
 
-export default function FreeAnswer({ problemId, solutionUrl }: Props) {
+export default function FreeAnswer({ problemId, solutionUrl, hasSolution = false }: Props) {
   const key = `free:${problemId}`;
   const [value, setValue] = useState('');
   const [saved, setSaved] = useState(false);
@@ -63,6 +66,7 @@ export default function FreeAnswer({ problemId, solutionUrl }: Props) {
           </ExternalLink>
         </p>
       )}
+      {hasSolution && <SolutionToggle key={problemId} problemId={problemId} showMore={!solutionUrl} />}
     </div>
   );
 }

@@ -28,6 +28,7 @@ import { readRecord } from '../lib/idb-read';
 import { loadPersistFlag, persistInGesture } from '../lib/persist';
 import { enqueue, resumeStashed, warmSaver } from '../lib/saver';
 import { onTabMessage, tellTabs } from '../lib/tabsync';
+import { LazySolution } from './solution/lazy';
 
 interface Props {
   problemId: string;
@@ -41,8 +42,14 @@ interface Props {
    * "Problem pages": no hint ladder), so the *Hint* button never shows.
    */
   hintLevels?: number;
-  /** Tier C: the source page's problem section. "Solution on AoPS ↗" replaces *Show our solution*. */
+  /** Tier C: the source page's problem section, linked as "Solution on AoPS ↗" for more solutions. */
   solutionUrl?: string;
+  /**
+   * The problem has a written solution behind /api/solution (default: Tier O originals, i.e. no
+   * solutionUrl). Tier C pages pass the build's has_solution flag. Opening it before an attempt is a
+   * reveal, confirmed and logged exactly as *Show answer without trying*.
+   */
+  hasSolution?: boolean;
   /** Told once per resolution (the shuffler's streak): solved, missed twice, or shown. */
   onResolved?: (r: { correct: boolean; revealed: boolean }) => void;
   /**
@@ -92,6 +99,7 @@ export default function AnswerBox({
   children,
   hintLevels: levels = 2,
   solutionUrl,
+  hasSolution: hasSol = !solutionUrl,
   onResolved,
   fresh = false,
   keysFrom = 'panel',
@@ -118,7 +126,8 @@ export default function AnswerBox({
       setPendingWrites((n) => n - 1);
     }
   }
-  const [confirmReveal, setConfirmReveal] = useState(false);
+  /** The reveal being confirmed: the answer alone, or the answer with its solution. */
+  const [confirmReveal, setConfirmReveal] = useState<false | 'answer' | 'solution'>(false);
   /**
    * False in the server-rendered HTML and until this island runs (TB-03): every action button is
    * disabled, and the form has method="dialog", so a click before hydration can never submit the page
@@ -131,7 +140,9 @@ export default function AnswerBox({
   const gradedAt = useRef(Number.NEGATIVE_INFINITY);
   const [hints, setHints] = useState<string[]>([]);
   const [hintLevels, setHintLevels] = useState(levels);
-  const [solutionHtml, setSolutionHtml] = useState<string | null>(null);
+  const [solutionOpen, setSolutionOpen] = useState(false);
+  /** Cleared when the server says there is no solution, so the control goes. */
+  const [hasSolution, setHasSolution] = useState(hasSol);
   const epochRef = useRef(0);
   /** The choice (or integer) currently entered, for the action bar's "(B) selected". */
   const [selected, setSelected] = useState<string | null>(null);
@@ -566,7 +577,7 @@ export default function AnswerBox({
     }
   }
 
-  async function showAnswer(from: string) {
+  async function showAnswer(from: string, withSolution = false) {
     setConfirmReveal(false);
     setBusy(true);
     try {
@@ -578,7 +589,8 @@ export default function AnswerBox({
       setCard(state);
       setAnswer(a);
       setMessage(msg);
-      requestFocus('result');
+      if (withSolution) setSolutionOpen(true);
+      else requestFocus('result');
       void log(event, null, null);
       void save({ v: 1, card: state, answer: a, response, message: msg, hints: hints.length, tried });
     } catch (err) {
@@ -613,19 +625,6 @@ export default function AnswerBox({
         setError(err instanceof ApiError ? err.message : `The hint could not be loaded.${SAVED_ERROR}`);
         requestFocus('hint');
       }
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function loadSolution() {
-    setBusy(true);
-    try {
-      setSolutionHtml((await solution(problemId, 0)).html);
-      requestFocus('solution');
-    } catch {
-      setError('The solution could not be loaded. Try again.');
-      requestFocus('show-solution');
     } finally {
       setBusy(false);
     }
@@ -698,7 +697,7 @@ export default function AnswerBox({
     setResponse(null);
     setMessage('');
     setHints([]);
-    setSolutionHtml(null);
+    setSolutionOpen(false);
     setTried(null);
     setSelected(null);
     epochRef.current += 1;
@@ -826,7 +825,7 @@ export default function AnswerBox({
             class="btn btn-reveal"
             disabled={!hydrated}
             onClick={() => {
-              setConfirmReveal(true);
+              setConfirmReveal('answer');
               requestFocus('confirm-show');
             }}
             data-focus="reveal-trigger"
@@ -834,31 +833,45 @@ export default function AnswerBox({
             {card.phase === 'unanswered' ? 'Show answer without trying' : 'Show answer'}
           </button>
         )}
+        {!resolved && !confirmReveal && hasSolution && (
+          <button
+            type="button"
+            class="btn btn-reveal btn-solution"
+            disabled={!hydrated}
+            onClick={() => {
+              setConfirmReveal('solution');
+              requestFocus('confirm-show');
+            }}
+            data-focus="solution-trigger"
+          >
+            Show solution
+          </button>
+        )}
       </div>
       {confirmReveal && !resolved && (
         // biome-ignore lint/a11y/useSemanticElements: an inline confirmation, not a form fieldset
         <div class="reveal-confirm" role="group" aria-label="Confirm showing the answer">
           <p>
-            {card.phase === 'unanswered'
-              ? "This counts as viewed: you'll see the answer, and this try won't count as solved."
-              : "You'll see the answer, and this problem won't count as solved. You still have one try."}
+            {card.phase === 'unanswered' ? 'This counts as viewed: y' : 'Y'}
+            {`ou'll see the ${confirmReveal === 'solution' ? 'solution and the ' : ''}answer, and this `}
+            {card.phase === 'unanswered' ? "try won't count as solved." : "problem won't count as solved. You still have one try."}
           </p>
           <div class="btn-row">
             <button
               type="button"
               class="btn btn-primary"
-              onClick={() => showAnswer('confirm-show')}
+              onClick={() => showAnswer('confirm-show', confirmReveal === 'solution')}
               disabled={busy}
               data-focus="confirm-show"
             >
-              Show the answer
+              {confirmReveal === 'solution' ? 'Show the solution' : 'Show the answer'}
             </button>
             <button
               type="button"
               class="btn"
               onClick={() => {
+                requestFocus(confirmReveal === 'solution' ? 'solution-trigger' : 'reveal-trigger');
                 setConfirmReveal(false);
-                requestFocus('reveal-trigger');
               }}
             >
               Cancel
@@ -888,25 +901,22 @@ export default function AnswerBox({
               </ExternalLink>
             </p>
           )}
-          {!solutionUrl && solutionHtml === null && (
+          {hasSolution && !solutionOpen && (
             <button
               type="button"
               class="btn"
-              onClick={loadSolution}
-              disabled={busy}
+              onClick={() => setSolutionOpen(true)}
               data-focus="show-solution"
             >
-              Show our solution
+              {solutionUrl ? 'Show solution' : 'Show our solution'}
             </button>
           )}
-          {solutionHtml !== null && (
-            <section
-              class="solution-body"
-              data-testid="solution"
-              tabIndex={-1}
-              data-focus="solution"
-              aria-label="Our solution"
-              dangerouslySetInnerHTML={{ __html: solutionHtml }}
+          {solutionOpen && (
+            <LazySolution
+              problemId={problemId}
+              autoFocus
+              showMore={!solutionUrl}
+              onNone={() => setHasSolution(false)}
             />
           )}
           <p>

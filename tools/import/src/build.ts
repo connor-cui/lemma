@@ -7,7 +7,15 @@
 // file-count ceiling (Â§18.2). Exits non-zero when a `published: true` record is blocked.
 
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import {
@@ -406,6 +414,16 @@ export async function build(opts: BuildOptions = {}): Promise<BuildSummary> {
   const dDir = join(publicDir, 'd');
   rmSync(dDir, { recursive: true, force: true });
   mkdirSync(dDir, { recursive: true });
+  // Contest solutions (tools/scripts/load-solutions.ts): their text lives only in D1, served by
+  // /api/solution on click. Here: the ids that have one (a has_solution flag, no text) and the figures
+  // they draw on, copied byte for byte under the same content-addressed names as problem figures.
+  const solutionIds = new Set(readJsonIf<{ ids: string[] }>(join(dir, 'solutions', 'index.json'))?.ids ?? []);
+  const solutionImgDir = join(dir, 'solutions', 'img');
+  if (existsSync(solutionImgDir)) {
+    for (const f of readdirSync(solutionImgDir)) {
+      if (/^[0-9a-f]{64}\.(?:png|gif|jpg|svg)$/.test(f)) copyFileSync(join(solutionImgDir, f), join(dDir, f));
+    }
+  }
   const displayAssets = new Map<string, string>();
   const rendered = new Map<
     string,
@@ -526,6 +544,7 @@ export async function build(opts: BuildOptions = {}): Promise<BuildSummary> {
       // record still carries the text, so its own page and mock exam render; the shuffler dedupes.
       dup_of: p.dup_of,
       statement_hash: statementHash(rec),
+      ...(solutionIds.has(rec.id) ? { has_solution: true } : {}),
     });
   }
 

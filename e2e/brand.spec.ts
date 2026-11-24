@@ -1,6 +1,6 @@
 // Brand, landing and exams index (visual spec §8, the checks marked "brand", WP-B): the name comes from
 // SITE_NAME, the top bar carries the mark and the serif wordmark, the icons are the ink mark, the
-// landing specimen is inert and never shows the key answer, the display step is real, every page
+// landing specimen is answerable in place and never shows the key answer, the display step is real, every page
 // shares one left edge, the first viewport holds the hero, and no placeholder signals show.
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
@@ -192,7 +192,7 @@ test.describe('icons (§8.7-29)', () => {
 
 test.describe('specimen (§8.7-30)', () => {
   for (const scheme of ['light', 'dark'] as const) {
-    test(`inert, hidden from AT, nothing focusable, never the key answer (${scheme})`, async ({ page }) => {
+    test(`answerable on the landing, never the key answer (${scheme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
       const { KEYS } = loadKeys();
       const key = KEYS['o-0001'];
@@ -200,14 +200,10 @@ test.describe('specimen (§8.7-30)', () => {
       await page.goto('/');
       const s = page.getByTestId('specimen');
       await expect(s).toBeVisible();
-      expect(await s.getAttribute('inert')).not.toBeNull();
-      expect(await s.getAttribute('aria-hidden')).toBe('true');
-      const focusable = await s
-        .locator('a, button, input, select, textarea, summary, dialog, [tabindex], [contenteditable]')
-        .count();
-      expect(focusable).toBe(0);
-      // Round B: no choice is shown as picked (a highlighted wrong answer read as a mistake), and the key
-      // never leaks: no choice carries the selected look, and the key letter is styled like the rest.
+      // The user's request (2026-11-23): the landing problem is answered in place, five live radios.
+      await expect(s.locator('fieldset.answer-inputs input[type="radio"][name="answer"]')).toHaveCount(5);
+      // Before any answer, no choice is shown as picked and the key never leaks: no choice carries the
+      // selected look, and the key letter is styled like the rest.
       expect(await s.locator('.choice.is-selected').count()).toBe(0);
       const looks = await s.locator('.choices > li').evaluateAll((els) =>
         els.map((li) => {
@@ -218,10 +214,8 @@ test.describe('specimen (§8.7-30)', () => {
       );
       expect(new Set(looks).size).toBe(1);
       expect(key?.answer).toMatch(/^[A-E]$/);
-      // No graded state in the picture.
-      expect(
-        await s.locator('[class*="correct"], [class*="wrong"], [class*="tried"], .choice-mark').count(),
-      ).toBe(0);
+      // No graded state before an answer.
+      expect(await s.locator('.choices [class*="correct"], .choices [class*="wrong"], .choices [class*="tried"]').count()).toBe(0);
       // Its real statement and figure, on the light plate.
       await expect(s.locator('.statement')).toContainText('Square');
       const plate = await s.locator('.plate').evaluate((e) => ({

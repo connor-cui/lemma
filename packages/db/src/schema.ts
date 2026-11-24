@@ -232,6 +232,23 @@ export const dataRequestLog = sqliteTable(
   (t) => [check('kind_enum', sql`${t.kind} IN ('export','delete')`)],
 );
 
+/**
+ * Community solutions for contest problems (M2): the top AoPS Wiki or tournament solution per problem,
+ * sanitized HTML with TeX left as source (the browser renders it with KaTeX on click). Served only by
+ * POST /api/solution, never written to static files. Loaded by tools/scripts/load-solutions.ts.
+ * A rowid table: rows are a few KB each, too large for WITHOUT ROWID to pay off.
+ */
+export const solution = sqliteTable('solution', {
+  problemId: text('problem_id').primaryKey(),
+  html: text('html').notNull(),
+  /** Who to credit, shown as "Solution from <source>": "the AoPS Wiki", or the tournament ("HMMT"). */
+  source: text('source').notNull(),
+  /** The section heading it was taken from (e.g. "Solution 1"), or null. */
+  heading: text('heading'),
+  /** Link to read more solutions, or null. */
+  moreUrl: text('more_url'),
+});
+
 /** Tables the migration post-processor rewrites to WITHOUT ROWID (Appendix A.2). */
 export const WITHOUT_ROWID_TABLES = [
   'attempt',

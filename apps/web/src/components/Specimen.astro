@@ -1,40 +1,44 @@
 ---
 // The landing hero's product shot (visual spec §4.1, principle 6): original problem o-0001 as a page
-// from a contest booklet — its real statement, its figure on the light plate and its five choices as
-// static cards, with one choice shown as picked. Nothing here is interactive: the card is `inert` and
-// `aria-hidden`, and a real link to the problem follows it.
+// from a contest booklet — its real statement, its figure on the light plate and its five choices.
+// The choices are live (the user's request, 2026-11-23): a visitor answers right here, graded by the
+// Worker through the same AnswerBox as /p/o-0001, so the card and the problem page share one saved
+// attempt. A link to the full problem page follows the card.
 //
-// Answer safety (AT-M1-03): the picked choice is a fixed letter, never derived from the key, and no key
-// data is imported. SHOWN_PICK must not be the key answer; e2e/brand.spec.ts checks it against
-// keys.generated.ts (test side only) and fails if it ever is. If o-0001's key changes to A, use E.
+// Answer safety (AT-M1-03): no key data is imported here; grading goes through /api/grade.
 //
 // The statement is split on its diagram anchors exactly as ProblemStatement does (and inserted
 // verbatim, CONTRACTS round-A rule 2), but the figure is the plate alone (DiagramPlate part="image"):
-// the full figure's Enlarge button, description and zoom dialog have no place in an inert picture.
+// the full figure's Enlarge button, description and zoom dialog stay on the problem page.
 import 'katex/dist/katex.min.css';
-import { PROBLEMS } from '../lib/data';
+import AnswerBox from '../islands/AnswerBox';
+import { META, PROBLEMS } from '../lib/data';
 import { problemPath } from '../lib/routes';
+import { speakableText } from '../lib/speech';
 import { splitStatement } from '../lib/statement';
 import DiagramPlate from './DiagramPlate.astro';
 
 const SPECIMEN_ID = 'o-0001';
-/** No choice is drawn as picked: a highlighted wrong answer reads as a mistake (round B). Never the key. */
-const SHOWN_PICK: string | null = null;
 
 const p = PROBLEMS.find((x) => x.id === SPECIMEN_ID);
 const statementDiagrams = p ? p.diagrams.filter((d) => d.role === 'statement') : [];
 const parts = p ? splitStatement(p.statement_html) : [];
 const number = p ? Number(p.slug.slice(2)) : 1;
+const choices = (p?.choices ?? []).map((c) => ({
+  ...c,
+  nameId: `specimen-choice-${c.label}-name`,
+  markId: `specimen-choice-${c.label}-mark`,
+  speech: `(${c.label}) ${speakableText(c.html)}`,
+}));
 ---
 
 {
   p && (
     <div class="specimen-wrap">
-      <div class="specimen" inert aria-hidden="true" data-testid="specimen">
-        <p class="t-overline specimen-overline">Original problem {number}</p>
+      <div class="specimen" data-testid="specimen">
+        <p class="t-overline specimen-overline" id="specimen-title">Original problem {number}</p>
         <div class="statement specimen-statement">
-          {/* The figure first, floated beside the whole statement from 640 px (LB-10, RB-BRAND-08). The card is
-              inert and aria-hidden, so this order is visual only. */}
+          {/* The figure first, floated beside the whole statement from 640 px (LB-10, RB-BRAND-08). */}
           {statementDiagrams.map((d) => (
             <div class="specimen-figure">
               <DiagramPlate diagram={d} uid={`specimen-${d.n}`} part="image" />
@@ -44,25 +48,41 @@ const number = p ? Number(p.slug.slice(2)) : 1;
             return x.kind === 'html' ? <Fragment set:html={x.html} /> : null;
           })}
         </div>
-        {p.choices && (
-          <ul class="choices is-static specimen-choices">
-            {p.choices.map((c) => (
-              <li data-choice={c.label}>
-                <span class={c.label === SHOWN_PICK ? 'choice is-selected' : 'choice'}>
-                  <span class="choice-letter" aria-hidden="true">
-                    {c.label}
-                  </span>
-                  <span class="choice-body">
-                    <span class="choice-text" set:html={c.html} />
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
+        {choices.length > 0 && (
+          <AnswerBox client:idle problemId={p.id} format="mc5" releaseId={META.release_id} hintLevels={0}>
+            <fieldset class="answer-inputs" id="choices-specimen">
+              <legend class="visually-hidden">Your answer to original problem {number}</legend>
+              <ul class="choices specimen-choices">
+                {choices.map((c) => (
+                  <li data-choice={c.label}>
+                    <label class="choice">
+                      <input
+                        type="radio"
+                        name="answer"
+                        value={c.label}
+                        aria-labelledby={c.nameId}
+                        aria-describedby={c.markId}
+                      />
+                      <span class="choice-letter" aria-hidden="true">
+                        {c.label}
+                      </span>
+                      <span class="choice-body">
+                        <span class="choice-text" set:html={c.html} />
+                      </span>
+                      <span class="choice-mark" id={c.markId} data-choice-mark={c.label} />
+                    </label>
+                    <span id={c.nameId} hidden>
+                      {c.speech}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </fieldset>
+          </AnswerBox>
         )}
       </div>
       <a class="btn-tertiary specimen-link" href={problemPath(p.slug)}>
-        Try this problem <span aria-hidden="true">›</span>
+        Open the full problem page <span aria-hidden="true">›</span>
       </a>
     </div>
   )

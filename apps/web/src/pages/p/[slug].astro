@@ -14,6 +14,7 @@ import AnswerBox from '../../islands/AnswerBox';
 import FreeAnswer from '../../islands/FreeAnswer';
 import SaveToggle from '../../islands/SaveToggle';
 import SelfAssess from '../../islands/SelfAssess';
+import SolutionToggle from '../../islands/SolutionToggle';
 import { AIME_NOTE, answerKind, NO_TEXT_LEAD, noTextLink, solutionLinkText } from '../../lib/formats';
 import Base from '../../layouts/Base.astro';
 import { allCurveItems } from '../../lib/catalog';
@@ -73,6 +74,9 @@ const choiceFigures = new Map(
 // Each radio is named from a speakable form of its choice (UI-A-04): "(A) 179 over 760", not the
 // flattened MathML "(A) 179 760". The visible markup is untouched; the name lives in a hidden span.
 const kind = answerKind(p.format);
+// A written solution behind /api/solution: every original, and contest problems the build flags (their
+// text lives in D1, never in this page). The shuffler reads data-solution when it lifts this page.
+const hasSolution = tierC ? tierC.has_solution === true : true;
 const hasStatement = p.statement_html.trim() !== '';
 // An AMC problem whose choices didn't import still gets A–E (letters only), never an empty list.
 const baseChoices =
@@ -154,7 +158,7 @@ const similarInMain = kind !== 'mc5';
   </header>
   <!-- M2: a problem reads top to bottom: statement and figures, then the answer directly under them, at
        every width (the user's rule for every question page). Originals use the same template (DEN-06). -->
-  <div class={layoutClass}>
+  <div class={layoutClass} data-solution={hasSolution ? '' : undefined}>
     <div class="problem-main">
     {
       hasStatement ? (
@@ -171,7 +175,7 @@ const similarInMain = kind !== 'mc5';
     </div>
     <div class="problem-aside">
     {kind === 'free' ? (
-      <FreeAnswer client:load problemId={p.id} solutionUrl={tierC?.source_url} />
+      <FreeAnswer client:load problemId={p.id} solutionUrl={tierC?.source_url} hasSolution={hasSolution} />
     ) : kind === 'proof' ? (
       <div class="proof-panel" data-testid="proof-panel">
         <p class="t-small proof-note">A proof problem: write your solution on paper, then mark how far you got. Nothing is graded.</p>
@@ -181,6 +185,7 @@ const similarInMain = kind !== 'mc5';
             <ExternalLink href={tierC.source_url} class="ext btn-tertiary">{solutionLinkText(tierC.source_url)} <span aria-hidden="true">↗</span></ExternalLink>
           </p>
         )}
+        {hasSolution && <SolutionToggle client:visible problemId={p.id} showMore={!tierC} />}
       </div>
     ) : (
     <AnswerBox
@@ -191,6 +196,7 @@ const similarInMain = kind !== 'mc5';
       techniques={techniques}
       hintLevels={tierC ? 0 : 2}
       solutionUrl={tierC?.source_url}
+      hasSolution={hasSolution}
     >
       {
         kind === 'mc5' ? (

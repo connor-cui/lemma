@@ -1,5 +1,5 @@
-// The shuffler's tournament and proof answers (FreeAnswer, SelfAssess), loaded only when such a problem
-// comes up. The default pool (AMC, AIME) never needs them, so /shuffle stays inside the 35 KB budget.
+// The shuffler's tournament and proof answers (FreeAnswer, SelfAssess, a proof's SolutionToggle), loaded
+// only when such a problem comes up. The default pool (AMC, AIME) never needs them, so /shuffle stays inside the 35 KB budget.
 import type { FunctionComponent } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 
@@ -25,7 +25,8 @@ function lazy<P>(load: Loader): FunctionComponent<P> {
   };
 }
 
-export const LazyFreeAnswer = lazy<{ problemId: string; solutionUrl?: string | null }>(
+export const LazyFreeAnswer = lazy<{ problemId: string; solutionUrl?: string | null; hasSolution?: boolean }>(
   () => import('./FreeAnswer') as never,
 );
 export const LazySelfAssess = lazy<{ problemId: string }>(() => import('./SelfAssess') as never);
+export const LazySolutionToggle = lazy<{ problemId: string }>(() => import('./SolutionToggle') as never);

@@ -63,6 +63,8 @@ export interface ProblemC extends Omit<ProblemO, 'tier' | 'format'> {
   /** Optional: a statement hash or a `dup_of` id, when the build publishes them (AMC 10/12 dedupe). */
   statement_hash?: string;
   dup_of?: string | null;
+  /** A community solution is served by /api/solution (D1); the text is never in static files. */
+  has_solution?: boolean;
 }
 
 export type ProblemAny = ProblemO | ProblemC;

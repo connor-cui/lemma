@@ -47,7 +47,11 @@ import {
 import { isTextField } from '../lib/textfield';
 import { onZoomClick } from '../lib/zoom';
 import AnswerBox from './AnswerBox';
-import { LazyFreeAnswer as FreeAnswer, LazySelfAssess as SelfAssess } from './LazyAnswer';
+import {
+  LazyFreeAnswer as FreeAnswer,
+  LazySelfAssess as SelfAssess,
+  LazySolutionToggle as SolutionToggle,
+} from './LazyAnswer';
 import SaveToggle from './SaveToggle';
 
 interface Props {
@@ -77,6 +81,8 @@ interface Loaded {
   source?: string | null;
   /** The answer input the problem's own page uses (its record's format wins over the exam's). */
   kind?: AnswerKind;
+  /** The page marks a written solution behind /api/solution (data-solution). */
+  hasSolution?: boolean;
 }
 
 /** Reads the statement, the answer controls and the attribution out of a /p page. */
@@ -98,6 +104,7 @@ function lift(html: string, id: string): Loaded {
   return {
     source,
     kind,
+    hasSolution: doc.querySelector('.problem-layout[data-solution]') !== null,
     id,
     statement: st?.outerHTML ?? null,
     inputs: inputs?.outerHTML ?? null,
@@ -120,6 +127,7 @@ function liftInline(html: string, id: string, n: number): Loaded {
     missing: panel === null,
     source: attr?.querySelector<HTMLAnchorElement>('a[href^="http"]')?.getAttribute('href') ?? null,
     kind: 'free',
+    hasSolution: panel?.closest('[data-solution]') != null,
   };
 }
 
@@ -665,7 +673,11 @@ export default function Shuffler({
         </div>
         <div class="problem-aside">
           {ready && !textMissing && kind === 'free' && (
-            <FreeAnswer problemId={current.id} solutionUrl={solutionUrl} />
+            <FreeAnswer
+              problemId={current.id}
+              solutionUrl={solutionUrl}
+              hasSolution={loaded?.hasSolution === true}
+            />
           )}
           {ready && !textMissing && kind === 'proof' && (
             <div class="proof-panel">
@@ -677,6 +689,7 @@ export default function Shuffler({
                   </ExternalLink>
                 </p>
               )}
+              {loaded?.hasSolution && <SolutionToggle key={current.id} problemId={current.id} />}
             </div>
           )}
           {ready && !textMissing && (kind === 'mc5' || kind === 'int') && loaded?.inputs && (
@@ -687,6 +700,7 @@ export default function Shuffler({
               releaseId={releaseId}
               hintLevels={0}
               solutionUrl={solutionUrl ?? undefined}
+              hasSolution={loaded.hasSolution === true}
               onResolved={onResolved}
               fresh={st?.done !== current.id}
               keysFrom="page"

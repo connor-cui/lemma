@@ -18,6 +18,25 @@
   content: none;
 }
 
+/* The landing problem is answerable (2026-11-23). Its tiles are too narrow for the "Correct" / "Tried"
+   word beside the number: the letter disc already turns into ✓ or ✕, so the word stays for screen
+   readers only. */
+.specimen .specimen-choices .choice-mark {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.specimen .answer-form {
+  margin-top: var(--sp-3);
+}
+
 .specimen .specimen-choices .choice {
   min-height: 48px;
   padding: var(--sp-2);
@@ -419,6 +438,22 @@
   .inline-q .free-answer {
     margin-top: 0;
     max-width: none;
+  }
+
+  /* Once its solution is open, a problem stacks: the answer and the solution go under the statement at
+     reading width, instead of squeezing the solution into the 18rem answer column. */
+  .inline-q:has(.solution-body) {
+    grid-template-columns: minmax(0, calc(var(--measure) + 2 * var(--sp-1)));
+  }
+
+  .inline-q:has(.solution-body) > astro-island {
+    grid-column: 1;
+    grid-row: auto;
+    max-width: calc(var(--measure) + 2 * var(--sp-1));
+  }
+
+  .inline-q:has(.solution-body) .free-answer {
+    margin-top: var(--sp-4);
   }
 }
 
@@ -1195,5 +1230,93 @@
 @media (min-width: 1024px) and (min-height: 480px) {
   .problem-layout.has-figure :is(.hints, .result-panel, .reveal-confirm, .kbd-hints, .save-notice) {
     display: flow-root;
+  }
+}
+
+/* Solutions shown on request (SolutionPanel, lazy): the original's rendered solution, or a contest
+   problem's community solution from /api/solution with its figures on the same plate as problem figures. */
+.solution-body .solution-text > :first-child {
+  margin-top: 0;
+}
+
+.solution-body .solution-text :is(p, ul, ol, blockquote, div) {
+  margin: var(--sp-3) 0 0;
+}
+
+.solution-body .solution-text {
+  overflow-wrap: break-word;
+}
+
+.solution-body .solution-text img {
+  display: block;
+  box-sizing: content-box;
+  max-inline-size: calc(100% - 2 * var(--sp-2) - 2px);
+  /* Tall diagrams (some AIME figures are 500 × 950) stay within about half a screen; the ratio holds
+     because both sizes are auto. */
+  max-block-size: min(26rem, 60vh);
+  width: auto;
+  height: auto;
+  margin: var(--sp-3) 0 0;
+  padding: var(--sp-2);
+  background: var(--plate);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-plate);
+  forced-color-adjust: none;
+}
+
+.solution-math-display {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: var(--sp-2) 0;
+}
+
+.solution-tex {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.solution-credit {
+  margin: var(--sp-4) 0 0;
+  font-family: var(--font-ui);
+  color: var(--ink-3);
+}
+
+.solution-toggle {
+  min-width: 0;
+  margin-top: var(--sp-3);
+}
+
+/* The proof panel is a grid on phones and a wrapping flex row on desktop: the solution takes a full row
+   and may shrink below its content's width (wide figures and display math scroll or scale inside it). */
+.proof-panel > .solution-toggle,
+.proof-panel > astro-island > .solution-toggle {
+  grid-column: 1 / -1;
+}
+
+.solution-status {
+  margin: var(--sp-3) 0 0;
+}
+
+.proof-panel > astro-island:has(> .solution-toggle),
+.proof-panel > .solution-toggle {
+  flex-basis: 100%;
+}
+
+/* Submit and the rounded "Show answer without trying" / "Show solution" buttons share one row under the
+   choices on desktop: both start at the same offset (the bar's own 12 px gap above Submit and the
+   secondary row's bottom margin used to set Submit 12 px lower), so the 44 px buttons line up exactly. */
+@media (min-width: 1024px) and (min-height: 480px) {
+  .problem-layout.is-stacked .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty))) > :is(.answer-bar, .answer-secondary) {
+    align-self: start;
+    margin-top: var(--sp-4);
+  }
+
+  .problem-layout.is-stacked .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty))) > .answer-bar > .bar-actions {
+    margin-top: 0;
+  }
+
+  .answer-secondary {
+    align-items: center;
   }
 }
