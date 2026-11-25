@@ -249,6 +249,33 @@ export const solution = sqliteTable('solution', {
   moreUrl: text('more_url'),
 });
 
+/**
+ * One run of today's mini (apps/web/src/lib/mini.ts): written at start, so the clock is the server's;
+ * graded and timed at submit. A run is on the board when `ranked` is 1: the first submitted run under
+ * its nickname that day and level, inside the time limit. No account, no address, no IP: the nickname
+ * is the only thing about the student, chosen by them and shown publicly.
+ */
+export const miniRun = sqliteTable(
+  'mini_run',
+  {
+    /** YYYY-MM-DD, US Eastern. */
+    day: text('day').notNull(),
+    level: text('level').notNull(),
+    /** 128-bit random id, hex. The client's handle is `<day>.<level>.<id>`, so a lookup uses the whole key. */
+    id: text('id').notNull(),
+    /** The five problem ids, comma-separated, in order. */
+    ids: text('ids').notNull(),
+    startedAt: integer('started_at').notNull(),
+    submittedAt: integer('submitted_at'),
+    score: integer('score'),
+    ms: integer('ms'),
+    nickname: text('nickname'),
+    ranked: integer('ranked').notNull().default(0),
+  },
+  // Keyed by day and level first, so the board reads one day and level by its key (no secondary index).
+  (t) => [primaryKey({ columns: [t.day, t.level, t.id] })],
+);
+
 /** Tables the migration post-processor rewrites to WITHOUT ROWID (Appendix A.2). */
 export const WITHOUT_ROWID_TABLES = [
   'attempt',
@@ -257,4 +284,5 @@ export const WITHOUT_ROWID_TABLES = [
   'miss_note',
   'bookmark',
   'beacon_batch',
+  'mini_run',
 ] as const;

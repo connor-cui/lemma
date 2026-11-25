@@ -1,0 +1,29 @@
+---
+// Minis (islands/Mini.tsx, lib/mini.ts): five problems against the clock; today's mini is ranked on a
+// leaderboard, practice minis are not. The problems come from their own pages, as in the shuffler, so
+// this page carries KaTeX's stylesheet and fonts for them. No answers are in the page.
+import 'katex/dist/katex.min.css';
+import katexMain from 'katex/dist/fonts/KaTeX_Main-Regular.woff2?url';
+import katexMath from 'katex/dist/fonts/KaTeX_Math-Italic.woff2?url';
+import serif400 from '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2?url';
+import '../styles/practice.css';
+import '../styles/mini.css';
+import Mini from '../islands/Mini';
+import Base from '../layouts/Base.astro';
+import { META } from '../lib/data';
+---
+
+<Base title="Minis" section="mini" description="Five past contest problems against the clock. Today's mini is the same for everyone, with a leaderboard.">
+  <Fragment slot="head">
+    <link rel="preload" as="font" type="font/woff2" href={serif400} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={katexMain} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={katexMath} crossorigin />
+  </Fragment>
+  <div class="mini-page">
+    <header class="page-head">
+      <h1>Minis</h1>
+      <p class="t-lede">Five problems against the clock. Today’s mini is the same for everyone, with a leaderboard.</p>
+    </header>
+    <Mini client:load releaseId={META.release_id} />
+  </div>
+</Base>

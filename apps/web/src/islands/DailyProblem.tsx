@@ -96,6 +96,9 @@ export default function DailyProblem({ idxBase }: Props) {
             Solve it
           </span>
         )}
+        <a class="btn-tertiary daily-map" href="/mini">
+          Today’s mini <span aria-hidden="true">›</span>
+        </a>
         <a class="btn-tertiary daily-map" href="/progress#problem-map">
           Your problem map <span aria-hidden="true">›</span>
         </a>

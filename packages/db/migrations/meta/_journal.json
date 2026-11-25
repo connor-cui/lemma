@@ -15,6 +15,13 @@
       "when": 1795470073132,
       "tag": "0001_solutions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795634563526,
+      "tag": "0002_mini_runs",
+      "breakpoints": true
     }
   ]
 }

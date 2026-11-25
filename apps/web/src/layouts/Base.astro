@@ -41,7 +41,7 @@ interface Props {
   title?: string;
   description?: string;
   /** Which top-level section is current, for aria-current in the nav. */
-  section?: 'home' | 'shuffle' | 'exams' | 'problems' | 'diagnostic' | 'about' | 'settings';
+  section?: 'home' | 'shuffle' | 'mini' | 'exams' | 'problems' | 'diagnostic' | 'about' | 'settings';
   /** Show the CONTRACTS fixture-key line. */
   fixtureKeys?: boolean;
   /** Not for search engines (404, offline): robots noindex, and no canonical / og:url (WB-08). */
@@ -54,9 +54,11 @@ const { title, description = SITE_DESCRIPTION, section, fixtureKeys = false, noi
 // in the footer only ("How difficulty works"), so the bar never scrolls sideways at 320.
 const nav = [
   { href: '/shuffle', label: 'Shuffle', id: 'shuffle', wide: false },
+  // Minis (2026-11-25) took Diagnostic's place on narrow phones; the landing and /progress link Diagnostic.
+  { href: '/mini', label: 'Minis', id: 'mini', wide: false },
   { href: '/exams', label: 'Exams', id: 'exams', wide: false },
   { href: '/problems', label: 'Problems', id: 'problems', wide: false },
-  { href: '/diagnostic', label: 'Diagnostic', id: 'diagnostic', wide: false },
+  { href: '/diagnostic', label: 'Diagnostic', id: 'diagnostic', wide: true },
   { href: '/about/difficulty', label: 'About', id: 'about', wide: true },
 ] as const;
 const fullTitle = pageTitle(title);

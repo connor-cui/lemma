@@ -1,0 +1,295 @@
+/* Minis (/mini): the level tabs, today's card, the leaderboard, the running mini and its result.
+   Tokens only; light and dark come from tokens.css. No inline styles. Level tabs reuse .pmap-tabs
+   (practice.css); problem text and choices reuse the shuffler's and the problem page's classes. */
+
+.mini-page {
+  max-width: 1120px;
+}
+
+.mini-page .page-head .t-lede {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--ink-2);
+}
+
+.mini-levels {
+  margin-top: var(--sp-5);
+}
+
+.mini-grid {
+  display: grid;
+  gap: var(--sp-5);
+  margin-top: var(--sp-5);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .mini-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  }
+}
+
+.card.mini-today > * {
+  margin: 0;
+}
+
+.card.mini-today > * + * {
+  margin-top: var(--sp-3);
+}
+
+.mini-over {
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.card.mini-today > .mini-title {
+  margin-top: var(--sp-2);
+  font-family: var(--font-statement);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--tr-h2);
+  font-weight: 600;
+}
+
+.mini-sub {
+  color: var(--ink-2);
+}
+
+.mini-done {
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-sm);
+  background: var(--correct-wash);
+  color: var(--ink);
+}
+
+.mini-nick {
+  display: grid;
+  gap: var(--sp-1);
+  max-width: 24rem;
+}
+
+.mini-nick-label {
+  font-weight: 500;
+  font-size: var(--fs-small);
+}
+
+.mini-nick .field-error::before {
+  content: none;
+}
+
+/* ---------------------------------------------------------------------------- leaderboard --- */
+.mini-board {
+  background: var(--surface);
+  border: 1px solid var(--card-edge);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4) var(--sp-5);
+}
+
+.mini-board h2 {
+  margin: 0 0 var(--sp-3);
+}
+
+.mini-board > p {
+  margin: var(--sp-3) 0 0;
+}
+
+.mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink-3);
+  padding: 0 var(--sp-2) var(--sp-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.mini-table td {
+  padding: var(--sp-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.mini-table th:first-child,
+.mini-table td:first-child {
+  width: 2.5rem;
+  padding-left: 0;
+  color: var(--ink-3);
+}
+
+.mini-table tr.is-me td {
+  background: var(--accent-wash);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------------------------- result --- */
+.card.mini-result {
+  margin-top: var(--sp-5);
+}
+
+.card.mini-result > * {
+  margin: 0;
+}
+
+.mini-score {
+  font-family: var(--font-statement);
+  font-size: var(--fs-score);
+  line-height: var(--lh-score);
+  letter-spacing: var(--tr-score);
+  font-weight: 600;
+}
+
+.mini-score span {
+  font-size: var(--fs-h2);
+  color: var(--ink-3);
+  letter-spacing: 0;
+}
+
+.card.mini-result > .mini-result-meta {
+  margin-top: var(--sp-2);
+  color: var(--ink-2);
+}
+
+.card.mini-result > .mini-rank {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-lede);
+  line-height: var(--lh-lede);
+}
+
+.card.mini-result > .mini-rank strong {
+  color: var(--accent);
+}
+
+.card.mini-result > .t-small {
+  margin-top: var(--sp-2);
+}
+
+.card.mini-result > .mini-review {
+  margin-top: var(--sp-4);
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.mini-review li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2);
+}
+
+.mini-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  flex: none;
+  align-self: center;
+}
+
+.mini-review .is-right .mini-mark {
+  background: var(--correct);
+  color: var(--on-correct);
+}
+
+.mini-review .is-wrong .mini-mark {
+  background: var(--wrong);
+  color: var(--on-correct);
+}
+
+/* --------------------------------------------------------------------------------- running --- */
+.mini-bar {
+  position: sticky;
+  top: var(--topbar-h, 0px);
+  z-index: 12;
+  /* Two rows on a phone (title and clock; count and Finish), one from 640 px. No negative margins: the
+     bar stays inside the page's gutters, so nothing scrolls sideways. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-4);
+  padding: var(--sp-2) 0;
+  background: var(--paper);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+@media (min-width: 640px) {
+  .mini-bar {
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+  }
+}
+
+.mini-problem,
+.mini-statement {
+  min-width: 0;
+}
+
+/* Long display math scrolls inside its card instead of widening the page. */
+.mini-statement {
+  overflow-x: auto;
+}
+
+.mini-bar > p {
+  margin: 0;
+}
+
+.mini-bar-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mini-clock {
+  font-family: var(--font-mono);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-variant-numeric: tabular-nums;
+  min-width: 4.5ch;
+  text-align: right;
+}
+
+.mini-clock.is-low {
+  color: var(--wrong);
+}
+
+.mini-bar-count {
+  color: var(--ink-2);
+}
+
+.mini-confirm {
+  margin-top: var(--sp-3);
+}
+
+.mini-confirm p {
+  margin: 0 0 var(--sp-3);
+}
+
+.mini-problems {
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.card.mini-problem > .mini-problem-n {
+  margin: 0 0 var(--sp-3);
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+
+.mini-answer {
+  margin-top: var(--sp-4);
+}
+
+.mini-foot {
+  margin: var(--sp-5) 0 0;
+}
