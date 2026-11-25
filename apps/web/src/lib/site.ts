@@ -36,7 +36,7 @@ export function publicSite(site: URL | undefined): URL | null {
   return site;
 }
 
-/** Pages worth listing in a sitemap (not /offline or the 404 page). */
+/** Pages worth listing in a sitemap (not /offline, the 404 page or /settings, which has nothing to find). */
 export function sitemapPaths(exams: string[], problems: string[]): string[] {
   return [
     '/',
@@ -44,7 +44,7 @@ export function sitemapPaths(exams: string[], problems: string[]): string[] {
     '/problems',
     '/shuffle',
     '/diagnostic',
-    '/settings',
+    '/mini',
     '/about/difficulty',
     '/about/sources',
     ...exams,

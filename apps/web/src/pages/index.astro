@@ -11,7 +11,7 @@ import StorageStatus from '../islands/StorageStatus';
 import Base from '../layouts/Base.astro';
 import { EXAMS, META, TEXT_PROBLEMS } from '../lib/data';
 import { CONTEST_LABEL, CONTEST_ORDER } from '../lib/routes';
-import { fmtCount, SITE_NAME } from '../lib/site';
+import { fmtCount, publicSite, SITE_DESCRIPTION, SITE_DESCRIPTOR, SITE_NAME } from '../lib/site';
 
 // BRAND-RA-02: the landing pitches the real library, with numbers computed from the data at build time.
 const contests = CONTEST_ORDER.filter((c) => EXAMS.some((e) => e.contest === c));
@@ -32,9 +32,36 @@ const newest = ['amc8', 'amc10', 'amc12', 'aime']
     )[0],
   )
   .filter((e): e is (typeof EXAMS)[number] => e !== undefined);
+// The site's name and identity for search (SEO plan 2026-11-25): WebSite gives Google the site name to
+// show, with a more specific alternate, since "Lemma" alone is a common math word.
+const pub = publicSite(Astro.site);
+const identity = pub
+  ? JSON.stringify([
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: SITE_NAME,
+        alternateName: [`${SITE_NAME} Contest Math`, `${SITE_NAME}: ${SITE_DESCRIPTOR}`],
+        url: pub.href,
+        description: SITE_DESCRIPTION,
+        inLanguage: 'en',
+        isAccessibleForFree: true,
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: SITE_NAME,
+        alternateName: `${SITE_NAME} Contest Math`,
+        url: pub.href,
+        logo: new URL('/icons/icon-512.png', pub).href,
+        description: SITE_DESCRIPTION,
+      },
+    ]).replace(/</g, '\\u003c')
+  : null;
 ---
 
 <Base section="home">
+  {identity && <script slot="head" type="application/ld+json" is:inline set:html={identity} />}
   <div class="landing">
     <section class="landing-hero grid" aria-labelledby="landing-h1">
       <div class="landing-hero-text">

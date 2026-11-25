@@ -19,6 +19,7 @@ import { AIME_NOTE, answerKind, NO_TEXT_LEAD, noTextLink, solutionLinkText } fro
 import Base from '../../layouts/Base.astro';
 import { allCurveItems } from '../../lib/catalog';
 import {
+  ALIASES_OF,
   examOf,
   hasOwnPage,
   META,
@@ -32,6 +33,8 @@ import {
 import { examPath, problemPath } from '../../lib/routes';
 import { similarTo } from '../../lib/similar';
 import { speakableText } from '../../lib/speech';
+import { problemDescription } from '../../lib/meta';
+import { publicSite } from '../../lib/site';
 import { CHOICE_LAYOUT_CLASS, choiceLayout } from '../../lib/choice-width';
 // Fonts the statement uses above the fold, preloaded so they don't swap in late and move the figure
 // (VB-06). Same-origin files from the build (font-src 'self').
@@ -59,10 +62,34 @@ const i = siblings.findIndex((x) => x.slug === p.slug);
 const prev = i > 0 ? siblings[i - 1] : undefined;
 const next = i < siblings.length - 1 ? siblings[i + 1] : undefined;
 const number = tierC ? tierC.n : Number(p.slug.slice(2));
-/** "Original problem 3" / "1999 AMC 10Z #17": the one visible name; the slug stays in the URL (UI-B-09). */
+/** "Original problem 3" / "1999 AMC 10Z Problem 17": the one visible name, in the words people search
+ *  (SEO plan 2026-11-25); the slug stays in the URL (UI-B-09). */
 const nameOf = (x: ProblemAny) =>
-  x.tier === 'C' ? `${examLabelText} #${x.n}` : `Original problem ${Number(x.slug.slice(2))}`;
+  x.tier === 'C' ? `${examLabelText} Problem ${x.n}` : `Original problem ${Number(x.slug.slice(2))}`;
 const title = nameOf(p);
+// The same problem on other exams (AMC 10 and 12 share problems): named on the page, so a search for the AMC 10
+// number finds the one page that holds it.
+const aliases = (ALIASES_OF.get(p.id) ?? []).map((a) => `${examOf(a)?.label ?? a.exam_id} Problem ${a.n}`);
+const description = tierC
+  ? problemDescription(
+      title,
+      p.statement_html,
+      aliases.length ? `(Also ${aliases.join(', ')}.) Try it free, graded on screen.` : 'Try it free, graded on screen.',
+    )
+  : `Original practice problem ${number}, graded on screen.`;
+// BreadcrumbList for search results (Problems > exam > problem), matching the visible breadcrumb.
+const pub = publicSite(Astro.site);
+const crumbs = pub && tierC
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Problems', item: new URL('/problems', pub).href },
+        { '@type': 'ListItem', position: 2, name: examLabelText, item: new URL(examPath(tierC.exam_id), pub).href },
+        { '@type': 'ListItem', position: 3, name: title },
+      ],
+    }).replace(/</g, '\\u003c')
+  : null;
 // The exam's difficulty for a contest problem (the record carries its own copy too).
 const difficulty = tierC
   ? (exam?.problems.find((x) => x.n === tierC.n)?.difficulty ?? p.difficulty)
@@ -131,8 +158,9 @@ const similar = similarTo(p, difficulty.d);
 const similarInMain = kind !== 'mc5';
 ---
 
-<Base title={title} section="problems" description={tierC ? `${title}, on screen and graded.` : `Original practice problem ${number}, graded on screen.`}>
+<Base title={title} section="problems" description={description}>
   <Fragment slot="head">
+    {crumbs && <script type="application/ld+json" is:inline set:html={crumbs} />}
     <link rel="preload" as="font" type="font/woff2" href={serif400} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={katexMain} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={katexMath} crossorigin />
@@ -153,13 +181,14 @@ const similarInMain = kind !== 'mc5';
             <li class="crumb-parent"><a href="/problems?c=orig">Original problems</a></li>
           )
         }
-        <li aria-current="page">{tierC ? `#${tierC.n}` : title}</li>
+        <li aria-current="page">{tierC ? `Problem ${tierC.n}` : title}</li>
       </ol>
     </nav>
     <div class="problem-title-row">
       <h1 class="problem-title">{title}</h1>
       <SaveToggle client:load problemId={p.id} />
     </div>
+    {aliases.length > 0 && <p class="problem-also t-small">Also {aliases.join(' and ')}</p>}
     {p.topics.length > 0 && <p class="problem-meta t-small">{p.topics.map((t) => topicName(t)).join(' · ')}</p>}
   </header>
   <!-- M2: a problem reads top to bottom: statement and figures, then the answer directly under them, at

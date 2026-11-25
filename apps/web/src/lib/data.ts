@@ -214,6 +214,19 @@ export function examOf(p: Pick<ProblemC, 'exam_id'>): Exam | undefined {
   return EXAMS.find((e) => e.exam_id === p.exam_id);
 }
 
+/** Other exams' copies of a problem that has its own page (AMC 10/12 shared problems: `dup_of` points at the
+ *  page that holds them), by that page's id. Built once, for the "Also 2019 AMC 10A Problem 12" line. */
+export const ALIASES_OF: ReadonlyMap<string, ProblemC[]> = (() => {
+  const m = new Map<string, ProblemC[]>();
+  for (const p of TEXT_PROBLEMS.values()) {
+    if (!p.dup_of) continue;
+    const list = m.get(p.dup_of) ?? [];
+    list.push(p);
+    m.set(p.dup_of, list);
+  }
+  return m;
+})();
+
 /** Tier C problems by exam, in problem order (built once: the page builds would otherwise filter 17k
  *  records for each of 17k pages). */
 export const TEXT_BY_EXAM: ReadonlyMap<string, ProblemC[]> = (() => {

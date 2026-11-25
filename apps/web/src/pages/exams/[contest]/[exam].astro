@@ -127,7 +127,7 @@ const navItems: { n: number; href: string }[] = inline
 const topicsOpen = navItems.length > 0 && !inline && e.problems.some((p) => p.topics.length > 0);
 ---
 
-<Base title={e.label} section="exams" fixtureKeys={placeholder} description={`${e.label} answer sheet: timed, graded, with pacing.`}>
+<Base title={e.label} section="exams" fixtureKeys={placeholder} description={e.has_text ? `${e.label}: all ${e.n_problems} problems on screen. Take it as a timed mock exam, graded with the official scoring and a pacing chart.` : `${e.label} answer sheet: timed, graded, with pacing.`}>
 
   <!-- Layout spec §3, visual spec §4.3, density review. DOM order: the head, the rail (reading source, sheet,
        aside with the question navigator and topics), a tournament round's problems, the idle preview.
