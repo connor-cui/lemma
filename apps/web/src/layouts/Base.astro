@@ -64,7 +64,10 @@ const fullTitle = pageTitle(title);
 const HAS_TEXT = TEXT_PROBLEMS.size > 0;
 // WEB-10: canonical only with a real site address (omitted while `site` is trainer.invalid).
 const pub = publicSite(Astro.site);
-const canonical = pub && !noindex ? new URL(Astro.url.pathname, pub).href : null;
+// The build writes /exams.html and /index.html, but the site serves /exams and / (a .html URL redirects),
+// so the canonical drops the extension to match the sitemap.
+const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+const canonical = pub && !noindex ? new URL(cleanPath, pub).href : null;
 // Ask Lemma reads the problem on screen: on /p/<id> pages the slug is the problem id.
 const chatProblemId = /^\/p\/([a-z0-9]+(?:-[a-z0-9]+)+)$/.exec(
   Astro.url.pathname.replace(/\.html$/, ''),

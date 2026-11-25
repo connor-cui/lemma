@@ -109,7 +109,9 @@ function katexFontDisplay() {
 }
 
 export default defineConfig({
-  site: 'https://trainer.invalid',
+  // The public address (2026-11-24): the free workers.dev host. Canonical links, the sitemap and
+  // robots.txt's Sitemap line all come from it. Change it here if the site moves to its own domain.
+  site: 'https://lemma.math-prep.workers.dev',
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },

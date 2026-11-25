@@ -25,9 +25,9 @@ export function pageTitle(title?: string): string {
   return title ? `${title} · ${SITE_NAME}` : `${SITE_NAME}: ${SITE_DESCRIPTOR}`;
 }
 
-// The site's public address (WEB-10, layout spec §6). Until a real domain exists, `site` in
-// astro.config.mjs is the placeholder https://trainer.invalid, and nothing that needs the address
-// (canonical links, the sitemap, robots.txt's Sitemap line) is emitted.
+// The site's public address (WEB-10, layout spec §6) is `site` in astro.config.mjs. If it is ever set back
+// to the placeholder https://trainer.invalid, nothing that needs the address (canonical links, the
+// sitemap, robots.txt's Sitemap line) is emitted.
 const PLACEHOLDER_HOST = 'trainer.invalid';
 
 /** The configured site URL, or null while it is the placeholder. */
@@ -42,6 +42,8 @@ export function sitemapPaths(exams: string[], problems: string[]): string[] {
     '/',
     '/exams',
     '/problems',
+    '/shuffle',
+    '/diagnostic',
     '/settings',
     '/about/difficulty',
     '/about/sources',
