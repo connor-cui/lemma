@@ -1,0 +1,273 @@
+/* The problem of the day (landing) and the problem map (/progress): competitor study 2026-11-25.
+   Tokens only; light and dark come from tokens.css. No inline styles. */
+
+/* ------------------------------------------------------------------ problem of the day --- */
+.card.daily {
+  display: grid;
+  gap: var(--sp-4);
+  align-items: center;
+}
+
+@media (min-width: 720px) {
+  .card.daily {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--sp-6);
+  }
+}
+
+.daily-text > p {
+  margin: 0;
+}
+
+.daily-over {
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.daily-date {
+  color: var(--ink-3);
+}
+
+.daily-text > .daily-title {
+  margin-top: var(--sp-2);
+  font-family: var(--font-statement);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--tr-h2);
+  font-weight: 600;
+}
+
+.daily-text > .daily-meta {
+  margin-top: var(--sp-1);
+  color: var(--ink-2);
+}
+
+.daily.is-loading .daily-title,
+.daily.is-loading .daily-meta {
+  color: var(--ink-3);
+}
+
+.daily-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-4);
+}
+
+.daily-streak {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  color: var(--ink-3);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.daily-streak strong {
+  font-family: var(--font-statement);
+  font-size: var(--fs-h2);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-streak.is-on {
+  color: var(--ink-2);
+}
+
+.daily-streak.is-on strong {
+  color: var(--accent);
+}
+
+.daily-go {
+  min-width: 8.5rem;
+}
+
+.daily-map {
+  font-size: var(--fs-small);
+}
+
+/* -------------------------------------------------------------------------- problem map --- */
+.prog-map {
+  margin-top: var(--sp-7);
+}
+
+.prog-map > h2 {
+  margin: 0 0 var(--sp-1);
+}
+
+.prog-map > .t-small {
+  margin: 0 0 var(--sp-4);
+}
+
+.pmap-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.pmap-tab[aria-selected="true"] {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-action);
+}
+
+.pmap-tab-n {
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The chip is a flex box, which drops a leading space: the gap before "· 3" comes from here. */
+.pmap-tab .pmap-tab-n {
+  margin-left: 0.35em;
+}
+
+.pmap-summary {
+  margin: var(--sp-4) 0 var(--sp-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-2);
+}
+
+.pmap-summary strong {
+  color: var(--ink);
+}
+
+.pmap-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  margin: 0 0 var(--sp-3);
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+}
+
+.pmap-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.pmap-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+/* The grid scrolls sideways on a phone rather than shrinking the squares below a usable size. */
+.pmap-scroll {
+  overflow-x: auto;
+  margin-inline: calc(-1 * var(--sp-1));
+  padding: var(--sp-1);
+}
+
+.pmap-grid {
+  border-collapse: separate;
+  border-spacing: 3px;
+}
+
+.pmap-grid th,
+.pmap-grid td {
+  padding: 0;
+}
+
+/* The exam label stays put while the squares scroll sideways on a phone. */
+.pmap-grid th.pmap-exam {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--paper);
+  padding-right: var(--sp-3);
+  text-align: left;
+  white-space: nowrap;
+  font-weight: 500;
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.pmap-exam a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.pmap-exam a:hover {
+  text-decoration: underline;
+}
+
+.pmap-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink-3);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: transform var(--dur-1) var(--ease);
+}
+
+a.pmap-cell:hover {
+  box-shadow: inset 0 0 0 2px var(--ink);
+  color: var(--ink);
+}
+
+a.pmap-cell:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pmap-cell.is-solved,
+.pmap-swatch.is-solved {
+  background: var(--correct);
+  box-shadow: none;
+  color: var(--on-correct);
+}
+
+.pmap-cell.is-missed,
+.pmap-swatch.is-missed {
+  background: var(--wrong);
+  box-shadow: none;
+  color: var(--on-correct);
+}
+
+.pmap-cell.is-tried,
+.pmap-swatch.is-tried {
+  background: var(--warn-wash);
+  box-shadow: inset 0 0 0 1px var(--warn);
+  color: var(--warn);
+}
+
+.pmap-cell.is-none,
+.pmap-swatch.is-none {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--line-strong);
+}
+
+.pmap-more {
+  margin: var(--sp-3) 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pmap-cell {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .pmap-cell.is-solved,
+  .pmap-cell.is-missed {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

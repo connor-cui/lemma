@@ -424,6 +424,9 @@ export function katexFailures(p: Pick<ParsedProblem, 'statement' | 'choices'>): 
   return out;
 }
 
+/** A statement paragraph that starts with raw MediaWiki heading markup (`==Solution`, `== This page…`). */
+export const RAW_WIKI_HEADING = /(?:^|\n)[ \t]*==+[ \t]*\S/;
+
 /**
  * Parses one Trivial problem (HTML with \( \) math) into statement, choices and figures: the
  * choice split, the CHOICES_IN_FIGURE letters-only path, then the KaTeX source repairs. reportNotes
@@ -452,6 +455,13 @@ export function parseTrivialProblem(
     }
   }
   if ('reason' in r) return { result: r, reportNotes };
+  // A paragraph of raw wiki heading markup ("==Video Solution", "== This page has some problems with
+  // rendering…") is page furniture the wiki failed to render: it and everything after it are dropped.
+  const furniture = r.statement.search(RAW_WIKI_HEADING);
+  if (furniture >= 0) {
+    r = { ...r, statement: r.statement.slice(0, furniture).trimEnd() };
+    reportNotes.push('dropped unrendered wiki heading text after the statement');
+  }
   const st = repairSource(r.statement);
   const applied = new Set(st.applied);
   const choices = r.choices?.map((c) => {

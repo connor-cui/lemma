@@ -181,6 +181,19 @@ describe('parseTrivialProblem', () => {
       expect(r.result.statement).toContain('{{diagram:1}}');
     }
   });
+  it('drops unrendered wiki heading text after the statement (synthetic)', () => {
+    const r = parseTrivialProblem(
+      'aime-1900-5',
+      5,
+      '<p>Made-up: find the number of widgets.</p><p>==Video Solution</p><p>Watch it here.</p>',
+      'int_0_999',
+    );
+    expect('reason' in r.result).toBe(false);
+    if (!('reason' in r.result)) {
+      expect(r.result.statement).toBe('Made-up: find the number of widgets.');
+    }
+    expect(r.reportNotes.join(' ')).toMatch(/wiki heading/);
+  });
   it('keeps an unlisted problem without choices skipped', () => {
     const r = parseTrivialProblem(
       'amc8-1900-4',

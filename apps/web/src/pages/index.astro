@@ -4,10 +4,12 @@
 // sources link. Work first: the H1, the lede and both buttons sit above the fold on a phone.
 import ExamCard from '../components/ExamCard.astro';
 import Specimen from '../components/Specimen.astro';
+import '../styles/practice.css';
+import DailyProblem from '../islands/DailyProblem';
 import InstallPrompt from '../islands/InstallPrompt';
 import StorageStatus from '../islands/StorageStatus';
 import Base from '../layouts/Base.astro';
-import { EXAMS, TEXT_PROBLEMS } from '../lib/data';
+import { EXAMS, META, TEXT_PROBLEMS } from '../lib/data';
 import { CONTEST_LABEL, CONTEST_ORDER } from '../lib/routes';
 import { fmtCount, SITE_NAME } from '../lib/site';
 
@@ -64,6 +66,11 @@ const newest = ['amc8', 'amc10', 'amc12', 'aime']
       <div class="landing-hero-shot">
         <Specimen />
       </div>
+    </section>
+
+    <!-- One problem a day for everyone, with a day streak (competitor study 2026-11-25). -->
+    <section class="landing-band landing-daily" aria-label="Problem of the day">
+      <DailyProblem client:idle idxBase={`/idx/${META.idx_version}/`} />
     </section>
 
     <section class="landing-band landing-features" aria-labelledby="landing-features-h">

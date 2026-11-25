@@ -2,21 +2,29 @@
 // Progress (docs/m2/diagnostic.md): the diagnostics this device holds, on one rating scale, with the
 // subjects and links to each result. Local only, like everything else on the site.
 import '../styles/diagnostic.css';
+import '../styles/practice.css';
+import ProblemMap from '../islands/ProblemMap';
 import Progress from '../islands/Progress';
 import Base from '../layouts/Base.astro';
-import { EQUIVALENTS } from '../lib/data';
+import { EQUIVALENTS, META } from '../lib/data';
 
 const equiv = JSON.stringify(
   EQUIVALENTS.map((t) => ({ contest: t.contest, n: t.n, d: t.d.map((x) => Math.round(x * 1000) / 1000) })),
 );
 ---
 
-<Base title="Progress" section="diagnostic" description="Your diagnostic ratings over time, by subject, kept on this device.">
+<Base title="Progress" section="diagnostic" description="Every past AMC and AIME problem you've tried, and your diagnostic ratings over time, kept on this device.">
   <div class="diag-page">
     <header class="page-head diag-head">
       <h1>Progress</h1>
-      <p class="t-lede">Your diagnostics on one scale. Only diagnostics move this rating; practice elsewhere doesn't.</p>
+      <p class="t-lede">Your diagnostics on one scale, and every past problem you've tried. Only diagnostics move the rating.</p>
     </header>
     <Progress client:load equiv={equiv} />
+    <!-- The problem map (competitor study 2026-11-25, after LIVE): every exam a row, every problem a square. -->
+    <section class="prog-map" id="problem-map" aria-labelledby="problem-map-h">
+      <h2 id="problem-map-h" class="t-h2">Every problem, by year</h2>
+      <p class="t-small muted">Practice, shuffles and timed exams all count. Tap a square to open the problem.</p>
+      <ProblemMap client:idle idxBase={`/idx/${META.idx_version}/`} />
+    </section>
   </div>
 </Base>
