@@ -1,7 +1,7 @@
 ---
 state: active
 updated: 2026-11-26
-waiting_on_me: "Merge PR #1 (launch week: Nov 30 announcement, then Dec 2/4/6); pin each answer comment after it posts"
+waiting_on_me: "Pin the answer comment after each challenge reel posts; post the Dec 4 carousel by hand; add the bio link in the Instagram app"
 next: "Finish and commit the in-progress 'mini' feature, then copy Lemma into D:/os/10-lemma"
 ---
 
