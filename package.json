@@ -10,6 +10,7 @@
   },
   "scripts": {
     "content:build": "tsx tools/import/src/build.ts",
+    "content:topics": "tsx tools/import/src/topics.ts",
     "content:build:fixtures": "tsx tools/import/src/build.ts --fixtures",
     "content:import": "tsx tools/import/src/import-cli.ts",
     "check:content": "tsx tools/import/src/check.ts",
@@ -18,7 +19,7 @@
     "review": "tsx tools/review/src/server.ts",
     "db:migrate:local": "pnpm --filter @trainer/db migrate:local",
     "dev": "pnpm content:build && pnpm --filter @trainer/web dev",
-    "build": "pnpm content:build && pnpm --filter @trainer/web build",
+    "build": "pnpm content:topics && pnpm content:build && pnpm --filter @trainer/web build",
     "preview": "pnpm --filter @trainer/web preview",
     "test": "vitest run",
     "e2e": "playwright test",
