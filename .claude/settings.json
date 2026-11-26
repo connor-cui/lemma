@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(*wrangler deploy*)",
+      "Bash(*wrangler*publish*)",
+      "Bash(*deploy:preview*)"
+    ],
+    "deny": [
+      "Bash(*ig-publish*)",
+      "Bash(*ig-refresh*)",
+      "Bash(*graph.instagram.com*)",
+      "Bash(*graph.facebook.com*)",
+      "Bash(*social/publish*)",
+      "Bash(*publish.mjs*)"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+# Keeps the Instagram long-lived token (60 days) alive by refreshing it monthly.
+# With a GH_PAT secret (fine-grained token, this repo, "Secrets: read and write") it also stores a
+# changed token in IG_ACCESS_TOKEN; without one it prints the steps to do that by hand.
+name: Instagram token refresh
+
+on:
+  schedule:
+    - cron: "17 9 1 * *" # 09:17 UTC on the 1st of every month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Refresh the long-lived token
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ]; then
+            echo "::notice::IG_ACCESS_TOKEN is not set; nothing to refresh. See social/SETUP-META.md."
+            exit 0
+          fi
+          resp=$(curl -sS -G https://graph.instagram.com/refresh_access_token \
+            --data-urlencode grant_type=ig_refresh_token \
+            --data-urlencode "access_token=$IG_ACCESS_TOKEN")
+          new=$(jq -r '.access_token // empty' <<<"$resp")
+          if [ -z "$new" ]; then
+            echo "::error::Refresh failed: $(jq -r '.error.message // "no access_token in the response"' <<<"$resp"). If the token has expired, make a new one (social/SETUP-META.md, steps 6-8)."
+            exit 1
+          fi
+          echo "::add-mask::$new"
+          days=$(( $(jq -r '.expires_in // 0' <<<"$resp") / 86400 ))
+          if [ "$new" = "$IG_ACCESS_TOKEN" ]; then
+            echo "::notice::Token refreshed; it is the same string, now valid for about $days days. No secret update needed."
+          elif [ -n "$GH_PAT" ]; then
+            GH_TOKEN="$GH_PAT" gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" --body "$new"
+            echo "::notice::Token refreshed and saved to the IG_ACCESS_TOKEN secret (valid for about $days days)."
+          else
+            {
+              echo "## Instagram token: update needed by hand"
+              echo ""
+              echo "The refresh returned a new token, valid for about $days days, but there is no GH_PAT secret to save it with."
+              echo "The current token still works until its own expiry. Before then:"
+              echo ""
+              echo "1. Open developers.facebook.com > My Apps > (the Lemma app) > Instagram > API setup with Instagram login."
+              echo "2. Under **Generate access tokens**, click **Generate token** next to @lemma_math_prep, log in, copy the token."
+              echo "3. GitHub > connor-cui/lemma > Settings > Secrets and variables > Actions > IG_ACCESS_TOKEN > Update, paste, Save."
+              echo ""
+              echo "To automate this, add a GH_PAT secret (social/SETUP-META.md, step 10)."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::New token not saved (no GH_PAT). See the run summary for the manual steps."
+          fi

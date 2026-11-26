@@ -1,0 +1,99 @@
+# Lemma Instagram: launch week (2026-11-30 to 2026-12-06), v2
+
+The account does not exist yet. Everything here is a draft. Nothing is published until the owner
+approves it and the separate publish script runs.
+
+v1 (a "meet Lemma" product post, a static problem image and a 4-slide solution) was rejected on
+2026-11-25. It is kept in `social/archive/rejected-2026-11-25/`. v2 follows
+`reports/2026-11-25_competitor-researcher_top-math-accounts.md` and
+`reports/2026-11-25_competitor-researcher_reels-craft.md`:
+- every post contains a real contest problem; no product-announcement post (Brilliant's "Dark Mode
+  is LIVE" got 328 likes on 484K followers), and the site appears only in the call to action;
+- mostly faceless challenge Reels ("solve it in 10 seconds"), with contest prestige in the title
+  (3Blue1Brown's IMO reel, Tibees' exam framing), plus 7-10 slide solution carousels;
+- **answers live in the pinned comment (owner rule, 2026-11-25):** challenge posts ask viewers to
+  comment A-E and never show the answer in the reel, the problem image or the caption. Each post
+  folder has `pinned_comment.txt` (answer letter + value, 2-4 line plain-text solution, "Did you get
+  it? More like this: link in bio"), posted from the account and pinned right after publishing.
+  Walkthrough carousels may still show the answer on a later slide, and also get a pinned comment;
+- the playbook's schedule (ET): Mon/Wed/Fri 4 p.m. Reel, Tue/Thu 7:30 p.m. and Sun 8 p.m. carousel,
+  Sat morning problem-of-the-day image plus a Story poll.
+
+| # | Date (ET) | Format | Problem id | Key (pinned comment only) | Hook (first line of caption / on-screen title) | Status |
+|---|-----------|--------|------------|-----|-----------------------------------------------|--------|
+| 1 | Mon 11-30 16:00 | Reel, 16 s, solve in 10 s, no reveal | `amc10-2024a-1` | A (2) | "Can you solve 2024 AMC 10A Problem 1 in 10 seconds? No calculator." | drafted (+ pinned comment) |
+| 2 | Tue 12-01 19:30 | Carousel, 9 slides | `amc10-2023b-8` | A (7) | "Units digit of 2022^2023 + 2023^2022: the 2023 AMC 10B trick in 9 slides." | drafted (+ pinned comment) |
+| 3 | Wed 12-02 16:00 | Reel, 16 s, solve in 10 s, no reveal | `amc10-2024a-5` | D (23) | "2024 AMC 10A Problem 5: the smallest n with n! divisible by 2024. 10 seconds." | drafted (+ pinned comment) |
+| 4 | Thu 12-03 19:30 | Carousel, 8 slides | `amc10-2024b-7` | A (0) | "Three huge powers of 7, one remainder mod 19. The 2024 AMC 10B shortcut." | planned |
+| 5 | Fri 12-04 16:00 | Reel, 16 s, solve in 10 s, no reveal | `amc10-2024b-1` | B (2022) | "2024 AMC 10B Problem 1: 1013th from the left, 1010th from the right. How many people?" | planned |
+| 6 | Sat 12-05 10:00 | Problem-of-the-day image + Story poll A-E | `amc10-2022b-7` | B (8) | "How many k give x^2 + kx + 36 two distinct integer roots? 2022 AMC 10B." No answer in the image or caption; pinned comment holds it. | planned |
+| 7 | Sun 12-06 20:00 | Carousel, 8 slides (Saturday's solution) | `amc10-2022b-7` | B (8) | "Yesterday's 2022 AMC 10B #7: most of the work is listing factor pairs of 36." | planned |
+
+Mix: 3 Reels, 3 carousels, 1 problem-of-the-day image. All problems are diagram-free so the
+current renderers handle them; next week should add one figure problem ("name the figure" titles,
+Andy Math's pattern) once the renderers draw `content/diagrams/` SVGs.
+
+Links between posts: Tuesday's last slide asks for the units digit of \(7^{2024}\) (answer 1,
+remainder 0 sits in position 4 of 7, 9, 3, 1), which sets up Thursday's powers-of-7 carousel.
+Saturday's answer goes in Saturday's pinned comment and is walked through in Sunday's carousel.
+Every post (planned ones included) gets `pinned_comment.txt` and `"pinned_comment": "pinned_comment.txt"`
+in `post.json`; captions say "Comment your answer (A-E) ... the answer is in the pinned comment" and
+never state the answer.
+
+## Formats
+
+**Reel ("solve it in 10 seconds", `social/scripts/reel.mjs`).** 1080x1920, 30 fps, H.264 High +
+AAC 48 kHz stereo, 16 s (inside the 14-18 s target).
+- 0 s: contest pill ("2024 AMC 10A #1"), title line, problem and choices A-E already on screen.
+- 1-11 s: 10-second countdown number and draining bar, "Pause and solve"; last 3 seconds turn orange.
+- 11 s: "Comment A-E" / "Answer in the pinned comment", held to the end. 12.5 s: "Send this to
+  your AMC partner / link in bio". No solution steps, no highlighted choice, no answer ding (the
+  script fails if answer markup appears in the page).
+- 15.3-16 s fades back to the opening frame so the reel loops.
+- Safe zones: everything critical sits between y = 250 and about 1370 (the script fails if the
+  stage runs past 1480), side margins 80 px; a small site/credit line sits at y = 1470. The cover
+  (`cover.jpg`) is the opening frame, with the title inside the central 1080x1440 grid crop.
+- Audio: an original bed made with ffmpeg (pad, tick-tock, cue tones; no reveal ding). No songs.
+  `post.json` has `app_audio_suggestion` for a library track if the owner posts by hand.
+
+**Carousel (`social/scripts/render.mjs`).** 1080x1350 (4:5) sRGB JPEGs, 7-10 slides.
+Slide 1: hook + problem + choices + "Comment A-E, then swipe" (never the answer). Slide 2: "Step 1" written as a
+second hook. One step per slide, numbered n/N. Answer slide, then "the trap", then
+"Send this to your AMC partner" + a teaser for the next post. Music must be added in the app.
+
+**Captions** (playbook template): keyword-rich first line with the contest and problem number;
+"<year contest>, Problem n · topic"; "Comment your answer (A-E) ... the answer is in the pinned comment ... Send it to your AMC partner" (never the answer itself); "link in bio
+(lemma.math-prep.workers.dev)"; the credit line "Problem © Mathematical Association of America
+(AMC)."; 3 hashtags (#AMC10 #AMC12 #mathcompetition; the cap is 5). No invented statistics.
+
+## Problem notes (answers from `content/keys/`, re-derived by hand)
+
+- `amc10-2024a-1`: \(9901\cdot101 = 990100 + 9901 = 1{,}000{,}001\); \(99\cdot10101 = 1010100 - 10101 = 999{,}999\); difference **2 (A)**.
+- `amc10-2023b-8`: units digits of \(2^{2023}\) (cycle 2, 4, 8, 6; 2023 = 4*505 + 3, so 8) and \(3^{2022}\) (cycle 3, 9, 7, 1; 2022 = 4*505 + 2, so 9); 8 + 9 = 17, so **7 (A)**.
+- `amc10-2024a-5`: \(2024 = 2^3\cdot 11\cdot 23\); \(n!\) contains the prime 23 only when \(n\ge 23\), and 23! contains 8 and 11, so **23 (D)**.
+- `amc10-2024b-7`: \(7^{2024}(1 + 7 + 49) = 57\cdot 7^{2024} = 19\cdot 3\cdot 7^{2024}\), so remainder **0 (A)**.
+- `amc10-2024b-1`: 1012 people to the left, 1009 to the right, plus the person: **2022 (B)**.
+- `amc10-2022b-7`: distinct integer roots \(r\ne s\) with \(rs = 36\): pairs (1,36), (2,18), (3,12), (4,9) and their negatives (6,6 is excluded); each gives a different \(k = -(r+s)\), so **8 (B)**.
+
+## Rendering
+
+From the repo root: `node social/scripts/reel.mjs [post-dir ...]` (about 90 s per reel) and
+`node social/scripts/render.mjs [post-dir ...]`. Shared code is in `social/scripts/lib.mjs`
+(problem bank loader, KaTeX 0.19.1, site fonts, browser path). Scratch files go to
+`social/.tmp/` on D:, never the C: temp folder. Both scripts stop if the answer key no longer
+matches what a hand-written solution assumes. `reel.mjs` probes each MP4 with ffprobe.
+
+## Decisions for the owner
+
+1. **Reveal: decided 2026-11-25.** Reels end on "Comment A-E / Answer in the pinned comment"; the
+   answer and a short solution go in a pinned comment from the account. Someone must post and pin
+   that comment right after each publish (by hand, or the publish script if it gains that step).
+2. **Audio.** The baked bed is original and quiet (mean about -29 dB). Keep it, or add a library
+   track in the app (see `app_audio_suggestion`). If posting through the API, attaching library
+   audio needs Facebook Login and a linked Page.
+3. **Carousels need music added in the app** (the API cannot), and the publish script must
+   support 9-image carousels and Reels with a custom cover.
+4. **Account setup from the research:** Creator account rather than Business (wider music
+   library); check Teen Account rules if the holder is under 18. Trial Reels need about 200+
+   followers, so Friday's reel is a normal reel for now.
+5. **Times** are the playbook's ET slots; confirm the time zone.
