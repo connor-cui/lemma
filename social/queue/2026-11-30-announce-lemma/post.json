@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "hold",
   "type": "reel",
   "format": "launch-announcement",
   "problem": null,
@@ -120,5 +120,6 @@
   },
   "answer_shown_in_media": false,
   "pinned_comment": null,
-  "pinned_comment_note": "Not a challenge post, so there is no pinned comment."
+  "pinned_comment_note": "Not a challenge post, so there is no pinned comment.",
+  "hold_reason": "Owner posts this one by hand in the Instagram app with licensed music (Steve Lacy), which the API cannot attach. 2026-11-26."
 }
