@@ -25,6 +25,12 @@ jobs:
             echo "::notice::IG_ACCESS_TOKEN is not set; nothing to refresh. See social/SETUP-META.md."
             exit 0
           fi
+          case "$IG_ACCESS_TOKEN" in
+            IG*) ;;
+            *)
+              echo "::notice::This is a Unified-login (Facebook) token, which doesn't expire and needs no refresh."
+              exit 0 ;;
+          esac
           resp=$(curl -sS -G https://graph.instagram.com/refresh_access_token \
             --data-urlencode grant_type=ig_refresh_token \
             --data-urlencode "access_token=$IG_ACCESS_TOKEN")

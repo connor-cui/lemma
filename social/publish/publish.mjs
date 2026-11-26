@@ -14,6 +14,8 @@
 // Env:
 //   IG_ACCESS_TOKEN, IG_USER_ID     required to publish; when absent the run exits green with a notice
 //   IG_API_VERSION                  Graph API version (default v24.0)
+//   IG_API_HOST                     force graph.instagram.com or graph.facebook.com (default: detect)
+//   CHECK_TOKEN=1                   only check the token with one read-only call, then exit
 //   MEDIA_BASE_URL                  public base URL for JPEGs (images, carousels, reel covers)
 //   R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET
 //                                   when all set, JPEGs are uploaded to R2 at ig/<name>/<file> first,
@@ -47,7 +49,12 @@ const DRY = E.DRY_RUN === '1' || E.DRY_RUN === 'true';
 const CI = E.GITHUB_ACTIONS === 'true';
 const NOW = E.PUBLISH_NOW ? new Date(E.PUBLISH_NOW) : new Date();
 const MAX = Number(E.MAX_POSTS_PER_RUN || 1);
-const API = `https://graph.instagram.com/${E.IG_API_VERSION || 'v24.0'}`;
+// Host depends on the token: Instagram-Login tokens (IG...) use graph.instagram.com; Unified-login /
+// Facebook Login for Business tokens (EAA..., incl. system-user tokens that never expire) use
+// graph.facebook.com. pickHost() checks which one accepts the token; IG_API_HOST forces one.
+const VER = E.IG_API_VERSION || 'v24.0';
+let API = `https://graph.instagram.com/${VER}`;
+const CHECK = E.CHECK_TOKEN === '1' || E.CHECK_TOKEN === 'true';
 const PREFIX = E.APPROVAL_BRANCH_PREFIX || 'claude/';
 const TOKEN = E.IG_ACCESS_TOKEN;
 const IG_USER = E.IG_USER_ID;
@@ -98,6 +105,27 @@ async function graph(method, path, params = {}) {
       `${method} ${path}: HTTP ${res.status} ${err.code ?? ''} ${err.error_user_msg || err.message || JSON.stringify(j)}`,
     );
   }
+}
+
+/** Finds the Graph host that accepts TOKEN for IG_USER (read-only GET); sets API; returns the username. */
+async function pickHost() {
+  const preferred = TOKEN.startsWith('IG') ? 'graph.instagram.com' : 'graph.facebook.com';
+  const hosts = E.IG_API_HOST
+    ? [E.IG_API_HOST]
+    : [preferred, preferred === 'graph.facebook.com' ? 'graph.instagram.com' : 'graph.facebook.com'];
+  const errors = [];
+  for (const h of hosts) {
+    const q = new URLSearchParams({ fields: 'username', access_token: TOKEN });
+    const res = await fetch(`https://${h}/${VER}/${IG_USER}?${q}`);
+    const j = await res.json().catch(() => ({}));
+    if (res.ok && j.username) {
+      API = `https://${h}/${VER}`;
+      log(`Token accepted by ${h} for @${j.username}.`);
+      return j.username;
+    }
+    errors.push(`${h}: HTTP ${res.status} ${j.error?.message || ''}`.trim());
+  }
+  throw new Error(`no Graph host accepted the token for IG_USER_ID: ${errors.join(' | ')}`);
 }
 
 async function waitFinished(id, label) {
@@ -359,6 +387,13 @@ async function main() {
     );
     return;
   }
+  if (CHECK) {
+    if (!TOKEN || !IG_USER) throw new Error('CHECK_TOKEN needs IG_ACCESS_TOKEN and IG_USER_ID');
+    const user = await pickHost();
+    notice(`Token works: connected to @${user} via ${new URL(API).host}. Nothing was posted.`);
+    return;
+  }
+  if (!DRY) await pickHost();
   if (CI) {
     defaultBranch = (await gh(`/repos/${E.GITHUB_REPOSITORY}`)).default_branch;
     const head = git('rev-parse', 'HEAD');

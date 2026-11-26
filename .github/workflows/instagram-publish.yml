@@ -12,6 +12,10 @@ on:
         description: "Dry run: print what would be published, change nothing"
         type: boolean
         default: false
+      check_token:
+        description: "Only check that the Instagram token works (one read-only call), post nothing"
+        type: boolean
+        default: false
 
 permissions:
   contents: write # commit post.json updates and the move to social/published/
@@ -46,4 +50,6 @@ jobs:
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          CHECK_TOKEN: ${{ inputs.check_token && '1' || '' }}
+          IG_API_HOST: ${{ vars.IG_API_HOST }}
         run: node social/publish/publish.mjs
