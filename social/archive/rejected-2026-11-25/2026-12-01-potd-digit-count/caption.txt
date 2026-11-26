@@ -1,9 +1,0 @@
-How many digits? No calculator needed.
-
-Problem of the day, from the 2023 AMC 12A (Problem 4): how many digits are in the base-ten representation of 8^5 · 5^10 · 15^5?
-
-Drop your answer letter in the comments. The full solution goes up tomorrow. Try it on Lemma and check your answer instantly: lemma.math-prep.workers.dev (link in bio).
-
-#AMC12 #AMC10 #problemoftheday #mathcompetition #competitionmath #numbertheory
-
-Problem © Mathematical Association of America (AMC).

@@ -1,9 +1,0 @@
-Yesterday's answer: (E) 18. Swipe for the two-step solution.
-
-The trick: break 8^5 · 5^10 · 15^5 into primes, pair every 2 with a 5 to make a 10, and see what is left over. You get 10^15 · 243, which is 243 followed by 15 zeros.
-
-Got it? Try a timed five-problem mini next at lemma.math-prep.workers.dev (link in bio).
-
-#AMC12 #AMC10 #mathsolutions #mathcompetition #competitionmath #numbertheory
-
-Problem © Mathematical Association of America (AMC).

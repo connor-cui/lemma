@@ -56,3 +56,7 @@ Create `social/queue/<yyyy-mm-dd>-<slug>/` with:
 - Drafted comment replies go in `social/replies/` for approval. DMs stay manual.
 - In memory, note which post types and times performed best once insights exist.
 - End with a short list of what you drafted and the queue path.
+
+## Rejected work
+Delete rejected drafts outright; never archive them. Keep something only when the owner
+says to save it.

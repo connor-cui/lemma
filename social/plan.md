@@ -4,7 +4,7 @@ The account does not exist yet. Everything here is a draft. Nothing is published
 approves it and the separate publish script runs.
 
 v1 (a "meet Lemma" product post, a static problem image and a 4-slide solution) was rejected on
-2026-11-25. It is kept in `social/archive/rejected-2026-11-25/`. v2 follows
+2026-11-25 and deleted. v2 follows
 `reports/2026-11-25_competitor-researcher_top-math-accounts.md` and
 `reports/2026-11-25_competitor-researcher_reels-craft.md`:
 - every post contains a real contest problem; no product-announcement post (Brilliant's "Dark Mode

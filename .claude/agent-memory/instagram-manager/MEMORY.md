@@ -1,3 +1,3 @@
-- [Instagram launch status](project_instagram_launch.md) — account not live as of 2026-11-25; launch week 11-30 v2 plan; open owner decisions
+- [Instagram launch status](project_instagram_launch.md) — account not live as of 2026-11-25; every-other-day launch week from 11-30 incl. launch reel; open decisions
 - [Content format feedback](feedback_content_format.md) — v1 static images + product opener rejected; do challenge reels + payoff carousels
 - [Pinned-comment answers](feedback_pinned_comment_answers.md) — challenge posts never reveal the answer; it goes in a pinned comment

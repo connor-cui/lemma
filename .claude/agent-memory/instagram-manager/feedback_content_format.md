@@ -17,3 +17,4 @@ the site appears only in the CTA.
 **How to apply:** read the newest `reports/*_competitor-researcher_*.md` playbooks first. Never
 bake commercial songs into video; bake an original ffmpeg sound bed and put an
 `app_audio_suggestion` in post.json. Max 5 hashtags (use 3). Related: [[project-instagram-launch]].
+- Owner rule (2026-11-25): delete rejected drafts, never archive them; save only what the owner asks to keep.
