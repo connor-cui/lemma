@@ -1,0 +1,24 @@
+{
+  "status": "draft",
+  "type": "solution_carousel",
+  "problem": "amc10-2023b-8",
+  "answer": "A",
+  "scheduled": "2026-12-01T19:30:00-05:00",
+  "slides": [
+    "post.jpg",
+    "slide-2.jpg",
+    "slide-3.jpg",
+    "slide-4.jpg",
+    "slide-5.jpg",
+    "slide-6.jpg",
+    "slide-7.jpg",
+    "slide-8.jpg",
+    "slide-9.jpg"
+  ],
+  "size": "1080x1350 (4:5), sRGB JPEG",
+  "answer_first_shown": "slide 7 (slide 1 shows only the problem and choices)",
+  "alt_text": "2023 AMC 10B Problem 8, units digit of 2022^2023 + 2023^2022, solved in 9 slides with the 4-cycles of powers of 2 and 3; answer A, 7.",
+  "app_audio_suggestion": "Add music in the app when posting (the API cannot add music to carousels): a calm lo-fi study instrumental from Instagram's library, no lyrics. With music, a photo-only carousel can also show in the Reels viewer.",
+  "pinned_comment": "pinned_comment.txt",
+  "pinned_comment_note": "Post from the account and pin it right after publishing. Walkthrough carousel: the answer also appears on slide 7, never on slide 1 or in the caption."
+}

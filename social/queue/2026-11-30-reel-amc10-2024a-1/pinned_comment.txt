@@ -1,0 +1,5 @@
+Answer: (A) 2
+9901·101 = 990,100 + 9,901 = 1,000,001.
+99·10101 = 1,010,100 − 10,101 = 999,999.
+So the difference is 1,000,001 − 999,999 = 2. No long multiplication needed: multiply by 100, then adjust.
+Did you get it? More like this: link in bio

@@ -1,0 +1,36 @@
+{
+  "status": "draft",
+  "type": "reel",
+  "format": "solve-it-in-10-seconds",
+  "problem": "amc10-2024a-1",
+  "answer": "A",
+  "scheduled": "2026-11-30T16:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "alt_text": "2024 AMC 10A Problem 1: the value of 9901 times 101 minus 99 times 10101, with choices 2, 20, 200, 202, 2020 and a 10-second countdown, then a card saying Comment A to E, answer in the pinned comment.",
+  "baked_audio": "Original sound bed synthesised with ffmpeg aevalsrc: soft low pad, clock tick-tock during the countdown (brighter last 3 ticks), two-note cue on \"Comment A-E\", soft two-note cue when the share line appears at 12.5 s. No reveal ding, no third-party music.",
+  "app_audio_suggestion": "Optional, only when posting by hand in the app: a calm lo-fi or soft-piano instrumental from Instagram's library (or a 'ticking clock / suspense' track), no lyrics, at low volume (about 20-30%) so the baked ticks and cues still land. Prefer one with the trending arrow. Keep the original audio if unsure.",
+  "timeline_s": {
+    "title_and_problem": 0,
+    "countdown": [
+      1,
+      11
+    ],
+    "comment_card": 11,
+    "cta": 12.5,
+    "loop_back": 15.3,
+    "end": 16
+  },
+  "probe": {
+    "duration_s": 16,
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264 (High), yuv420p",
+    "audio_codec": "aac (LC), 48000 Hz, 2 ch",
+    "size_mb": 1.06
+  },
+  "answer_shown_in_media": false,
+  "pinned_comment": "pinned_comment.txt",
+  "pinned_comment_note": "Post from the account and pin it right after publishing. It holds the answer and a short solution; the reel and caption do not."
+}

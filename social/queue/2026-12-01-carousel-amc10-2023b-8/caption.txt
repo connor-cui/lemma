@@ -1,0 +1,6 @@
+Units digit of 2022^2023 + 2023^2022: the 2023 AMC 10B trick in 9 slides.
+2023 AMC 10B, Problem 8 · Number theory · Units digits
+Comment your answer (A–E) before you swipe. The answer is in the pinned comment, and the full walkthrough is in the slides. Slide 8 is the trap to watch for. Save it for review week, and send it to your AMC partner.
+More free AMC 10/12 + AIME practice: link in bio (lemma.math-prep.workers.dev)
+Problem © Mathematical Association of America (AMC).
+#AMC10 #AMC12 #mathcompetition
