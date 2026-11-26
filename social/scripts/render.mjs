@@ -97,7 +97,7 @@ const POSTS = {
   // Solution carousel, 9 slides. Answer (A) 7, checked against content/keys/amc10-2023b.yaml:
   // units digit of 2^2023: cycle 2,4,8,6 and 2023 = 4*505 + 3 -> 8;
   // units digit of 3^2022: cycle 3,9,7,1 and 2022 = 4*505 + 2 -> 9; 8 + 9 = 17 -> 7.
-  '2026-12-01-carousel-amc10-2023b-8': async () => {
+  '2026-12-04-carousel-amc10-2023b-8': async () => {
     const p = await loadProblem('amc10-2023b-8');
     expectAnswer(p, 'A');
     const tag = p.short;

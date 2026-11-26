@@ -49,7 +49,7 @@ const SAFE_TOP = 250,
 // state so the reel loops. Do not add an answer, steps, or a highlighted choice here.
 
 const REELS = {
-  '2026-11-30-reel-amc10-2024a-1': async () => {
+  '2026-12-02-reel-amc10-2024a-1': async () => {
     const p = await loadProblem('amc10-2024a-1');
     expectAnswer(p, 'A'); // 9901*101 = 1,000,001; 99*10101 = 999,999; difference 2
     return {
@@ -61,7 +61,7 @@ const REELS = {
       cta: { at: 12.5 },
     };
   },
-  '2026-12-02-reel-amc10-2024a-5': async () => {
+  '2026-12-06-reel-amc10-2024a-5': async () => {
     const p = await loadProblem('amc10-2024a-5');
     expectAnswer(p, 'D'); // 2024 = 2^3 * 11 * 23, so n! needs 23: n = 23
     return {
