@@ -12,7 +12,7 @@ pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chrom
 node social/scripts/render.mjs && node social/scripts/reel.mjs
 ```
 
-To render specific posts, add their folder names: `node social/scripts/reel.mjs 2026-12-02-reel-amc10-2024a-5`.
+To render specific posts, add their folder names: `node social/scripts/reel.mjs 2026-12-06-reel-amc10-2024a-5`.
 Then commit the queue folders on a `claude/*` branch and open a pull request (see `social/README.md`).
 
 ## How the scripts find what they need

@@ -1,0 +1,5 @@
+Answer: (D) 23
+Factor it: 2024 = 2^3 · 11 · 23.
+23 is prime, so n! has a factor of 23 only when n ≥ 23.
+23! already contains 8 and 11, so the least n is 23.
+Did you get it? More like this: link in bio

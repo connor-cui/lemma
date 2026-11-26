@@ -1,4 +1,4 @@
-# Lemma Instagram: launch week (2026-11-30 to 2026-12-06), v2
+# Lemma Instagram: launch week (2026-11-30 to 2026-12-06), v3 (every other day)
 
 The account does not exist yet. Everything here is a draft. Nothing is published until the owner
 approves it and the separate publish script runs.
@@ -7,8 +7,12 @@ v1 (a "meet Lemma" product post, a static problem image and a 4-slide solution) 
 2026-11-25 and deleted. v2 follows
 `reports/2026-11-25_competitor-researcher_top-math-accounts.md` and
 `reports/2026-11-25_competitor-researcher_reels-craft.md`:
-- every post contains a real contest problem; no product-announcement post (Brilliant's "Dark Mode
-  is LIVE" got 328 likes on 484K followers), and the site appears only in the call to action;
+- every post contains a real contest problem, and the site appears only in the call to action.
+  **One exception, requested by the owner on 2026-11-25:** the Nov 30 launch announcement Reel
+  (real screen recordings of the site, cut as a product-launch edit). The research warns that
+  product reels flop (Brilliant's "Dark Mode is LIVE": 328 likes on 484K followers), so it opens
+  on a student pain point instead of the product, flashes real typeset AMC/AIME problems, and
+  runs 24.5 s. Judge it on sends and profile visits rather than likes;
 - mostly faceless challenge Reels ("solve it in 10 seconds"), with contest prestige in the title
   (3Blue1Brown's IMO reel, Tibees' exam framing), plus 7-10 slide solution carousels;
 - **answers live in the pinned comment (owner rule, 2026-11-25):** challenge posts ask viewers to
@@ -16,26 +20,27 @@ v1 (a "meet Lemma" product post, a static problem image and a 4-slide solution) 
   folder has `pinned_comment.txt` (answer letter + value, 2-4 line plain-text solution, "Did you get
   it? More like this: link in bio"), posted from the account and pinned right after publishing.
   Walkthrough carousels may still show the answer on a later slide, and also get a pinned comment;
-- the playbook's schedule (ET): Mon/Wed/Fri 4 p.m. Reel, Tue/Thu 7:30 p.m. and Sun 8 p.m. carousel,
-  Sat morning problem-of-the-day image plus a Story poll.
+- cadence (owner, 2026-11-25): post every other day, 3-4 times a week, at the playbook's ET slots
+  (weekday Reels 4 p.m., carousels 7:30 p.m., Sunday 8 p.m.).
 
 | # | Date (ET) | Format | Problem id | Key (pinned comment only) | Hook (first line of caption / on-screen title) | Status |
 |---|-----------|--------|------------|-----|-----------------------------------------------|--------|
-| 1 | Mon 11-30 16:00 | Reel, 16 s, solve in 10 s, no reveal | `amc10-2024a-1` | A (2) | "Can you solve 2024 AMC 10A Problem 1 in 10 seconds? No calculator." | drafted (+ pinned comment) |
-| 2 | Tue 12-01 19:30 | Carousel, 9 slides | `amc10-2023b-8` | A (7) | "Units digit of 2022^2023 + 2023^2022: the 2023 AMC 10B trick in 9 slides." | drafted (+ pinned comment) |
-| 3 | Wed 12-02 16:00 | Reel, 16 s, solve in 10 s, no reveal | `amc10-2024a-5` | D (23) | "2024 AMC 10A Problem 5: the smallest n with n! divisible by 2024. 10 seconds." | drafted (+ pinned comment) |
-| 4 | Thu 12-03 19:30 | Carousel, 8 slides | `amc10-2024b-7` | A (0) | "Three huge powers of 7, one remainder mod 19. The 2024 AMC 10B shortcut." | planned |
-| 5 | Fri 12-04 16:00 | Reel, 16 s, solve in 10 s, no reveal | `amc10-2024b-1` | B (2022) | "2024 AMC 10B Problem 1: 1013th from the left, 1010th from the right. How many people?" | planned |
-| 6 | Sat 12-05 10:00 | Problem-of-the-day image + Story poll A-E | `amc10-2022b-7` | B (8) | "How many k give x^2 + kx + 36 two distinct integer roots? 2022 AMC 10B." No answer in the image or caption; pinned comment holds it. | planned |
-| 7 | Sun 12-06 20:00 | Carousel, 8 slides (Saturday's solution) | `amc10-2022b-7` | B (8) | "Yesterday's 2022 AMC 10B #7: most of the work is listing factor pairs of 36." | planned |
+| 1 | Mon 11-30 16:00 | Launch Reel, 24.5 s, real screen recordings + motion graphics | none (montage of real AMC/AIME problems) | n/a, no pinned comment | "Free AMC 10, AMC 12 and AIME practice: real past problems, graded and timed." On screen: "Still prepping for the AMC with PDFs and a phone timer?" | drafted |
+| 2 | Wed 12-02 16:00 | Reel, 16 s, solve in 10 s, no reveal | `amc10-2024a-1` | A (2) | "Can you solve 2024 AMC 10A Problem 1 in 10 seconds? No calculator." | drafted (+ pinned comment) |
+| 3 | Fri 12-04 19:30 | Carousel, 9 slides | `amc10-2023b-8` | A (7) | "Units digit of 2022^2023 + 2023^2022: the 2023 AMC 10B trick in 9 slides." | drafted (+ pinned comment) |
+| 4 | Sun 12-06 20:00 | Reel, 16 s, solve in 10 s, no reveal | `amc10-2024a-5` | D (23) | "2024 AMC 10A Problem 5: the smallest n with n! divisible by 2024. 10 seconds." | drafted (+ pinned comment) |
 
-Mix: 3 Reels, 3 carousels, 1 problem-of-the-day image. All problems are diagram-free so the
+Next up (every other day from Tue 12-08; not drafted yet): carousel `amc10-2024b-7` (A, 0), reel
+`amc10-2024b-1` (B, 2022), problem-of-the-day image + Story poll `amc10-2022b-7` (B, 8) followed by its
+solution carousel two days later.
+
+Launch week mix: 1 launch Reel, 2 challenge Reels, 1 carousel. All problems are diagram-free so the
 current renderers handle them; next week should add one figure problem ("name the figure" titles,
 Andy Math's pattern) once the renderers draw `content/diagrams/` SVGs.
 
-Links between posts: Tuesday's last slide asks for the units digit of \(7^{2024}\) (answer 1,
-remainder 0 sits in position 4 of 7, 9, 3, 1), which sets up Thursday's powers-of-7 carousel.
-Saturday's answer goes in Saturday's pinned comment and is walked through in Sunday's carousel.
+Links between posts: the Dec 4 carousel's last slide asks for the units digit of \(7^{2024}\) (answer 1,
+since 2024 sits in position 4 of the cycle 7, 9, 3, 1), which sets up the next powers-of-7 carousel. A
+problem-of-the-day answer goes in its pinned comment and is walked through in the next post.
 Every post (planned ones included) gets `pinned_comment.txt` and `"pinned_comment": "pinned_comment.txt"`
 in `post.json`; captions say "Comment your answer (A-E) ... the answer is in the pinned comment" and
 never state the answer.
@@ -96,4 +101,9 @@ matches what a hand-written solution assumes. `reel.mjs` probes each MP4 with ff
 4. **Account setup from the research:** Creator account rather than Business (wider music
    library); check Teen Account rules if the holder is under 18. Trial Reels need about 200+
    followers, so Friday's reel is a normal reel for now.
-5. **Times** are the playbook's ET slots; confirm the time zone.
+5. **Times** are the playbook's ET slots; confirm the time zone. Friday has no carousel slot in the
+   playbook (its Friday slot is a 4 p.m. Reel), so the Dec 4 carousel uses the weekday carousel time, 7:30 p.m.
+6. **Launch Reel (Nov 30):** `social/queue/2026-11-30-announce-lemma/`. It shows the 25-question
+   diagnostic's start page. On 2026-11-25 the live diagnostic could not start for a new visitor (the
+   bank index's `diagnostic.json` was an empty list, so the page says "You've seen almost every
+   problem"). Fix that before Nov 30, or set this post to `"status": "hold"`.

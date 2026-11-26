@@ -1,0 +1,91 @@
+{
+  "status": "draft",
+  "type": "reel",
+  "format": "launch-announcement",
+  "problem": null,
+  "scheduled": "2026-11-30T16:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "alt_text": "Launch reel for Lemma, a free AMC and AIME practice site. Kinetic text asks: Still prepping for the AMC with PDFs and a phone timer? Real AMC and AIME problems fly in while a counter reaches 16,926 past contest problems, then AMC 10, AMC 12, AIME. Phone screen recordings of the site show the problem of the day, a wrong answer graded with one more try, the solution, a 75-minute mock exam clock, official scoring of 108 out of 150, the problem map, the exam library and the 25-question diagnostic. Ends on the Lemma logo and: Free. No account. lemma.math-prep.workers.dev, link in bio.",
+  "note_owner_request": "Owner-requested launch announcement (2026-11-25), an exception to the puzzle-only feed rule. Real screen recordings of the live site at a 432x932 phone viewport (2.5x). Judge it on sends and profile visits.",
+  "baked_audio": "Original 120 BPM track synthesised with ffmpeg aevalsrc: impact hit at 0 s, hats and a riser into a drop at 3.6 s, four-on-the-floor kick, offbeat bass (A-F-C-G), pad, clap on 2 and 4, a pop per problem card, whooshes on every cut, a chime on the logo, softer groove under the end card, 1.2 s fade. No third-party music or samples. Integrated loudness about -22 LUFS.",
+  "app_audio_suggestion": "Optional, only when posting by hand in the app: an upbeat, lyric-free electronic or future-bass instrumental from Instagram's library around 120 BPM (search \"tech product launch\" or \"upbeat electronic\"; prefer one with the trending arrow), music at about 30-40% and original audio at about 60% so the whooshes and drop still land. If unsure, keep the original audio.",
+  "timeline_s": {
+    "hook": [
+      0,
+      1.5
+    ],
+    "montage": [
+      1.5,
+      3.5
+    ],
+    "title": [
+      3.5,
+      5
+    ],
+    "home": [
+      5,
+      7
+    ],
+    "gradeA": [
+      7,
+      8.5
+    ],
+    "gradeB": [
+      8.5,
+      10
+    ],
+    "timer": [
+      10,
+      12
+    ],
+    "score": [
+      12,
+      13.5
+    ],
+    "map": [
+      13.5,
+      15
+    ],
+    "library": [
+      15,
+      16.5
+    ],
+    "diag": [
+      16.5,
+      18
+    ],
+    "sting": [
+      18,
+      19.5
+    ],
+    "end": [
+      19.5,
+      24.5
+    ]
+  },
+  "on_screen_labels": [
+    "Problem of the day",
+    "Graded instantly",
+    "Then the full solution",
+    "A real exam clock",
+    "Official scoring",
+    "Every problem, mapped",
+    "1,268 past exams",
+    "25-question diagnostic"
+  ],
+  "claims_checked": "16,926 problems and 1,268 exams from the homepage stats on 2026-11-25; 75-minute clock, official scoring (6 per right, 1.5 per blank), one more try then the answer, problem map and No account all seen on the live site the same day. No user counts or score claims.",
+  "probe": {
+    "duration_s": 24.5,
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264 (High), yuv420p",
+    "audio_codec": "aac (LC), 48000 Hz, 2 ch",
+    "size_mb": 10.12
+  },
+  "answer_shown_in_media": false,
+  "pinned_comment": null,
+  "pinned_comment_note": "Not a challenge post, so there is no pinned comment.",
+  "caveat": "The reel shows the 25-question diagnostic start page. On 2026-11-25 the live diagnostic could not start (the bank index diagnostic.json was an empty list). Fix before posting, or set status to hold."
+}

@@ -1,0 +1,5 @@
+Answer: (A) 7
+Units digits of powers of 2 repeat 2, 4, 8, 6. Since 2023 = 4·505 + 3, 2022^2023 ends in 8.
+Units digits of powers of 3 repeat 3, 9, 7, 1. Since 2022 = 4·505 + 2, 2023^2022 ends in 9.
+8 + 9 = 17, so the sum ends in 7.
+Did you get it? More like this: link in bio
