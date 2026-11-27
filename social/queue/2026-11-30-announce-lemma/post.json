@@ -1,9 +1,10 @@
 {
   "status": "hold",
+  "title": "Lemma launch reel",
   "type": "reel",
   "format": "launch-announcement",
   "problem": null,
-  "scheduled": "2026-11-30T16:00:00-05:00",
+  "scheduled": "2026-11-30T19:45:00-05:00",
   "video": "reel.mp4",
   "cover": "cover.jpg",
   "alt_text": "Launch reel for Lemma, free AMC and AIME practice. A real 2024 AMC 10A problem is answered on the live site: a wrong pick gets 'One try left', the second pick is correct, then the full solution. Quick shots show the problem of the day, filtering problems by contest, a full past AMC on a 75-minute clock and the 25-question diagnostic. An example leaderboard shows 'you' climbing to first place as a gold trophy rises in with a short burst of confetti. Ends on: Free AMC & AIME practice, 16,926 real past problems, no account, lemma.math-prep.workers.dev, link in bio.",
@@ -119,7 +120,9 @@
     ]
   },
   "answer_shown_in_media": false,
-  "pinned_comment": null,
-  "pinned_comment_note": "Not a challenge post, so there is no pinned comment.",
-  "hold_reason": "Owner posts this one by hand in the Instagram app with licensed music (Steve Lacy), which the API cannot attach. 2026-11-26."
+  "pinned_comment": "pinned_comment.txt",
+  "pinned_comment_note": "Owner-approved 2026-11-26: a question to drive comments plus the site link (links in captions are not clickable).",
+  "hold_reason": "Owner posts this one by hand in the Instagram app with licensed music (Steve Lacy), which the API cannot attach. 2026-11-26.",
+  "music": "\"O Yeah\" by Steve Lacy from Instagram's music library, song at about 30%, original audio at about 80% (owner's pick, 2026-11-26).",
+  "video_note": "reel.mp4 is the app version: UI sounds only, no music bed, so the Steve Lacy song added in the app sits on top cleanly."
 }

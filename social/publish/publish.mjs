@@ -25,6 +25,17 @@
 //   MAX_POSTS_PER_RUN               default 1 (the workflow runs hourly)
 //   ONLY=<folder name>              consider only this post
 //   REQUIRE_PR=0                    skip the merged-PR check (never set this in the workflow)
+//
+// Post-time email (owner's rule): when an approved post comes due, the owner gets everything needed
+// to post it: media, caption, pinned comment, sound and steps.
+//   - Posts the API can't publish (status "hold", or images/carousels with no JPEG hosting) are
+//     "manual": the email goes out up to NOTIFY_LEAD_MINUTES (default 60) before the scheduled time,
+//     once; social/notified.json records it.
+//   - Posts the API publishes get an email right after, with the link and the comment to pin.
+//   Delivery: with GMAIL_ADDRESS + GMAIL_APP_PASSWORD, a real email (media attached) via Gmail SMTP to
+//   NOTIFY_EMAIL (default GMAIL_ADDRESS). Without them, a GitHub issue assigned to the repo owner,
+//   which GitHub emails to them (media as links).
+//   TEST_EMAIL=1                    send one "[TEST]" email for the next queued post, then exit
 
 import { execFileSync } from 'node:child_process';
 import { createHash, createHmac } from 'node:crypto';
@@ -60,6 +71,9 @@ const TOKEN = E.IG_ACCESS_TOKEN;
 const IG_USER = E.IG_USER_ID;
 const BASE = (E.MEDIA_BASE_URL || '').replace(/\/$/, '');
 const R2 = E.R2_ACCOUNT_ID && E.R2_ACCESS_KEY_ID && E.R2_SECRET_ACCESS_KEY && E.R2_BUCKET;
+const TEST_EMAIL = E.TEST_EMAIL === '1' || E.TEST_EMAIL === 'true';
+const LEAD_MS = Number(E.NOTIFY_LEAD_MINUTES ?? 60) * 60_000;
+const NOTIFIED = join(ROOT, 'social', 'notified.json');
 const summary = [];
 
 const log = (...a) => console.log(...a);
@@ -214,6 +228,21 @@ async function gh(path) {
   });
   if (!res.ok) throw new Error(`GitHub API ${path}: HTTP ${res.status}`);
   return res.json();
+}
+async function ghPost(path, data) {
+  const res = await fetch(`https://api.github.com${path}`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${E.GITHUB_TOKEN}`,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(data),
+  });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`GitHub API POST ${path}: HTTP ${res.status} ${j.message || ''}`);
+  return j;
 }
 
 async function approval(name) {
@@ -378,22 +407,176 @@ function record(post, media, comment) {
   }
 }
 
+// ---------- post-time email to the owner ----------
+
+const readNotified = () => {
+  try {
+    return JSON.parse(readFileSync(NOTIFIED, 'utf8'));
+  } catch {
+    return {};
+  }
+};
+const whenET = (iso) =>
+  `${new Date(iso).toLocaleString('en-US', {
+    timeZone: 'America/New_York',
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  })} ET`;
+const ascii = (s) => s.normalize('NFKD').replace(/[^\x20-\x7e]/g, '').replace(/\s+/g, ' ').trim();
+const MIME = { mp4: 'video/mp4', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png' };
+const mimeOf = (f) => MIME[f.split('.').pop().toLowerCase()] || 'application/octet-stream';
+const kindWord = (p) =>
+  p.kind === 'REELS' ? 'Reel' : p.kind === 'CAROUSEL' ? `Carousel (${p.files.length} slides)` : 'Photo post';
+
+/** Builds the email for a post. mode: "manual" (owner posts it) or "posted" (API already posted it). */
+function message(post, mode, { permalink, test, commentPosted = true } = {}) {
+  const { meta, caption, comment, name } = post;
+  const title = meta.title || name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/-/g, ' ');
+  const sound = meta.music || meta.app_audio_suggestion || '';
+  const subject =
+    (test ? '[TEST] ' : '') +
+    (mode === 'manual'
+      ? `Lemma: time to post "${ascii(title)}" (${ascii(whenET(meta.scheduled))})`
+      : `Lemma: posted "${ascii(title)}" - pin the answer comment`);
+  const L = [];
+  if (test) L.push('TEST EMAIL: this checks that post-time emails reach you. Nothing was posted.', '');
+  if (mode === 'manual') {
+    L.push(
+      `Time to post this on @lemma_math_prep.`,
+      '',
+      `WHAT: ${kindWord(post)}`,
+      `WHEN: ${whenET(meta.scheduled)}`,
+      `MEDIA: ${post.files.join(', ')} (${post.kind === 'CAROUSEL' ? 'in this order' : 'attached or linked below'})`,
+    );
+  } else {
+    L.push(
+      `This posted automatically: ${permalink || '(link in the Instagram app)'}`,
+      '',
+      !comment
+        ? 'Nothing to pin on this one.'
+        : commentPosted
+          ? 'The answer comment is posted from the account. Pin it: open the post, tap the comment, tap ... then Pin.'
+          : 'The answer comment could NOT be posted automatically. Comment it from @lemma_math_prep, then pin it.',
+    );
+  }
+  L.push('', 'CAPTION (copy all of it)', '-----', caption, '-----');
+  if (comment)
+    L.push(
+      '',
+      mode === 'manual'
+        ? 'PINNED COMMENT (post it from @lemma_math_prep right after, then tap ... > Pin)'
+        : commentPosted
+          ? 'PINNED COMMENT (already posted; just pin it)'
+          : 'PINNED COMMENT (post it, then pin it)',
+      '-----',
+      comment,
+      '-----',
+    );
+  if (mode === 'manual') {
+    if (sound) L.push('', `SOUND: ${sound}`);
+    if (meta.alt_text) L.push('', `ALT TEXT (Advanced settings > Accessibility): ${meta.alt_text}`);
+    L.push(
+      '',
+      'HOW TO POST',
+      '1. Save the media to your phone.',
+      `2. Instagram > + > ${post.kind === 'REELS' ? 'Reel' : 'Post'} > pick ${post.kind === 'CAROUSEL' ? 'all slides, in order' : 'it'}.`,
+      `3. ${sound ? 'Add the sound, then paste' : 'Paste'} the caption and Share.`,
+      comment ? '4. Comment the pinned comment from the account and pin it.' : '4. Done.',
+    );
+  }
+  return { subject, text: L.join('\n') };
+}
+
+async function sendToOwner(post, mode, opts = {}) {
+  const { subject, text } = message(post, mode, opts);
+  const attach = mode === 'manual' ? post.files.map((f) => join(post.dir, f)) : [];
+  if (DRY) {
+    log(`\n--- email (${mode}) ---\nSubject: ${subject}\n${text}\nAttachments: ${attach.join(', ') || 'none'}`);
+    return 'dry run';
+  }
+  if (E.GMAIL_ADDRESS && E.GMAIL_APP_PASSWORD) {
+    const from = E.GMAIL_ADDRESS;
+    const to = E.NOTIFY_EMAIL || from;
+    const tmp = join(ROOT, 'social', '.email-body.txt');
+    writeFileSync(tmp, text);
+    const total = attach.reduce((n, f) => n + statSync(f).size, 0);
+    const files = total < 18 * 1048576 ? attach : [];
+    const args = ['--silent', '--show-error', '--ssl-reqd', '--url', 'smtps://smtp.gmail.com:465', '-K', '-'];
+    args.push('--mail-from', from, '--mail-rcpt', to);
+    args.push('-H', `Subject: ${subject}`, '-H', `From: Lemma HQ <${from}>`, '-H', `To: ${to}`);
+    args.push('-F', `=<${tmp};type=text/plain; charset=UTF-8;encoder=quoted-printable`);
+    for (const f of files) args.push('-F', `=@${f};type=${mimeOf(f)};encoder=base64`);
+    try {
+      // Password goes in on stdin (-K -), never on the command line.
+      execFileSync('curl', args, { input: `user = "${from}:${E.GMAIL_APP_PASSWORD}"\n`, stdio: ['pipe', 'pipe', 'pipe'] });
+    } finally {
+      try {
+        execFileSync('rm', ['-f', tmp]);
+      } catch {}
+    }
+    return `email to ${to}${files.length < attach.length ? ' (media too big to attach)' : ''}`;
+  }
+  if (!E.GITHUB_TOKEN || !E.GITHUB_REPOSITORY) throw new Error('no GMAIL_* secrets and no GITHUB_TOKEN to send with');
+  const repo = E.GITHUB_REPOSITORY;
+  const owner = repo.split('/')[0];
+  const folder = existsSync(join(QUEUE, post.name)) ? 'queue' : 'published';
+  const link = (f) => `https://github.com/${repo}/blob/${defaultBranch}/social/${folder}/${post.name}/${f}?raw=true`;
+  const media = attach.length
+    ? `\n\n**Media** (open on your phone while signed in to GitHub, then save):\n${post.files
+        .map((f, i) => `${i + 1}. [${f}](${link(f)})`)
+        .join('\n')}${post.kind === 'REELS' ? '' : `\n\n${post.files.map((f) => `![${f}](${link(f)})`).join(' ')}`}`
+    : '';
+  const issue = await ghPost(`/repos/${repo}/issues`, {
+    title: subject,
+    body: `@${owner}\n\n\`\`\`\n${text}\n\`\`\`${media}\n\nClose this issue once it's posted and pinned.`,
+    assignees: [owner],
+  });
+  return `GitHub issue #${issue.number} (emailed to @${owner})`;
+}
+
+function saveNotified(all, name, entry) {
+  all[name] = entry;
+  writeFileSync(NOTIFIED, `${JSON.stringify(all, null, 2)}\n`);
+  if (!CI) return;
+  git('add', '--', 'social/notified.json');
+  git(
+    '-c',
+    'user.name=github-actions[bot]',
+    '-c',
+    'user.email=41898282+github-actions[bot]@users.noreply.github.com',
+    'commit',
+    '-m',
+    `Emailed the owner: time to post ${name}`,
+  );
+  for (let i = 0; i < 3; i++) {
+    try {
+      git('pull', '--rebase', 'origin', defaultBranch);
+      git('push', 'origin', `HEAD:${defaultBranch}`);
+      return;
+    } catch (e) {
+      if (i === 2) throw e;
+    }
+  }
+}
+
 // ---------- main ----------
 
 async function main() {
-  if (!DRY && (!TOKEN || !IG_USER)) {
-    notice(
-      'IG_ACCESS_TOKEN / IG_USER_ID secrets are not set, so nothing was published. See social/SETUP-META.md.',
-    );
-    return;
-  }
   if (CHECK) {
     if (!TOKEN || !IG_USER) throw new Error('CHECK_TOKEN needs IG_ACCESS_TOKEN and IG_USER_ID');
     const user = await pickHost();
     notice(`Token works: connected to @${user} via ${new URL(API).host}. Nothing was posted.`);
     return;
   }
-  if (!DRY) await pickHost();
+  const canPublish = Boolean(TOKEN && IG_USER);
+  if (!DRY && !TEST_EMAIL && !canPublish)
+    notice(
+      'IG_ACCESS_TOKEN / IG_USER_ID secrets are not set, so nothing will be auto-published (manual-post emails still go out). See social/SETUP-META.md.',
+    );
+  if (!DRY && !TEST_EMAIL && canPublish) await pickHost();
   if (CI) {
     defaultBranch = (await gh(`/repos/${E.GITHUB_REPOSITORY}`)).default_branch;
     const head = git('rev-parse', 'HEAD');
@@ -418,17 +601,55 @@ async function main() {
         .filter((n) => existsSync(join(QUEUE, n, 'post.json')))
         .sort()
     : [];
+  if (TEST_EMAIL) {
+    const next = names
+      .filter((n) => !E.ONLY || n === E.ONLY)
+      .map(readPost)
+      .filter((p) => p.meta.status !== 'published' && !p.problems.length)
+      .sort((a, b) => Date.parse(a.meta.scheduled) - Date.parse(b.meta.scheduled))[0];
+    if (!next) throw new Error('TEST_EMAIL: no queued post to use as the sample');
+    const via = await sendToOwner(next, 'manual', { test: true });
+    notice(`Test email for ${next.name} sent: ${via}. Nothing was posted.`);
+    return;
+  }
+
+  const notified = readNotified();
   const due = [];
   for (const name of names) {
     if (E.ONLY && name !== E.ONLY) continue;
     const post = readPost(name);
     const { status, scheduled } = post.meta;
-    if (status === 'published' || status === 'hold') {
+    if (status === 'published') {
       log(`- ${name}: status ${status}, skipped`);
       continue;
     }
     if (post.problems.length) {
       warn(`${name}: not publishable: ${post.problems.join('; ')}`);
+      continue;
+    }
+    // Owner posts it by hand: held posts, and images/carousels with no public JPEG hosting.
+    const manual = status === 'hold' || (post.kind !== 'REELS' && !BASE);
+    if (manual) {
+      if (notified[name]) {
+        log(`- ${name}: manual post, owner already emailed ${notified[name].at}`);
+        continue;
+      }
+      if (Date.parse(scheduled) - LEAD_MS > NOW.getTime()) {
+        log(`- ${name}: manual post, email goes out from ${new Date(Date.parse(scheduled) - LEAD_MS).toISOString()}`);
+        continue;
+      }
+      const ok = await approval(name);
+      if (!ok.ok && !DRY) {
+        warn(`${name}: not approved, so no email: ${ok.why}`);
+        continue;
+      }
+      try {
+        const via = await sendToOwner(post, 'manual');
+        if (!DRY) saveNotified(notified, name, { at: new Date().toISOString(), via });
+        summary.push(`- **Emailed you** to post \`${name}\` by hand: ${via}`);
+      } catch (e) {
+        warn(`${name}: the post-time email failed (${e.message}); will retry next run`);
+      }
       continue;
     }
     if (Date.parse(scheduled) > NOW.getTime()) {
@@ -440,15 +661,13 @@ async function main() {
       warn(`${name}: not approved: ${ok.why}`);
       continue;
     }
-    if (post.kind !== 'REELS' && !BASE) {
-      notice(
-        `${name}: skipped, ${post.kind.toLowerCase()} posts need public JPEG URLs (MEDIA_BASE_URL / R2_* secrets).`,
-      );
-      continue;
-    }
     due.push({ ...post, approval: ok.why, blocked: !ok.ok });
   }
   due.sort((a, b) => Date.parse(a.meta.scheduled) - Date.parse(b.meta.scheduled));
+  if (due.length && !DRY && !canPublish) {
+    warn(`${due.length} post(s) due but the Instagram secrets are missing; not published.`);
+    return;
+  }
   if (!due.length) {
     notice('Nothing due to publish.');
     return;
@@ -490,6 +709,7 @@ async function main() {
       log(
         `then: post.json status -> published (+ media_id, permalink, published_at), move to social/published/${p.name}/, commit to ${defaultBranch}`,
       );
+      await sendToOwner(p, 'posted', { permalink: '(permalink after publishing)' });
     }
     for (const p of due.slice(MAX)) log(`\n(next run) ${p.name}: ${p.kind}, scheduled ${p.meta.scheduled}`);
     return;
@@ -541,6 +761,16 @@ async function main() {
     }
     record(post, media, comment);
     summary.push(`- **Published** \`${post.name}\`: ${media.permalink}`);
+    try {
+      const via = await sendToOwner(
+        { ...post, dir: join(PUBLISHED, post.name) },
+        'posted',
+        { permalink: media.permalink, commentPosted: Boolean(comment || dupe) },
+      );
+      summary.push(`  - Emailed you the link and the comment to pin: ${via}`);
+    } catch (e) {
+      warn(`${post.name}: published, but the email to you failed (${e.message})`);
+    }
     if (comment)
       summary.push(
         `  - **To do:** open the post in the Instagram app, tap ... on the answer comment, then **Pin**. The API cannot pin comments.`,
