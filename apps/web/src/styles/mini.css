@@ -39,7 +39,6 @@
 
 .mini-over {
   color: var(--accent);
-  text-transform: uppercase;
 }
 
 .card.mini-today > .mini-title {
@@ -283,7 +282,6 @@
 .card.mini-problem > .mini-problem-n {
   margin: 0 0 var(--sp-3);
   color: var(--ink-3);
-  text-transform: uppercase;
 }
 
 .mini-answer {

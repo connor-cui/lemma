@@ -21,7 +21,6 @@
 
 .daily-over {
   color: var(--accent);
-  text-transform: uppercase;
 }
 
 .daily-date {

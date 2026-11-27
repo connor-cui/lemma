@@ -993,7 +993,6 @@ li.is-answer .choice-mark {
   font-size: var(--fs-overline);
   line-height: var(--lh-overline);
   letter-spacing: var(--tr-overline);
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 
@@ -2777,7 +2776,6 @@ li.is-answer .choice-mark {
     font-size: var(--fs-overline);
     line-height: var(--lh-overline);
     letter-spacing: var(--tr-overline);
-    text-transform: uppercase;
     font-weight: 500;
     color: var(--ink-3);
     border-bottom: 1px solid var(--line-strong);
