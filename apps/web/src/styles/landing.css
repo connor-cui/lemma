@@ -26,7 +26,6 @@
 .landing-overline {
   margin: 0 0 var(--sp-3);
   color: var(--ink-3);
-  text-transform: uppercase;
 }
 
 .landing-h1 {
@@ -97,7 +96,6 @@
 .specimen-overline {
   margin: 0 0 var(--sp-3);
   color: var(--ink-3);
-  text-transform: uppercase;
 }
 
 /* The statement at its phone size at every width (18/28), so the card reads as a booklet page. */

@@ -102,9 +102,9 @@
   --fs-tick: 12px;
   --lh-tick: 16px;
   --tr-tick: 0;
-  --fs-overline: 12px;
+  --fs-overline: 13px;
   --lh-overline: 16px;
-  --tr-overline: 0.06em;
+  --tr-overline: 0;
   --fs-wordmark: 17px;
   --lh-wordmark: 24px;
   --tr-wordmark: -0.01em;

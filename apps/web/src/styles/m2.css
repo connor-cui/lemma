@@ -2107,7 +2107,7 @@ a.cell:hover {
 }
 .frow-mark {
   text-align: center;
-  font-weight: 700;
+  font-weight: 600;
 }
 .frow.is-solved .frow-mark {
   color: var(--correct);

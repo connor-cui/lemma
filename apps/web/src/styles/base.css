@@ -233,7 +233,6 @@ small,
   font-size: var(--fs-overline);
   line-height: var(--lh-overline);
   letter-spacing: var(--tr-overline);
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 
@@ -572,7 +571,6 @@ thead th {
   font-size: var(--fs-overline);
   line-height: var(--lh-overline);
   letter-spacing: var(--tr-overline);
-  text-transform: uppercase;
   color: var(--ink-3);
   border-bottom-color: var(--line-strong);
 }
@@ -715,7 +713,6 @@ legend {
   font-size: var(--fs-overline);
   line-height: var(--lh-overline);
   letter-spacing: var(--tr-overline);
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 

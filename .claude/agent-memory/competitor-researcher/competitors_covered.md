@@ -22,5 +22,7 @@ Coverage log (update each run; diff numbers against these next time).
 
 - **2026-11-25 Reels/carousel craft** (reports/2026-11-25_competitor-researcher_reels-craft.md): ranking signals, audio licensing, Graph API Audio API (2026-06-01, `audio_configuration`, Facebook Login only, Sound Collection + original sounds only), 5-hashtag cap, originality rules (2026-04-30), AI-profile label (2026-08-31), Buffer length/timing data. Open questions: can under-18 hold Creator account; 18+ rule for Google indexing; carousel music via API.
 
+- **2026-11-26 viral launch post** (reports/2026-11-26_competitor-researcher_viral-launch-post.md): Mosseri Jul 2026 AMA via Kontentino ("most recommendations tend to happen in the first day or two"; Story shares only help by Story views; trending audio "not punished", no confirmed boost); no Mosseri first-hour rule; comment URLs not clickable; Reels audio mix not editable after publish; recommended Sun Nov 30 ~7:45pm ET (Nov 26 = Thanksgiving). AMC 10A/12A was 2026-11-05, 10B/12B 11-13; AIME 2027 date unverified. Open: primary source for the Jul 2026 AMA.
+
 **Why:** caller wants to build on prior work, not repeat it.
 **How to apply:** next social pass, re-check these counts and look in-app for TikTok #AMC10/#AIME creators. See [[research-access-limits]].
