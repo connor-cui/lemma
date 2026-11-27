@@ -1,2 +1,2 @@
-- [Competitors covered](competitors_covered.md) — what was researched when, with follower/like counts to diff (last: top math accounts + reels craft 2026-11-25)
+- [Competitors covered](competitors_covered.md) — what was researched when, with follower/like counts to diff (last: weekly scan 2026-11-27)
 - [Research access limits](research_access_limits.md) — IG embed/captioned gives captions+likes; vidIQ for YouTube; TikTok not readable

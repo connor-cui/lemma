@@ -22,5 +22,7 @@ Coverage log (update each run; diff numbers against these next time).
 
 - **2026-11-25 Reels/carousel craft** (reports/2026-11-25_competitor-researcher_reels-craft.md): ranking signals, audio licensing, Graph API Audio API (2026-06-01, `audio_configuration`, Facebook Login only, Sound Collection + original sounds only), 5-hashtag cap, originality rules (2026-04-30), AI-profile label (2026-08-31), Buffer length/timing data. Open questions: can under-18 hold Creator account; 18+ rule for Google indexing; carousel music via API.
 
+- **2026-11-27 weekly** (reports/2026-11-27_competitor-researcher_weekly.md): instagram.com + developers.facebook.com unreachable (network allowlist); no counts re-diffed. No Nov 2026 IG algo/API change found (changelog snapshot Oct 5). Paid AMC competitors: AMC Prep app $69/mo, Areteem $800/$3,680, Stony Brook $350, MathleticTools free+IAP. LIVE: only AI-talk tour. Brilliant 'Fall 2026' progress tracking unconfirmed.
+
 **Why:** caller wants to build on prior work, not repeat it.
 **How to apply:** next social pass, re-check these counts and look in-app for TikTok #AMC10/#AIME creators. See [[research-access-limits]].
