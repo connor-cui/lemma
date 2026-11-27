@@ -1,0 +1,10 @@
+// Hourly trigger for the Instagram publish workflow (see worker.js). Separate from the site.
+// Deploy from this folder: CLOUDFLARE_ACCOUNT_ID=<.cloudflare-account> wrangler deploy
+// Then once: wrangler secret put GH_DISPATCH_TOKEN
+{
+  "name": "lemma-publisher-trigger",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "triggers": { "crons": ["5 * * * *"] }
+}

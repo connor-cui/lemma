@@ -1,7 +1,7 @@
 ---
 state: active
-updated: 2026-11-26
-waiting_on_me: "Pin the answer comment after each challenge reel posts; post the Dec 4 carousel by hand; add the bio link in the Instagram app"
+updated: 2026-11-27
+waiting_on_me: "Post the launch reel from your phone Sun Nov 29 ~7:45 pm ET with the song; pin the answer comment after each challenge reel posts; post the Thu Dec 3 carousel by hand; add the bio link in the Instagram app"
 next: "Finish and commit the in-progress 'mini' feature, then copy Lemma into D:/os/10-lemma"
 ---
 
@@ -12,3 +12,8 @@ next: "Finish and commit the in-progress 'mini' feature, then copy Lemma into D:
 - Team: technical-qa, website-qa, visual-reviewer, visual-critic, instagram-manager (drafts only).
 - Approval rules in `.claude/settings.json`: deploys ask first; Instagram publish/API calls are denied.
 - Instagram: @lemma_math_prep linked to the Lemma Publisher Meta app (Unified login, token checked 2026-11-26). Merged reels publish automatically; carousels need R2 hosting or a manual post.
+- Lemma HQ redesigned 2026-11-26 as a robot workshop (one station per room; robots type when working, sleep when idle, wave a sign when they need you).
+- Post-time emails (PR #6, merged and tested 2026-11-27): when a post is due, the owner gets the media, caption, pinned comment and sound by email (GitHub issue by default; Gmail with attachments if GMAIL_* secrets are set).
+- Instagram schedule moved one day earlier (PR #8, 2026-11-27): launch Sun Nov 29 7:45 pm ET by hand; reels Tue Dec 1 4 pm and Sat Dec 5 8 pm; carousel Thu Dec 3 7:30 pm by hand.
+- Hourly publisher trigger live 2026-11-27: Cloudflare Worker `lemma-publisher-trigger` (ops/publisher-trigger/) starts the Instagram publish workflow at :05 every hour with a GitHub token (Actions: write, this repo only), because GitHub's own schedule ran only every 7-10 hours.
+- Lead routine now runs Sun, Tue, Thu at 7 a.m. ET (was daily), to save usage.
