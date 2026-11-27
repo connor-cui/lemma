@@ -4,7 +4,7 @@
   "format": "solve-it-in-10-seconds",
   "problem": "amc10-2024a-5",
   "answer": "D",
-  "scheduled": "2026-12-06T20:00:00-05:00",
+  "scheduled": "2026-12-05T20:00:00-05:00",
   "video": "reel.mp4",
   "cover": "cover.jpg",
   "alt_text": "2024 AMC 10A Problem 5: the least n such that n factorial is a multiple of 2024, with choices 11, 21, 22, 23, 253 and a 10-second countdown, then a card saying Comment A to E, answer in the pinned comment.",
@@ -32,5 +32,6 @@
   },
   "answer_shown_in_media": false,
   "pinned_comment": "pinned_comment.txt",
-  "pinned_comment_note": "Post from the account and pin it right after publishing. It holds the answer and a short solution; the reel and caption do not."
+  "pinned_comment_note": "Post from the account and pin it right after publishing. It holds the answer and a short solution; the reel and caption do not.",
+  "rescheduled": "Moved one day earlier on 2026-11-27 (owner): the launch slot the research picked is Sunday evening, which is Nov 29."
 }
