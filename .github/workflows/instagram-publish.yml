@@ -16,10 +16,15 @@ on:
         description: "Only check that the Instagram token works (one read-only call), post nothing"
         type: boolean
         default: false
+      test_email:
+        description: "Only send a [TEST] post-time email for the next queued post, post nothing"
+        type: boolean
+        default: false
 
 permissions:
-  contents: write # commit post.json updates and the move to social/published/
+  contents: write # commit post.json updates, the move to social/published/, social/notified.json
   pull-requests: read # check that each post came from a merged claude/* PR
+  issues: write # post-time emails go out as GitHub issues assigned to the owner (no Gmail secrets)
 
 concurrency:
   group: instagram-publish
@@ -51,5 +56,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
           CHECK_TOKEN: ${{ inputs.check_token && '1' || '' }}
+          TEST_EMAIL: ${{ inputs.test_email && '1' || '' }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
           IG_API_HOST: ${{ vars.IG_API_HOST }}
         run: node social/publish/publish.mjs

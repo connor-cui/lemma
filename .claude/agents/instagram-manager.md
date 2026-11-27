@@ -49,6 +49,18 @@ Create `social/queue/<yyyy-mm-dd>-<slug>/` with:
   publishing.
 - Walkthrough carousels may show the answer on a later slide, but still get a pinned comment.
 
+## Post-time email to the owner (owner's rule)
+When a post comes due, the owner gets an email with everything needed to post it: the media,
+the caption, the pinned comment, the sound and the steps. The publisher sends it, not you
+(`social/README.md`, "Post-time emails"), so make every post folder complete enough that the
+email alone is enough to post from a phone:
+- `caption.txt` and, for every challenge post, `pinned_comment.txt`, final and ready to paste.
+- In `post.json`: a short `"title"`, the `"scheduled"` time, `"alt_text"`, and `"music"` (the exact
+  song and volume when the owner picked one) or `"app_audio_suggestion"`.
+- `"status": "hold"` for anything the owner posts by hand (licensed music, carousels until JPEG
+  hosting is set up). Held posts are emailed about an hour before their time; reels the API
+  posts get an email right after with the link and the comment to pin.
+
 ## Rules
 - Never post the answer in the image of a problem-of-the-day; put it in a later
   carousel slide or the next day's post.

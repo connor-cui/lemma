@@ -43,6 +43,23 @@ After a post goes out, the run summary (Actions > Instagram publish > the run) l
 reminds you to **pin the answer comment by hand**: open the post in Instagram, tap the comment,
 then tap **Pin**. The API can post the comment but can't pin it.
 
+## Post-time emails
+When an approved post comes due, you get an email with the media, caption, pinned comment, sound
+and steps, so you can post or pin from your phone.
+- **Posts you make by hand** (`"status": "hold"`, and carousels until JPEG hosting is set up): the
+  email arrives about an hour before the scheduled time, once (`social/notified.json` records it).
+- **Reels the API posts**: an email right after, with the link and the comment to pin.
+
+How it's delivered:
+- **Default, no setup:** a GitHub issue assigned to you, which GitHub emails to your GitHub email
+  address. Media are links (open them on your phone while signed in to GitHub). Close the issue
+  once the post is up.
+- **Real email with the video attached (optional):** turn on 2-Step Verification on the Gmail
+  account, create an app password (Google Account > Security > App passwords), then add repo secrets
+  `GMAIL_ADDRESS` and `GMAIL_APP_PASSWORD` (and `NOTIFY_EMAIL` to send somewhere else).
+- To check delivery: Actions > Instagram publish > Run workflow > tick **test_email**. It sends one
+  "[TEST]" email for the next queued post and posts nothing.
+
 ## Folders
 
 - `queue/` drafts and approved posts waiting for their time.

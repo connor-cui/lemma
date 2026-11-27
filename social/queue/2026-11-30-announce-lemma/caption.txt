@@ -1,6 +1,10 @@
-Can you solve this AMC 10 problem? The product of three integers is 60. What is the least possible positive sum of the three integers?
-Lemma is free AMC 10, AMC 12 and AIME practice built from 16,926 real past contest problems. Answer and it's graded on the spot. Miss it and you get one more try, then the full solution. There's a new problem every day, filters for every contest, whole past AMCs on a real 75-minute clock, and a 25-question diagnostic to find your level. No account: your answers stay on your device.
-(The leaderboard in the video is an example with made-up handles.)
-Try it free: link in bio (lemma.math-prep.workers.dev). Send this to your AMC partner.
-Problem © Mathematical Association of America (AMC).
-#AMC10 #AMC12 #AIME
+Free AMC 10, AMC 12 and AIME practice: real past contest problems, timed, with full solutions.
+
+AMC season is here and AIME is next. Lemma is a free site built for exactly this: pick a test, start the clock, and see the full solution the moment you answer. Miss one? You get one more try first.
+
+Send this to the friend you're taking the AMC with.
+
+Free at lemma.math-prep.workers.dev (link in bio). No account needed.
+(Leaderboard shown is an example.) Problems © MAA.
+
+#AMC10 #AMC12 #AIME #mathcompetition
