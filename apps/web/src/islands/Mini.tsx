@@ -426,7 +426,7 @@ export default function Mini({ releaseId }: Props) {
     const blank = MINI_N - answered;
     return (
       <div class="mini-run" data-testid="mini-run">
-        <div class="mini-bar">
+        <div class="mini-runbar">
           <p class="mini-bar-title">
             <strong>{LEVEL_INFO[run.level].label}</strong> ·{' '}
             {run.mode === 'daily' ? 'Today’s mini' : 'Practice mini'}

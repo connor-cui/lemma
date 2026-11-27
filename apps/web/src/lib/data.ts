@@ -6,6 +6,7 @@ import examsJson from '../data/generated/exams.json';
 import metaJson from '../data/generated/meta.json';
 import problemsJson from '../data/generated/problems.json';
 import taxonomyJson from '../data/generated/taxonomy.json';
+import { glueMathPunct } from './glue';
 import { CONTEST_LABEL, type ContestId, isInline } from './routes';
 
 /** Primary subject of a contest problem (one per problem; `topics` refine it). */
@@ -132,7 +133,17 @@ export interface Taxonomy {
   };
 }
 
-const ALL_PROBLEMS = problemsJson as unknown as ProblemAny[];
+// Punctuation stays on the line of the formula before it (lib/glue.ts), for every page and JSON feed.
+const ALL_PROBLEMS = (problemsJson as unknown as ProblemAny[]).map((p) => {
+  const q = p as ProblemAny & { statement_html?: string; choices?: { label: string; html: string }[] | null };
+  return {
+    ...q,
+    ...(typeof q.statement_html === 'string' ? { statement_html: glueMathPunct(q.statement_html) } : {}),
+    ...(Array.isArray(q.choices)
+      ? { choices: q.choices.map((c) => ({ ...c, html: glueMathPunct(c.html) })) }
+      : {}),
+  } as ProblemAny;
+});
 /** Tier O originals (the M1 pages, the curve, the landing specimen). */
 export const PROBLEMS = ALL_PROBLEMS.filter((p): p is ProblemO => p.tier === 'O');
 /** Tier C contest problems with text, by problem id (every record, duplicates and tournament rounds too). */

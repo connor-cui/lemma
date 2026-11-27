@@ -90,14 +90,41 @@ const BLOCKED = [
   'vagina',
   'retard',
   'kys',
+  // Added 2026-11-27 after an insult reached the live board.
+  'chud',
+  'incel',
+  'tranny',
+  'kike',
+  'chink',
+  'wetback',
+  'dyke',
+  'twat',
+  'wank',
+  'pedophile',
+  'molest',
+  'heil',
+  'kkk',
+  'bastard',
+  'loser',
+  'idiot',
+  'stupid',
+  'dumbass',
 ];
+
+// Digits standing in for letters (sh1t, b1tch, n4zi) are read as letters before the check.
+const LEET: Record<string, string> = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '8': 'b' };
+const flatten = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[0-9]/g, (d) => LEET[d] ?? '')
+    .replace(/[^a-z]/g, '');
 
 /** A nickname for the board: 3–20 letters, digits, spaces, _ or -, nothing blocked. Null if not usable. */
 export function cleanNickname(raw: unknown): string | null {
   if (typeof raw !== 'string') return null;
   const s = raw.normalize('NFKC').replace(/\s+/g, ' ').trim();
   if (s.length < 3 || s.length > 20 || !/^[A-Za-z0-9 _-]+$/.test(s)) return null;
-  const flat = s.toLowerCase().replace(/[^a-z]/g, '');
+  const flat = flatten(s);
   if (BLOCKED.some((w) => flat.includes(w))) return null;
   return s;
 }

@@ -32,3 +32,5 @@ docs/m2/shots/
 
 # Cloudflare account id for local wrangler (personal; read by tools/scripts/serve.mjs)
 /.cloudflare-account
+# Visual critic screenshots (large, local only)
+reports/*_shots/

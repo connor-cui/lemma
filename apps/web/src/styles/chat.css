@@ -63,7 +63,6 @@
 /* Where the answer bar is sticky at the bottom (phones, tablets, short screens), the button docks into it
    (density round 2, below). The error note still sits above the bar. */
 @media (max-width: 1023px), (max-height: 479px) {
-
   body:has([data-testid="answer-bar"]) .ask-fab-error {
     bottom: calc(
       var(--actionbar-h) +
@@ -391,8 +390,9 @@
      height, so it sits in the slot whenever the bar is stuck.
    - From 640 px elsewhere (and from 1024 px everywhere): in the top bar, left of the links.
    - Phones without an answer bar: the corner, with the footer padded so the page end scrolls clear. */
+/* Under the top bar (20), so it can never sit over the logo or links. */
 .ask-fab {
-  z-index: 21;
+  z-index: 19;
 }
 
 .topnav {
@@ -400,7 +400,8 @@
 }
 
 @position-try --ask-corner {
-  inset: auto calc(var(--gutter) + env(safe-area-inset-right)) calc(var(--sp-4) + env(safe-area-inset-bottom)) auto;
+  inset: auto calc(var(--gutter) + env(safe-area-inset-right)) calc(var(--sp-4) + env(safe-area-inset-bottom))
+    auto;
 }
 
 @media (max-width: 1023px), (max-height: 479px) {
@@ -497,14 +498,16 @@
     }
   }
 
+  /* Below 1024 px with an answer bar the button is no longer carried with the bar by anchor positioning
+     (visual critics 2026-11-27, LAY-02/COMP-05): once the bar scrolled, the button rode up over the logo
+     or off the screen. It stays fixed in the bar's left slot, which the bar reserves while it is stuck. */
   @media (max-width: 1023px), (max-height: 479px) {
     body:has(.answer-bar) .ask-fab {
-      position-anchor: --answer-bar;
+      position-anchor: auto;
+      position-try-fallbacks: none;
       inset: auto;
-      top: calc(anchor(top) + (var(--actionbar-h) - var(--target)) / 2);
-      left: calc(anchor(left) + var(--gutter) + env(safe-area-inset-left));
-      position-try-fallbacks: --ask-corner;
-      position-visibility: always;
+      left: calc(var(--gutter) + env(safe-area-inset-left));
+      bottom: calc((var(--actionbar-h) - var(--target)) / 2 + env(safe-area-inset-bottom));
     }
   }
 

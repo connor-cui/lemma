@@ -1194,15 +1194,24 @@ li.is-answer .choice-mark {
     box-shadow: var(--edge-bottom-bar);
   }
 
-  /* One row in every normal state (VA-01): the result line never wraps the bar to a second row. */
+  /* Up to two lines (visual critics 2026-11-27, TYPO-01): a one-line ellipsis cut "One try left" to
+     "One tr…" on phones, hiding the part that tells the student what to do next. */
   .answer-bar .result-line {
-    white-space: nowrap;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
     overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
     min-width: 0;
     flex: 1 1 0;
     padding: 0;
     background: transparent;
+  }
+
+  .answer-bar .result-line:empty {
+    display: none;
   }
 
   .answer-bar .field-error {
@@ -3215,7 +3224,6 @@ li.is-answer .choice-mark {
   line-height: var(--lh-small);
   color: var(--ink-2);
 }
-
 
 /* "Not saved yet" and the other-tab notice (TEC-01..03, TEC-07): the info notice, entering softly. */
 .notice-save {

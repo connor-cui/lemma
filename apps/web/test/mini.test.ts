@@ -257,3 +257,18 @@ describe('mini routes', () => {
     expect((await handleMiniStart(cross, deps)).status).toBe(403);
   });
 });
+
+describe('nickname filter, 2026-11-27 additions', () => {
+  it('blocks the insult seen on the live board and digit swaps', () => {
+    expect(cleanNickname('chud')).toBeNull();
+    expect(cleanNickname('Big Chud 9')).toBeNull();
+    expect(cleanNickname('sh1t_lord')).toBeNull();
+    expect(cleanNickname('n4zi')).toBeNull();
+  });
+
+  it('still accepts ordinary names', () => {
+    expect(cleanNickname('PrimeTime42')).toBe('PrimeTime42');
+    expect(cleanNickname('Euler 1707')).toBe('Euler 1707');
+    expect(cleanNickname('mathcat')).toBe('mathcat');
+  });
+});

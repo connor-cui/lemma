@@ -206,7 +206,7 @@
 }
 
 /* --------------------------------------------------------------------------------- running --- */
-.mini-bar {
+.mini-runbar {
   position: sticky;
   top: var(--topbar-h, 0px);
   z-index: 12;
@@ -222,7 +222,7 @@
 }
 
 @media (min-width: 640px) {
-  .mini-bar {
+  .mini-runbar {
     grid-template-columns: minmax(0, 1fr) auto auto auto;
   }
 }
@@ -237,7 +237,7 @@
   overflow-x: auto;
 }
 
-.mini-bar > p {
+.mini-runbar > p {
   margin: 0;
 }
 
@@ -251,8 +251,10 @@
   font-size: var(--fs-h3);
   line-height: var(--lh-h3);
   font-variant-numeric: tabular-nums;
-  min-width: 4.5ch;
+  min-width: 5ch;
   text-align: right;
+  white-space: nowrap;
+  flex: none;
 }
 
 .mini-clock.is-low {
@@ -260,6 +262,7 @@
 }
 
 .mini-bar-count {
+  white-space: nowrap;
   color: var(--ink-2);
 }
 

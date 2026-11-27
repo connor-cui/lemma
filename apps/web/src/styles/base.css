@@ -940,3 +940,8 @@ kbd {
   color: var(--ink-3);
   box-shadow: inset 0 0 0 1px transparent;
 }
+
+/* A formula and the punctuation after it stay on one line (lib/glue.ts). */
+.mx {
+  white-space: nowrap;
+}

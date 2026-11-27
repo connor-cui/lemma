@@ -227,7 +227,10 @@ export async function handleMiniBoard(request: Request, d: MiniDeps): Promise<Re
       .prepare('SELECT COUNT(*) AS n FROM mini_run WHERE day = ?1 AND level = ?2 AND ranked = 1')
       .bind(day, level)
       .first<{ n: number }>();
-    return json(200, { day, level, top: top.results, count: count?.n ?? 0 });
+    // Names that the current filter blocks stay off the board, including ones saved before it grew.
+    const shown = top.results.filter((r) => cleanNickname(r.nickname) !== null);
+    const hidden = top.results.length - shown.length;
+    return json(200, { day, level, top: shown, count: Math.max(0, (count?.n ?? 0) - hidden) });
   } catch {
     return json(503, { error: 'the leaderboard is resting' });
   }
