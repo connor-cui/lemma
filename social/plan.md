@@ -1,3 +1,6 @@
+
+> Rescheduled 2026-11-27: every post moved one day earlier (launch Sun Nov 29 7:45 p.m. ET, reels Tue Dec 1 and Sat Dec 5, carousel Thu Dec 3). Weekday names below may predate this.
+
 # Lemma Instagram: launch week (2026-11-30 to 2026-12-06), v3 (every other day)
 
 The account does not exist yet. Everything here is a draft. Nothing is published until the owner
@@ -8,7 +11,7 @@ v1 (a "meet Lemma" product post, a static problem image and a 4-slide solution) 
 `reports/2026-11-25_competitor-researcher_top-math-accounts.md` and
 `reports/2026-11-25_competitor-researcher_reels-craft.md`:
 - every post contains a real contest problem, and the site appears only in the call to action.
-  **One exception, requested by the owner on 2026-11-25:** the Nov 30 launch announcement Reel
+  **One exception, requested by the owner on 2026-11-25:** the Nov 29 launch announcement Reel
   (real screen recordings of the site, cut as a product-launch edit). The research warns that
   product reels flop (Brilliant's "Dark Mode is LIVE": 328 likes on 484K followers), so it opens
   on a student pain point instead of the product, flashes real typeset AMC/AIME problems, and
@@ -38,7 +41,7 @@ Launch week mix: 1 launch Reel, 2 challenge Reels, 1 carousel. All problems are 
 current renderers handle them; next week should add one figure problem ("name the figure" titles,
 Andy Math's pattern) once the renderers draw `content/diagrams/` SVGs.
 
-Links between posts: the Dec 4 carousel's last slide asks for the units digit of \(7^{2024}\) (answer 1,
+Links between posts: the Dec 3 carousel's last slide asks for the units digit of \(7^{2024}\) (answer 1,
 since 2024 sits in position 4 of the cycle 7, 9, 3, 1), which sets up the next powers-of-7 carousel. A
 problem-of-the-day answer goes in its pinned comment and is walked through in the next post.
 Every post (planned ones included) gets `pinned_comment.txt` and `"pinned_comment": "pinned_comment.txt"`
@@ -102,8 +105,8 @@ matches what a hand-written solution assumes. `reel.mjs` probes each MP4 with ff
    library); check Teen Account rules if the holder is under 18. Trial Reels need about 200+
    followers, so Friday's reel is a normal reel for now.
 5. **Times** are the playbook's ET slots; confirm the time zone. Friday has no carousel slot in the
-   playbook (its Friday slot is a 4 p.m. Reel), so the Dec 4 carousel uses the weekday carousel time, 7:30 p.m.
-6. **Launch Reel (Nov 30):** `social/queue/2026-11-30-announce-lemma/`. It shows the 25-question
+   playbook (its Friday slot is a 4 p.m. Reel), so the Dec 3 carousel uses the weekday carousel time, 7:30 p.m.
+6. **Launch Reel (Nov 29):** `social/queue/2026-11-30-announce-lemma/`. It shows the 25-question
    diagnostic's start page. On 2026-11-25 the live diagnostic could not start for a new visitor (the
    bank index's `diagnostic.json` was an empty list, so the page says "You've seen almost every
-   problem"). Fix that before Nov 30, or set this post to `"status": "hold"`.
+   problem"). Fix that before Nov 29, or set this post to `"status": "hold"`.
