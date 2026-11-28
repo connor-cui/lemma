@@ -141,10 +141,7 @@ const POSTS = {
         tag,
         pageNo: pg(6),
         body: `<h2>The pattern</h2><h1>Sums of consecutive powers factor.</h1>
-<div class="warn"><b>Habit:</b> when you see \\(a^n + a^{n+1} + a^{n+2}\\), pull out the smallest power first. The big exponent disappears into one factor.</div>`.replace(
-          /\\\(([^]*?)\\\)/g,
-          (m) => tex(m),
-        ),
+<div class="warn"><b>Habit:</b> ${tex('when you see \\(a^n + a^{n+1} + a^{n+2}\\), pull out the smallest power first.')} The big exponent disappears into one factor.</div>`,
       }),
       page({
         tag: 'Your turn',
