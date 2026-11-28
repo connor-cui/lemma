@@ -298,6 +298,18 @@ export default function ResultsView(props: Props) {
   const nCorrect = result.results.filter((r) => r === true).length;
   const nWrong = result.results.filter((r) => r === false).length;
   const nBlank = result.results.length - nCorrect - nWrong;
+  // One calm line by outcome above the score (visual critics FI-06): results used to look the same for a
+  // perfect sheet and an empty one. No emoji, no exclamation marks.
+  const headline =
+    nCorrect > 0 && nWrong === 0 && nBlank === 0
+      ? 'Every answer right'
+      : nCorrect > 0 && nWrong === 0
+        ? 'No wrong answers'
+        : nWrong > 0 && nCorrect >= nWrong
+          ? 'More right than wrong. Rework the rest'
+          : nWrong > 0
+            ? "Here's what to rework"
+            : '';
   // Blank rows that are still unresolved collapse into one line (visual spec §3.9); they stay in the DOM
   // with `hidden`, and a strip link to one expands the list first.
   const collapsed = problems
@@ -375,8 +387,8 @@ export default function ResultsView(props: Props) {
           {reviewing === 'blank'
             ? `Only the ${k === 1 ? 'question' : `${k} questions`} you left blank.`
             : `Only the ${k === 1 ? 'question' : `${k} questions`} you got wrong.`}{' '}
-          {k > 1 ? '← and → move between them. ' : ''}Each gets one graded try; a miss shows the answer.
-          Your official score stays {result.score}.
+          {k > 1 ? '← and → move between them. ' : ''}Each gets one graded try; a miss shows the answer. Your
+          official score stays {result.score}.
         </p>
         {props.review({
           // On a wide screen the note sits in the answer list's card instead (density DENS-04).
@@ -420,6 +432,11 @@ export default function ResultsView(props: Props) {
           <h2 id="results-h" ref={headingRef} tabIndex={-1}>
             Results
           </h2>
+          {headline && (
+            <p class="score-headline" data-testid="score-headline">
+              {headline}
+            </p>
+          )}
           <p class="score" data-testid="score">
             <span class="score-num">{result.score}</span> <span class="score-of">out of {bd.max}</span>
           </p>
@@ -496,6 +513,11 @@ export default function ResultsView(props: Props) {
                   Cancel
                 </button>
               </>
+            )}
+            {!reworking && open.length === 0 && skipped.length === 0 && (
+              <a class="btn btn-primary" href={`/exams#${contest}`} data-testid="another-exam">
+                Take another exam <span aria-hidden="true">→</span>
+              </a>
             )}
             {!reworking && (
               <button type="button" class="btn" onClick={props.onRestart}>

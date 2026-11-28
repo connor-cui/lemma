@@ -3628,7 +3628,7 @@ select {
 
 /* CMPR-09 / ROUNDA-COL-03: correct cells carry a quiet ring too, so the strip reports the score. */
 .strip-cell.is-correct {
-  box-shadow: inset 0 0 0 1px var(--correct-line);
+  box-shadow: inset 0 0 0 1.5px var(--correct);
 }
 
 /* CMPR-10: dialogs put the confirming action on the right from 640 px; the secondary inside a dialog
@@ -4091,7 +4091,7 @@ thead th {
 @media (hover: hover) {
   .strip-cell.is-correct:hover {
     box-shadow:
-      inset 0 0 0 1px var(--correct-line),
+      inset 0 0 0 1.5px var(--correct),
       var(--shadow-2);
   }
 }
@@ -4294,4 +4294,13 @@ thead th {
     order: -1;
     margin: 0 0 var(--sp-2);
   }
+}
+
+/* FI-06: the outcome line above the score. */
+.score-headline {
+  margin: var(--sp-1) 0 0;
+  font-family: var(--font-statement);
+  font-size: var(--fs-h2);
+  line-height: 1.25;
+  color: var(--ink);
 }

@@ -10,6 +10,14 @@
   }
 }
 
+/* Progress joins the bar only where seven links (and, from 640, the Ask Lemma icon) fit; narrower, the
+   footer and the landing's daily card link it. */
+@media (max-width: 719px) {
+  .topnav .nav-xwide {
+    display: none;
+  }
+}
+
 /* --------------------------------------------------------------- self-assessment ---- */
 .assess {
   margin: 0;
@@ -1992,21 +2000,25 @@ a.cell:hover {
   border-color: var(--correct);
   color: var(--on-correct);
 }
+/* One status table for both problem maps (visual critics COL-04/08/11): missed is a solid wrong edge on
+   the wrong wash, tried is the same hue dashed, so they differ by shape for colour-blind students; "not on
+   this site" is dashed and readable instead of faded. */
 :is(.cell, .cell-demo).is-missed {
   background: var(--wrong-wash);
-  border-color: var(--wrong);
+  border: 1.5px solid var(--wrong);
   color: var(--wrong);
   font-weight: 600;
 }
 :is(.cell, .cell-demo).is-tried {
-  border: 2px dashed var(--wrong);
+  background: transparent;
+  border: 1.5px dashed var(--wrong);
+  color: var(--wrong);
 }
 :is(.cell, .cell-demo).is-none {
   background: transparent;
   border-style: dashed;
-  border-color: var(--line);
+  border-color: var(--line-strong);
   color: var(--ink-3);
-  opacity: 0.6;
 }
 .hide-solved .cell.is-solved {
   visibility: hidden;
@@ -2461,4 +2473,72 @@ main p.saved-entry-top > a.saved-link {
     overflow-y: hidden;
     padding-bottom: 2px;
   }
+}
+
+/* Visual critics LAY-04: below 1024 the problem map is no longer a 25-column side-scroller that hides most
+   of each row. Each exam becomes a block of five columns (AMC: 5 x 5, AIME: 5 x 3), its name on top, and
+   two exams sit side by side from 640. */
+@media (max-width: 1023px) {
+  .pgrid-wrap {
+    overflow-x: visible;
+  }
+  .pgrid,
+  .pgrid tbody {
+    display: block;
+  }
+  .pgrid thead {
+    display: none;
+  }
+  .pgrid tr {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--sp-1);
+    margin-bottom: var(--sp-4);
+  }
+  .pgrid td {
+    display: block;
+  }
+  .pgrid tbody th.pgrid-exam {
+    display: block;
+    grid-column: 1 / -1;
+    position: static;
+    padding: 0 0 var(--sp-1);
+  }
+  .pgrid td .cell {
+    width: 100%;
+    height: var(--target);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .pgrid tbody {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--sp-6);
+  }
+}
+
+/* Visual critics LAY-07: on single-pane exams (under 840 px) the running exam fills the screen so its
+   Prev / Next bar rests on the bottom edge, not mid-page above an empty band. The site footer is hidden
+   while an exam runs; review pages keep it. */
+@media (max-width: 839px), (max-height: 479px) {
+  .split-exam:not(.split-review) {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - var(--topbar-h));
+  }
+  .split-exam:not(.split-review) > .split-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    gap: var(--sp-6);
+    align-items: stretch;
+  }
+  .split-exam:not(.split-review) .split-bar {
+    margin-top: auto;
+  }
+}
+
+body:has(.split-exam:not(.split-review)) .footer {
+  display: none;
 }

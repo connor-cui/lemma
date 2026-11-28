@@ -294,3 +294,7 @@
 .mini-foot {
   margin: var(--sp-5) 0 0;
 }
+
+.card.mini-result > .mini-again {
+  margin-top: var(--sp-5);
+}

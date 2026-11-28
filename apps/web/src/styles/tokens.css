@@ -185,7 +185,9 @@
   --fig-max-h-tablet: min(45vh, 20rem);
   /* The height cap statement figures actually get: none on phones (full width, C19's 343 px column),
      the band's cap from 640 px. A very large length stands for "no cap" inside min(). */
-  --fig-cap: 100000px;
+  /* Phones: capped since the visual critics' LAY-08 (a 300 px figure pushed a timed question's choices off a
+     568 px screen); Enlarge shows the full size. */
+  --fig-cap: min(40svh, 18rem);
 }
 
 @media (min-width: 640px) {

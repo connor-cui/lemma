@@ -536,6 +536,11 @@ export default function Mini({ releaseId }: Props) {
             {shown.score}
             <span>/{MINI_N}</span>
           </h2>
+          {shown.score === MINI_N && (
+            <p class="score-headline" data-testid="mini-headline">
+              All five right
+            </p>
+          )}
           <p class="mini-result-meta">
             {LEVEL_INFO[shown.level].label} · {shown.mode === 'daily' ? 'Today’s mini' : 'Practice mini'} ·{' '}
             {fmtDuration(shown.ms)}
@@ -562,6 +567,18 @@ export default function Mini({ releaseId }: Props) {
               </li>
             ))}
           </ol>
+          {/* Visual critics FI-06: the result card ends with a way to keep going, not the start form. */}
+          <div class="btn-row mini-again">
+            <button
+              type="button"
+              class="btn btn-primary"
+              disabled={busy !== null}
+              onClick={() => void start('practice')}
+              data-testid="mini-again"
+            >
+              {busy === 'practice' ? 'Starting…' : 'Another practice mini'}
+            </button>
+          </div>
         </section>
       )}
 

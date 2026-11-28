@@ -41,7 +41,7 @@ interface Props {
   title?: string;
   description?: string;
   /** Which top-level section is current, for aria-current in the nav. */
-  section?: 'home' | 'shuffle' | 'mini' | 'exams' | 'problems' | 'diagnostic' | 'about' | 'settings';
+  section?: 'home' | 'shuffle' | 'mini' | 'exams' | 'problems' | 'progress' | 'diagnostic' | 'about' | 'settings';
   /** Show the CONTRACTS fixture-key line. */
   fixtureKeys?: boolean;
   /** Not for search engines (404, offline): robots noindex, and no canonical / og:url (WB-08). */
@@ -58,6 +58,8 @@ const nav = [
   { href: '/mini', label: 'Minis', id: 'mini', wide: false },
   { href: '/exams', label: 'Exams', id: 'exams', wide: false },
   { href: '/problems', label: 'Problems', id: 'problems', wide: false },
+  // Progress (visual critics FI-05): a student's own page gets its own spot and lights on /progress.
+  { href: '/progress', label: 'Progress', id: 'progress', wide: 'xwide' },
   { href: '/diagnostic', label: 'Diagnostic', id: 'diagnostic', wide: true },
   { href: '/about/difficulty', label: 'About', id: 'about', wide: true },
 ] as const;
@@ -124,7 +126,7 @@ const chatProblemId = /^\/p\/([a-z0-9]+(?:-[a-z0-9]+)+)$/.exec(
           <ul class="topnav">
             {
               nav.map((item) => (
-                <li class={item.wide ? 'nav-wide' : undefined}>
+                <li class={item.wide === 'xwide' ? 'nav-wide nav-xwide' : item.wide ? 'nav-wide' : undefined}>
                   <a href={item.href} aria-current={section === item.id ? 'page' : undefined}>
                     {item.label}
                   </a>
@@ -166,6 +168,8 @@ const chatProblemId = /^\/p\/([a-z0-9]+(?:-[a-z0-9]+)+)$/.exec(
           <p class="footer-promise">{SITE_PROMISE}</p>
         </div>
         <ul class="footer-links">
+          <li><a href="/progress">Your progress</a></li>
+          <li><a href="/diagnostic">Diagnostic</a></li>
           <li><a href="/about/difficulty">How difficulty works</a></li>
           <li><a href="/about/sources">Where the problems come from</a></li>
           <li><a href="/settings">Settings</a></li>
