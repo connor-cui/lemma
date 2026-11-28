@@ -105,7 +105,7 @@ test('TB-02: out of space at submit keeps the draft, and a closed tab gets its w
   const notice = page.getByTestId('save-notice');
   const quota = await notice.getAttribute('data-problem', { timeout: 8000 }).catch(() => null);
   test.skip(quota !== 'quota', `this Chromium build stored the sheet within the quota (${quota})`);
-  await expect(notice).toContainText("they're still here");
+  await expect(notice).toContainText("they’re still here");
   // The draft was not deleted with the failed sheet (one unit, one transaction).
   expect((await dump(page)).drafts['amc10-2023a']?.filter(Boolean)).toHaveLength(3);
   await cdp.send('Storage.overrideQuotaForOrigin', { origin });

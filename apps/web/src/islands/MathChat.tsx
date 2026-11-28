@@ -92,7 +92,7 @@ export default function MathChat({ problemId }: Props) {
       </button>
       {loadError && (
         <p class="ask-fab-error" role="status">
-          The tutor couldn't load. Check your connection and try again.
+          The tutor couldn’t load. Check your connection and try again.
         </p>
       )}
       {open && Panel && <Panel problemId={problemId} onClose={close} />}

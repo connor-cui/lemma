@@ -100,7 +100,7 @@ const Caption = part === 'all' ? 'figcaption' : 'div';
         {d.not_to_scale && <span class="plate-nts">Figure not drawn to scale.</span>}
         {d.tap_to_enlarge && <span class="plate-hint">Labels are small: enlarge the figure to read them.</span>}
         <button type="button" class="btn-tertiary plate-zoom" data-zoom-open={dlgId} aria-haspopup="dialog">
-          {/* A choice figure's visible label is just "Enlarge" (the tile is narrow, VA-06); the name
+          {/* A choice figure’s visible label is just "Enlarge" (the tile is narrow, VA-06); the name
               still says which figure. A statement figure keeps "Enlarge figure 1". */}
           {part === 'controls' ? (
             <>

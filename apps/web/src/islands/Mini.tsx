@@ -5,6 +5,7 @@
 // the shuffler and the diagnostic. Every answer is also logged as an attempt on this device, so minis
 // fill in the problem map. The run in progress is kept in localStorage, so a reload resumes it.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+import Glyph from '../components/Glyph';
 import { aimeInput } from '../lib/diag-store';
 import { readMarks } from '../lib/marks';
 import {
@@ -306,8 +307,8 @@ export default function Mini({ releaseId }: Props) {
     } catch (e) {
       setErr(
         e instanceof Error && e.message
-          ? `Couldn't start the mini: ${e.message}`
-          : "Couldn't start the mini. Check your connection and try again.",
+          ? `Couldn’t start the mini: ${e.message}`
+          : 'Couldn’t start the mini. Check your connection and try again.',
       );
     } finally {
       setBusy(null);
@@ -410,7 +411,7 @@ export default function Mini({ releaseId }: Props) {
       window.scrollTo({ top: 0 });
     } catch (e) {
       setErr(
-        `Your answers aren't graded yet${e instanceof Error && e.message ? ` (${e.message})` : ''}. They're saved here; press Finish again.`,
+        `Your answers aren’t graded yet${e instanceof Error && e.message ? ` (${e.message})` : ''}. They’re saved here; press Finish again.`,
       );
     } finally {
       submitting.current = false;
@@ -557,7 +558,7 @@ export default function Mini({ releaseId }: Props) {
             {shown.ids.map((id, i) => (
               <li key={id} class={shown.correct[i] ? 'is-right' : 'is-wrong'}>
                 <span class="mini-mark" aria-hidden="true">
-                  {shown.correct[i] ? '✓' : '✗'}
+                  <Glyph name={shown.correct[i] ? 'check' : 'cross'} />
                 </span>
                 <span class="visually-hidden">{shown.correct[i] ? 'Right: ' : 'Not right: '}</span>
                 <a href={`/p/${id}`}>{labelOf(id)}</a>
@@ -708,7 +709,7 @@ function MiniProblem({
       {!page && <p class="t-small muted">Loading the problem…</p>}
       {page?.missing && (
         <div class="notice">
-          <p>This problem couldn't be loaded. Check your connection.</p>
+          <p>This problem couldn’t be loaded. Check your connection.</p>
           <button type="button" class="btn" onClick={onRetry}>
             Try again
           </button>

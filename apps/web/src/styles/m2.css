@@ -2185,6 +2185,11 @@ a.cell:hover {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* TYPO-07: exponents and subscripts in a snippet, without moving the line. */
+.frow-preview :is(sup, sub) {
+  font-size: 0.72em;
+  line-height: 0;
+}
 .frow-meta {
   display: flex;
   align-items: center;

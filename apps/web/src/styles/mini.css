@@ -43,10 +43,11 @@
 
 .card.mini-today > .mini-title {
   margin-top: var(--sp-2);
-  font-family: var(--font-statement);
-  font-size: var(--fs-h2);
-  line-height: var(--lh-h2);
-  letter-spacing: var(--tr-h2);
+  /* TYPO-06: a card title, so sans at h3 like every other card */
+  font-family: var(--font-ui);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--tr-h3);
   font-weight: 600;
 }
 
@@ -135,7 +136,8 @@
 }
 
 .mini-score {
-  font-family: var(--font-statement);
+  font-family: var(--font-ui); /* TYPO-06: the same face as the exam score */
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-score);
   line-height: var(--lh-score);
   letter-spacing: var(--tr-score);
@@ -247,7 +249,8 @@
 }
 
 .mini-clock {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui); /* TYPO-06: the same face as the exam timer */
+  font-weight: 600;
   font-size: var(--fs-h3);
   line-height: var(--lh-h3);
   font-variant-numeric: tabular-nums;

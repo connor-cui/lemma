@@ -80,7 +80,7 @@ export default function ProblemMap({ idxBase }: Props) {
   if (err) {
     return (
       <p class="t-small muted" role="status">
-        The problem map couldn't load. Check your connection and reload.
+        The problem map couldn’t load. Check your connection and reload.
       </p>
     );
   }
@@ -125,12 +125,12 @@ export default function ProblemMap({ idxBase }: Props) {
       <p class="pmap-summary" data-testid="problem-map-summary">
         {st.tried === 0 ? (
           <>
-            You haven't tried any of the {fmt(st.total)} {current.label} problems yet. Every one you answer,
+            You haven’t tried any of the {fmt(st.total)} {current.label} problems yet. Every one you answer,
             here or in an exam, fills in a square.
           </>
         ) : (
           <>
-            You've tried <strong>{fmt(st.tried)}</strong> of {fmt(st.total)} {current.label} problems and
+            You’ve tried <strong>{fmt(st.tried)}</strong> of {fmt(st.total)} {current.label} problems and
             solved <strong>{fmt(st.solved)}</strong>.
           </>
         )}

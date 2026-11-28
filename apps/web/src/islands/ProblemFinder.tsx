@@ -7,9 +7,12 @@
 // Saved for later (UX round 2): the "Saved (n)" chip (and the page's "Saved for later" link, ?saved=1)
 // lists only the problems saved on this device (the bookmarks store), from every contest, newest saved
 // first; the other filters still apply. The indexes of the contests those problems come from load then.
+import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import Glyph from '../components/Glyph';
 import { onBookmark, readBookmarks } from '../lib/bookmarks';
 import { readSettingsByPrefix } from '../lib/idb-read';
+import { type PreviewPart, previewParts, previewPlain } from '../lib/preview';
 
 type Row = [string, string, string, string, number | null, number, number, number];
 type Status = 'solved' | 'missed' | 'tried';
@@ -174,7 +177,7 @@ export default function ProblemFinder({ base, contests }: Props) {
         setErr('');
         setData({ ...cache.current });
       })
-      .catch(() => live && setErr("Couldn't load the problem list. Check your connection and reload."));
+      .catch(() => live && setErr("Couldn’t load the problem list. Check your connection and reload."));
     return () => {
       live = false;
     };
@@ -246,7 +249,7 @@ export default function ProblemFinder({ base, contests }: Props) {
           if (st === 'untried' ? s !== undefined : s !== st) continue;
         }
         if (words.length) {
-          const hay = `${r[2]} ${r[3]}`.toLowerCase();
+          const hay = `${r[2]} ${previewPlain(r[3] ?? '')}`.toLowerCase();
           if (!words.every((w) => hay.includes(w))) continue;
         }
         out.push(r);
@@ -433,14 +436,14 @@ export default function ProblemFinder({ base, contests }: Props) {
             <li key={r[0]}>
               <a class={`frow${s ? ` is-${s}` : ''}`} href={r[0]}>
                 <span class="frow-mark" aria-hidden="true">
-                  {s === 'solved' ? '✓' : s === 'missed' ? '✕' : s === 'tried' ? '•' : ''}
+                  {s === 'solved' ? <Glyph name="check" /> : s === 'missed' ? <Glyph name="cross" /> : s === 'tried' ? '•' : ''}
                 </span>
                 <span class="frow-main">
                   <span class="frow-label">
                     {r[2]}
                     {s && <span class="visually-hidden">, {s}</span>}
                   </span>
-                  <span class="frow-preview">{r[3] || 'Open to read the problem.'}</span>
+                  <span class="frow-preview">{r[3] ? renderPreview(previewParts(r[3])) : 'Open to read the problem.'}</span>
                 </span>
                 <span class="frow-meta">
                   {r[7] & 1 ? (
@@ -480,5 +483,18 @@ export default function ProblemFinder({ base, contests }: Props) {
         </p>
       )}
     </div>
+  );
+}
+
+/** A bank snippet with its exponents and subscripts set as <sup>/<sub> (TYPO-07). */
+function renderPreview(parts: PreviewPart[]): ComponentChildren {
+  return parts.map((p, i) =>
+    typeof p === 'string' ? (
+      p
+    ) : p.tag === 'sup' ? (
+      <sup key={i}>{renderPreview(p.parts)}</sup>
+    ) : (
+      <sub key={i}>{renderPreview(p.parts)}</sub>
+    ),
   );
 }

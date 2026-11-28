@@ -14,6 +14,7 @@ import { type ComponentChildren, render } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import DifficultyBadge from '../components/DifficultyBadge';
 import ExternalLink from '../components/ExternalLink';
+import Glyph, { ResultMark } from '../components/Glyph';
 import PositionEquiv from '../components/PositionEquiv';
 import { ApiError, grade } from '../lib/api';
 import { enqueue } from '../lib/saver';
@@ -308,7 +309,7 @@ export default function ResultsView(props: Props) {
         : nWrong > 0 && nCorrect >= nWrong
           ? 'More right than wrong. Rework the rest'
           : nWrong > 0
-            ? "Here's what to rework"
+            ? 'Here’s what to rework'
             : '';
   // Blank rows that are still unresolved collapse into one line (visual spec §3.9); they stay in the DOM
   // with `hidden`, and a strip link to one expands the list first.
@@ -451,8 +452,8 @@ export default function ResultsView(props: Props) {
           {result.late && result.late.length > 0 && (
             <p data-testid="late-note">
               {result.late.length === 1 ? '1 answer' : `${result.late.length} answers`} came after time was
-              up, so {result.late.length === 1 ? "it doesn't" : "they don't"} count, as in the real contest.
-              With {result.late.length === 1 ? 'it' : 'them'} you'd have scored {result.score_with_late}.
+              up, so {result.late.length === 1 ? 'it doesn’t' : 'they don’t'} count, as in the real contest.
+              With {result.late.length === 1 ? 'it' : 'them'} you’d have scored {result.score_with_late}.
             </p>
           )}
           <p class="label score-note">
@@ -516,7 +517,7 @@ export default function ResultsView(props: Props) {
             )}
             {!reworking && open.length === 0 && skipped.length === 0 && (
               <a class="btn btn-primary" href={`/exams#${contest}`} data-testid="another-exam">
-                Take another exam <span aria-hidden="true">→</span>
+                Take another exam <Glyph name="right" />
               </a>
             )}
             {!reworking && (
@@ -542,7 +543,7 @@ export default function ResultsView(props: Props) {
           {confirmReveal && (
             // biome-ignore lint/a11y/useSemanticElements: an inline confirmation, not a form fieldset
             <div class="reveal-confirm" role="group" aria-label="Confirm revealing all answers">
-              <p>Show every answer? Rows you haven't reworked can't be reworked after this.</p>
+              <p>Show every answer? Rows you haven’t reworked can’t be reworked after this.</p>
               <div class="btn-row">
                 <button
                   type="button"
@@ -575,7 +576,7 @@ export default function ResultsView(props: Props) {
         >
           {problems.map((p, i) => {
             const first = result.results[i];
-            const mark = first === true ? '✓' : first === false ? '✕' : '–';
+            const mark = <ResultMark ok={first} />;
             const word = first === true ? 'correct' : first === false ? 'incorrect' : 'blank';
             const cls = first === true ? 'is-correct' : first === false ? 'is-wrong' : 'is-blank';
             return (
@@ -621,7 +622,7 @@ export default function ResultsView(props: Props) {
             const rw = result.rework[String(p.n)];
             const yours = result.rows[i]?.response ?? null;
             const isOpen = reworking && targets.includes(i);
-            const mark = first === true ? '✓' : first === false ? '✕' : '–';
+            const mark = <ResultMark ok={first} />;
             const word = first === true ? 'Correct' : first === false ? 'Incorrect' : 'Blank';
             const cls = first === true ? 'status-correct' : first === false ? 'status-wrong' : 'muted';
             return (
@@ -664,11 +665,17 @@ export default function ResultsView(props: Props) {
                     >
                       {' '}
                       · reworked:{' '}
-                      {rw.correct === true
-                        ? '✓ fixed'
-                        : rw.correct === false
-                          ? '✕ still incorrect'
-                          : 'left blank'}
+                      {rw.correct === true ? (
+                        <>
+                          <Glyph name="check" /> fixed
+                        </>
+                      ) : rw.correct === false ? (
+                        <>
+                          <Glyph name="cross" /> still incorrect
+                        </>
+                      ) : (
+                        'left blank'
+                      )}
                     </span>
                   )}
                 </span>

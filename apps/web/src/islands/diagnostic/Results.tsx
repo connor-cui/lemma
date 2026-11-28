@@ -6,6 +6,7 @@
 // settings `diag:rev:<id>`), how it was scored, and when to retest.
 // Everything is recomputed from the stored answers with the one model in lib/diag-score.ts.
 import { useEffect, useState } from 'preact/hooks';
+import Glyph, { ResultMark } from '../../components/Glyph';
 import {
   change,
   type DiagScore,
@@ -145,7 +146,7 @@ function answered(resp: string | null, f: string): string {
   return resp === null
     ? 'left it blank'
     : resp === IDK
-      ? "chose I don't know"
+      ? 'chose I don’t know'
       : `answered ${f === 'mc5' ? `(${resp})` : resp}`;
 }
 
@@ -184,11 +185,15 @@ function MissItem({
   const yours = answered(resp, it.f);
   const tnames = topicNames(it.topicMask, topics).map((t) => t.name);
   const status =
-    state === 'fixed'
-      ? `✓ Fixed on retry · you ${yours}`
-      : state === 'shown'
-        ? `Answer shown · you ${yours}`
-        : `You ${yours}`;
+    state === 'fixed' ? (
+      <>
+        <Glyph name="check" /> Fixed on retry · you {yours}
+      </>
+    ) : state === 'shown' ? (
+      `Answer shown · you ${yours}`
+    ) : (
+      `You ${yours}`
+    );
   return (
     <li class={`diag-miss${state ? ` is-${state}` : ''}`} id={`diag-miss-${i}`} data-testid="diag-miss">
       <details
@@ -221,7 +226,7 @@ function MissItem({
           {open && !page && <p class="t-small muted">Loading the problem…</p>}
           {page?.missing && (
             <p class="notice">
-              This problem couldn't be loaded. Check your connection, then close and reopen it.
+              This problem couldn’t be loaded. Check your connection, then close and reopen it.
             </p>
           )}
           {page && !page.missing && (
@@ -255,8 +260,7 @@ function MissItem({
               </p>
               {next && (
                 <button type="button" class="btn btn-primary" onClick={onNext} data-testid="diag-next-miss">
-                  Next miss: {next}
-                  <span aria-hidden="true"> →</span>
+                  Next miss: {next} <Glyph name="right" />
                 </button>
               )}
             </div>
@@ -372,15 +376,15 @@ export default function Results({ result: r, history, equiv, topics, releaseId, 
 
   const level = ms.level.startsWith('below') ? (
     <>
-      You're solving <strong>below AMC 8 #1</strong> level for now
+      You’re solving <strong>below AMC 8 #1</strong> level for now
     </>
   ) : ms.level.startsWith('beyond') ? (
     <>
-      You're solving <strong>beyond AIME #15</strong> level
+      You’re solving <strong>beyond AIME #15</strong> level
     </>
   ) : (
     <>
-      You're solving at about <strong>{ms.level}</strong> level
+      You’re solving at about <strong>{ms.level}</strong> level
     </>
   );
 
@@ -430,10 +434,10 @@ export default function Results({ result: r, history, equiv, topics, releaseId, 
           <RangeBar
             est={sc.rating}
             tables={tables}
-            label={`Rating ${rating} on Lemma's difficulty scale, likely ${lo} to ${hi}`}
+            label={`Rating ${rating} on Lemma’s difficulty scale, likely ${lo} to ${hi}`}
           />
           <p class="diag-range-legend t-small muted">
-            Dark: your likely range (about 2 times in 3). Light: 9 times in 10. Lemma's difficulty scale.
+            Dark: your likely range (about 2 times in 3). Light: 9 times in 10. Lemma’s difficulty scale.
           </p>
           {sc.fit.flag && (
             <p class="notice diag-fit" data-testid="diag-fit">
@@ -460,7 +464,9 @@ export default function Results({ result: r, history, equiv, topics, releaseId, 
         <p class="diag-milestone" data-testid="diag-milestone">
           {mr.lo !== mr.hi && (
             <>
-              {mr.lo.startsWith('below ') ? `Likely below ${mr.hi}.` : `Likely between ${mr.lo} and ${mr.hi}.`}{' '}
+              {mr.lo.startsWith('below ')
+                ? `Likely below ${mr.hi}.`
+                : `Likely between ${mr.lo} and ${mr.hi}.`}{' '}
             </>
           )}
           {ms.next && (
@@ -475,7 +481,7 @@ export default function Results({ result: r, history, equiv, topics, releaseId, 
         <p class="t-small muted diag-gloss">
           {ms.level.startsWith('below') || ms.level.startsWith('beyond')
             ? 'Points reward harder problems but differ from test to test, so compare tests by rating.'
-            : `You'd solve about half the problems around ${ms.level} (a bit more on multiple choice). Points differ from test to test, so compare tests by rating.`}
+            : `You’d solve about half the problems around ${ms.level} (a bit more on multiple choice). Points differ from test to test, so compare tests by rating.`}
         </p>
         {prev && ch && before && (
           <p class="diag-change" data-testid="diag-change">
@@ -631,10 +637,10 @@ export default function Results({ result: r, history, equiv, topics, releaseId, 
           })}
         </ul>
         <p class="t-small muted diag-subj-note">
-          With only 5–7 problems per subject, a gap smaller than about 1 D often doesn't show. The counts are
+          With only 5–7 problems per subject, a gap smaller than about 1 D often doesn’t show. The counts are
           the evidence.
           {sc.rating.mean < 1 &&
-            " Your rating is below most of this test's problems, so the subjects can't be told apart yet."}
+            ' Your rating is below most of this test’s problems, so the subjects can’t be told apart yet.'}
         </p>
       </section>
 
@@ -684,23 +690,23 @@ export default function Results({ result: r, history, equiv, topics, releaseId, 
         <div class="t-prose diag-how-text">
           <p>
             <strong>Points.</strong> Harder problems are worth more: Easy 1, Medium 2, Hard 3 and the AIME
-            problems 4. You solved problems worth {sc.points} of the {sc.max} points on this test. "I don't
-            know" and blanks earn 0. Each test has its own total, so points can't be compared from one test to
+            problems 4. You solved problems worth {sc.points} of the {sc.max} points on this test. "I don’t
+            know" and blanks earn 0. Each test has its own total, so points can’t be compared from one test to
             the next; ratings can.
           </p>
           <p>
-            <strong>Rating.</strong> Every problem has a difficulty on Lemma's difficulty scale, the D on each
+            <strong>Rating.</strong> Every problem has a difficulty on Lemma’s difficulty scale, the D on each
             problem page (AMC 8 #1 ≈ 0.5, AMC 10 #25 ≈ 3.75, AIME #15 ≈ 6.5). Your rating is the difficulty at
-            which you'd solve about half the problems, worked out from which problems you solved and how hard
+            which you’d solve about half the problems, worked out from which problems you solved and how hard
             each one was. It also asks whether your answers hang together: a right answer far above your level
-            counts for less than one near it, and an AIME answer, which can't be guessed, counts most. The
-            rating allows for guessing from how often you chose "I don't know", so an honest "I don't know"
-            isn't rated below a guess. With 25 problems the rating is likely within {lo}–{hi}, and 9 times in
+            counts for less than one near it, and an AIME answer, which can’t be guessed, counts most. The
+            rating allows for guessing from how often you chose "I don’t know", so an honest "I don’t know"
+            isn’t rated below a guess. With 25 problems the rating is likely within {lo}–{hi}, and 9 times in
             10 within {fmtRating(sc.rating.lo90)}–{fmtRating(sc.rating.hi90)}. Every retest is scored the same
             way, so ratings can be compared even though the problems differ.
           </p>
           <p>
-            <strong>Subjects.</strong> Each subject's estimate starts from your overall rating and moves only
+            <strong>Subjects.</strong> Each subject’s estimate starts from your overall rating and moves only
             as far as its 5–7 problems show, so a subject is called a strength or a likely weakness only when
             its likely range sits clearly above or below your rating. Problem difficulties are still estimated
             from their position on the contest, so a subject that is harder than its position suggests can
@@ -715,7 +721,9 @@ export default function Results({ result: r, history, equiv, topics, releaseId, 
               class={`is-${o}`}
               title={`Q${i + 1}: ${o === 'right' ? 'right' : o === 'wrong' ? 'wrong' : 'skipped'}`}
             >
-              <span aria-hidden="true">{o === 'right' ? '✓' : o === 'wrong' ? '✕' : '–'}</span>
+              <span aria-hidden="true">
+                <ResultMark ok={o === 'right' ? true : o === 'wrong' ? false : null} />
+              </span>
               <span class="visually-hidden">
                 Question {i + 1}, difficulty {it.d.toFixed(1)}:{' '}
                 {o === 'right' ? 'right' : o === 'wrong' ? 'wrong' : 'skipped'}
@@ -753,9 +761,13 @@ export default function Results({ result: r, history, equiv, topics, releaseId, 
                   <td class="num">{it.points}</td>
                   <td class="diag-res-cell">
                     {o === 'right' ? (
-                      <span class="diag-ok">✓ Right</span>
+                      <span class="diag-ok">
+                        <Glyph name="check" /> Right
+                      </span>
                     ) : o === 'wrong' ? (
-                      <span class="diag-x">✕ Wrong</span>
+                      <span class="diag-x">
+                        <Glyph name="cross" /> Wrong
+                      </span>
                     ) : (
                       <span class="muted">– Skipped</span>
                     )}
@@ -769,7 +781,7 @@ export default function Results({ result: r, history, equiv, topics, releaseId, 
           <summary>The formula</summary>
           <p class="t-small muted">
             P(right) = c + (1 − c) / (1 + e^(−{MODEL.k}(rating − D))). For your multiple-choice answers c ={' '}
-            {sc.c.toFixed(2)}: 0.2 for someone who answers everything, lower the more often "I don't know" is
+            {sc.c.toFixed(2)}: 0.2 for someone who answers everything, lower the more often "I don’t know" is
             chosen. c = 0 for AIME. The rating is the posterior mean under a broad prior (centre{' '}
             {MODEL.priorMean}, SD {MODEL.priorSd}); the likely range is ±1 posterior SD. Problem difficulties
             are position-based estimates.

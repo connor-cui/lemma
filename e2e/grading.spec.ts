@@ -43,7 +43,7 @@ test('a miss offers retry; the second miss reveals the answer', async ({ page })
   const body2 = await (await r2).json();
   expect(body2.results[0].correct).toBe(false);
   expect(body2.results[0].answer).toBe(answer);
-  await expect(page.getByTestId('result')).toHaveText(`✕ Not (${second}). The answer is (${answer}).`);
+  await expect(page.getByTestId('result')).toHaveText(`Not (${second}). The answer is (${answer}).`);
   await expect(page.getByTestId('answer')).toContainText(`(${answer})`);
 });
 
@@ -80,7 +80,7 @@ test('the AIME field treats 7, 07 and 007 alike', async ({ page, request, baseUR
   await expect(page.getByRole('button', { name: 'Submit' })).toBeEnabled();
   await field.fill(answer.padStart(3, '0'));
   await page.getByRole('button', { name: 'Submit' }).click();
-  await expect(page.getByTestId('result')).toHaveText(/^✓ Correct\./);
+  await expect(page.getByTestId('result')).toHaveText(/^\s*Correct\./);
   await expect(page.getByTestId('answer')).toContainText(answer);
 });
 

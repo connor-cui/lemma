@@ -227,7 +227,7 @@ for (const scheme of ['light', 'dark'] as const) {
         const cs = getComputedStyle(card);
         return {
           badgeBg: getComputedStyle(badge).backgroundColor,
-          glyph: getComputedStyle(badge, '::after').content,
+          glyph: getComputedStyle(badge, '::before').maskImage,
           color: cs.color,
           colours: [cs.backgroundColor, cs.borderColor, cs.boxShadow, getComputedStyle(badge).boxShadow].join(
             ' ',
@@ -235,7 +235,7 @@ for (const scheme of ['light', 'dark'] as const) {
         };
       });
       expect(s.badgeBg).toBe('rgba(0, 0, 0, 0)');
-      expect(s.glyph).toBe('"✕"');
+      expect(s.glyph).toContain('/glyph/cross.svg');
       expect(s.color).toBe(t['ink-2']);
       expect(s.colours).not.toContain(t.action as string);
     });

@@ -36,7 +36,7 @@ async function post<T>(path: string, body: unknown): Promise<T> {
       cache: 'no-store',
     });
   } catch {
-    throw new ApiError("Couldn't reach the grader. Check your connection and try again.", 0);
+    throw new ApiError('Couldn’t reach the grader. Check your connection and try again.', 0);
   }
   if (!res.ok) throw new ApiError(errorText(res.status), res.status);
   try {
@@ -48,10 +48,10 @@ async function post<T>(path: string, body: unknown): Promise<T> {
 
 /** Plain words for a failed request (UI-A-12); never a bare status code. */
 export function errorText(status: number): string {
-  if (status === 0) return "Couldn't reach the grader. Check your connection and try again.";
+  if (status === 0) return 'Couldn’t reach the grader. Check your connection and try again.';
   if (status === 429) return 'Too many tries in a short time. Wait a minute, then try again.';
-  if (status >= 500) return "Grading isn't working right now. Try again in a minute.";
-  return "The grader couldn't read this request. Reload the page and try again.";
+  if (status >= 500) return 'Grading isn’t working right now. Try again in a minute.';
+  return 'The grader couldn’t read this request. Reload the page and try again.';
 }
 
 /** One batched call grades a whole sheet (§10.5); `reveal:false` omits answers. */

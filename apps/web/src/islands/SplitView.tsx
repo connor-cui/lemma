@@ -15,6 +15,7 @@
 // ← → move, A–E answer, F flag. ← and → are off while an AIME field has focus (digits and the caret).
 import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import Glyph from '../components/Glyph';
 import { isTextField } from '../lib/textfield';
 import AnswerInput from './AnswerInput';
 
@@ -288,7 +289,7 @@ export default function SplitView(props: Props) {
             disabled={cur === 0}
             data-testid="q-prev"
           >
-            <span aria-hidden="true">←</span>
+            <Glyph name="left" />
             <span class="visually-hidden">Previous question</span>
           </button>
           <h3 id="q-h" class="q-title" tabIndex={-1} ref={headRef} data-focus="sheet-h" data-testid="q-title">
@@ -314,7 +315,7 @@ export default function SplitView(props: Props) {
             disabled={cur === n - 1}
             data-testid="q-next"
           >
-            <span aria-hidden="true">→</span>
+            <Glyph name="right" />
             <span class="visually-hidden">Next question</span>
           </button>
         </div>
@@ -331,7 +332,7 @@ export default function SplitView(props: Props) {
         <div class="q-foot">
           {cur < n - 1 && (
             <button type="button" class="btn q-next-big" onClick={() => go(cur + 1)} data-testid="q-next-big">
-              Next question<span aria-hidden="true"> →</span>
+              Next question <Glyph name="right" />
             </button>
           )}
           <p class="q-state t-small" data-testid="q-state">
@@ -464,7 +465,7 @@ export default function SplitView(props: Props) {
 
       <div class="split-bar" data-testid="split-bar">
         <button type="button" class="btn split-prev" onClick={() => go(cur - 1)} disabled={cur === 0}>
-          <span aria-hidden="true">← </span>Prev
+          <Glyph name="left" /> Prev
         </button>
         <button
           type="button"
@@ -489,7 +490,7 @@ export default function SplitView(props: Props) {
           </button>
         )}
         <button type="button" class="btn split-next" onClick={() => go(cur + 1)} disabled={cur === n - 1}>
-          Next<span aria-hidden="true"> →</span>
+          Next <Glyph name="right" />
         </button>
       </div>
 

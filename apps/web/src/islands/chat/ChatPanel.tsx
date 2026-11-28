@@ -23,7 +23,7 @@ const MAX_MESSAGE_CHARS = 2000;
 const MAX_TOTAL_CHARS = 12_000;
 
 const FALLBACK: Record<number, string> = {
-  0: "Couldn't reach the tutor. Check your connection and try again.",
+  0: 'Couldn’t reach the tutor. Check your connection and try again.',
   404: 'The tutor is resting: it isn’t available on this server.',
   429: 'You’re asking quickly. Wait a minute, then try again.',
   503: 'The tutor is resting until tomorrow.',
@@ -248,7 +248,7 @@ export default function ChatPanel({ problemId, onClose }: ChatPanelProps) {
         {messages.length === 0 && (
           <div class="chat-empty">
             <p>
-              A patient math tutor. Ask for a hint, a check of your idea, or a full solution when you're
+              A patient math tutor. Ask for a hint, a check of your idea, or a full solution when you’re
               ready.
               {problemId ? ' It can read the problem on this page.' : ''}
             </p>

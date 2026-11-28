@@ -254,7 +254,7 @@ export default function AnswerSheet(props: Props) {
     }
     if (remaining === 0 && !announced.current.has(0)) {
       announced.current.add(0);
-      setAnnounce("Time's up. Submit your sheet when you're ready.");
+      setAnnounce('Time’s up. Submit your sheet when you’re ready.');
     }
   }, [timed, remaining]);
 
@@ -597,7 +597,7 @@ export default function AnswerSheet(props: Props) {
         err instanceof ApiError
           ? err.message
           : err instanceof ScoreMismatch
-            ? "We couldn't score this sheet."
+            ? 'We couldn’t score this sheet.'
             : 'Something went wrong.';
       // The error appears next to the *Submit sheet* that was used, and focus returns to it (UI-A-12).
       // "Saved" only when it is true (TB-07); otherwise the save notice says what is wrong.
@@ -822,7 +822,7 @@ export default function AnswerSheet(props: Props) {
             {`${split ? 'The questions show one at a time once you start. ' : 'Keep your paper or PDF open beside this sheet. '}${
               storageOk
                 ? 'The timer starts when you press Start timed exam, and your answers save on this device as you go.'
-                : "The timer starts when you press Start timed exam. This browser isn't letting the site store data, so your answers are kept only while this page stays open."
+                : 'The timer starts when you press Start timed exam. This browser isn’t letting the site store data, so your answers are kept only while this page stays open.'
             }`}
           </p>
         </section>

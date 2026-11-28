@@ -34,7 +34,7 @@ export interface Failure {
 const DAMAGED = 'This could not be read. Copy the whole code (or choose the file) again.';
 /** IndexedDB itself didn't open (private mode, blocked site data): nothing to do with the code (TEC-07). */
 export const STORAGE_BLOCKED =
-  "This browser isn't letting the site store data (private mode or blocked site data), so there is nothing saved here to move. Allow site data for this site, then try again.";
+  'This browser isn’t letting the site store data (private mode or blocked site data), so there is nothing saved here to move. Allow site data for this site, then try again.';
 
 class StorageBlocked extends Error {}
 

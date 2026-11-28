@@ -15,7 +15,7 @@ interface Props {
   original?: boolean;
 }
 
-const ORIGINAL_ROUGH = "Based only on the author's estimate.";
+const ORIGINAL_ROUGH = 'Based only on the author’s estimate.';
 
 export default function ConfidenceTag({ state, tries, detail = false, original = false }: Props) {
   const text = original && state === 'rough' ? ORIGINAL_ROUGH : stateDetail(state);

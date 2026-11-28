@@ -76,13 +76,13 @@ export default function InstallPrompt() {
   if (kind === 'ios_card') {
     return (
       <div class="install-card" data-testid="install-prompt">
-        <p>Add to your Home Screen so Safari doesn't erase your progress after a week away.</p>
+        <p>Add to your Home Screen so Safari doesn’t erase your progress after a week away.</p>
         <ol>
-          <li>Tap the Share button in Safari's toolbar.</li>
+          <li>Tap the Share button in Safari’s toolbar.</li>
           <li>Choose Add to Home Screen, then Add.</li>
           <li>
             The Home Screen app starts empty: it keeps its own copy. To bring your answers over, make a
-            transfer code in <a href="/settings#move">Settings</a> here in Safari, then paste it in the app's
+            transfer code in <a href="/settings#move">Settings</a> here in Safari, then paste it in the app’s
             Settings.
           </li>
         </ol>

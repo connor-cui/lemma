@@ -21,6 +21,7 @@ import { compareCards } from '@trainer/local/concurrent';
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import ExternalLink from '../components/ExternalLink';
+import Glyph from '../components/Glyph';
 import SaveNotice from '../components/SaveNotice';
 import { ApiError, grade, solution } from '../lib/api';
 import { solutionLinkText } from '../lib/formats';
@@ -774,12 +775,12 @@ export default function AnswerBox({
         >
           {tone === 'status-correct' && (
             <span class="result-glyph" aria-hidden="true">
-              ✓{' '}
+              <Glyph name="check" />{' '}
             </span>
           )}
           {tone === 'status-wrong' && (
             <span class="result-glyph" aria-hidden="true">
-              ✕{' '}
+              <Glyph name="cross" />{' '}
             </span>
           )}
           {lead ? (
@@ -814,7 +815,7 @@ export default function AnswerBox({
           )}
         </div>
       </div>
-      {/* Hint and the reveal live apart from Submit, so a miss-tap can't take a hint (layout spec §2). */}
+      {/* Hint and the reveal live apart from Submit, so a miss-tap can’t take a hint (layout spec §2). */}
       <div class="btn-row answer-secondary">
         {card.phase === 'retry_offered' && !resolved && (
           <p class="retry-note label muted" data-testid="retry-note">
@@ -861,10 +862,10 @@ export default function AnswerBox({
         <div class="reveal-confirm" role="group" aria-label="Confirm showing the answer">
           <p>
             {card.phase === 'unanswered' ? 'This counts as viewed: y' : 'Y'}
-            {`ou'll see the ${confirmReveal === 'solution' ? 'solution and the ' : ''}answer, and this `}
+            {`ou’ll see the ${confirmReveal === 'solution' ? 'solution and the ' : ''}answer, and this `}
             {card.phase === 'unanswered'
-              ? "try won't count as solved."
-              : "problem won't count as solved. You still have one try."}
+              ? 'try won’t count as solved.'
+              : 'problem won’t count as solved. You still have one try.'}
           </p>
           <div class="btn-row">
             <button
@@ -901,7 +902,7 @@ export default function AnswerBox({
           {nextHref && (
             <p class="next-problem">
               <a class="btn btn-primary" href={nextHref} rel="next" data-testid="next-problem">
-                Next problem <span aria-hidden="true">→</span>
+                Next problem <Glyph name="right" />
               </a>
             </p>
           )}

@@ -27,7 +27,7 @@ const time =
         : `${minutes} minutes`;
 ---
 
-<!-- The title comes first in the DOM (the link's name starts with the exam's name); the contest overline
+<!-- The title comes first in the DOM (the link’s name starts with the exam’s name); the contest overline
      is drawn above it with CSS order, and is hidden from AT because the name already says it. -->
 <a class="card exam-card variant-link" href={examPath(e.exam_id)}>
   <h3 class="exam-card-title">{e.label}</h3>

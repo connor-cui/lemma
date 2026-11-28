@@ -112,7 +112,7 @@ test('/p: a server error is in plain words and focus stays on Submit (UI-A-03, U
   await expect(box.getByRole('button', { name: 'Submit' })).toBeEnabled();
   await box.getByRole('radio').first().check();
   await box.getByRole('button', { name: 'Submit' }).click();
-  await expect(box.getByRole('alert')).toHaveText("Grading isn't working right now. Try again in a minute.");
+  await expect(box.getByRole('alert')).toHaveText("Grading isn’t working right now. Try again in a minute.");
   await expect(box.getByRole('button', { name: 'Submit' })).toBeFocused();
 });
 
@@ -204,7 +204,7 @@ test.describe('exam sheet', () => {
     await bottom.click();
     await page.getByRole('dialog').getByRole('button', { name: 'Submit sheet' }).click();
     const err = page.getByRole('alert');
-    await expect(err).toContainText("Couldn't reach the grader");
+    await expect(err).toContainText("Couldn’t reach the grader");
     await expect(err).toContainText('Your answers are saved on this device.');
     await expect(bottom).toBeFocused();
     // The error sits next to the bottom button, not 1,300 px above it.

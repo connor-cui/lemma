@@ -212,16 +212,17 @@ export default function Progress({ equiv }: { equiv: string }) {
         </p>
         {goal && (
           <p class="t-small prog-goal-text" data-testid="prog-milestone">
-            {/^(below|beyond) /.test(ms.level) ? `You're ${ms.level} level.` : `You're at about ${ms.level} level.`}{' '}
-            Next milestone: <strong>{goal.name}</strong> (difficulty{' '}
-            {goal.d.toFixed(1)}).
+            {/^(below|beyond) /.test(ms.level)
+              ? `You’re ${ms.level} level.`
+              : `You’re at about ${ms.level} level.`}{' '}
+            Next milestone: <strong>{goal.name}</strong> (difficulty {goal.d.toFixed(1)}).
           </p>
         )}
         {rows.length > 1 ? (
           <>
             <Chart rows={rows} labels={labels} goal={goal} />
             <p class="t-small muted">
-              The band is each test's likely range; the dashed line is your next milestone. Only diagnostics
+              The band is each test’s likely range; the dashed line is your next milestone. Only diagnostics
               move this rating.
               {odd &&
                 ' A hollow dot is a test whose answers didn’t follow the usual pattern, so read it with care.'}
@@ -231,7 +232,7 @@ export default function Progress({ equiv }: { equiv: string }) {
           <>
             <OneBand row={last} />
             <p class="t-small muted" data-testid="prog-single">
-              Your trend appears after your first retest. The bar is this test's likely range.
+              Your trend appears after your first retest. The bar is this test’s likely range.
             </p>
           </>
         )}

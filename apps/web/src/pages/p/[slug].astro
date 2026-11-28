@@ -177,7 +177,7 @@ const similarInMain = kind !== 'mc5';
   </Fragment>
   <!-- Layout spec §2 / visual spec §4.2: one DOM order at every width: the head block, then the
        statement and the answer panel, then "About this problem". Phone/tablet: one column with the answer
-       bar sticky at the bottom (the panel's wrappers are display:contents there, so the bar sticks across
+       bar sticky at the bottom (the panel’s wrappers are display:contents there, so the bar sticks across
        the whole problem). Desktop (≥ 1024 px and ≥ 480 px tall): statement (cols 1–7) | sticky answer panel
        (cols 8–12), level with the stem. The head sits before the grid, so .problem-main stays a real box. -->
   <header class="problem-head">
@@ -202,7 +202,7 @@ const similarInMain = kind !== 'mc5';
     {p.topics.length > 0 && <p class="problem-meta t-small">{p.topics.map((t) => topicName(t)).join(' · ')}</p>}
   </header>
   <!-- M2: a problem reads top to bottom: statement and figures, then the answer directly under them, at
-       every width (the user's rule for every question page). Originals use the same template (DEN-06). -->
+       every width (the user’s rule for every question page). Originals use the same template (DEN-06). -->
   <div class={layoutClass} data-solution={hasSolution ? '' : undefined}>
     <div class="problem-main">
     {

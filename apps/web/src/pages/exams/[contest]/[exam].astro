@@ -130,7 +130,7 @@ const topicsOpen = navItems.length > 0 && !inline && e.problems.some((p) => p.to
 <Base title={e.label} section="exams" fixtureKeys={placeholder} description={e.has_text ? `${e.label}: all ${e.n_problems} problems on screen. Take it as a timed mock exam, graded with the official scoring and a pacing chart.` : `${e.label} answer sheet: timed, graded, with pacing.`}>
 
   <!-- Layout spec §3, visual spec §4.3, density review. DOM order: the head, the rail (reading source, sheet,
-       aside with the question navigator and topics), a tournament round's problems, the idle preview.
+       aside with the question navigator and topics), a tournament round’s problems, the idle preview.
        Desktop and wide: head and questions (or the running sheet, or the results body) in cols 1–8, the
        rail or aside in cols 9–12; idle, the rail is sticky. Phones: density.css sets the visual order. -->
   <div class={`exam-layout${hasText ? ' has-text' : ''}${freeFormat ? ' is-list' : ''}${inline ? ' is-inline' : ''}`}>
@@ -155,7 +155,7 @@ const topicsOpen = navItems.length > 0 && !inline && e.problems.some((p) => p.to
     </header>
     <!-- Density review (DENS-01, DENS-05): on desktop the start card, the reading source and the aside form
          one sticky rail beside the head and the question list. In every other state the rail is
-         display:contents, so its children sit on the page grid as before. A tournament round's problems
+         display:contents, so its children sit on the page grid as before. A tournament round’s problems
          come after the rail (the rail is a row above them on desktop). -->
     <div class="exam-rail">
     <section class="reading-source" aria-labelledby="rs-h" data-testid="reading-source">
@@ -192,7 +192,7 @@ const topicsOpen = navItems.length > 0 && !inline && e.problems.some((p) => p.to
           <section class="card" data-testid="free-format">
             <p>
               {answerKind(e.answer_format) === 'free'
-                ? "This exam's answers can't be graded here yet. Open each problem to work it and note your answer."
+                ? "This exam’s answers can’t be graded here yet. Open each problem to work it and note your answer."
                 : 'Untimed: each problem is graded on its own page.'}
             </p>
             {!hasText && <ol class="rule-list exam-problem-list">
@@ -216,7 +216,7 @@ const topicsOpen = navItems.length > 0 && !inline && e.problems.some((p) => p.to
           </section>
         ) : proof && !hasText ? (
           <section class="card" data-testid="proof-no-text">
-            <p>{NO_TEXT}: this exam's problems aren't on this site yet.</p>
+            <p>{NO_TEXT}: this exam’s problems aren’t on this site yet.</p>
             <ol class="rule-list">
               {e.problems.map((p) => (
                 <li>
@@ -293,7 +293,7 @@ const topicsOpen = navItems.length > 0 && !inline && e.problems.some((p) => p.to
       )}
       <details class="exam-topics" data-testid="topics-details" open={topicsOpen}>
         <summary>Topics by problem ({e.problems.length})</summary>
-        <p class="label muted">Topics only here. Each problem's difficulty shows in your results once you've graded it.</p>
+        <p class="label muted">Topics only here. Each problem’s difficulty shows in your results once you’ve graded it.</p>
         <table data-testid="problem-list" class="topics-table">
           <thead>
             <tr>
@@ -368,7 +368,7 @@ const topicsOpen = navItems.length > 0 && !inline && e.problems.some((p) => p.to
             : freeFormat
               ? 'Open a problem to answer it; each one is graded on its own page.'
               : 'Press Start timed exam or Fill in untimed to answer. The exam shows one question at a time, and your answer list stays beside it.'}
-          {missing > 0 && !proof && ` ${missing === 1 ? "One statement isn't" : `${missing} statements aren't`} on this site yet; ${missing === 1 ? 'it links' : 'they link'} to AoPS.`}
+          {missing > 0 && !proof && ` ${missing === 1 ? "One statement isn’t" : `${missing} statements aren’t`} on this site yet; ${missing === 1 ? 'it links' : 'they link'} to AoPS.`}
         </p>
         {previewGroups.map((g) => (
           <>

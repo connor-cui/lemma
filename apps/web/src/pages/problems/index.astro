@@ -33,13 +33,20 @@ const hub = EXAMS.length > 40;
 const stats = CONTEST_ORDER.map((c) => {
   const exams = EXAMS.filter((e) => e.contest === c);
   const ys = exams.map((e) => e.year);
-  const total = exams.reduce((k, e) => k + e.problems.filter((p) => TEXT_PROBLEMS.has(p.problem_id)).length, 0);
+  const total = exams.reduce(
+    (k, e) => k + e.problems.filter((p) => TEXT_PROBLEMS.has(p.problem_id)).length,
+    0,
+  );
   return {
     id: c,
     label: CONTEST_LABEL[c],
     exams: exams.length,
     total,
-    years: exams.length ? (Math.min(...ys) === Math.max(...ys) ? `${ys[0]}` : `${Math.min(...ys)}–${Math.max(...ys)}`) : '',
+    years: exams.length
+      ? Math.min(...ys) === Math.max(...ys)
+        ? `${ys[0]}`
+        : `${Math.min(...ys)}–${Math.max(...ys)}`
+      : '',
   };
 }).filter((s) => s.total > 0);
 const GROUPS = [
@@ -70,7 +77,7 @@ const finderContests = [
         <ProblemFinder client:only="preact" base={`/idx/${META.idx_version}/`} contests={finderContests} />
         <nav aria-label="Browse by year" class="finder-years">
           <h2 class="t-h3">Browse by year</h2>
-          <p class="t-small muted">Every exam as a grid of problem numbers, coloured by what you've solved.</p>
+          <p class="t-small muted">Every exam as a grid of problem numbers, coloured by what you’ve solved.</p>
           <ul class="year-chips">
             {stats.map((s) => (
               <li>

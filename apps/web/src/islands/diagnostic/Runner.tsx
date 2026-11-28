@@ -13,6 +13,7 @@
 // checks for a stored result when it comes back into view. A tab whose test was submitted elsewhere
 // stops saving and says so; the result itself is written only if none exists yet (saveResultOnce).
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import Glyph from '../../components/Glyph';
 import { ApiError, errorText, type GradeItem, type GradeReply } from '../../lib/api';
 import { scoreDiagnostic } from '../../lib/diag-score';
 import {
@@ -363,8 +364,8 @@ export default function Runner({ run, releaseId, onDone, onAbandon, note }: Runn
     submitting.current = true;
     submitRef.current?.close();
     setPhase('grading');
-    setGradeNote(timeUp ? "Time's up." : '');
-    setAnnounce(timeUp ? "Time's up. Grading your answers." : 'Grading your answers.');
+    setGradeNote(timeUp ? 'Time’s up.' : '');
+    setAnnounce(timeUp ? 'Time’s up. Grading your answers.' : 'Grading your answers.');
     const rs = responses.slice();
     const submittedAt = Date.now();
     const total = Math.min(submittedAt - run.started_at, run.limit_ms ?? Number.POSITIVE_INFINITY);
@@ -428,7 +429,7 @@ export default function Runner({ run, releaseId, onDone, onAbandon, note }: Runn
       submitting.current = false;
       setPhase('error');
       setGradeNote(
-        e instanceof ApiError ? e.message : "Grading isn't working right now. Try again in a minute.",
+        e instanceof ApiError ? e.message : 'Grading isn’t working right now. Try again in a minute.',
       );
     }
   }
@@ -453,7 +454,7 @@ export default function Runner({ run, releaseId, onDone, onAbandon, note }: Runn
     return (
       <div data-testid="diag-exam" data-phase={phase}>
         <section class="card diag-grading" aria-live="polite" data-testid="diag-grading">
-          <h2 class="t-h3">{phase === 'error' ? "Your test isn't graded yet" : 'Grading your answers…'}</h2>
+          <h2 class="t-h3">{phase === 'error' ? 'Your test isn’t graded yet' : 'Grading your answers…'}</h2>
           {gradeNote && <p class={phase === 'error' ? 'field-error' : 't-small'}>{gradeNote}</p>}
           {phase === 'error' && (
             <>
@@ -496,7 +497,7 @@ export default function Runner({ run, releaseId, onDone, onAbandon, note }: Runn
               <span class="sheet-tile-v">
                 {v === null ? <span aria-hidden="true">–</span> : shown(v)}
                 {v === null && <span class="visually-hidden">blank</span>}
-                {v === IDK && <span class="visually-hidden"> (I don't know)</span>}
+                {v === IDK && <span class="visually-hidden"> (I don’t know)</span>}
               </span>
               {f && (
                 <>
@@ -513,7 +514,7 @@ export default function Runner({ run, releaseId, onDone, onAbandon, note }: Runn
   const summary = (
     <p class="rail-summary t-small" data-testid="diag-summary">
       <span>{answered} answered</span> · <strong>{blanks} blank</strong>
-      {idk > 0 && <span> · {idk} don't know</span>}
+      {idk > 0 && <span> · {idk} don’t know</span>}
       {flags.size > 0 && <span> · {flags.size} flagged</span>}
     </p>
   );
@@ -583,7 +584,7 @@ export default function Runner({ run, releaseId, onDone, onAbandon, note }: Runn
               disabled={cur === 0}
               data-testid="q-prev"
             >
-              <span aria-hidden="true">←</span>
+              <Glyph name="left" />
               <span class="visually-hidden">Previous question</span>
             </button>
             <h3 id="diag-q-h" class="q-title" tabIndex={-1} ref={headRef} data-testid="q-title">
@@ -607,7 +608,7 @@ export default function Runner({ run, releaseId, onDone, onAbandon, note }: Runn
               disabled={cur === n - 1}
               data-testid="q-next"
             >
-              <span aria-hidden="true">→</span>
+              <Glyph name="right" />
               <span class="visually-hidden">Next question</span>
             </button>
           </div>
@@ -626,7 +627,7 @@ export default function Runner({ run, releaseId, onDone, onAbandon, note }: Runn
           )}
           {page?.missing && item && (
             <div class="notice" data-testid="q-missing">
-              <p>This problem couldn't be loaded. Check your connection.</p>
+              <p>This problem couldn’t be loaded. Check your connection.</p>
               <button type="button" class="btn" onClick={() => retryPage(item.id)}>
                 Try again
               </button>
@@ -641,7 +642,7 @@ export default function Runner({ run, releaseId, onDone, onAbandon, note }: Runn
                 onClick={onZoomClick}
                 dangerouslySetInnerHTML={{ __html: page.statement ?? '' }}
               />
-              {/* biome-ignore lint/a11y/noStaticElementInteractions: delegated from the page's own fields */}
+              {/* biome-ignore lint/a11y/noStaticElementInteractions: delegated from the page’s own fields */}
               <div
                 class="q-answer diag-answer"
                 ref={ansRef}
@@ -667,7 +668,7 @@ export default function Runner({ run, releaseId, onDone, onAbandon, note }: Runn
               }}
               data-testid="diag-idk"
             >
-              I don't know
+              I don’t know
             </button>
             {cur < n - 1 && (
               <button
@@ -676,7 +677,7 @@ export default function Runner({ run, releaseId, onDone, onAbandon, note }: Runn
                 onClick={() => go(cur + 1)}
                 data-testid="q-next-big"
               >
-                Next question<span aria-hidden="true"> →</span>
+                Next question <Glyph name="right" />
               </button>
             )}
             <p class="q-state t-small" data-testid="q-state">
@@ -685,7 +686,7 @@ export default function Runner({ run, releaseId, onDone, onAbandon, note }: Runn
                 : value === null
                   ? 'Blank so far.'
                   : value === IDK
-                    ? "Marked: I don't know."
+                    ? 'Marked: I don’t know.'
                     : `Your answer: ${item?.f === 'mc5' ? `(${value})` : value}.`}
             </p>
             {(value !== null || typed !== undefined) && (
@@ -731,7 +732,7 @@ export default function Runner({ run, releaseId, onDone, onAbandon, note }: Runn
 
         <div class="split-bar" data-testid="split-bar">
           <button type="button" class="btn split-prev" onClick={() => go(cur - 1)} disabled={cur === 0}>
-            <span aria-hidden="true">← </span>Prev
+            <Glyph name="left" /> Prev
           </button>
           <button
             type="button"
@@ -756,7 +757,7 @@ export default function Runner({ run, releaseId, onDone, onAbandon, note }: Runn
             <span class="visually-hidden">Flag for review</span>
           </button>
           <button type="button" class="btn split-next" onClick={() => go(cur + 1)} disabled={cur === n - 1}>
-            Next<span aria-hidden="true"> →</span>
+            Next <Glyph name="right" />
           </button>
         </div>
       </div>
@@ -786,9 +787,9 @@ export default function Runner({ run, releaseId, onDone, onAbandon, note }: Runn
       <dialog ref={submitRef} class="sheet-dialog" aria-labelledby="diag-submit-h">
         <h2 id="diag-submit-h">Submit your test?</h2>
         <p data-testid="diag-confirm-text">
-          {answered} answered{idk > 0 ? `, ${idk} "I don't know"` : ''}, {blanks}{' '}
+          {answered} answered{idk > 0 ? `, ${idk} "I don’t know"` : ''}, {blanks}{' '}
           {blanks === 1 ? 'blank' : 'blanks'}. {flags.size > 0 ? `${flags.size} flagged for review. ` : ''}
-          Blanks count as misses. You'll see your score, what to work on and every solution next.
+          Blanks count as misses. You’ll see your score, what to work on and every solution next.
         </p>
         <div class="btn-row">
           <button

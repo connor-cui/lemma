@@ -10,6 +10,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import ExternalLink from '../components/ExternalLink';
+import Glyph from '../components/Glyph';
 import SaveNotice from '../components/SaveNotice';
 import { solutionLinkText } from '../lib/formats';
 import { readRecord } from '../lib/idb-read';
@@ -119,7 +120,7 @@ export default function ProofExam({ examId, label, problems, minutesPerDay, perD
     const k0 = `${st.day}:0`;
     if (remaining === 0 && !announced.current.has(k0)) {
       announced.current.add(k0);
-      setAnnounce(`Time's up for Day ${st.day}. End the day when you're ready.`);
+      setAnnounce(`Time’s up for Day ${st.day}. End the day when you’re ready.`);
     }
   }, [timed, remaining, st.day]);
 
@@ -357,7 +358,7 @@ export default function ProofExam({ examId, label, problems, minutesPerDay, perD
               disabled={st.cur === 0}
               data-testid="q-prev"
             >
-              <span aria-hidden="true">←</span>
+              <Glyph name="left" />
               <span class="visually-hidden">Previous problem</span>
             </button>
             <h3 id="q-h" class="q-title" tabIndex={-1} ref={headRef} data-focus="q-h" data-testid="q-title">
@@ -370,7 +371,7 @@ export default function ProofExam({ examId, label, problems, minutesPerDay, perD
               disabled={st.cur >= dayProblems.length - 1}
               data-testid="q-next"
             >
-              <span aria-hidden="true">→</span>
+              <Glyph name="right" />
               <span class="visually-hidden">Next problem</span>
             </button>
           </div>
@@ -423,7 +424,7 @@ export default function ProofExam({ examId, label, problems, minutesPerDay, perD
         </aside>
         <div class="split-bar" data-testid="split-bar">
           <button type="button" class="btn split-prev" onClick={() => go(st.cur - 1)} disabled={st.cur === 0}>
-            <span aria-hidden="true">← </span>Prev
+            <Glyph name="left" /> Prev
           </button>
           <span class="split-chip t-small" data-testid="split-chip">
             P{curP?.n} · {st.cur + 1} of {dayProblems.length}
@@ -434,7 +435,7 @@ export default function ProofExam({ examId, label, problems, minutesPerDay, perD
             onClick={() => go(st.cur + 1)}
             disabled={st.cur >= dayProblems.length - 1}
           >
-            Next<span aria-hidden="true"> →</span>
+            Next <Glyph name="right" />
           </button>
         </div>
       </div>

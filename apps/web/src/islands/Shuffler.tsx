@@ -419,7 +419,7 @@ export default function Shuffler({
       </summary>
       {/* Density review DENS-01: Topic, Year and Difficulty in one row, the contests under them as a
           compact grid, then the two toggles inline. (The problem-number filter is gone: numbers mean
-          different things across contests. An old link's n= is ignored.) */}
+          different things across contests. An old link’s n= is ignored.) */}
       <div class="shuffle-facets">
         <label class="shuffle-facet shuffle-topic">
           <span class="t-overline">Topic</span>
@@ -579,7 +579,7 @@ export default function Shuffler({
   if (loadError) {
     body = (
       <p class="notice" data-testid="shuffle-error">
-        The problem list couldn't be loaded. Check your connection and reload the page.
+        The problem list couldn’t be loaded. Check your connection and reload the page.
       </p>
     );
   } else if (all === null || !st) {
@@ -672,7 +672,7 @@ export default function Shuffler({
           )}
           {textMissing && (
             <div class="notice" data-testid="offline-missing">
-              <p>This problem isn't saved on this device yet, and the page can't be reached.</p>
+              <p>This problem isn’t saved on this device yet, and the page can’t be reached.</p>
               <button type="button" class="btn" onClick={() => advance(null)}>
                 Show another problem
               </button>
@@ -723,7 +723,7 @@ export default function Shuffler({
           <div class="shuffle-attribution" dangerouslySetInnerHTML={{ __html: loaded.attribution }} />
         )}
         {/* Density review DENS-02: on desktop a rail beside the problem (the answer stays under the
-            statement): this round's streak, the problem's topics and difficulty, and Skip / Next. */}
+            statement): this round’s streak, the problem’s topics and difficulty, and Skip / Next. */}
         <aside class="shuffle-rail" aria-label="This problem" data-testid="shuffle-rail">
           {stats}
           <dl class="facts shuffle-facts">
@@ -741,30 +741,30 @@ export default function Shuffler({
             </dd>
           </dl>
           <div class="btn-row shuffle-actions">
-          {isDone ? (
-            <button
-              type="button"
-              class="btn btn-primary"
-              onClick={() => advance(null)}
-              data-testid="shuffle-next"
-            >
-              Next problem
-            </button>
-          ) : (
-            <button type="button" class="btn" onClick={() => advance('skip')} data-testid="shuffle-skip">
-              Skip
-            </button>
-          )}
-        </div>
-        <p class="kbd-hints label muted">
-          Keys:{' '}
-          {current.format === 'mc5' && (
-            <>
-              <kbd>A</kbd>–<kbd>E</kbd> choose ·{' '}
-            </>
-          )}
-          <kbd>Enter</kbd> submit · <kbd>N</kbd> next · <kbd>S</kbd> skip
-        </p>
+            {isDone ? (
+              <button
+                type="button"
+                class="btn btn-primary"
+                onClick={() => advance(null)}
+                data-testid="shuffle-next"
+              >
+                Next problem
+              </button>
+            ) : (
+              <button type="button" class="btn" onClick={() => advance('skip')} data-testid="shuffle-skip">
+                Skip
+              </button>
+            )}
+          </div>
+          <p class="kbd-hints label muted">
+            Keys:{' '}
+            {current.format === 'mc5' && (
+              <>
+                <kbd>A</kbd>–<kbd>E</kbd> choose ·{' '}
+              </>
+            )}
+            <kbd>Enter</kbd> submit · <kbd>N</kbd> next · <kbd>S</kbd> skip
+          </p>
         </aside>
       </article>
     );

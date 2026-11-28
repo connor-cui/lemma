@@ -57,7 +57,7 @@ export default function StorageStatus({ variant }: Props) {
     if (!st || st.attempts === 0 || !st.at_risk) return null;
     return (
       <p class="storage-status" data-testid="storage-notice">
-        {/* The Home Screen advice lives in the install card only, so iOS doesn't get it twice (UI-B-10). */}
+        {/* The Home Screen advice lives in the install card only, so iOS doesn’t get it twice (UI-B-10). */}
         {st.ios_safari_tab
           ? 'Your answers are saved only in Safari on this device.'
           : 'Your answers are saved only in this browser.'}{' '}
@@ -69,7 +69,7 @@ export default function StorageStatus({ variant }: Props) {
   if (failed) {
     return (
       <p class="storage-status" data-testid="storage-status">
-        This browser isn't letting the site store data (private browsing can do this). Answers are graded but
+        This browser isn’t letting the site store data (private browsing can do this). Answers are graded but
         not saved.
       </p>
     );
@@ -131,7 +131,7 @@ export default function StorageStatus({ variant }: Props) {
       <p class="muted">
         {st.attempts} saved {st.attempts === 1 ? 'answer' : 'answers'}
         {http
-          ? " · storage size isn't available over http://"
+          ? ' · storage size isn’t available over http://'
           : ` · using ${bytes(st.usage)} of ${bytes(st.quota)}`}
       </p>
       <div class="btn-row">

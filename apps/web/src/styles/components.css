@@ -701,7 +701,7 @@ li.is-yours .choice:has(input:checked) .choice-letter {
 
 li.is-tried .choice-letter::after,
 li.is-yours .choice-letter::after {
-  content: "✕";
+  content: "";
   position: absolute;
   inset: 0;
   display: grid;
@@ -732,7 +732,7 @@ li.is-answer .choice:has(input:checked) .choice-letter {
 }
 
 li.is-answer .choice-letter::after {
-  content: "✓";
+  content: "";
   position: absolute;
   inset: 0;
   display: grid;
@@ -879,7 +879,15 @@ li.is-answer .choice-mark {
 }
 
 .field-error::before {
-  content: "✕ ";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.35em;
+  vertical-align: -0.05em;
+  content: "";
+  background-color: currentColor;
+  -webkit-mask: url("/glyph/cross.svg") center / 100% no-repeat;
+  mask: url("/glyph/cross.svg") center / 100% no-repeat;
 }
 
 /* -------------------------------------------------------- result banner (§3.5) ---- */
@@ -1011,6 +1019,7 @@ li.is-answer .choice-mark {
 }
 
 .problem-title {
+  font-family: var(--font-statement); /* TYPO-06: the /shuffle h2 gets the serif too */
   font-size: var(--fs-h2);
   line-height: var(--lh-h2);
   letter-spacing: var(--tr-h2);
@@ -3147,6 +3156,10 @@ li.is-answer .choice-mark {
 
 .doc > .lede {
   margin-bottom: var(--sp-6);
+  /* TYPO-05: beat `.doc :is(p, li, dd)` so doc pages get the same lede as every other page. */
+  font-size: var(--fs-lede);
+  line-height: var(--lh-lede);
+  max-width: 34rem;
 }
 
 .doc :is(p, li, dd) {
@@ -4303,4 +4316,18 @@ thead th {
   font-size: var(--fs-h2);
   line-height: 1.25;
   color: var(--ink);
+}
+
+/* TYPO-04: inline line icons for ✓ ✕ ← → (components/Glyph.tsx), sized to the text around them. */
+.glyph {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  vertical-align: -0.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
 }

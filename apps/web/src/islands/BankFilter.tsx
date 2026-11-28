@@ -534,7 +534,7 @@ export default function BankFilter({
         )}
         {loadError && (
           <div class="notice" role="alert">
-            <p>The problem index didn't load.</p>
+            <p>The problem index didn’t load.</p>
             <div class="btn-row">
               <button type="button" class="btn" onClick={load}>
                 Try again
@@ -566,7 +566,7 @@ export default function BankFilter({
           </div>
         )}
         {/* While the index loads: the header row and as many rows (same heights) as the first page
-            will have, so the list and everything below it don't move when it arrives (WA-02). */}
+            will have, so the list and everything below it don’t move when it arrives (WA-02). */}
         {/* One header and one list from the first paint: while the index loads, the list holds as many
             placeholder rows (same heights) as the first page will have, so neither the list nor anything
             below it moves when the rows arrive (WA-02). */}

@@ -21,7 +21,7 @@ export default function AnswerInput({ n, format, name, value, label, disabled = 
     return (
       <div role="radiogroup" aria-label={label} class="tiles" data-row={n}>
         {/* The blank "–" comes first (WB-04): it is the checked radio of an unanswered row, so arrow keys
-            from it go to A in every engine (WebKit doesn't wrap from the last radio). */}
+            from it go to A in every engine (WebKit doesn’t wrap from the last radio). */}
         <label class="tile tile-blank">
           <input
             type="radio"

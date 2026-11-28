@@ -294,9 +294,9 @@ test('Take as exam: answers changed after time is up are graded but not counted 
   // 1 correct in time + 24 blanks = 6 + 36; row 2 (correct, but late) counts as a blank.
   await expect(page.getByTestId('score')).toContainText('42');
   await expect(page.getByTestId('late-note')).toContainText(
-    "1 answer came after time was up, so it doesn't count",
+    "1 answer came after time was up, so it doesn’t count",
   );
-  await expect(page.getByTestId('late-note')).toContainText("you'd have scored 46.5");
+  await expect(page.getByTestId('late-note')).toContainText("you’d have scored 46.5");
   await expect(page.getByTestId('late-2')).toContainText('after time');
   await expect(page.getByTestId('summary')).toBeVisible();
   // The exam is logged at most at its limit, and the late row as a timeout (never clean).

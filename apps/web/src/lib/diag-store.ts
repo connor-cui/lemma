@@ -153,7 +153,7 @@ export function toPast(r: DiagResult, subjects?: Partial<Record<Subject, number>
 
 /** An empty timed test that ran out is dropped, not scored (DQ-03). */
 export const EXPIRED_EMPTY_NOTE =
-  "Your timed test ran out with nothing answered, so it wasn't scored and its problems stay unseen. Start again whenever you're ready.";
+  'Your timed test ran out with nothing answered, so it wasn’t scored and its problems stay unseen. Start again whenever you’re ready.';
 
 /**
  * What to do with a stored test in progress when the page opens:

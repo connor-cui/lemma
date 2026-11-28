@@ -116,9 +116,7 @@ export default function Diagnostic({ idxBase, releaseId, equiv, topics }: Props)
   // The heavy parts, loaded once they are needed.
   useEffect(() => {
     if ((view.k === 'running' || view.k === 'starting') && !Runner) {
-      import('./diagnostic/Runner')
-        .then((m) => setRunner(() => m.default))
-        .catch(() => setPartFailed(true));
+      import('./diagnostic/Runner').then((m) => setRunner(() => m.default)).catch(() => setPartFailed(true));
     }
     if (view.k === 'results' && !Results) {
       import('./diagnostic/Results')
@@ -138,7 +136,7 @@ export default function Diagnostic({ idxBase, releaseId, equiv, topics }: Props)
       void enqueue({ op: 'setting', key: RUN_KEY, value: run });
       setRunNote(
         run.items.length < FORM_N
-          ? `This test is shorter than usual (${run.items.length} problems): you've already seen most of the problems the diagnostic uses.`
+          ? `This test is shorter than usual (${run.items.length} problems): you’ve already seen most of the problems the diagnostic uses.`
           : '',
       );
       setView({ k: 'running', run });
@@ -147,8 +145,8 @@ export default function Diagnostic({ idxBase, releaseId, equiv, topics }: Props)
       // DQ-08: an exhausted pool is not a connection problem.
       setError(
         m && e instanceof m.PoolExhausted
-          ? "You've seen almost every problem the diagnostic uses, so there aren't enough new ones for another test. Keep practising in the Shuffler; your results so far stay in Progress."
-          : "The problems couldn't be loaded. Check your connection and try again.",
+          ? 'You’ve seen almost every problem the diagnostic uses, so there aren’t enough new ones for another test. Keep practising in the Shuffler; your results so far stay in Progress.'
+          : 'The problems couldn’t be loaded. Check your connection and try again.',
       );
       setView({ k: 'home' });
     }
@@ -183,7 +181,7 @@ export default function Diagnostic({ idxBase, releaseId, equiv, topics }: Props)
   // Answers and results are already saved on this device, so a reload loses nothing.
   const failedNote = (
     <div class="diag-part-failed" role="alert" data-testid="diag-part-failed">
-      <p>Part of this page couldn't be loaded. Your answers and results are saved on this device.</p>
+      <p>Part of this page couldn’t be loaded. Your answers and results are saved on this device.</p>
       <button type="button" class="btn" onClick={() => location.reload()}>
         Try again
       </button>
@@ -299,7 +297,7 @@ export default function Diagnostic({ idxBase, releaseId, equiv, topics }: Props)
         </h2>
         {last ? (
           <p class="t-prose">
-            25 problems you haven't seen: 9 aimed at the topics you missed or skipped before, near your level,
+            25 problems you haven’t seen: 9 aimed at the topics you missed or skipped before, near your level,
             and 16 across all four subjects. It is scored on the same scale, so you can see what changed.
           </p>
         ) : (
@@ -312,11 +310,11 @@ export default function Diagnostic({ idxBase, releaseId, equiv, topics }: Props)
         <ul class="diag-rules t-small">
           <li>Answers and solutions appear only at the end. Flag problems and move back and forth freely.</li>
           <li>
-            Not sure? Choose <strong>I don't know</strong>. It counts as a miss, but the rating allows for
+            Not sure? Choose <strong>I don’t know</strong>. It counts as a miss, but the rating allows for
             guessing, so on average it scores about the same as a guess. It also tells your retest what to aim
             at.
           </li>
-          <li>Your answers save on this device as you go, so a reload doesn't lose the test.</li>
+          <li>Your answers save on this device as you go, so a reload doesn’t lose the test.</li>
         </ul>
         {last && days < FAMILIARITY_DAYS && (
           <p class="notice diag-soon" data-testid="diag-soon">

@@ -76,7 +76,7 @@ test('baseline: take it, reload mid-way, submit, review, retry, progress, then a
   await expect(page.getByTestId('diag-counts')).toContainText(`${right} of ${n} right`);
   await expect(page.getByTestId('diag-counts')).toContainText(`${skipped} skipped`);
   await expect(page.getByTestId('diag-counts')).toContainText('points');
-  await expect(page.getByTestId('diag-level')).toContainText("You're solving");
+  await expect(page.getByTestId('diag-level')).toContainText("You’re solving");
   await expect(page.getByTestId('diag-level')).toBeFocused();
   await expect(page.getByTestId('diag-rating')).toContainText(/Rating \d+\.\d likely \d+\.\d–\d+\.\d/);
   await expect(page.getByTestId('diag-bands')).toContainText('Easy');

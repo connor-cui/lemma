@@ -6,16 +6,16 @@ import { onSaveStatus, type SaveStatus } from '../lib/saver';
 // Each text says what is true for its cause (TA-03, TA-07).
 const TEXT: Record<NonNullable<SaveStatus['problem']>, string> = {
   offline:
-    "Not saved yet: you're offline and this page can't reach its saving code. Your answers are kept in this tab; reconnect, or reload once you're online, to save them.",
-  load: "Not saved yet: this page couldn't load the part that saves your answers. They're kept in this tab; reload the page to save them.",
+    'Not saved yet: you’re offline and this page can’t reach its saving code. Your answers are kept in this tab; reconnect, or reload once you’re online, to save them.',
+  load: 'Not saved yet: this page couldn’t load the part that saves your answers. They’re kept in this tab; reload the page to save them.',
   blocked:
-    "Not saved: this browser isn't letting the site store data (private mode or blocked site data). Your answers are kept only in this tab and are gone when you close it.",
+    'Not saved: this browser isn’t letting the site store data (private mode or blocked site data). Your answers are kept only in this tab and are gone when you close it.',
   quota:
-    "Out of space: this device couldn't store your answers, but they're still here, in this tab and kept for the next visit. Free some space or download a backup (Settings), then reload this page.",
+    'Out of space: this device couldn’t store your answers, but they’re still here, in this tab and kept for the next visit. Free some space or download a backup (Settings), then reload this page.',
   reset:
     'Storage was reset or upgraded in another tab, so this page can no longer save. Reload this page; your answers are kept in this tab until then.',
   refused:
-    "Some answers couldn't be saved: this version of the site couldn't store them as they were. Later answers are still being saved.",
+    'Some answers couldn’t be saved: this version of the site couldn’t store them as they were. Later answers are still being saved.',
 };
 
 export default function SaveNotice() {

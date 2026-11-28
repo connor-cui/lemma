@@ -191,6 +191,16 @@ class Tex {
   }
 }
 
+/**
+ * Script marks for the problem finder (TYPO-07): in a statement preview, ^a and _a become a run between
+ * SUP or SUB and END, which the finder sets as <sup>/<sub>, so `x^2` reads as x². Other callers keep the
+ * plain `^`/`_` form (texToText). The marks are control characters, so they never meet real text.
+ */
+export const SUP = '\u0001';
+export const SUB = '\u0002';
+export const END = '\u0003';
+let marks = false;
+
 const simple = (x: string) => /^[\w.′']+$/.test(x.trim());
 const wrap = (x: string) => (simple(x) ? x.trim() : `(${x.trim()})`);
 
@@ -243,7 +253,9 @@ function convert(tex: string): string {
     } else if (c === '^' || c === '_') {
       r.i++;
       const a = r.arg();
-      out += a === '°' ? '°' : `${c}${simple(a) ? a : `(${a})`}`;
+      if (a === '°') out += '°';
+      else if (marks) out += `${c === '^' ? SUP : SUB}${a.trim()}${END}`;
+      else out += `${c}${simple(a) ? a : `(${a})`}`;
     } else if (c === '{' || c === '}') {
       // A bare group: read it as one argument.
       if (c === '{') out += r.arg();
@@ -295,7 +307,12 @@ export function statementPreview(html: string, max = 150): string {
       const end = html.indexOf('</math>', i);
       const inner = html.slice(i, end === -1 ? html.length : end);
       const ann = /<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>/.exec(inner)?.[1] ?? '';
-      out += ` ${texToText(decode(ann))} `;
+      marks = true;
+      try {
+        out += ` ${texToText(decode(ann))} `;
+      } finally {
+        marks = false;
+      }
       i = end === -1 ? html.length : end + '</math>'.length;
       continue;
     }
@@ -309,6 +326,35 @@ export function statementPreview(html: string, max = 150): string {
     .trim();
   if (s.length > max) s = `${s.slice(0, max - 1).replace(/\s+\S*$/, '')}…`;
   return s;
+}
+
+/** A preview without its script marks (x^2 → x2), for search. */
+export const previewPlain = (s: string) => [SUP, SUB, END].reduce((t, m) => t.replaceAll(m, ''), s);
+
+export type PreviewPart = string | { tag: 'sup' | 'sub'; parts: PreviewPart[] };
+
+/** A marked preview as text runs and nested <sup>/<sub> groups; an unclosed group ends with the string. */
+export function previewParts(s: string): PreviewPart[] {
+  const root: PreviewPart[] = [];
+  const stack: PreviewPart[][] = [root];
+  let text = '';
+  const flush = () => {
+    if (text) (stack[stack.length - 1] as PreviewPart[]).push(text);
+    text = '';
+  };
+  for (const ch of s) {
+    if (ch === SUP || ch === SUB) {
+      flush();
+      const parts: PreviewPart[] = [];
+      (stack[stack.length - 1] as PreviewPart[]).push({ tag: ch === SUP ? 'sup' : 'sub', parts });
+      stack.push(parts);
+    } else if (ch === END) {
+      flush();
+      if (stack.length > 1) stack.pop();
+    } else text += ch;
+  }
+  flush();
+  return root;
 }
 
 function decode(s: string): string {

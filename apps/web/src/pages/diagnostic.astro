@@ -31,7 +31,7 @@ const topics = TAXONOMY.topics.map((t) => ({ id: t.id, name: t.name, bit: t.bit 
   <div class="diag-page">
     <header class="page-head diag-head">
       <h1>Diagnostic</h1>
-      <p class="t-lede">Find your level in 25 problems, see your weakest subjects, then retest whenever you're ready.</p>
+      <p class="t-lede">Find your level in 25 problems, see your weakest subjects, then retest whenever you’re ready.</p>
     </header>
     <Diagnostic client:load idxBase={`/idx/${META.idx_version}/`} releaseId={META.release_id} equiv={equiv} topics={topics} />
   </div>
