@@ -120,9 +120,23 @@
   margin: 0;
 }
 
-.diag-idk.is-on {
+.diag-idk.is-on,
+.diag-idk.is-on:hover {
   background: var(--action);
   color: var(--on-action);
+  box-shadow: none;
+}
+
+/* Pressed "I don't know" stays readable under the pointer; .btn:hover used to swap in the light
+   hover surface under the light label (visual critics, 1.14:1). */
+@media (hover: hover) {
+  .diag-idk.is-on:hover {
+    background: var(--action-hover);
+  }
+}
+
+.diag-idk.is-on:active {
+  background: var(--action-press);
 }
 
 .diag-tiles {

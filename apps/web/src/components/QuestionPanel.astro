@@ -89,12 +89,12 @@ const inputId = `${uid}-answer`;
           type="text"
           inputmode="numeric"
           pattern="[0-9]*"
-          maxlength="3"
           autocomplete="off"
           enterkeyhint="next"
           data-q-input={p.n}
           aria-describedby={`${inputId}-hint`}
         />
+        <span id={`${inputId}-err`} class="field-error" data-q-error={p.n} aria-live="polite"></span>
         <label for={inputId}>A whole number from 0 to 999</label>
         <span id={`${inputId}-hint`} class="field-hint">
           {AIME_NOTE}

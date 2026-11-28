@@ -4265,3 +4265,33 @@ thead th {
   margin: var(--sp-1) 0 0;
   color: var(--ink-2);
 }
+
+/* Visual critics 2026-11-27, second batch. */
+
+/* COMP-03: the checked theme option is the focused one in a radio group, so it keeps a focus ring. */
+.theme-choice label:has(input:checked:focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 4px var(--accent);
+}
+
+/* COMP-01: an error line never squeezes the action buttons into four-line stacks; it takes its own
+   row above them and the buttons keep their labels on one line. */
+.answer-bar .btn,
+.zoom-bar .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.zoom-bar .label {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .answer-bar .field-error {
+    flex: 1 1 100%;
+    order: -1;
+    margin: 0 0 var(--sp-2);
+  }
+}

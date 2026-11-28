@@ -30,7 +30,7 @@
 }
 
 /* The five choices sit right above the bar, so its "Choose ↓" jump has nothing to bring into view. */
-.specimen [data-testid='choose-answer'] {
+.specimen [data-testid="choose-answer"] {
   display: none;
 }
 
@@ -547,21 +547,52 @@
 
 @media (min-width: 1024px) and (min-height: 480px) {
   /* Idle (nothing started): head and questions in cols 1–8, one sticky rail in cols 9–12 from the top. */
-  .exam-layout:not(:has([data-testid="sheet"], [data-testid="results"], [data-testid="split-exam"], [data-testid="proof-summary"])) {
+  .exam-layout:not(
+    :has(
+      [data-testid="sheet"],
+      [data-testid="results"],
+      [data-testid="split-exam"],
+      [data-testid="proof-summary"]
+    )
+  ) {
     grid-template-rows: auto 1fr;
   }
 
-  .exam-layout:not(:has([data-testid="sheet"], [data-testid="results"], [data-testid="split-exam"], [data-testid="proof-summary"])) > .exam-head {
+  .exam-layout:not(
+      :has(
+        [data-testid="sheet"],
+        [data-testid="results"],
+        [data-testid="split-exam"],
+        [data-testid="proof-summary"]
+      )
+    )
+    > .exam-head {
     grid-column: 1 / span 8;
     grid-row: 1;
   }
 
-  .exam-layout:not(:has([data-testid="sheet"], [data-testid="results"], [data-testid="split-exam"], [data-testid="proof-summary"])) > .sheet-preview {
+  .exam-layout:not(
+      :has(
+        [data-testid="sheet"],
+        [data-testid="results"],
+        [data-testid="split-exam"],
+        [data-testid="proof-summary"]
+      )
+    )
+    > .sheet-preview {
     grid-column: 1 / span 8;
     grid-row: 2;
   }
 
-  .exam-layout:not(:has([data-testid="sheet"], [data-testid="results"], [data-testid="split-exam"], [data-testid="proof-summary"])):not(.is-inline) > .exam-rail {
+  .exam-layout:not(
+      :has(
+        [data-testid="sheet"],
+        [data-testid="results"],
+        [data-testid="split-exam"],
+        [data-testid="proof-summary"]
+      )
+    ):not(.is-inline)
+    > .exam-rail {
     grid-column: 9 / span 4;
     grid-row: 1 / span 2;
     position: sticky;
@@ -579,7 +610,6 @@
   .exam-layout:not(.is-inline) > .exam-rail > .exam-sheet {
     order: -1;
   }
-
 
   /* An idle exam without a question list (an answer sheet only): the preview sheet takes row 2. */
 
@@ -675,13 +705,27 @@
 }
 
 /* DENS-04: a review keeps two columns; its note sits in the rail on wide screens. */
-.rail-r5 { grid-template-rows: repeat(5, auto); }
-.rail-r6 { grid-template-rows: repeat(6, auto); }
-.rail-r7 { grid-template-rows: repeat(7, auto); }
-.rail-r9 { grid-template-rows: repeat(9, auto); }
-.rail-r10 { grid-template-rows: repeat(10, auto); }
-.rail-r11 { grid-template-rows: repeat(11, auto); }
-.rail-r12 { grid-template-rows: repeat(12, auto); }
+.rail-r5 {
+  grid-template-rows: repeat(5, auto);
+}
+.rail-r6 {
+  grid-template-rows: repeat(6, auto);
+}
+.rail-r7 {
+  grid-template-rows: repeat(7, auto);
+}
+.rail-r9 {
+  grid-template-rows: repeat(9, auto);
+}
+.rail-r10 {
+  grid-template-rows: repeat(10, auto);
+}
+.rail-r11 {
+  grid-template-rows: repeat(11, auto);
+}
+.rail-r12 {
+  grid-template-rows: repeat(12, auto);
+}
 
 .review-note-rail {
   display: none;
@@ -1103,23 +1147,33 @@
 /* Multiple choice on desktop: Submit and "Show answer" share one row under the choices (they are 48 px
    apart and the reveal is confirmed). A page with a Hint keeps Hint on its own row, never beside Submit. */
 @media (min-width: 1024px) and (min-height: 480px) {
-  .problem-layout.is-stacked .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty))) {
+  .problem-layout.is-stacked
+    .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty))) {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     column-gap: var(--sp-7);
     align-items: start;
   }
 
-  .problem-layout.is-stacked .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty))) > *,
-  .problem-layout.is-stacked .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty))) > :is(astro-slot, .shuffle-inputs) > * {
+  .problem-layout.is-stacked
+    .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty)))
+    > *,
+  .problem-layout.is-stacked
+    .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty)))
+    > :is(astro-slot, .shuffle-inputs)
+    > * {
     grid-column: 1 / -1;
   }
 
-  .problem-layout.is-stacked .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty))) > .answer-bar {
+  .problem-layout.is-stacked
+    .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty)))
+    > .answer-bar {
     grid-column: 1;
   }
 
-  .problem-layout.is-stacked .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty))) > .answer-secondary {
+  .problem-layout.is-stacked
+    .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty)))
+    > .answer-secondary {
     grid-column: 2;
     grid-row: span 1;
     align-self: end;
@@ -1294,12 +1348,17 @@
    choices on desktop: both start at the same offset (the bar's own 12 px gap above Submit and the
    secondary row's bottom margin used to set Submit 12 px lower), so the 44 px buttons line up exactly. */
 @media (min-width: 1024px) and (min-height: 480px) {
-  .problem-layout.is-stacked .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty))) > :is(.answer-bar, .answer-secondary) {
+  .problem-layout.is-stacked
+    .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty)))
+    > :is(.answer-bar, .answer-secondary) {
     align-self: start;
     margin-top: var(--sp-4);
   }
 
-  .problem-layout.is-stacked .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty))) > .answer-bar > .bar-actions {
+  .problem-layout.is-stacked
+    .answer-form:not(:has(.int-answer, [data-focus="hint"], .result-line:not(:empty)))
+    > .answer-bar
+    > .bar-actions {
     margin-top: 0;
   }
 
@@ -1671,13 +1730,8 @@ li.is-tried .choice:has(input:checked) {
     margin-bottom: var(--sp-4);
   }
 
-  .shuffle-problem .answer-form > .answer-bar {
-    position: sticky;
-    bottom: 0;
-    z-index: 5;
-    background: var(--paper);
-    box-shadow: 0 0 0 var(--sp-2) var(--paper);
-  }
+  /* The sticky Submit plate that sat here covered answer tiles (visual critics LAY-03); the shuffle's
+     action row now stays in the page flow, like the problem page's. */
 }
 
 /* R2-7 Figure pages: the figure is the statement's first child (components/ProblemStatement.astro), so

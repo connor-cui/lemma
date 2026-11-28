@@ -74,22 +74,30 @@ const description = tierC
   ? problemDescription(
       title,
       p.statement_html,
-      aliases.length ? `(Also ${aliases.join(', ')}.) Try it free, graded on screen.` : 'Try it free, graded on screen.',
+      aliases.length
+        ? `(Also ${aliases.join(', ')}.) Try it free, graded on screen.`
+        : 'Try it free, graded on screen.',
     )
   : `Original practice problem ${number}, graded on screen.`;
 // BreadcrumbList for search results (Problems > exam > problem), matching the visible breadcrumb.
 const pub = publicSite(Astro.site);
-const crumbs = pub && tierC
-  ? JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Problems', item: new URL('/problems', pub).href },
-        { '@type': 'ListItem', position: 2, name: examLabelText, item: new URL(examPath(tierC.exam_id), pub).href },
-        { '@type': 'ListItem', position: 3, name: title },
-      ],
-    }).replace(/</g, '\\u003c')
-  : null;
+const crumbs =
+  pub && tierC
+    ? JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Problems', item: new URL('/problems', pub).href },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: examLabelText,
+            item: new URL(examPath(tierC.exam_id), pub).href,
+          },
+          { '@type': 'ListItem', position: 3, name: title },
+        ],
+      }).replace(/</g, '\\u003c')
+    : null;
 // The exam's difficulty for a contest problem (the record carries its own copy too).
 const difficulty = tierC
   ? (exam?.problems.find((x) => x.n === tierC.n)?.difficulty ?? p.difficulty)
@@ -137,7 +145,9 @@ const choices = baseChoices.map((c) => {
 // phones. Round 2: from 1024 px slightly longer answers also tile five across, and mid-length ones take two
 // columns. The width estimate is calibrated against rendered choices, KaTeX fractions included.
 const choiceClass =
-  kind === 'mc5' && choiceFigures.size === 0 ? CHOICE_LAYOUT_CLASS[choiceLayout(baseChoices.map((c) => c.html))] : '';
+  kind === 'mc5' && choiceFigures.size === 0
+    ? CHOICE_LAYOUT_CLASS[choiceLayout(baseChoices.map((c) => c.html))]
+    : '';
 // Technique tags are hint level 2 (§8.6), so they appear only once the problem is resolved (CONTRACTS
 // round-B rule 4, UI-B-02); AnswerBox shows them then.
 const techniques = p.techniques.map((t) => techniqueName(t));
@@ -232,6 +242,7 @@ const similarInMain = kind !== 'mc5';
       hintLevels={tierC ? 0 : 2}
       solutionUrl={tierC?.source_url}
       hasSolution={hasSolution}
+      nextHref={next ? problemPath(next.slug) : undefined}
     >
       {
         kind === 'mc5' ? (

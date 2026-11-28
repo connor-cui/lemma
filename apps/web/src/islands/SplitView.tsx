@@ -82,7 +82,13 @@ export default function SplitView(props: Props) {
       const i = problems.findIndex((p) => p.n === Number(el.dataset.qInput));
       const v = responses[i] ?? null;
       if (el.type === 'radio') el.checked = v === el.value;
-      else if (document.activeElement !== el && el.value !== (v ?? '')) el.value = v ?? '';
+      // A field showing its "0 to 999" error keeps the typed text until the student fixes it.
+      else if (
+        document.activeElement !== el &&
+        el.getAttribute('aria-invalid') !== 'true' &&
+        el.value !== (v ?? '')
+      )
+        el.value = v ?? '';
     }
   });
 
@@ -227,12 +233,24 @@ export default function SplitView(props: Props) {
   function onQInput(e: Event) {
     const t = e.target as HTMLInputElement;
     if (t.type !== 'text' || !t.dataset.qInput) return;
-    const digits = t.value
-      .normalize('NFKC')
-      .replace(/[^0-9]/g, '')
-      .slice(0, 3);
-    if (digits !== t.value) t.value = digits;
+    const raw = t.value.normalize('NFKC');
+    const digits = raw.replace(/[^0-9]/g, '');
     const i = problems.findIndex((p) => p.n === Number(t.dataset.qInput));
+    const err = t.parentElement?.querySelector<HTMLElement>('[data-q-error]');
+    const hint = t.id ? `${t.id}-hint` : '';
+    // More than 3 digits or a minus sign is never cut or flipped silently (visual critics COMP-17, like
+    // TA-06 in AnswerInput): the field keeps what was typed, says so, and counts as blank until fixed.
+    if (digits.length > 3 || raw.includes('-')) {
+      t.setAttribute('aria-invalid', 'true');
+      t.setAttribute('aria-describedby', `${hint} ${t.id}-err`.trim());
+      if (err) err.textContent = 'Enter a whole number from 0 to 999.';
+      if (i >= 0) onChange(i, null);
+      return;
+    }
+    t.removeAttribute('aria-invalid');
+    t.setAttribute('aria-describedby', hint);
+    if (err) err.textContent = '';
+    if (digits !== t.value) t.value = digits;
     if (i >= 0) onChange(i, digits === '' ? null : digits);
   }
 
@@ -274,8 +292,7 @@ export default function SplitView(props: Props) {
             <span class="visually-hidden">Previous question</span>
           </button>
           <h3 id="q-h" class="q-title" tabIndex={-1} ref={headRef} data-focus="sheet-h" data-testid="q-title">
-            Question {curP?.n}{' '}
-            <span class="q-of">{review ? `· ${cur + 1} of ${n}` : `of ${n}`}</span>
+            Question {curP?.n} <span class="q-of">{review ? `· ${cur + 1} of ${n}` : `of ${n}`}</span>
           </h3>
           {!review && (
             <button
@@ -302,7 +319,8 @@ export default function SplitView(props: Props) {
           </button>
         </div>
         <p class="visually-hidden" aria-live="polite" data-testid="q-announce">
-          Question {curP?.n}{review ? `, ${cur + 1} of ${n} to review` : ` of ${n}`},{' '}
+          Question {curP?.n}
+          {review ? `, ${cur + 1} of ${n} to review` : ` of ${n}`},{' '}
           {curV === null ? 'blank' : `answer ${shown(curV)}`}
           {flags[cur] ? ', flagged' : ''}.
         </p>
@@ -350,7 +368,9 @@ export default function SplitView(props: Props) {
           <span>{answered} answered</span> · <strong data-testid="blank-count">{blanks} blank</strong>
           {flagged > 0 && <span> · {flagged} flagged</span>}
         </p>
-        <ol class={`rail-rows rail-${format === 'mc5' ? 'mc5' : 'int'} ${reviewOneCol ? 'rail-review' : `rail-r${rowsPerCol}`}`}>
+        <ol
+          class={`rail-rows rail-${format === 'mc5' ? 'mc5' : 'int'} ${reviewOneCol ? 'rail-review' : `rail-r${rowsPerCol}`}`}
+        >
           {problems.map((p, i) => {
             const v = responses[i] ?? null;
             const f = flags[i] === true;

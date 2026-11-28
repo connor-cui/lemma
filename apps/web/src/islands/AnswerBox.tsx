@@ -59,6 +59,11 @@ interface Props {
   fresh?: boolean;
   /** Keys work while focus is anywhere outside a text field, not only inside the panel (the shuffler). */
   keysFrom?: 'panel' | 'page';
+  /**
+   * The next problem in the same exam (problem pages). Once the card is resolved it is the one filled
+   * button, so a solve leads somewhere (visual critics FI-02).
+   */
+  nextHref?: string;
 }
 
 const OPTS = { retryBeforeReveal: true };
@@ -103,6 +108,7 @@ export default function AnswerBox({
   onResolved,
   fresh = false,
   keysFrom = 'panel',
+  nextHref,
 }: Props) {
   const formRef = useRef<HTMLFormElement>(null);
   const [card, setCard] = useState<CardState>(initialCard);
@@ -499,7 +505,9 @@ export default function AnswerBox({
     }
     // The retry is never spent on the answer that just missed.
     if (card.phase === 'retry_offered' && tried !== null && check.value === tried) {
-      fail(`You already tried ${shown(format, tried)}. ${format === 'mc5' ? 'Choose' : 'Enter'} a different answer.`);
+      fail(
+        `You already tried ${shown(format, tried)}. ${format === 'mc5' ? 'Choose' : 'Enter'} a different answer.`,
+      );
       return;
     }
     const persist = persistInGesture();
@@ -744,18 +752,18 @@ export default function AnswerBox({
         {!error &&
           !resolved &&
           (card.phase === 'unanswered' || (selected !== null && selected !== response)) && (
-          <p class="answer-bar-status" data-testid="bar-status">
-            {selected ? (
-              <span data-testid="selected">{shown(format, selected)} selected</span>
-            ) : (
-              <button type="button" class="btn-tertiary" onClick={goToChoices} data-testid="choose-answer">
-                {format === 'mc5' ? 'Choose' : 'Enter'}
-                <span class="visually-hidden">{format === 'mc5' ? ' an answer' : ' your answer'}</span>
-                <span aria-hidden="true"> ↓</span>
-              </button>
-            )}
-          </p>
-        )}
+            <p class="answer-bar-status" data-testid="bar-status">
+              {selected ? (
+                <span data-testid="selected">{shown(format, selected)} selected</span>
+              ) : (
+                <button type="button" class="btn-tertiary" onClick={goToChoices} data-testid="choose-answer">
+                  {format === 'mc5' ? 'Choose' : 'Enter'}
+                  <span class="visually-hidden">{format === 'mc5' ? ' an answer' : ' your answer'}</span>
+                  <span aria-hidden="true"> ↓</span>
+                </button>
+              )}
+            </p>
+          )}
         <p
           role="status"
           aria-live="polite"
@@ -854,7 +862,9 @@ export default function AnswerBox({
           <p>
             {card.phase === 'unanswered' ? 'This counts as viewed: y' : 'Y'}
             {`ou'll see the ${confirmReveal === 'solution' ? 'solution and the ' : ''}answer, and this `}
-            {card.phase === 'unanswered' ? "try won't count as solved." : "problem won't count as solved. You still have one try."}
+            {card.phase === 'unanswered'
+              ? "try won't count as solved."
+              : "problem won't count as solved. You still have one try."}
           </p>
           <div class="btn-row">
             <button
@@ -888,6 +898,13 @@ export default function AnswerBox({
       )}
       {resolved && (
         <div class="result-panel">
+          {nextHref && (
+            <p class="next-problem">
+              <a class="btn btn-primary" href={nextHref} rel="next" data-testid="next-problem">
+                Next problem <span aria-hidden="true">→</span>
+              </a>
+            </p>
+          )}
           {techniques.length > 0 && (
             <p class="techniques" data-testid="techniques">
               <span class="label muted">Techniques: </span>
