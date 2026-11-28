@@ -2,7 +2,7 @@
 state: active
 updated: 2026-11-27
 waiting_on_me: "Post the launch reel from your phone Sun Nov 29 ~7:45 pm ET with the song; pin the answer comment after each challenge reel posts; post the Thu Dec 3 carousel by hand; add the bio link in the Instagram app"
-next: "Build the top design fixes from reports/2026-11-27_visual-critics_summary.md (mini bar, map legend, phone feedback, Ask Lemma button, leaderboard name filter)"
+next: "Design fixes 7–18 from reports/2026-11-27_visual-critics_summary.md (diagnostic I-don't-know contrast, Next button after correct, AIME 1000→100 input check first)"
 ---
 
 # Lemma status
@@ -16,5 +16,5 @@ next: "Build the top design fixes from reports/2026-11-27_visual-critics_summary
 - Post-time emails (PR #6, merged and tested 2026-11-27): when a post is due, the owner gets the media, caption, pinned comment and sound by email (GitHub issue by default; Gmail with attachments if GMAIL_* secrets are set).
 - Instagram schedule moved one day earlier (PR #8, 2026-11-27): launch Sun Nov 29 7:45 pm ET by hand; reels Tue Dec 1 4 pm and Sat Dec 5 8 pm; carousel Thu Dec 3 7:30 pm by hand.
 - Hourly publisher trigger live 2026-11-27: Cloudflare Worker `lemma-publisher-trigger` (ops/publisher-trigger/) starts the Instagram publish workflow at :05 every hour with a GitHub token (Actions: write, this repo only), because GitHub's own schedule ran only every 7-10 hours.
-- Design 2026-11-27: unslop polish deployed (sentence-case labels, no italic/700, headline without period). Five visual critics then walked the whole live site (6–7/10); fix list in reports/2026-11-27_visual-critics_summary.md, waiting on the owner to pick fixes.
+- Design 2026-11-27: unslop polish deployed (sentence-case labels, no italic/700, headline without period). Five visual critics then walked the whole live site (6–7/10); fix list in reports/2026-11-27_visual-critics_summary.md, top 6 fixes (18adeaf) deployed 2026-11-27, version 0ca662d6.
 - Lead routine now runs Sun, Tue, Thu at 7 a.m. ET (was daily), to save usage.
