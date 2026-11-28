@@ -1,0 +1,10 @@
+{
+  "status": "hold",
+  "type": "solution_carousel",
+  "problem": "amc10-2024b-7",
+  "answer": "A",
+  "scheduled": "2026-12-09T19:30:00-05:00",
+  "title": "2024 AMC 10B #7 carousel",
+  "pinned_comment": "pinned_comment.txt",
+  "needs_render": "Media not rendered: the cloud session could not reach lemma.math-prep.workers.dev. Render with the script entry of the same name, then move this folder to social/queue/ and set status to draft."
+}
