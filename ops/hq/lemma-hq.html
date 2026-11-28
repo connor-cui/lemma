@@ -196,14 +196,13 @@ dd { margin: 0; min-width: 0; font-size: 14px; }
 
   <div class="top">
     <section class="panel waiting" aria-labelledby="needs-h">
-      <div class="label" id="needs-h">Waiting on you · 6</div>
+      <div class="label" id="needs-h">Waiting on you · 5</div>
       <ol>
         <li><strong>Post the launch reel from your phone</strong> on <strong>Sun Nov 29</strong> around 7:45 p.m. ET with "O Yeah" by Steve Lacy. The video, caption and pinned comment are in your Gmail drafts, and a reminder email comes around 7 p.m.</li>
         <li><strong>Pin each answer comment</strong> after a challenge reel posts (Tue Dec 1, Sat Dec 5), and post the Thu Dec 3 carousel by hand (an email comes around 7 p.m.).</li>
         <li><strong>Add the website link</strong> to @lemma_math_prep's bio in the Instagram app (Edit profile, then Links).</li>
         <li><strong>Confirm the minis database is live:</strong> run <code>wrangler d1 migrations apply trainer --remote</code> if migration 0002 isn't applied, and set the <code>MINI_SALT</code> secret (QA lab TEC-01/02, couldn't reach the live site).</li>
         
-        <li><strong>OK the deploy of design batch 2</strong> (8 critic fixes, built and checked locally).</li>
         <li><strong>Merge the Lead: daily status PR</strong> (#2, opened 2026-11-26, 1 day old). No auto-posts due within 48 hours; nothing blocked on the Meta token.</li>
       </ol>
     </section>
@@ -274,10 +273,10 @@ dd { margin: 0; min-width: 0; font-size: 14px; }
       <button class="assign" data-prompt="Have technical-qa and website-qa test the problem of the day and the problem map on the built site. Each writes one report to reports/; summarize the problems that matter.">Copy task prompt</button>
     </section>
 
-    <section class="station" data-area="design" data-state="needs" aria-labelledby="design-h">
+    <section class="station" data-area="design" data-state="idle" aria-labelledby="design-h">
       <div class="sign">
         <div><div class="label">Station 3</div><h2 id="design-h">Design studio</h2></div>
-        <span class="chip needs-you">Needs you</span>
+        <span class="chip idle">Idle</span>
       </div>
       <div class="crew">
         <div class="bot" data-name="visual-reviewer"></div>
@@ -287,7 +286,7 @@ dd { margin: 0; min-width: 0; font-size: 14px; }
       </div>
       <dl>
         <div><dt>Job</dt><dd>Reviews how pages look in light and dark on every device. Each critic judges one thing.</dd></div>
-        <div><dt>Last</dt><dd>Top 6 critic fixes live. Batch 2 built and checked, waiting on your deploy OK: AIME field no longer cuts 1000 to 100, Next problem after an answer, readable I-don't-know, focus ring, shuffle Submit, nav fix <span class="date">2026-11-27</span></dd></div>
+        <div><dt>Last</dt><dd>Design batch 2 live: AIME field no longer cuts 1000 to 100, Next problem after an answer, readable I-don't-know, focus ring, shuffle Submit, nav fix, almonds typo. Left on the list: phone problem map, status colours, phone menu, tablet exams, type, results <span class="date">2026-11-27</span></dd></div>
       </dl>
       <button class="assign" data-prompt="Run the visual-reviewer on the homepage and problem pages, plus three visual-critics (typography, colour, layout). Only report issues a student would notice.">Copy task prompt</button>
     </section>
