@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "published",
   "type": "reel",
   "format": "solve-it-in-10-seconds",
   "problem": "amc10-2024a-1",
@@ -33,5 +33,10 @@
   "answer_shown_in_media": false,
   "pinned_comment": "pinned_comment.txt",
   "pinned_comment_note": "Post from the account and pin it right after publishing. It holds the answer and a short solution; the reel and caption do not.",
-  "rescheduled": "Moved one day earlier on 2026-11-27 (owner): the launch slot the research picked is Sunday evening, which is Nov 29."
+  "rescheduled": "Moved one day earlier on 2026-11-27 (owner): the launch slot the research picked is Sunday evening, which is Nov 29.",
+  "published_at": "2026-12-01T21:06:26+0000",
+  "media_id": "18135793405763584",
+  "permalink": "https://www.instagram.com/reel/Dga59d9uCl6/",
+  "comment_id": "18092567495698155",
+  "comment_pinned": false
 }
