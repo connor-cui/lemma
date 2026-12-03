@@ -1,10 +1,10 @@
 Free AMC 10, AMC 12 and AIME practice: real past contest problems, timed, with full solutions.
 
-AMC season is here and AIME is next. Lemma is a free site built for exactly this: pick a test, start the clock, and see the full solution the moment you answer. Miss one? You get one more try first.
+AMC season is here and AIME is next. Lemma is a free site built for exactly this: pick a test, start the clock, and see the full solution the moment you answer. Miss one? You get one more try first. And every day there's a mini: five problems, fifteen minutes, one leaderboard.
 
 Send this to the friend you're taking the AMC with.
 
 Free at lemma.math-prep.workers.dev (link in bio). No account needed.
-(Leaderboard shown is an example.) Problems © MAA.
+(Leaderboard names are examples.) Problems © MAA.
 
 #AMC10 #AMC12 #AIME #mathcompetition

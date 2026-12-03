@@ -4,126 +4,54 @@
   "type": "reel",
   "format": "launch-announcement",
   "problem": null,
-  "scheduled": "2026-11-29T19:45:00-05:00",
+  "scheduled": "2026-12-03T19:30:00-05:00",
   "video": "reel.mp4",
   "cover": "cover.jpg",
-  "alt_text": "Launch reel for Lemma, free AMC and AIME practice. A real 2024 AMC 10A problem is answered on the live site: a wrong pick gets 'One try left', the second pick is correct, then the full solution. Quick shots show the problem of the day, filtering problems by contest, a full past AMC on a 75-minute clock and the 25-question diagnostic. An example leaderboard shows 'you' climbing to first place as a gold trophy rises in with a short burst of confetti. Ends on: Free AMC & AIME practice, 16,926 real past problems, no account, lemma.math-prep.workers.dev, link in bio.",
-  "note_owner_request": "v3 of the owner-requested launch announcement (2026-11-26), rebuilt from reports/2026-11-26_competitor-researcher_launch-video-craft.md. The leaderboard is an example (made-up handles), noted in the caption.",
-  "baked_audio": "Original track synthesised in code (no samples): 120 BPM in C, Fmaj7-G6-Em7-Am7, pad, bass, light drums and pluck arpeggio, building into the trophy at 28.0 s and resolving on Cadd9; a short drop-out after 'Correct'; UI sounds (taps, wrong note, correct hit) with the music ducked under them. No third-party music.",
+  "alt_text": "Launch reel for Lemma, free AMC and AIME practice. A real AMC exam starts with the clock running under the text '75 minutes. 25 problems. And your practice is spread across 12 PDFs.' Then the problem finder narrows every real AMC and AIME problem by contest; an AMC 10 problem is answered wrong, then right on the second try, then the full solution. Today's mini starts: 5 problems in 15 minutes, the same five for everyone, then today's leaderboard (example names). The diagnostic starts, and it ends on: Free AMC & AIME practice, 16,926 real past problems, no account, lemma.math-prep.workers.dev, link in bio.",
   "app_audio_suggestion": "Optional, only when posting by hand in the app: an upbeat, lyric-free electronic or future-bass instrumental from Instagram's library around 120 BPM (search \"tech product launch\" or \"upbeat electronic\"; prefer one with the trending arrow), music at about 30-40% and original audio at about 60% so the whooshes and drop still land. If unsure, keep the original audio.",
-  "timeline_s": {
-    "attempt": [
-      0,
-      10
-    ],
-    "solution": [
-      10,
-      13
-    ],
-    "daily": [
-      13,
-      16
-    ],
-    "finder": [
-      16,
-      19.5
-    ],
-    "exam": [
-      19.5,
-      22.5
-    ],
-    "diagnostic": [
-      22.5,
-      26
-    ],
-    "leaderboard": [
-      26,
-      31
-    ],
-    "end": [
-      31,
-      34.5
-    ]
-  },
-  "on_screen_labels": [
-    "Can you solve this AMC 10 problem?",
-    "Wrong? You get one more try.",
-    "Then the full solution.",
-    "A new problem every day.",
-    "Filter every problem by contest.",
-    "Full past AMCs, on a real clock.",
-    "25 questions to find your level.",
-    "Free AMC & AIME practice"
-  ],
   "claims_checked": "16,926 problems from the live homepage on 2026-11-26; grading, one more try, solution, problem of the day, contest filters, 75-minute exam clock and the 25-question diagnostic all filmed on the live site the same day. Leaderboard is labelled EXAMPLE. No user counts or score claims.",
-  "probe": {
-    "duration_s": 34.5,
-    "w": 1080,
-    "h": 1920,
-    "fps": "30/1",
-    "size_mb": 5.47,
-    "clock_ticks": [
-      19.57,
-      20.3,
-      21.3,
-      22.3
-    ],
-    "shots": [
-      {
-        "id": "solve",
-        "start": 0,
-        "dur": 10,
-        "in": null
-      },
-      {
-        "id": "solution",
-        "start": 10,
-        "dur": 3,
-        "in": "cut"
-      },
-      {
-        "id": "potd",
-        "start": 13,
-        "dur": 3,
-        "in": "push"
-      },
-      {
-        "id": "finder",
-        "start": 16,
-        "dur": 3.5,
-        "in": "push"
-      },
-      {
-        "id": "exam",
-        "start": 19.5,
-        "dur": 3,
-        "in": "push"
-      },
-      {
-        "id": "diag",
-        "start": 22.5,
-        "dur": 3.5,
-        "in": "push"
-      },
-      {
-        "id": "board",
-        "start": 26,
-        "dur": 5,
-        "in": "push"
-      },
-      {
-        "id": "end",
-        "start": 31,
-        "dur": 3.5,
-        "in": "push"
-      }
-    ]
-  },
   "answer_shown_in_media": false,
   "pinned_comment": "pinned_comment.txt",
   "pinned_comment_note": "Owner-approved 2026-11-26: a question to drive comments plus the site link (links in captions are not clickable).",
   "hold_reason": "Owner posts this one by hand in the Instagram app with licensed music (Steve Lacy), which the API cannot attach. 2026-11-26.",
   "music": "\"O Yeah\" by Steve Lacy from Instagram's music library, song at about 30%, original audio at about 80% (owner's pick, 2026-11-26).",
-  "video_note": "reel.mp4 is the app version: UI sounds only, no music bed, so the Steve Lacy song added in the app sits on top cleanly.",
-  "rescheduled": "Moved one day earlier on 2026-11-27 (owner): the launch slot the research picked is Sunday evening, which is Nov 29."
+  "video_note": "reel.mp4 is 32 s, UI sounds only, no music. Once the owner sends the voiceover it gets mixed in and the cut is re-timed to it.",
+  "rescheduled": "Moved one day earlier on 2026-11-27 (owner): the launch slot the research picked is Sunday evening, which is Nov 29.",
+  "version": "v4 (2026-12-03): owner said v3 was weak. Cut to a voiceover the owner records (voiceover.txt), no music bed, adds minis and a minis leaderboard with made-up names.",
+  "voiceover": "voiceover.txt",
+  "shots_s": {
+    "exam": [
+      0,
+      4
+    ],
+    "finder": [
+      4,
+      7
+    ],
+    "solve": [
+      7,
+      14.5
+    ],
+    "solution": [
+      14.5,
+      16.5
+    ],
+    "mini": [
+      16.5,
+      22
+    ],
+    "leaderboard": [
+      22,
+      25
+    ],
+    "diagnostic": [
+      25,
+      28
+    ],
+    "end": [
+      28,
+      32
+    ]
+  },
+  "build": "social/.tmp/announce/v4 (record.mjs, compose.mjs; git-ignored). The leaderboard and mini start were answered inside the recording browser, so nothing was written to the live leaderboard."
 }

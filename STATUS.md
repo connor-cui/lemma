@@ -1,7 +1,7 @@
 ---
 state: active
 updated: 2026-11-28
-waiting_on_me: "Post the launch reel from your phone Thu Dec 3 7:30 pm ET (resent to email 2026-12-02; it missed Nov 29); post the carousel Fri Dec 4 instead of Thu; pin the answer comment after each challenge reel; add the bio link in the Instagram app"
+waiting_on_me: "Record the launch reel voiceover (script and reel v4 in Gmail, 2026-12-03) and send it back; post the reel Thu Dec 3 or Fri Dec 4 7:30 pm ET; post the carousel the day after; pin the answer comment after each challenge reel; add the bio link"
 next: "Critics' fix list done; waiting on the owner for the next task"
 ---
 
