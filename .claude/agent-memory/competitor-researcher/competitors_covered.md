@@ -26,3 +26,5 @@ Coverage log (update each run; diff numbers against these next time).
 
 **Why:** caller wants to build on prior work, not repeat it.
 **How to apply:** next social pass, re-check these counts and look in-app for TikTok #AMC10/#AIME creators. See [[research-access-limits]].
+
+- **2026-12-04 weekly scan** (reports/2026-12-04_competitor-researcher_weekly.md): search-only (IG + developers.facebook.com blocked by network allowlist). Found: "Teacher Don't Be Angry" lip-sync trend (wk of Nov 18, vendor source), math-club "67" meme reel (3.5M views), no LIVE/AoPS/Brilliant news, no IG/Graph API change after Sep 16 2026 changelog item. Follower counts NOT refreshed. Unmined: modash.io US math influencer list.
