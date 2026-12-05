@@ -15,3 +15,5 @@ scheduled run cannot fix it. The owner must add lemma.math-prep.workers.dev to t
 Node fetch also needs NODE_USE_ENV_PROXY=1 and NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt. Statements
 for the three problems were never seen, so check them before posting. Playwright chromium is at
 /opt/pw-browsers/chromium (set LEMMA_BROWSER).
+
+2026-12-05 re-run: site still blocked (CONNECT 403); content/ absent, so no problem text available offline. PR #10 left as plan-only; nothing rendered. Owner must allow lemma.math-prep.workers.dev, then re-run.
