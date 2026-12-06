@@ -5,6 +5,8 @@ metadata:
   type: project
 ---
 
+**Cadence changed 2026-12-06 (owner): post once every day, 7 a week.** The every-other-day notes below are history.
+
 As of 2026-11-25 the Lemma Instagram account does not exist yet. Launch week, re-timed on
 2026-11-25 to every other day (owner: 3-4 posts a week): Mon 11-30 16:00 launch announcement reel
 (`2026-11-30-announce-lemma`), Wed 12-02 16:00 reel amc10-2024a-1, Fri 12-04 19:30 carousel

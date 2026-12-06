@@ -23,7 +23,7 @@ v1 (a "meet Lemma" product post, a static problem image and a 4-slide solution) 
   folder has `pinned_comment.txt` (answer letter + value, 2-4 line plain-text solution, "Did you get
   it? More like this: link in bio"), posted from the account and pinned right after publishing.
   Walkthrough carousels may still show the answer on a later slide, and also get a pinned comment;
-- cadence (owner, 2026-11-25): post every other day, 3-4 times a week, at the playbook's ET slots
+- cadence (owner, 2026-12-06): post once every day, 7 a week, one per day (was every other day), at the playbook's ET slots
   (weekday Reels 4 p.m., carousels 7:30 p.m., Sunday 8 p.m.).
 
 | # | Date (ET) | Format | Problem id | Key (pinned comment only) | Hook (first line of caption / on-screen title) | Status |

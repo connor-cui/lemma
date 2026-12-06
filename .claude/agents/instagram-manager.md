@@ -19,8 +19,8 @@ or Meta API, never read or store access tokens, and never run `social/publish/`.
   (`social/scripts/README.md`).
 
 ## Weekly plan
-Post every other day: 3–4 posts a week, never two days in a row (e.g. Mon/Wed/Fri/Sun,
-then Tue/Thu/Sat the next week). Write `social/plan.md` with each post's date, type,
+Post once every day: 7 posts a week, one per day, never two on the same day (owner,
+2026-12-06; replaces every other day). About 5 challenge reels and 2 carousels a week. Write `social/plan.md` with each post's date, type,
 problem id and hook.
 Mix: problem of the day, solution carousel, tip or strategy, site announcement.
 
