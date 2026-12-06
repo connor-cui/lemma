@@ -191,22 +191,22 @@ dd { margin: 0; min-width: 0; font-size: 14px; }
       <h1>Lemma HQ</h1>
       <p class="sub">The robot workshop behind Lemma. One lead robot hands out jobs; each station has robots with one job each. Typing robots are working, sleeping ones are idle, and a robot waving a sign needs you.</p>
     </div>
-    <div class="meta">Updated 2026-12-03<br><a href="https://lemma.math-prep.workers.dev" target="_blank" rel="noopener">lemma.math-prep.workers.dev</a></div>
+    <div class="meta">Updated 2026-12-06<br><a href="https://lemma.math-prep.workers.dev" target="_blank" rel="noopener">lemma.math-prep.workers.dev</a></div>
   </header>
 
   <div class="top">
     <section class="panel waiting" aria-labelledby="needs-h">
       <div class="label" id="needs-h">Waiting on you · 9</div>
       <ol>
-        <li><strong>Merge PR #2, Lead: daily status</strong> (5 days old).</li>
-        <li><strong>Merge PR #5, Research: weekly scan</strong> (4 days old). It has merge conflicts with the default branch; resolve or ask the Lead to rebase it.</li>
-        <li><strong>PR #10, Instagram posts for Dec 7-13</strong> (3 days old): not ready to merge, no media were rendered. Blocked until <code>lemma.math-prep.workers.dev</code> is on the environment's allowed hosts.</li>
+        <li><strong>Merge PR #2, Lead: daily status</strong> (7 days old).</li>
+        <li><strong>Merge PR #5, Research: weekly scan</strong> (6 days old). It has merge conflicts with the default branch; resolve or ask the Lead to rebase it.</li>
+        <li><strong>PR #10, Instagram posts for Dec 7-13</strong> (5 days old; planned every other day, now needs 7 daily posts): not ready to merge, no media were rendered. Blocked until <code>lemma.math-prep.workers.dev</code> is on the environment's allowed hosts.</li>
         <li><strong>Record the launch reel voiceover</strong> and send it back. The launch reel missed Nov 29; v4 (hook, minis, leaderboard with made-up names, no music) and the script are in your Gmail (2026-12-03). Then post it Thu Dec 3 or Fri Dec 4 at 7:30 p.m. ET.</li>
         <li><strong>Pin the answer comment</strong> on the Dec 1 challenge reel (it posted on its own) and on the Sat Dec 5 reel.</li>
         <li><strong>Post the carousel by hand</strong> the day after the launch reel, not the same evening. The Sat Dec 5 reel posts on its own at 8 p.m. ET.</li>
         <li><strong>Add the website link</strong> to @lemma_math_prep's bio in the Instagram app (Edit profile, then Links).</li>
         <li><strong>Confirm the minis database is live:</strong> run <code>wrangler d1 migrations apply trainer --remote</code> if migration 0002 isn't applied, and set the <code>MINI_SALT</code> secret.</li>
-        <li><strong>Blocked: QA can't reach the live site</strong> from cloud runs (checked again 2026-12-01). Allow <code>lemma.math-prep.workers.dev</code> and add a setup script that installs dependencies; the 2026-11-28 design and type changes are untested.</li>
+        <li><strong>Blocked: QA can't reach the live site</strong> from cloud runs (checked again 2026-12-03). Allow <code>lemma.math-prep.workers.dev</code> and add a setup script that installs dependencies; the 2026-11-28 design and type changes are untested.</li>
       </ol>
     </section>
     <section class="panel live" aria-labelledby="live-h">
@@ -271,7 +271,7 @@ dd { margin: 0; min-width: 0; font-size: 14px; }
       </div>
       <dl>
         <div><dt>Job</dt><dd>Checks grading, exams, saving and offline work end to end, then the site on phones, tablets and browsers.</dd></div>
-        <div><dt>Now</dt><dd>Blocked again: the check of the design and type changes couldn't run, live site unreachable from cloud runs. <span class="date">2026-12-01</span></dd></div>
+        <div><dt>Now</dt><dd>Blocked again: the check of the design and type changes couldn't run, live site unreachable from cloud runs. <span class="date">2026-12-03</span></dd></div>
         <div><dt>Last</dt><dd>Code-read of minis, diagnostic and search: 1 major to confirm, 3 minor <span class="date">2026-11-26</span></dd></div>
       </dl>
       <button class="assign" data-prompt="Have technical-qa and website-qa test the problem of the day and the problem map on the built site. Each writes one report to reports/; summarize the problems that matter.">Copy task prompt</button>
@@ -306,7 +306,7 @@ dd { margin: 0; min-width: 0; font-size: 14px; }
       </div>
       <dl>
         <div><dt>Now</dt><dd>Launch reel v4 rebuilt to a voiceover script: a hook, minis and a leaderboard with made-up names, no music. Waiting on your voiceover, then it gets mixed in. <span class="date">2026-12-03</span></dd></div>
-        <div><dt>Next</dt><dd>Dec 1 challenge reel posted on its own. Launch reel Thu Dec 3 or Fri Dec 4, carousel the day after, Sat Dec 5 reel posts on its own. Dec 7-13 plan is in PR #10 with no media yet.</dd></div>
+        <div><dt>Next</dt><dd>Posting once every day from now on (your call, 2026-12-06): 7 posts a week, about 5 reels and 2 carousels. Saturday's planning run makes all 7. Dec 7-13 has no rendered posts yet (PR #10). <span class="date">2026-12-06</span></dd></div>
         <div><dt>Email</dt><dd>When a post is due, you get its media, caption, pinned comment and sound by email. Live and tested: the test email reached your Gmail. <span class="date">2026-11-27</span></dd></div>
         <div><dt>Account</dt><dd>@lemma_math_prep, linked to the Lemma Publisher app.</dd></div>
       </dl>
@@ -360,7 +360,7 @@ dd { margin: 0; min-width: 0; font-size: 14px; }
       <li>Each block is when a robot starts. Most runs take 1 to 15 minutes; they don't have working hours beyond that.</li>
       <li>Dotted lines: the publisher checks at 5 past every hour, all day and night, started by a Cloudflare timer (live 2026-11-27; GitHub's own slower timer is the backup).</li>
       <li>Build, QA lab and Design studio have no schedule. They work when you ask in a Lemma session.</li>
-      <li>Social planning runs Saturdays at 9 a.m. and sends next week's posts as a pull request. The Lead runs Sun, Tue and Thu only, to save usage; Sunday's round catches Friday's research and Saturday's posts.</li>
+      <li>Social planning runs Saturdays at 9 a.m. and sends next week's 7 daily posts as a pull request. The Lead runs Sun, Tue and Thu only, to save usage; Sunday's round catches Friday's research and Saturday's posts.</li>
     </ul>
   </section>
 
