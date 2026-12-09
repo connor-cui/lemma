@@ -1,4 +1,4 @@
-// Ask Lemma (docs/m2/chatbot.md): the floating button that opens the math tutor. Mounted once in
+// Ask Lemma (docs/m2/chatbot.md): the header button that opens the math tutor. Mounted once in
 // Base.astro. Kept tiny on purpose: the panel, the Markdown renderer and KaTeX load with a dynamic
 // import only when the panel first opens, so no page's first-load JS grows by more than this file.
 // Hidden and disabled while a mock exam is running (the split exam, or a timed answer sheet).
@@ -71,15 +71,16 @@ export default function MathChat({ problemId }: Props) {
       <button
         ref={buttonRef}
         type="button"
-        class="ask-fab"
+        class="ask-trigger"
         data-testid="ask-lemma"
+        aria-label="Ask Lemma"
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={show}
-        hidden={open}
+        disabled={open}
       >
         <svg
-          class="ask-fab-icon"
+          class="ask-trigger-icon"
           viewBox="0 0 24 24"
           width="20"
           height="20"
@@ -91,7 +92,7 @@ export default function MathChat({ problemId }: Props) {
         <span>Ask Lemma</span>
       </button>
       {loadError && (
-        <p class="ask-fab-error" role="status">
+        <p class="ask-trigger-error" role="status">
           The tutor couldn’t load. Check your connection and try again.
         </p>
       )}

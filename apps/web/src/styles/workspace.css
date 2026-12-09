@@ -1,0 +1,464 @@
+/* The practice workspace uses the same paper and ink across navigation, discovery, and solving. */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.topbar .wordmark-text {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+}
+
+.topnav .nav-overflow {
+  display: none;
+}
+
+.header-menu {
+  position: relative;
+}
+
+.header-menu > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  gap: var(--sp-1);
+  padding-inline: var(--sp-1);
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+.header-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.header-menu > ul {
+  position: absolute;
+  z-index: 1;
+  inset: 100% 0 auto auto;
+  width: 11rem;
+  margin: 0;
+  padding: var(--sp-1);
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-2);
+}
+
+.header-menu a {
+  display: flex;
+  padding-inline: var(--sp-3);
+}
+
+.header-tutor {
+  position: relative;
+  flex: none;
+}
+
+.ask-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: var(--target);
+  min-width: var(--target);
+  padding-inline: var(--sp-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--accent);
+  font: 500 var(--fs-ui) / var(--lh-ui) var(--font-ui);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ask-trigger:hover,
+.header-menu[open] > summary {
+  background: var(--surface-hover);
+}
+
+.ask-trigger-icon {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.ask-trigger-error {
+  position: absolute;
+  inset: 100% 0 auto auto;
+  width: min(16rem, calc(100vw - 2 * var(--gutter)));
+  margin: 0;
+  padding: var(--sp-3);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-2);
+  font-size: var(--fs-small);
+}
+
+@media (min-width: 360px) {
+  .header-menu .menu-exams {
+    display: none;
+  }
+}
+
+@media (min-width: 440px) {
+  .header-menu .menu-practice {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .topnav .nav-more {
+    display: none;
+  }
+
+  .topnav .nav-overflow {
+    display: block;
+  }
+}
+
+@media (max-width: 559px) {
+  .header-actions {
+    gap: 0;
+  }
+
+  .ask-trigger > span {
+    display: none;
+  }
+}
+
+@media (max-width: 439px) {
+  .topnav .nav-practice {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .topnav .nav-exams {
+    display: none;
+  }
+}
+
+/* Home: an editorial opening and a practice sheet, followed by the other ways to study. */
+.landing .landing-hero {
+  margin-top: 0;
+  row-gap: var(--sp-5);
+}
+
+.landing .landing-h1 {
+  max-width: 15ch;
+}
+
+.landing .landing-lede {
+  max-width: 34ch;
+}
+
+.landing .landing-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  color: var(--ink-2);
+}
+
+.landing .specimen {
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-xs);
+  box-shadow: none;
+}
+
+.landing-practice-links {
+  display: grid;
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+  list-style: none;
+  border-block: 1px solid var(--line-strong);
+}
+
+.landing-practice-links > li {
+  min-width: 0;
+  padding: var(--sp-4) 0;
+}
+
+.landing-practice-links > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.landing-practice-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-height: var(--target);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.landing-practice-links a:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.landing-practice-links h3 {
+  margin: 0;
+}
+
+.landing-practice-links a > span {
+  color: var(--accent);
+}
+
+.landing-practice-links p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.landing-features > .storage-status {
+  margin-top: var(--sp-4);
+}
+
+@media (min-width: 760px) {
+  .landing-practice-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .landing-practice-links > li {
+    padding-inline: var(--sp-5);
+  }
+
+  .landing-practice-links > li:first-child {
+    padding-left: 0;
+  }
+
+  .landing-practice-links > li + li {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 639px) {
+  .landing .landing-h1 {
+    line-height: 1.08;
+  }
+
+  .landing .landing-lede {
+    margin-top: var(--sp-3);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+  }
+
+  .landing .landing-ctas {
+    margin-top: var(--sp-4);
+  }
+
+  .landing .landing-proof {
+    margin-top: var(--sp-3);
+  }
+
+  .landing .specimen-figure {
+    float: right;
+    width: 34%;
+    margin: 0 0 var(--sp-2) var(--sp-3);
+  }
+
+  .landing .specimen-statement::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+
+  .landing .specimen .answer-bar {
+    position: static;
+    min-height: 0;
+    margin-inline: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .landing .specimen .answer-bar-status {
+    display: none;
+  }
+
+  .problem-layout .statement {
+    --fig-cap: clamp(8rem, 27svh, 13rem);
+  }
+}
+
+@media (max-width: 359px) {
+  .problem-layout .answer-form > .answer-bar {
+    position: static;
+    min-height: 0;
+    margin-inline: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .problem-layout .answer-form [data-testid="choose-answer"] {
+    display: none;
+  }
+
+  .problem-layout.is-stacked .choices.choices-row .choice {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: start;
+  }
+
+  .problem-layout.is-stacked .choices.choices-row .choice-letter {
+    width: 24px;
+    height: 24px;
+    font-size: var(--fs-caption);
+  }
+
+  .problem-layout .statement {
+    --fig-cap: clamp(8rem, 24svh, 12rem);
+  }
+}
+
+/* The count and active contest scope stay with the results. On narrow screens the filter form opens in flow. */
+.problems-finder .finder-head {
+  margin-bottom: var(--sp-4);
+}
+
+.problems-finder .finder-head .lede {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.finder .finder-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: var(--sp-2) 0 var(--sp-3);
+}
+
+.finder-quick .btn {
+  gap: var(--sp-2);
+}
+
+.finder-quick .btn[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-wash);
+  border-color: var(--accent);
+}
+
+.finder-controls {
+  min-width: 0;
+  margin: 0 0 var(--sp-4);
+  padding: var(--sp-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.finder-controls-title {
+  margin: 0;
+}
+
+.finder-controls .finder-contests {
+  margin: var(--sp-3) 0;
+}
+
+.finder-controls .finder-filters {
+  margin: var(--sp-3) 0 0;
+}
+
+.finder-controls :is(.fchip, .select) {
+  min-height: var(--target);
+  max-width: 100%;
+}
+
+.finder .finder-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-3);
+  align-items: start;
+  margin: var(--sp-3) 0;
+  padding: var(--sp-3) 0 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.finder-summary {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.finder-summary .finder-count,
+.finder-summary .finder-scope {
+  margin: 0;
+}
+
+.finder-summary .finder-scope {
+  color: var(--ink-2);
+}
+
+@media (max-width: 1023px) {
+  .finder-controls:not(.is-open) {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .problems-finder .finder {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    column-gap: var(--sp-5);
+    align-items: start;
+    max-width: none;
+  }
+
+  .problems-finder .finder > * {
+    grid-column: 1;
+  }
+
+  .finder-inputs {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-2);
+  }
+
+  .finder-inputs .finder-search {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .finder-inputs .finder-quick {
+    flex: none;
+    margin: 0;
+  }
+
+  .problems-finder .finder > .finder-controls {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
+
+  .finder :is(.finder-filter-toggle, .finder-filter-done) {
+    display: none;
+  }
+
+  .finder-controls .finder-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .finder-controls .finder-filters select {
+    width: 100%;
+  }
+}
+
+.finder-filter-done {
+  margin-top: var(--sp-3);
+}

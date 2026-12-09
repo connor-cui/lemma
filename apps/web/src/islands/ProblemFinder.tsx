@@ -98,6 +98,8 @@ export default function ProblemFinder({ base, contests }: Props) {
   const [y, setY] = useState(init.get('y') ?? '');
   const [n, setN] = useState(init.get('n') ?? '');
   const [st, setSt] = useState(init.get('st') ?? '');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const filtersToggle = useRef<HTMLButtonElement>(null);
   const [saved, setSavedView] = useState(init.get('saved') === '1');
   const [sort, setSort] = useState(init.get('sort') ?? (init.get('saved') === '1' ? 'saved' : 'new'));
   /** Saved problem id -> when it was saved (null until read). */
@@ -177,7 +179,7 @@ export default function ProblemFinder({ base, contests }: Props) {
         setErr('');
         setData({ ...cache.current });
       })
-      .catch(() => live && setErr("Couldn’t load the problem list. Check your connection and reload."));
+      .catch(() => live && setErr('Couldn’t load the problem list. Check your connection and reload.'));
     return () => {
       live = false;
     };
@@ -290,6 +292,10 @@ export default function ProblemFinder({ base, contests }: Props) {
   }
 
   const groups = [...new Set(contests.map((c) => c.group))];
+  const contestLabels = contests.filter((c) => sel.includes(c.id)).map((c) => c.label);
+  const contestScope =
+    contestLabels.length > 4 ? `${contestLabels.length} contests selected` : contestLabels.join(' · ');
+  const changed = Boolean(k || d || y || n || st || saved || sort !== 'new' || sel.join() !== DEFAULT.join());
   const chip = (c: Contest) => (
     <li key={c.id}>
       <button
@@ -306,127 +312,155 @@ export default function ProblemFinder({ base, contests }: Props) {
 
   return (
     <div class="finder">
-      <div class="finder-search">
-        <label for="finder-k" class="visually-hidden">
-          Search problems
-        </label>
-        <input
-          id="finder-k"
-          type="search"
-          class="input"
-          placeholder='Search: "triangle", "2019 AMC 10B #17", "probability"'
-          value={k}
-          autocomplete="off"
-          onInput={(e) => setK((e.target as HTMLInputElement).value)}
-        />
-      </div>
+      <div class="finder-inputs">
+        <div class="finder-search">
+          <label for="finder-k" class="visually-hidden">
+            Search problems
+          </label>
+          <input
+            id="finder-k"
+            type="search"
+            class="input"
+            placeholder="Try “triangle” or “2019 AMC 10B #17”"
+            value={k}
+            autocomplete="off"
+            onInput={(e) => setK((e.target as HTMLInputElement).value)}
+          />
+        </div>
 
-      {/* Density review DENS-06: from 1280 px the saved toggle, contests, filters and the count sit in a
-          sticky rail beside the search and the list. */}
-      <div class="finder-side">
-      <div class="saved-entry">
+        <div class="finder-quick">
+          <button
+            type="button"
+            id="finder-saved"
+            class="btn"
+            aria-pressed={saved}
+            onClick={() => showSaved(!saved)}
+            data-testid="finder-saved"
+          >
+            <BookmarkIcon />
+            Saved{marks ? ` (${marks.size.toLocaleString('en-US')})` : ''}
+          </button>
+          <button
+            type="button"
+            class="btn finder-filter-toggle"
+            ref={filtersToggle}
+            aria-controls="finder-controls"
+            aria-expanded={filtersOpen}
+            onClick={() => setFiltersOpen(!filtersOpen)}
+          >
+            Filters <span aria-hidden="true">{filtersOpen ? '−' : '+'}</span>
+          </button>
+        </div>
+      </div>
+      {saved && (
+        <p class="finder-saved-note t-small">
+          Only problems you saved on this device, from every contest.{' '}
+          <button type="button" class="link-button" onClick={() => showSaved(false)}>
+            Show all problems
+          </button>
+        </p>
+      )}
+
+      <section
+        class={filtersOpen ? 'finder-controls is-open' : 'finder-controls'}
+        aria-label="Filters"
+        id="finder-controls"
+      >
+        <h2 class="finder-controls-title t-h3">Filters</h2>
+        <fieldset class="finder-contests" hidden={saved}>
+          <legend class="visually-hidden">Contests</legend>
+          {groups.map((g) => {
+            const items = contests.filter((c) => c.group === g);
+            const on = items.filter((c) => sel.includes(c.id)).length;
+            return g === 'Tournaments' ? (
+              <details class="finder-more" key={g}>
+                <summary class="fchip">Tournaments{on ? ` · ${on}` : ''}</summary>
+                <ul class="fchips">{items.map(chip)}</ul>
+              </details>
+            ) : (
+              <ul class="fchips" key={g}>
+                {items.map(chip)}
+              </ul>
+            );
+          })}
+        </fieldset>
+
+        <div class="finder-filters">
+          <label>
+            <span class="visually-hidden">Difficulty</span>
+            <select class="select" value={d} onChange={(e) => setD((e.target as HTMLSelectElement).value)}>
+              {BANDS.map((b) => (
+                <option value={b.id}>{b.label}</option>
+              ))}
+              {d && !BANDS.some((b) => b.id === d) && <option value={d}>D {d}</option>}
+            </select>
+          </label>
+          <label>
+            <span class="visually-hidden">Status</span>
+            <select class="select" value={st} onChange={(e) => setSt((e.target as HTMLSelectElement).value)}>
+              <option value="">Any status</option>
+              <option value="untried">Not tried yet</option>
+              <option value="solved">Solved</option>
+              <option value="missed">Missed</option>
+              <option value="tried">Tried, not finished</option>
+            </select>
+          </label>
+          <label>
+            <span class="visually-hidden">Years</span>
+            <select class="select" value={y} onChange={(e) => setY((e.target as HTMLSelectElement).value)}>
+              {YEARS.map((o) => (
+                <option value={o.id}>{o.label}</option>
+              ))}
+              {y && !YEARS.some((o) => o.id === y) && <option value={y}>Years {y}</option>}
+            </select>
+          </label>
+          <label>
+            <span class="visually-hidden">Sort</span>
+            <select
+              class="select"
+              value={sort}
+              onChange={(e) => setSort((e.target as HTMLSelectElement).value)}
+            >
+              <option value="new">Newest first</option>
+              <option value="old">Oldest first</option>
+              <option value="d_asc">Easiest first</option>
+              <option value="d_desc">Hardest first</option>
+              {saved && <option value="saved">Recently saved</option>}
+            </select>
+          </label>
+        </div>
         <button
           type="button"
-          id="finder-saved"
-          class="fchip fchip-saved"
-          aria-pressed={saved}
-          onClick={() => showSaved(!saved)}
-          data-testid="finder-saved"
+          class="btn btn-primary finder-filter-done"
+          onClick={() => {
+            setFiltersOpen(false);
+            filtersToggle.current?.focus();
+          }}
         >
-          <BookmarkIcon />
-          Saved{marks ? ` (${marks.size.toLocaleString('en-US')})` : ''}
+          Done
         </button>
-        {saved && (
-          <p class="finder-saved-note t-small">
-            Only problems you saved on this device, from every contest.{' '}
-            <button type="button" class="link-button" onClick={() => showSaved(false)}>
-              Show all problems
-            </button>
-          </p>
-        )}
-      </div>
-
-      <fieldset class="finder-contests" hidden={saved}>
-        <legend class="visually-hidden">Contests</legend>
-        {groups.map((g) => {
-          const items = contests.filter((c) => c.group === g);
-          const on = items.filter((c) => sel.includes(c.id)).length;
-          return g === 'Tournaments' ? (
-            <details class="finder-more" key={g}>
-              <summary class="fchip">Tournaments{on ? ` · ${on}` : ''}</summary>
-              <ul class="fchips">{items.map(chip)}</ul>
-            </details>
-          ) : (
-            <ul class="fchips" key={g}>
-              {items.map(chip)}
-            </ul>
-          );
-        })}
-      </fieldset>
-
-      <div class="finder-filters">
-        <label>
-          <span class="visually-hidden">Difficulty</span>
-          <select class="select" value={d} onChange={(e) => setD((e.target as HTMLSelectElement).value)}>
-            {BANDS.map((b) => (
-              <option value={b.id}>{b.label}</option>
-            ))}
-            {d && !BANDS.some((b) => b.id === d) && <option value={d}>D {d}</option>}
-          </select>
-        </label>
-        <label>
-          <span class="visually-hidden">Status</span>
-          <select class="select" value={st} onChange={(e) => setSt((e.target as HTMLSelectElement).value)}>
-            <option value="">Any status</option>
-            <option value="untried">Not tried yet</option>
-            <option value="solved">Solved</option>
-            <option value="missed">Missed</option>
-            <option value="tried">Tried, not finished</option>
-          </select>
-        </label>
-        <label>
-          <span class="visually-hidden">Years</span>
-          <select class="select" value={y} onChange={(e) => setY((e.target as HTMLSelectElement).value)}>
-            {YEARS.map((o) => (
-              <option value={o.id}>{o.label}</option>
-            ))}
-            {y && !YEARS.some((o) => o.id === y) && <option value={y}>Years {y}</option>}
-          </select>
-        </label>
-        <label>
-          <span class="visually-hidden">Sort</span>
-          <select
-            class="select"
-            value={sort}
-            onChange={(e) => setSort((e.target as HTMLSelectElement).value)}
-          >
-            <option value="new">Newest first</option>
-            <option value="old">Oldest first</option>
-            <option value="d_asc">Easiest first</option>
-            <option value="d_desc">Hardest first</option>
-            {saved && <option value="saved">Recently saved</option>}
-          </select>
-        </label>
-      </div>
+      </section>
 
       <div class="finder-bar">
-        <p class="finder-count" role="status" aria-live="polite">
-          {loading
-            ? 'Loading problems…'
-            : err ||
-              `${results.length.toLocaleString('en-US')} ${results.length === 1 ? 'problem' : 'problems'}`}
-        </p>
+        <div class="finder-summary">
+          <p class="finder-count" role="status" aria-live="polite">
+            {loading
+              ? 'Loading problems…'
+              : err ||
+                `${results.length.toLocaleString('en-US')} ${results.length === 1 ? 'problem' : 'problems'}`}
+          </p>
+          <p class="finder-scope t-small">{saved ? 'Saved on this device' : contestScope}</p>
+        </div>
         <div class="btn-row">
-          {(k || d || y || n || st || saved || sort !== 'new' || sel.join() !== DEFAULT.join()) && (
+          {changed && (
             <button type="button" class="btn" onClick={reset}>
               Reset
             </button>
           )}
-          <button type="button" class="btn btn-primary" disabled={results.length === 0} onClick={random}>
+          <button type="button" class="btn" disabled={results.length === 0} onClick={random}>
             Random problem
           </button>
         </div>
-      </div>
       </div>
 
       <ul class="finder-list" aria-label="Problems">
@@ -436,14 +470,24 @@ export default function ProblemFinder({ base, contests }: Props) {
             <li key={r[0]}>
               <a class={`frow${s ? ` is-${s}` : ''}`} href={r[0]}>
                 <span class="frow-mark" aria-hidden="true">
-                  {s === 'solved' ? <Glyph name="check" /> : s === 'missed' ? <Glyph name="cross" /> : s === 'tried' ? '•' : ''}
+                  {s === 'solved' ? (
+                    <Glyph name="check" />
+                  ) : s === 'missed' ? (
+                    <Glyph name="cross" />
+                  ) : s === 'tried' ? (
+                    '•'
+                  ) : (
+                    ''
+                  )}
                 </span>
                 <span class="frow-main">
                   <span class="frow-label">
                     {r[2]}
                     {s && <span class="visually-hidden">, {s}</span>}
                   </span>
-                  <span class="frow-preview">{r[3] ? renderPreview(previewParts(r[3])) : 'Open to read the problem.'}</span>
+                  <span class="frow-preview">
+                    {r[3] ? renderPreview(previewParts(r[3])) : 'Open to read the problem.'}
+                  </span>
                 </span>
                 <span class="frow-meta">
                   {r[7] & 1 ? (

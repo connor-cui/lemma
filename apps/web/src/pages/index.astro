@@ -1,7 +1,5 @@
 ---
-// Landing (visual spec §4.1). Bands, separated by --space-landing: the hero (text, and a static
-// specimen of original problem 1 as the product shot), three features, the difficulty band and the
-// sources link. Work first: the H1, the lede and both buttons sit above the fold on a phone.
+// Home pairs the entry points with a real, answerable problem.
 import ExamCard from '../components/ExamCard.astro';
 import Specimen from '../components/Specimen.astro';
 import '../styles/practice.css';
@@ -10,19 +8,9 @@ import InstallPrompt from '../islands/InstallPrompt';
 import StorageStatus from '../islands/StorageStatus';
 import Base from '../layouts/Base.astro';
 import { EXAMS, META, TEXT_PROBLEMS } from '../lib/data';
-import { CONTEST_LABEL, CONTEST_ORDER } from '../lib/routes';
 import { fmtCount, publicSite, SITE_DESCRIPTION, SITE_DESCRIPTOR, SITE_NAME } from '../lib/site';
 
-// BRAND-RA-02: the landing pitches the real library, with numbers computed from the data at build time.
-const contests = CONTEST_ORDER.filter((c) => EXAMS.some((e) => e.contest === c));
-const years = EXAMS.map((e) => e.year);
-const yearLo = Math.min(...years);
-const yearHi = Math.max(...years);
 const nProblems = TEXT_PROBLEMS.size;
-const hasProof = EXAMS.some((e) => e.answer_format === 'proof');
-const LEAD = ['amc8', 'amc10', 'amc12', 'aime', 'usamo', 'imo', 'hmmt'];
-const lead = contests.filter((c) => LEAD.includes(c));
-const overline = lead.map((c) => CONTEST_LABEL[c]).join(' · ');
 // The closing band offers the newest exam of each scored contest beside its call to action (density
 // review DENS-08), so the band's right half is a way in, not a blank.
 const newest = ['amc8', 'amc10', 'amc12', 'aime']
@@ -65,29 +53,18 @@ const identity = pub
   <div class="landing">
     <section class="landing-hero grid" aria-labelledby="landing-h1">
       <div class="landing-hero-text">
-        <p class="t-overline landing-overline">{overline}{contests.length > lead.length ? ' and more' : ''}</p>
-        <h1 id="landing-h1" class="t-display landing-h1">Past contest problems, graded and timed</h1>
+        <p class="t-overline landing-overline">Contest math practice</p>
+        <h1 id="landing-h1" class="t-display landing-h1">Find your next math problem</h1>
         <p class="t-lede landing-lede">
-          {hasProof
-            ? 'AMC 8, 10 and 12, AIME and AHSME, the USAMO and IMO, and college tournaments.'
-            : 'Past AMC and AIME exams.'}{' '}
-          Read them here, take a timed mock exam, and {SITE_NAME} shows what to rework. No account; your answers stay
-          on this device.
+          Solve AMC and AIME problems, work through the solutions, and take timed practice exams.
         </p>
-        <!-- First visit: find your level first (docs/m2/diagnostic.md); then exams and the shuffler. -->
         <div class="btn-row landing-ctas">
-          <a class="btn btn-primary" href="/diagnostic" data-testid="landing-diagnostic">
-            <span class="btn-label-long">Find your level: 25-question diagnostic</span>
-            <span class="btn-label-short">Find your level</span>
-          </a>
-          <a class="btn" href="/exams">Start a past exam</a>
-          <a class="btn-tertiary landing-shuffle" href="/shuffle">Shuffle problems <span aria-hidden="true">›</span></a>
+          <a class="btn btn-primary" href="/shuffle">Try a problem <span aria-hidden="true">→</span></a>
+          <a class="btn" href="/exams">Mock exams</a>
         </div>
         <p class="landing-proof t-small" data-testid="landing-proof">
-          <span><strong>{fmtCount(nProblems)}</strong> problems</span>
-          <span><strong>{fmtCount(EXAMS.length)}</strong> exams</span>
-          <span><strong>{yearLo}–{yearHi}</strong></span>
-          <span><strong>{contests.length}</strong> contests</span>
+          <a href="/problems"><strong>{fmtCount(nProblems)}</strong> archived problems</a>
+          <span>No account needed</span>
         </p>
       </div>
       <div class="landing-hero-shot">
@@ -101,28 +78,22 @@ const identity = pub
     </section>
 
     <section class="landing-band landing-features" aria-labelledby="landing-features-h">
-      <h2 id="landing-features-h" class="visually-hidden">What you get</h2>
-      <ul class="grid landing-feature-grid">
-        <li class="card landing-feature">
-          <h3>Official scoring</h3>
-          <p class="t-prose">Every exam gets its real score and a list of what to rework. Timed exams add a pacing chart.</p>
+      <h2 id="landing-features-h" class="t-h2">Build your practice</h2>
+      <ul class="landing-practice-links">
+        <li>
+          <a href="/problems"><h3>Browse problems</h3><span aria-hidden="true">→</span></a>
+          <p>Find a specific problem or filter by contest and difficulty.</p>
         </li>
-        <li class="card landing-feature">
-          <h3>Rework before you peek</h3>
-          <p class="t-prose">Misses come back. Try them again before you see the answer, then read the solution.</p>
+        <li>
+          <a href="/diagnostic" data-testid="landing-diagnostic"><h3>Find your level</h3><span aria-hidden="true">→</span></a>
+          <p>Take a 25-question diagnostic to see where to focus.</p>
         </li>
-        <li class="card landing-feature">
-          <h3>Nothing to sign up for</h3>
-          <p class="t-prose">
-            No account and no email. Your answers and scores stay in this browser, and you can back them up any
-            time.
-          </p>
-          <StorageStatus client:idle variant="compact" />
-          <p class="landing-feature-link">
-            <a class="btn-tertiary" href="/about/sources">Where the problems come from <span aria-hidden="true">›</span></a>
-          </p>
+        <li>
+          <a href="/progress"><h3>Review your progress</h3><span aria-hidden="true">→</span></a>
+          <p>Return to saved problems and rework the ones you missed.</p>
         </li>
       </ul>
+      <StorageStatus client:idle variant="compact" />
       <div class="landing-install">
         <InstallPrompt client:idle />
       </div>

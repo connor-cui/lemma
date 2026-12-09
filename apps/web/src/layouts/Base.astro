@@ -23,6 +23,7 @@ import '../styles/landing.css';
 import '../styles/chat.css';
 // The density pass (docs/reviews/density): layout overrides, last so they win ties.
 import '../styles/density.css';
+import '../styles/workspace.css';
 import Mark from '../components/Mark.astro';
 import MathChat from '../islands/MathChat';
 import { TEXT_PROBLEMS } from '../lib/data';
@@ -50,19 +51,16 @@ interface Props {
 
 const { title, description = SITE_DESCRIPTION, section, fixtureKeys = false, noindex = false } = Astro.props;
 
-// M2: Shuffle (practice) first, then Exams and Problems. About stays from 480 px; on narrow phones it is
-// in the footer only ("How difficulty works"), so the bar never scrolls sideways at 320.
 const nav = [
-  { href: '/shuffle', label: 'Shuffle', id: 'shuffle', wide: false },
-  // Minis (2026-11-25) took Diagnostic's place on narrow phones; the landing and /progress link Diagnostic.
-  { href: '/mini', label: 'Minis', id: 'mini', wide: false },
-  { href: '/exams', label: 'Exams', id: 'exams', wide: false },
-  { href: '/problems', label: 'Problems', id: 'problems', wide: false },
-  // Progress (visual critics FI-05): a student's own page gets its own spot and lights on /progress.
-  { href: '/progress', label: 'Progress', id: 'progress', wide: 'xwide' },
-  { href: '/diagnostic', label: 'Diagnostic', id: 'diagnostic', wide: true },
-  { href: '/about/difficulty', label: 'About', id: 'about', wide: true },
+  { href: '/shuffle', label: 'Shuffle', id: 'shuffle', group: 'practice' },
+  { href: '/exams', label: 'Exams', id: 'exams', group: 'main' },
+  { href: '/problems', label: 'Problems', id: 'problems', group: 'main' },
+  { href: '/mini', label: 'Minis', id: 'mini', group: 'more' },
+  { href: '/progress', label: 'Progress', id: 'progress', group: 'more' },
+  { href: '/diagnostic', label: 'Diagnostic', id: 'diagnostic', group: 'more' },
+  { href: '/about/difficulty', label: 'About', id: 'about', group: 'more' },
 ] as const;
+const moreNav = [...nav.filter((item) => item.id !== 'problems'), { href: '/settings', label: 'Settings', id: 'settings' }];
 const fullTitle = pageTitle(title);
 // M2: once contest problem text is published, the footer says whose it is.
 const HAS_TEXT = TEXT_PROBLEMS.size > 0;
@@ -122,19 +120,32 @@ const chatProblemId = /^\/p\/([a-z0-9]+(?:-[a-z0-9]+)+)$/.exec(
           <Mark />
           <span class="wordmark-text">{SITE_NAME}</span>
         </a>
-        <nav aria-label="Main">
-          <ul class="topnav">
-            {
-              nav.map((item) => (
-                <li class={item.wide === 'xwide' ? 'nav-wide nav-xwide' : item.wide ? 'nav-wide' : undefined}>
-                  <a href={item.href} aria-current={section === item.id ? 'page' : undefined}>
-                    {item.label}
-                  </a>
+        <div class="header-actions">
+          <nav aria-label="Main">
+            <ul class="topnav">
+              {nav.map((item) => (
+                <li class:list={[`nav-${item.group}`, { 'nav-exams': item.id === 'exams' }]}>
+                  <a href={item.href} aria-current={section === item.id ? 'page' : undefined}>{item.label}</a>
                 </li>
-              ))
-            }
-          </ul>
-        </nav>
+              ))}
+              <li class="nav-overflow">
+                <details class="header-menu">
+                  <summary>More <span aria-hidden="true">⌄</span></summary>
+                  <ul>
+                    {moreNav.map((item) => (
+                      <li class:list={[{ 'menu-practice': item.id === 'shuffle', 'menu-exams': item.id === 'exams' }]}>
+                        <a href={item.href} aria-current={section === item.id ? 'page' : undefined}>{item.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </li>
+            </ul>
+          </nav>
+          <div class="header-tutor">
+            <MathChat client:idle problemId={chatProblemId} />
+          </div>
+        </div>
       </div>
     </header>
     {
@@ -183,10 +194,22 @@ const chatProblemId = /^\/p\/([a-z0-9]+(?:-[a-z0-9]+)+)$/.exec(
         </p>
       </div>
     </footer>
-    <!-- Ask Lemma (docs/m2/chatbot.md): a small launcher; the panel and KaTeX load on first open. It hides
-         itself while a mock exam runs. -->
-    <MathChat client:idle problemId={chatProblemId} />
     <script>
+      const menu = document.querySelector<HTMLDetailsElement>('.header-menu');
+      if (menu) {
+        document.addEventListener('click', (event) => {
+          if (menu.open && event.target instanceof Node && !menu.contains(event.target)) {
+            menu.open = false;
+          }
+        });
+        menu.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && menu.open) {
+            menu.open = false;
+            menu.querySelector('summary')?.focus();
+          }
+        });
+      }
+
       // Offline mode is off (the user's decision, 2026-11-22): a cached copy showed stale pages and an
       // "offline" page whenever the server restarted. Remove any worker and caches an earlier visit
       // installed. Progress lives in IndexedDB, which this doesn't touch.

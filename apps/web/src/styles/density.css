@@ -867,62 +867,6 @@
 }
 
 /* ============================================================ /problems finder (index DENS-06) ==== */
-.finder-side {
-  display: contents;
-}
-
-@media (min-width: 1024px) {
-  .problems-finder .finder {
-    max-width: none;
-  }
-}
-
-@media (min-width: 1024px) {
-  .problems-finder .finder {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 16rem;
-    column-gap: var(--sp-5);
-    align-items: start;
-  }
-
-  .problems-finder .finder > * {
-    grid-column: 1;
-  }
-
-  .problems-finder .finder > .finder-side {
-    grid-column: 2;
-    grid-row: 1 / span 4;
-    position: sticky;
-    top: calc(var(--topbar-h) + var(--sp-5));
-    display: grid;
-    gap: var(--sp-4);
-  }
-
-  .finder-side .finder-filters {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-2);
-  }
-
-  .finder-side .finder-filters select {
-    width: 100%;
-  }
-
-  .finder-side .finder-bar {
-    display: grid;
-    gap: var(--sp-2);
-    margin: 0;
-  }
-
-  .finder-side .finder-bar .btn-row {
-    justify-content: flex-start;
-  }
-
-  .finder-side :is(.saved-entry, .finder-contests) {
-    margin: 0;
-  }
-}
-
 /* ============================================================ contest grids (index DENS-07) ==== */
 @media (min-width: 1024px) {
   .browse {
@@ -1867,15 +1811,6 @@ li.is-tried .choice:has(input:checked) {
 
   .answer-secondary > .btn {
     padding-inline: var(--sp-3);
-  }
-}
-
-/* Phone landing: the four numbers as a 2 × 2 grid, so "19 contests" doesn't wrap alone. */
-@media (max-width: 479px) {
-  .landing-proof {
-    display: grid;
-    grid-template-columns: repeat(2, max-content);
-    column-gap: var(--sp-5);
   }
 }
 

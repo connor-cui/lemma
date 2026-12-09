@@ -71,7 +71,7 @@ const finderContests = [
         <header class="page-head finder-head">
           <h1>Problems</h1>
           <p class="lede">
-            {fmtCount(allText)} past contest problems, AMC 8 to the IMO. Search, filter, or open a random one.
+            {fmtCount(allText)} problems in the full contest archive.
           </p>
         </header>
         <ProblemFinder client:only="preact" base={`/idx/${META.idx_version}/`} contests={finderContests} />

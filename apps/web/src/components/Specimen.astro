@@ -40,7 +40,7 @@ const choices = (p?.choices ?? []).map((c) => ({
         <div class="statement specimen-statement">
           {/* The figure first, floated beside the whole statement from 640 px (LB-10, RB-BRAND-08). */}
           {statementDiagrams.map((d) => (
-            <div class="specimen-figure">
+            <div class="specimen-figure" role="img" aria-label={d.alt}>
               <DiagramPlate diagram={d} uid={`specimen-${d.n}`} part="image" />
             </div>
           ))}
