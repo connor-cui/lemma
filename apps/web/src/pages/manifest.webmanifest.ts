@@ -6,7 +6,7 @@ import { pageTitle, SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
 export const prerender = true;
 
 /** Page tint (`--paper`, light). Also the background while the installed app starts. */
-const PAPER = '#f6f5f2';
+const PAPER = '#f5f2e9';
 
 export const GET: APIRoute = () => {
   const manifest = {

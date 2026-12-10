@@ -6,7 +6,7 @@
   color-scheme: light;
 
   /* §2.3 colour, light */
-  --paper: #f6f5f2;
+  --paper: #f5f2e9;
   --surface: #ffffff;
   --surface-2: #efede8;
   --surface-hover: #f2f0eb;
@@ -17,8 +17,8 @@
   --rule: #858a94;
   --line: #e3e0d9;
   --line-strong: #cdc9bf;
-  --accent: #2d46b9;
-  --accent-wash: #eceffb;
+  --accent: #005e4b;
+  --accent-wash: #e4eee5;
   --action: #1b1d22;
   --action-hover: #33363d;
   --action-press: #0f1013;
@@ -250,7 +250,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #15161a;
+    --paper: #151e1b;
     --surface: #1d1f24;
     --surface-2: #26292f;
     --surface-hover: #24272d;
@@ -261,8 +261,8 @@
     --rule: #737882;
     --line: #2e3138;
     --line-strong: #3b3e46;
-    --accent: #8fa2f5;
-    --accent-wash: #232a4a;
+    --accent: #bce3ce;
+    --accent-wash: #20382e;
     --action: #eceae4;
     --action-hover: #ffffff;
     --action-press: #d6d4cd;
@@ -312,7 +312,7 @@
 /* The theme chosen in Settings (COL-12), set on <html> before first paint; System follows the OS. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #15161a;
+  --paper: #151e1b;
   --surface: #1d1f24;
   --surface-2: #26292f;
   --surface-hover: #24272d;
@@ -323,8 +323,8 @@
   --rule: #737882;
   --line: #2e3138;
   --line-strong: #3b3e46;
-  --accent: #8fa2f5;
-  --accent-wash: #232a4a;
+  --accent: #bce3ce;
+  --accent-wash: #20382e;
   --action: #eceae4;
   --action-hover: #ffffff;
   --action-press: #d6d4cd;

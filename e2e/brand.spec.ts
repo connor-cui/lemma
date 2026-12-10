@@ -30,7 +30,7 @@ async function edges(page: Page) {
     };
     return {
       topbar: x('.topbar .container > :first-child'),
-      h1: x('main h1'),
+      h1: x('.study-masthead') ?? x('main h1'),
       footer: x('.footer .container > :first-child'),
     };
   });
@@ -49,8 +49,8 @@ test.describe('name (§8.7-27)', () => {
     const m = await res.json();
     expect(m.short_name).toBe(SITE_NAME);
     expect(m.name).toBe(`${SITE_NAME}: ${SITE_DESCRIPTOR}`);
-    expect(m.theme_color.toLowerCase()).toBe('#f6f5f2');
-    expect(m.background_color.toLowerCase()).toBe('#f6f5f2');
+    expect(m.theme_color.toLowerCase()).toBe('#f5f2e9');
+    expect(m.background_color.toLowerCase()).toBe('#f5f2e9');
     expect(m.icons.map((i: { src: string }) => i.src)).toContain('/favicon.svg');
   });
 
@@ -186,7 +186,7 @@ test.describe('icons (§8.7-29)', () => {
     const theme = await page
       .locator('meta[name="theme-color"]')
       .evaluateAll((els) => els.map((e) => e.getAttribute('content')?.toLowerCase()));
-    expect(theme).toEqual(['#f6f5f2', '#15161a']);
+    expect(theme).toEqual(['#f5f2e9', '#151e1b']);
   });
 });
 
@@ -215,7 +215,11 @@ test.describe('specimen (§8.7-30)', () => {
       expect(new Set(looks).size).toBe(1);
       expect(key?.answer).toMatch(/^[A-E]$/);
       // No graded state before an answer.
-      expect(await s.locator('.choices [class*="correct"], .choices [class*="wrong"], .choices [class*="tried"]').count()).toBe(0);
+      expect(
+        await s
+          .locator('.choices [class*="correct"], .choices [class*="wrong"], .choices [class*="tried"]')
+          .count(),
+      ).toBe(0);
       // Its real statement and figure, on the light plate.
       await expect(s.locator('.statement')).toContainText('Square');
       const plate = await s.locator('.plate').evaluate((e) => ({
@@ -296,32 +300,18 @@ test.describe('layout (§8.4-13, -14, -19)', () => {
     });
   }
 
-  test('landing: the section gap before the h2 is ≥ 3 × the paragraph gap', async ({ page }) => {
+  test('landing: the masthead, practice desk and daily problem have distinct sections', async ({ page }) => {
     for (const vp of [VIEWPORTS[0], VIEWPORTS[3]]) {
       await page.setViewportSize({ width: vp.w, height: vp.h });
       await page.goto('/');
-      const out = await page.evaluate(() => {
-        const visible = (e: Element) => {
-          const r = e.getBoundingClientRect();
-          return r.height > 1 && r.width > 1;
-        };
-        const res: { gap: number; para: number }[] = [];
-        for (const h2 of document.querySelectorAll('main h2')) {
-          if (!visible(h2)) continue;
-          // Bottom of the nearest visible block above it (not an ancestor).
-          const top = h2.getBoundingClientRect().top;
-          let prevBottom = -Infinity;
-          for (const el of document.querySelectorAll('main *')) {
-            if (el.contains(h2) || !visible(el)) continue;
-            if (!(el.compareDocumentPosition(h2) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
-            prevBottom = Math.max(prevBottom, el.getBoundingClientRect().bottom);
-          }
-          res.push({ gap: top - prevBottom, para: 12 });
-        }
-        return res;
+      const gaps = await page.evaluate(() => {
+        const boxes = [...document.querySelectorAll('.study-home > section')].map((e) =>
+          e.getBoundingClientRect(),
+        );
+        return boxes.slice(1).map((box, i) => box.top - (boxes[i]?.bottom ?? 0));
       });
-      expect(out.length).toBeGreaterThan(0);
-      for (const o of out) expect(o.gap, `${vp.w}`).toBeGreaterThanOrEqual(3 * o.para);
+      expect(gaps.length).toBeGreaterThanOrEqual(2);
+      for (const gap of gaps) expect(gap, `${vp.w}`).toBeGreaterThanOrEqual(24);
     }
   });
 

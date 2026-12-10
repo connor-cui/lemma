@@ -15,9 +15,12 @@ const equiv = JSON.stringify(
 
 <Base title="Progress" section="progress" description="Every past AMC and AIME problem you’ve tried, and your diagnostic ratings over time, kept on this device.">
   <div class="diag-page">
-    <header class="page-head diag-head">
-      <h1>Progress</h1>
-      <p class="t-lede">Your diagnostics on one scale, and every past problem you’ve tried. Only diagnostics move the rating.</p>
+    <header class="page-head diag-head study-page-head">
+      <div>
+        <h1>Your practice record</h1>
+        <p class="t-lede">See the problems you’ve tried and your diagnostic ratings. Your record stays on this device.</p>
+      </div>
+      <a class="btn" href="/problems?c=all&amp;st=missed">Rework missed problems <span aria-hidden="true">→</span></a>
     </header>
     <Progress client:load equiv={equiv} />
     <!-- The problem map (competitor study 2026-11-25, after LIVE): every exam a row, every problem a square. -->

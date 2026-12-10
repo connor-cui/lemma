@@ -68,11 +68,12 @@ const finderContests = [
   {
     hub ? (
       <div class="problems-finder" data-testid="problems-finder">
-        <header class="page-head finder-head">
-          <h1>Problems</h1>
-          <p class="lede">
-            {fmtCount(allText)} problems in the full contest archive.
-          </p>
+        <header class="page-head finder-head study-page-head">
+          <div>
+            <h1>Problem archive</h1>
+            <p class="lede">Search for a particular question or narrow the list by contest and difficulty.</p>
+          </div>
+          <dl class="archive-total"><div><dt>Archive size</dt><dd>{fmtCount(allText)} problems</dd></div></dl>
         </header>
         <ProblemFinder client:only="preact" base={`/idx/${META.idx_version}/`} contests={finderContests} />
         <nav aria-label="Browse by year" class="finder-years">

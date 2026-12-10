@@ -459,7 +459,6 @@ test.describe('§8.4 layout', () => {
     expect(m.figureLeft).toBeGreaterThanOrEqual(m.textRight);
     await expect(page.getByRole('button', { name: 'Submit', exact: true })).toBeInViewport({ ratio: 1 });
   });
-
 });
 
 test.describe('§8.5 components', () => {
@@ -846,12 +845,12 @@ test('RB-COL-03: the browser chrome colour follows the chosen theme', async ({ p
     page.evaluate(() =>
       [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')].map((m) => m.content),
     );
-  expect(new Set(await metas())).toEqual(new Set(['#15161a']));
+  expect(new Set(await metas())).toEqual(new Set(['#151e1b']));
   await page.goto('/p/o-0001');
-  expect(new Set(await metas())).toEqual(new Set(['#15161a']));
+  expect(new Set(await metas())).toEqual(new Set(['#151e1b']));
   await page.goto('/settings');
   await page.getByTestId('theme-choice').getByText('System').click();
-  expect(await metas()).toEqual(['#f6f5f2', '#15161a']);
+  expect(await metas()).toEqual(['#f5f2e9', '#151e1b']);
 });
 
 test('RB-COL-01: the chosen theme segment is filled with the selection ink', async ({ page }) => {

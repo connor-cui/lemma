@@ -2,27 +2,6 @@
    exam cards and the phone segmented control. Owned by WP-B. Layout only: buttons, cards, choices and
    type roles come from base.css and components.css (WP-A). Spacing uses the --sp-* / --space-* scale. */
 
-/* =============================================================== landing ==== */
-.landing {
-  display: block;
-}
-
-.landing-band {
-  margin-top: var(--space-landing);
-}
-
-/* ---- Hero. The top block's main padding is --space-page-top; the hero adds the rest, so the hero
-   starts --sp-6 (phone), --sp-8 (tablet) or --sp-9 (desktop) below the top bar. */
-.landing-hero {
-  row-gap: var(--sp-6);
-  align-items: start;
-}
-
-.landing-hero > * {
-  grid-column: 1 / -1;
-  min-width: 0;
-}
-
 .landing-overline {
   margin: 0 0 var(--sp-3);
   color: var(--ink-3);
@@ -45,37 +24,7 @@
   margin-top: var(--sp-5);
 }
 
-@media (min-width: 640px) {
-  .landing-hero {
-    margin-top: calc(var(--sp-8) - var(--space-page-top));
-  }
-}
-
-@media (min-width: 1024px) {
-  .landing-hero {
-    margin-top: calc(var(--sp-9) - var(--space-page-top));
-  }
-
-  /* The two columns are centred on each other, so no void sits under the CTAs (RA-BRAND-01, LAYOUT-R02). */
-  .landing-hero {
-    align-items: center;
-  }
-
-  .landing-hero > .landing-hero-text {
-    grid-column: 1 / span 6;
-  }
-
-  .landing-hero > .landing-hero-shot {
-    grid-column: 7 / span 6;
-  }
-}
-
 /* ---- Interactive sample from the original problem collection. */
-.landing-hero-shot {
-  position: relative;
-  isolation: isolate;
-}
-
 .specimen {
   position: relative;
   background: var(--surface);
@@ -366,24 +315,6 @@
   color: var(--ink);
 }
 
-/* The closing band (RB-BRAND-03): one question and one action, on the grid's left edge. */
-.landing-close-h {
-  margin: 0 0 var(--sp-3);
-  font-family: var(--font-statement);
-  font-size: var(--fs-title);
-  line-height: var(--lh-title);
-  letter-spacing: var(--tr-title);
-}
-
-.landing-close-lede {
-  margin: 0;
-}
-
-.landing-close .btn-row {
-  margin: var(--sp-5) 0 0;
-  gap: var(--sp-5);
-}
-
 /* RB-BRAND-04: in the compact index the cards share the whole row (20rem minimum each). After the
    `.exam-grid > li` span rule above, so it wins. */
 .exam-grid.exam-grid-all {
@@ -392,19 +323,4 @@
 
 .exam-grid.exam-grid-all > li {
   grid-column: auto;
-}
-
-/* BRAND-RA-02: one quiet row of numbers under the calls to action. */
-.landing-proof {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-1) var(--sp-5);
-  margin: var(--sp-5) 0 0;
-  color: var(--ink-2);
-  font-variant-numeric: tabular-nums;
-}
-
-.landing-proof strong {
-  color: var(--ink);
-  font-weight: 600;
 }

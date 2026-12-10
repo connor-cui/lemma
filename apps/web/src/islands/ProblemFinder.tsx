@@ -88,11 +88,18 @@ function step(d: number): number {
 export default function ProblemFinder({ base, contests }: Props) {
   const known = new Set(contests.map((c) => c.id));
   const init = new URLSearchParams(typeof location === 'undefined' ? '' : location.search);
-  const c0 = (init.get('c') ?? '')
+  const requested = (init.get('c') ?? '')
     .split(',')
     .map((s) => s.trim())
     .filter((s) => known.has(s));
-  const [sel, setSel] = useState<string[]>(c0.length ? c0 : DEFAULT.filter((c) => known.has(c)));
+  const c0 = [...new Set(requested)];
+  const [sel, setSel] = useState<string[]>(
+    init.get('c') === 'all'
+      ? contests.map((c) => c.id)
+      : c0.length
+        ? c0
+        : DEFAULT.filter((c) => known.has(c)),
+  );
   const [k, setK] = useState(init.get('k') ?? '');
   const [d, setD] = useState(init.get('d') ?? '');
   const [y, setY] = useState(init.get('y') ?? '');
@@ -106,7 +113,7 @@ export default function ProblemFinder({ base, contests }: Props) {
   const [marks, setMarks] = useState<Map<string, number> | null>(null);
   const [limit, setLimit] = useState(PAGE);
   const [data, setData] = useState<Record<string, Row[]>>({});
-  const [status, setStatus] = useState<Map<string, Status>>(new Map());
+  const [status, setStatus] = useState<Map<string, Status> | null>(null);
   const [err, setErr] = useState('');
   const cache = useRef<Record<string, Row[]>>({});
 
@@ -129,7 +136,16 @@ export default function ProblemFinder({ base, contests }: Props) {
     () => [...new Set([...(marks?.keys() ?? [])].map(contestOf))].filter((c) => known.has(c)),
     [marks],
   );
-  const shownContests = saved ? savedContests : sel;
+  const allSelected = sel.length === contests.length;
+  const reviewAll = !saved && st === 'missed' && allSelected;
+  // With all contests selected, the review only needs indexes containing recorded misses.
+  const missedContests = useMemo(
+    () => [
+      ...new Set([...(status ?? [])].filter(([, value]) => value === 'missed').map(([id]) => contestOf(id))),
+    ],
+    [status],
+  );
+  const shownContests = saved ? savedContests : reviewAll ? missedContests.filter((c) => known.has(c)) : sel;
 
   // The page's "Saved for later" link: its count, and a click switches the view without a reload.
   useEffect(() => {
@@ -212,7 +228,7 @@ export default function ProblemFinder({ base, contests }: Props) {
   useEffect(() => {
     const p = new URLSearchParams();
     const isDefault = sel.length === DEFAULT.length && DEFAULT.every((c) => sel.includes(c));
-    if (!isDefault) p.set('c', sel.join(','));
+    if (!isDefault) p.set('c', allSelected ? 'all' : sel.join(','));
     if (k.trim()) p.set('k', k.trim());
     if (d) p.set('d', d);
     if (y) p.set('y', y);
@@ -247,7 +263,7 @@ export default function ProblemFinder({ base, contests }: Props) {
         if (yr && (r[5] < yr[0] || r[5] > yr[1])) continue;
         if (nr && (r[6] < nr[0] || r[6] > nr[1])) continue;
         if (st) {
-          const s = status.get(sid(r));
+          const s = status?.get(sid(r));
           if (st === 'untried' ? s !== undefined : s !== st) continue;
         }
         if (words.length) {
@@ -267,7 +283,9 @@ export default function ProblemFinder({ base, contests }: Props) {
     return out.sort(by[sort] ?? by.new);
   }, [data, shownContests.join(','), k, d, y, n, st, sort, status, saved, marks]);
 
-  const loading = (shownContests.some((c) => !data[c]) || (saved && marks === null)) && !err;
+  const loading =
+    (shownContests.some((c) => !data[c]) || (saved && marks === null) || (Boolean(st) && status === null)) &&
+    !err;
 
   function toggle(id: string) {
     setSel((s) => (s.includes(id) ? (s.length > 1 ? s.filter((x) => x !== id) : s) : [...s, id]));
@@ -293,8 +311,12 @@ export default function ProblemFinder({ base, contests }: Props) {
 
   const groups = [...new Set(contests.map((c) => c.group))];
   const contestLabels = contests.filter((c) => sel.includes(c.id)).map((c) => c.label);
-  const contestScope =
-    contestLabels.length > 4 ? `${contestLabels.length} contests selected` : contestLabels.join(' · ');
+  const contestScope = allSelected
+    ? 'All problems'
+    : contestLabels.length > 4
+      ? `${contestLabels.length} contests selected`
+      : contestLabels.join(' · ');
+  const noMisses = reviewAll && status !== null && missedContests.length === 0;
   const changed = Boolean(k || d || y || n || st || saved || sort !== 'new' || sel.join() !== DEFAULT.join());
   const chip = (c: Contest) => (
     <li key={c.id}>
@@ -449,7 +471,9 @@ export default function ProblemFinder({ base, contests }: Props) {
               : err ||
                 `${results.length.toLocaleString('en-US')} ${results.length === 1 ? 'problem' : 'problems'}`}
           </p>
-          <p class="finder-scope t-small">{saved ? 'Saved on this device' : contestScope}</p>
+          <p class="finder-scope t-small">
+            {saved ? 'Saved on this device' : st === 'missed' ? `Missed · ${contestScope}` : contestScope}
+          </p>
         </div>
         <div class="btn-row">
           {changed && (
@@ -465,7 +489,7 @@ export default function ProblemFinder({ base, contests }: Props) {
 
       <ul class="finder-list" aria-label="Problems">
         {results.slice(0, limit).map((r) => {
-          const s = status.get(sid(r));
+          const s = status?.get(sid(r));
           return (
             <li key={r[0]}>
               <a class={`frow${s ? ` is-${s}` : ''}`} href={r[0]}>
@@ -511,7 +535,13 @@ export default function ProblemFinder({ base, contests }: Props) {
           Nothing saved yet. Press <strong>Save</strong> on any problem to keep it here, on this device.
         </p>
       )}
-      {!loading && results.length === 0 && !err && !(saved && (marks?.size ?? 0) === 0) && (
+      {!loading && noMisses && !err && (
+        <p class="finder-empty" data-testid="missed-empty">
+          No missed problems yet. Misses from individual practice appear here after you finish an attempt.{' '}
+          <a href="/shuffle">Start practicing</a>
+        </p>
+      )}
+      {!loading && results.length === 0 && !err && !noMisses && !(saved && (marks?.size ?? 0) === 0) && (
         <p class="finder-empty">
           No problems match.{' '}
           <button type="button" class="link-button" onClick={reset}>

@@ -46,12 +46,6 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .landing-hero {
-    margin-top: calc(var(--sp-8) - var(--space-page-top));
-  }
-}
-
 /* ============================================================ problem pages (problem DEN-01..07) ==== */
 @media (min-width: 1024px) and (min-height: 480px) {
   /* DEN-03: the rail takes the rest of the well, flush with its right edge, with a 48 px gap. */

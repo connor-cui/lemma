@@ -47,46 +47,46 @@ const tok = (theme: Record<string, string>, name: string): string => {
 // §2.3.2: [foreground, background] → [published light, published dark, minimum]. A minimum of 0 marks a
 // decorative step that only has to match the published value.
 const TABLE: [string, string, number, number, number][] = [
-  ['ink', 'paper', 15.47, 15.03, 4.5],
+  ['ink', 'paper', 15.06, 14.15, 4.5],
   ['ink', 'surface', 16.86, 13.7, 4.5],
-  ['ink-2', 'paper', 7.54, 9.52, 4.5],
+  ['ink-2', 'paper', 7.35, 8.96, 4.5],
   ['ink-2', 'surface', 8.22, 8.68, 4.5],
   ['ink-2', 'surface-2', 7.03, 7.67, 4.5],
-  ['ink-3', 'paper', 5.36, 6.32, 4.5],
+  ['ink-3', 'paper', 5.22, 5.95, 4.5],
   ['ink-3', 'surface', 5.85, 5.77, 4.5],
   ['ink-3', 'surface-2', 5.0, 5.1, 4.5],
   ['ink-3', 'correct-wash', 5.16, 5.54, 4.5],
   ['ink-3', 'wrong-wash', 5.19, 5.59, 4.5],
   ['ink', 'correct-wash', 14.86, 13.16, 4.5],
   ['ink', 'wrong-wash', 14.96, 13.29, 4.5],
-  ['ink', 'accent-wash', 14.7, 11.63, 4.5],
+  ['ink', 'accent-wash', 14.18, 10.47, 4.5],
   ['ink', 'warn-wash', 15.39, 12.69, 4.5],
-  ['rule', 'paper', 3.18, 4.08, 3],
+  ['rule', 'paper', 3.1, 3.84, 3],
   ['rule', 'surface', 3.47, 3.72, 3],
   ['rule', 'plate', 3.32, 4.25, 3],
-  ['accent', 'paper', 7.17, 7.45, 4.5],
-  ['accent', 'surface', 7.81, 6.79, 4.5],
-  ['accent', 'accent-wash', 6.81, 5.76, 4.5],
+  ['accent', 'paper', 6.94, 12.18, 4.5],
+  ['accent', 'surface', 7.77, 11.79, 4.5],
+  ['accent', 'accent-wash', 6.53, 9.01, 4.5],
   ['on-action', 'action', 16.86, 15.03, 4.5],
   ['on-action', 'action-hover', 12.1, 18.08, 4.5],
   ['on-action', 'action-press', 19.02, 12.19, 4.5],
   ['action', 'surface', 16.86, 13.7, 3],
-  ['correct', 'paper', 5.6, 7.83, 4.5],
+  ['correct', 'paper', 5.45, 7.38, 4.5],
   ['correct', 'surface', 6.1, 7.15, 4.5],
   ['correct', 'correct-wash', 5.38, 6.86, 4.5],
   ['on-correct', 'correct', 6.1, 7.83, 4.5],
-  ['wrong', 'paper', 5.12, 8.7, 4.5],
+  ['wrong', 'paper', 4.99, 8.19, 4.5],
   ['wrong', 'surface', 5.59, 7.93, 4.5],
   ['wrong', 'wrong-wash', 4.96, 7.7, 4.5],
-  ['warn', 'paper', 5.44, 9.52, 4.5],
+  ['warn', 'paper', 5.29, 8.97, 4.5],
   ['warn', 'warn-wash', 5.41, 8.04, 4.5],
-  ['danger', 'paper', 6.03, 7.15, 4.5],
+  ['danger', 'paper', 5.87, 6.74, 4.5],
   ['danger', 'surface', 6.57, 6.52, 4.5],
   ['danger', 'danger-wash', 5.75, 6.41, 4.5],
-  ['surface', 'paper', 1.09, 1.1, 0],
-  ['surface-2', 'paper', 1.07, 1.24, 0],
-  ['line', 'paper', 1.21, 1.39, 0],
-  ['plate', 'paper', 1.04, 17.32, 0],
+  ['surface', 'paper', 1.12, 1.03, 0],
+  ['surface-2', 'paper', 1.05, 1.17, 0],
+  ['line', 'paper', 1.18, 1.31, 0],
+  ['plate', 'paper', 1.07, 16.31, 0],
 ];
 
 describe('§2.3.2 colour pairs', () => {
@@ -147,6 +147,34 @@ describe('§2.3.2 colour pairs', () => {
     for (const name of ['paper-2', 'rule-soft', 'on-accent', 'ramp-ink-dark', 'ramp-ink-light']) {
       expect(light[name], name).toBeUndefined();
       expect(dark[name], name).toBeUndefined();
+    }
+  });
+});
+
+describe('study workspace contrast', () => {
+  const study = readFileSync(new URL('../src/styles/study.css', import.meta.url), 'utf8');
+  const studyLight = tokens(block(study, study.indexOf(':root {')));
+  const studyForced = tokens(block(study, study.indexOf(':root[data-theme="dark"]')));
+  const studySystem = tokens(block(block(study, study.indexOf('@media (prefers-color-scheme: dark)')), 0));
+
+  it('keeps the same palette in both dark modes', () => {
+    expect(studyForced).toEqual(studySystem);
+  });
+
+  it('keeps masthead, action, link, and review text above AA', () => {
+    for (const fg of ['study-on-pine', 'study-muted-pine']) {
+      expect(ratio(tok(studyLight, fg), tok(studyLight, 'study-pine'))).toBeGreaterThanOrEqual(4.5);
+    }
+    for (const [theme, base] of [
+      [studyLight, light],
+      [{ ...studyLight, ...studyForced }, dark],
+    ] as const) {
+      for (const bg of ['study-button', 'study-button-hover']) {
+        expect(ratio(tok(theme, 'study-on-button'), tok(theme, bg))).toBeGreaterThanOrEqual(4.5);
+      }
+      expect(ratio(tok(base, 'accent'), tok(base, 'paper'))).toBeGreaterThanOrEqual(4.5);
+      expect(ratio(tok(base, 'accent'), tok(theme, 'study-tint'))).toBeGreaterThanOrEqual(4.5);
+      expect(ratio(tok(base, 'ink-2'), tok(theme, 'study-tint'))).toBeGreaterThanOrEqual(4.5);
     }
   });
 });

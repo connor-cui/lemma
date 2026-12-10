@@ -24,6 +24,7 @@ import '../styles/chat.css';
 // The density pass (docs/reviews/density): layout overrides, last so they win ties.
 import '../styles/density.css';
 import '../styles/workspace.css';
+import '../styles/study.css';
 import Mark from '../components/Mark.astro';
 import MathChat from '../islands/MathChat';
 import { TEXT_PROBLEMS } from '../lib/data';
@@ -86,8 +87,8 @@ const chatProblemId = /^\/p\/([a-z0-9]+(?:-[a-z0-9]+)+)$/.exec(
     <!-- The theme chosen in Settings (COL-12), applied before first paint. Inline, whose hash astro.config.mjs
          adds to script-src (the CSP stays hash-only). -->
     <!-- Browser chrome colour: before the theme boot, which repaints both metas for a chosen theme (RB-COL-03). -->
-    <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#15161a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f2e9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151e1b" media="(prefers-color-scheme: dark)" />
     <script is:inline set:html={THEME_BOOT} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -112,7 +113,7 @@ const chatProblemId = /^\/p\/([a-z0-9]+(?:-[a-z0-9]+)+)$/.exec(
     <link rel="apple-touch-icon" href="/icons/icon-180.png" sizes="180x180" />
     <slot name="head" />
   </head>
-  <body>
+  <body data-section={section}>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="topbar">
       <div class="container">

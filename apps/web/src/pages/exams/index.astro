@@ -90,15 +90,19 @@ function range(exams: Exam[]): string {
 
 <Base title="Exams" section="exams" fixtureKeys={anyPlaceholder} description="Past contest exams by year: read them on screen, timed and graded, with your pacing.">
   <div class={compact ? 'exams-index' : 'exams-index exams-index-table'}>
-    <h1>Exams</h1>
-    <p class="t-lede exams-lede">
-      {
-        compact
-          ? 'Take any past exam on screen or from your own copy.'
-          : `${fmtCount(EXAMS.length)} past exams from ${byContest.length} contests, read on screen.`
-      }{' '}
-      We grade it, time it and show your pacing. <a href="/about/sources">Where the problems come from</a>
-    </p>
+    <header class="study-page-head">
+      <div>
+        <h1>Past contest exams</h1>
+        <p class="t-lede exams-lede">
+          {
+            compact
+              ? 'Take any past exam on screen or from your own copy.'
+              : `${fmtCount(EXAMS.length)} past exams from ${byContest.length} contests, read on screen.`
+          }{' '}
+          We grade it, time it and show your pacing. <a href="/about/sources">Where the problems come from</a>
+        </p>
+      </div>
+    </header>
     {
       compact ? (
         <ul class="grid exam-grid exam-grid-all" aria-label="Exams">

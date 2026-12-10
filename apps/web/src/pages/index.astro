@@ -8,12 +8,14 @@ import InstallPrompt from '../islands/InstallPrompt';
 import StorageStatus from '../islands/StorageStatus';
 import Base from '../layouts/Base.astro';
 import { EXAMS, META, TEXT_PROBLEMS } from '../lib/data';
+import { CONTEST_LABEL } from '../lib/routes';
 import { fmtCount, publicSite, SITE_DESCRIPTION, SITE_DESCRIPTOR, SITE_NAME } from '../lib/site';
 
 const nProblems = TEXT_PROBLEMS.size;
 // The closing band offers the newest exam of each scored contest beside its call to action (density
 // review DENS-08), so the band's right half is a way in, not a blank.
-const newest = ['amc8', 'amc10', 'amc12', 'aime']
+const featuredContests = (['amc8', 'amc10', 'amc12', 'aime'] as const).filter((id) => EXAMS.some((exam) => exam.contest === id));
+const newest = featuredContests
   .map((c) =>
     EXAMS.filter((e) => e.contest === c && e.has_text === true).sort(
       (a, b) => b.year - a.year || a.variant.localeCompare(b.variant),
@@ -50,76 +52,67 @@ const identity = pub
 
 <Base section="home">
   {identity && <script slot="head" type="application/ld+json" is:inline set:html={identity} />}
-  <div class="landing">
-    <section class="landing-hero grid" aria-labelledby="landing-h1">
-      <div class="landing-hero-text">
+  <div class="study-home">
+    <section class="study-masthead" aria-labelledby="landing-h1">
+      <div class="study-intro">
         <p class="t-overline landing-overline">Contest math practice</p>
-        <h1 id="landing-h1" class="t-display landing-h1">Find your next math problem</h1>
-        <p class="t-lede landing-lede">
-          Solve AMC and AIME problems, work through the solutions, and take timed practice exams.
-        </p>
+        <h1 id="landing-h1" class="t-display landing-h1">Train for contest math</h1>
+        <p class="t-lede landing-lede">Practice with past AMC and AIME problems, take a timed mock, and come back to the questions you missed.</p>
         <div class="btn-row landing-ctas">
-          <a class="btn btn-primary" href="/shuffle">Try a problem <span aria-hidden="true">→</span></a>
-          <a class="btn" href="/exams">Mock exams</a>
-        </div>
-        <p class="landing-proof t-small" data-testid="landing-proof">
-          <a href="/problems"><strong>{fmtCount(nProblems)}</strong> archived problems</a>
-          <span>No account needed</span>
-        </p>
-      </div>
-      <div class="landing-hero-shot">
-        <Specimen />
-      </div>
-    </section>
-
-    <!-- One problem a day for everyone, with a day streak (competitor study 2026-11-25). -->
-    <section class="landing-band landing-daily" aria-label="Problem of the day">
-      <DailyProblem client:idle idxBase={`/idx/${META.idx_version}/`} />
-    </section>
-
-    <section class="landing-band landing-features" aria-labelledby="landing-features-h">
-      <h2 id="landing-features-h" class="t-h2">Build your practice</h2>
-      <ul class="landing-practice-links">
-        <li>
-          <a href="/problems"><h3>Browse problems</h3><span aria-hidden="true">→</span></a>
-          <p>Find a specific problem or filter by contest and difficulty.</p>
-        </li>
-        <li>
-          <a href="/diagnostic" data-testid="landing-diagnostic"><h3>Find your level</h3><span aria-hidden="true">→</span></a>
-          <p>Take a 25-question diagnostic to see where to focus.</p>
-        </li>
-        <li>
-          <a href="/progress"><h3>Review your progress</h3><span aria-hidden="true">→</span></a>
-          <p>Return to saved problems and rework the ones you missed.</p>
-        </li>
-      </ul>
-      <StorageStatus client:idle variant="compact" />
-      <div class="landing-install">
-        <InstallPrompt client:idle />
-      </div>
-    </section>
-
-    <!-- The landing closes on one call to action, not on a caveated chart (RB-BRAND-03, option a: a closing
-         band is the stronger ending, and the curve lives on /about/difficulty and every problem page). -->
-    <section class="landing-band landing-close" aria-labelledby="landing-close-h">
-      <div class="landing-close-text">
-        <h2 id="landing-close-h" class="landing-close-h">Ready for a full exam?</h2>
-        <p class="t-lede landing-close-lede">Pick a past exam, read it on screen, and start the clock.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="/exams">Start a past exam</a>
-          <a class="btn-tertiary" href="/about/difficulty">How hard is each problem? <span aria-hidden="true">›</span></a>
+          <a class="btn btn-primary study-start" href="/shuffle">Shuffle problems <span aria-hidden="true">→</span></a>
+          <a class="btn study-archive" href="/problems">Browse the archive</a>
         </div>
       </div>
-      {newest.length > 0 && (
-        <ul class="landing-close-exams" aria-label="Newest exams">
-          {newest.map((e) => (
-            <li>
-              <ExamCard exam={e} showContest />
-            </li>
-          ))}
-        </ul>
+      {featuredContests.length > 0 && (
+        <nav class="study-contests" aria-labelledby="study-contests-title">
+          <h2 id="study-contests-title">Practice by contest</h2>
+          <ul>
+            {featuredContests.map((id) => (
+              <li><a href={`/shuffle?c=${id}`}>{CONTEST_LABEL[id]} <span aria-hidden="true">↗</span></a></li>
+            ))}
+          </ul>
+        </nav>
       )}
     </section>
 
+    <section class="study-desk" aria-labelledby="study-desk-title">
+      <div class="study-sheet">
+        <h2 id="study-desk-title" class="t-h2">Try a problem</h2>
+        <Specimen />
+      </div>
+      <nav class="study-paths" aria-labelledby="study-paths-title">
+        <h2 id="study-paths-title" class="t-h2">Pick a session</h2>
+        <ul>
+          <li><a href="/mini"><strong>Daily mini</strong><span>Five problems for a shorter session</span><b aria-hidden="true">→</b></a></li>
+          <li><a href="/exams"><strong>Timed mock</strong><span>Past exams with scoring and pacing</span><b aria-hidden="true">→</b></a></li>
+          <li><a href="/problems?c=all&amp;st=missed"><strong>Rework missed problems</strong><span>Revisit misses from individual practice</span><b aria-hidden="true">→</b></a></li>
+          <li><a href="/diagnostic" data-testid="landing-diagnostic"><strong>Find your level</strong><span>A 25-question diagnostic by subject</span><b aria-hidden="true">→</b></a></li>
+        </ul>
+        <p class="study-privacy t-small"><a href="/progress">View your progress</a> · No account needed</p>
+        <StorageStatus client:idle variant="compact" />
+      </nav>
+    </section>
+
+    <section class="study-daily" aria-label="Problem of the day">
+      <DailyProblem client:idle idxBase={`/idx/${META.idx_version}/`} />
+    </section>
+
+    {newest.length > 0 && (
+      <section class="study-recent" aria-labelledby="study-recent-title">
+        <header class="study-recent-head">
+          <div>
+            <h2 id="study-recent-title" class="t-h2">Recent contest papers</h2>
+            <p class="t-small muted" data-testid="landing-proof">{fmtCount(nProblems)} problems in the archive</p>
+          </div>
+          <a href="/exams">All past exams <span aria-hidden="true">→</span></a>
+        </header>
+        <ul class="landing-close-exams" aria-label="Newest exams">
+          {newest.map((e) => (
+            <li><ExamCard exam={e} showContest /></li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <div class="landing-install"><InstallPrompt client:idle /></div>
   </div>
 </Base>
