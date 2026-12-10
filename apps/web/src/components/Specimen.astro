@@ -1,6 +1,6 @@
 ---
 // The landing hero's product shot (visual spec §4.1, principle 6): original problem o-0001 as a page
-// from a contest booklet — its real statement, its figure on the light plate and its five choices.
+// from a contest booklet — its real statement, its figure and labels and its five choices.
 // The choices are live (the user's request, 2026-11-23): a visitor answers right here, graded by the
 // Worker through the same AnswerBox as /p/o-0001, so the card and the problem page share one saved
 // attempt. A link to the full problem page follows the card.
@@ -33,57 +33,63 @@ const choices = (p?.choices ?? []).map((c) => ({
 ---
 
 {
-  p && (
+  p ? (
     <div class="specimen-wrap">
       <div class="specimen" data-testid="specimen">
-        <p class="t-overline specimen-overline" id="specimen-title">Original problem {number}</p>
+        <header class="edition-problem-head">
+          <p class="edition-source" id="specimen-title">Geometry · Lemma original</p>
+          <h1 id="landing-h1">Find the shaded area</h1>
+        </header>
         <div class="statement specimen-statement">
-          {/* The figure first, floated beside the whole statement from 640 px (LB-10, RB-BRAND-08). */}
+          {parts.map((part) => part.kind === 'html' ? <Fragment set:html={part.html} /> : null)}
+        </div>
+        <div class="edition-figures">
           {statementDiagrams.map((d) => (
             <div class="specimen-figure" role="img" aria-label={d.alt}>
               <DiagramPlate diagram={d} uid={`specimen-${d.n}`} part="image" />
             </div>
           ))}
-          {parts.map((x) => {
-            return x.kind === 'html' ? <Fragment set:html={x.html} /> : null;
-          })}
         </div>
         {choices.length > 0 && (
-          <AnswerBox client:idle problemId={p.id} format="mc5" releaseId={META.release_id} hintLevels={0}>
-            <fieldset class="answer-inputs" id="choices-specimen">
-              <legend class="visually-hidden">Your answer to original problem {number}</legend>
-              <ul class="choices specimen-choices">
-                {choices.map((c) => (
-                  <li data-choice={c.label}>
-                    <label class="choice">
-                      <input
-                        type="radio"
-                        name="answer"
-                        value={c.label}
-                        aria-labelledby={c.nameId}
-                        aria-describedby={c.markId}
-                      />
-                      <span class="choice-letter" aria-hidden="true">
-                        {c.label}
+          <div class="edition-answer">
+            <AnswerBox client:idle problemId={p.id} format="mc5" releaseId={META.release_id} hintLevels={0}>
+              <fieldset class="answer-inputs" id="choices-specimen">
+                <legend class="visually-hidden">Your answer to original problem {number}</legend>
+                <ul class="choices specimen-choices">
+                  {choices.map((c) => (
+                    <li data-choice={c.label}>
+                      <label class="choice">
+                        <input
+                          type="radio"
+                          name="answer"
+                          value={c.label}
+                          aria-labelledby={c.nameId}
+                          aria-describedby={c.markId}
+                        />
+                        <span class="choice-letter" aria-hidden="true">
+                          {c.label}
+                        </span>
+                        <span class="choice-body">
+                          <span class="choice-text" set:html={c.html} />
+                        </span>
+                        <span class="choice-mark" id={c.markId} data-choice-mark={c.label} />
+                      </label>
+                      <span id={c.nameId} hidden>
+                        {c.speech}
                       </span>
-                      <span class="choice-body">
-                        <span class="choice-text" set:html={c.html} />
-                      </span>
-                      <span class="choice-mark" id={c.markId} data-choice-mark={c.label} />
-                    </label>
-                    <span id={c.nameId} hidden>
-                      {c.speech}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </fieldset>
-          </AnswerBox>
+                    </li>
+                  ))}
+                </ul>
+              </fieldset>
+            </AnswerBox>
+          </div>
         )}
       </div>
       <a class="btn-tertiary specimen-link" href={problemPath(p.slug)}>
-        Open the full problem page <span aria-hidden="true">›</span>
+        Open the full problem page <span aria-hidden="true">→</span>
       </a>
     </div>
+  ) : (
+    <h1>Contest math practice</h1>
   )
 }

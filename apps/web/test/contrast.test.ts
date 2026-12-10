@@ -59,14 +59,14 @@ const TABLE: [string, string, number, number, number][] = [
   ['ink-3', 'wrong-wash', 5.19, 5.59, 4.5],
   ['ink', 'correct-wash', 14.86, 13.16, 4.5],
   ['ink', 'wrong-wash', 14.96, 13.29, 4.5],
-  ['ink', 'accent-wash', 14.18, 10.47, 4.5],
+  ['ink', 'accent-wash', 14.06, 11.02, 4.5],
   ['ink', 'warn-wash', 15.39, 12.69, 4.5],
   ['rule', 'paper', 3.1, 3.84, 3],
   ['rule', 'surface', 3.47, 3.72, 3],
   ['rule', 'plate', 3.32, 4.25, 3],
-  ['accent', 'paper', 6.94, 12.18, 4.5],
-  ['accent', 'surface', 7.77, 11.79, 4.5],
-  ['accent', 'accent-wash', 6.53, 9.01, 4.5],
+  ['accent', 'paper', 9.85, 11.06, 4.5],
+  ['accent', 'surface', 11.03, 10.71, 4.5],
+  ['accent', 'accent-wash', 9.2, 8.61, 4.5],
   ['on-action', 'action', 16.86, 15.03, 4.5],
   ['on-action', 'action-hover', 12.1, 18.08, 4.5],
   ['on-action', 'action-press', 19.02, 12.19, 4.5],
@@ -161,10 +161,12 @@ describe('study workspace contrast', () => {
     expect(studyForced).toEqual(studySystem);
   });
 
-  it('keeps masthead, action, link, and review text above AA', () => {
-    for (const fg of ['study-on-pine', 'study-muted-pine']) {
-      expect(ratio(tok(studyLight, fg), tok(studyLight, 'study-pine'))).toBeGreaterThanOrEqual(4.5);
-    }
+  it('keeps diagram labels, action, link, and review text above AA', () => {
+    const edition = readFileSync(new URL('../src/styles/edition.css', import.meta.url), 'utf8');
+    const figure = tokens(block(edition, edition.indexOf('.edition {')));
+    expect(ratio(tok(figure, 'edition-figure-ink'), tok(figure, 'edition-figure'))).toBeGreaterThanOrEqual(
+      4.5,
+    );
     for (const [theme, base] of [
       [studyLight, light],
       [{ ...studyLight, ...studyForced }, dark],

@@ -1,27 +1,24 @@
 ---
 // Home pairs the entry points with a real, answerable problem.
-import ExamCard from '../components/ExamCard.astro';
 import Specimen from '../components/Specimen.astro';
 import '../styles/practice.css';
+import '../styles/edition.css';
 import DailyProblem from '../islands/DailyProblem';
 import InstallPrompt from '../islands/InstallPrompt';
 import StorageStatus from '../islands/StorageStatus';
 import Base from '../layouts/Base.astro';
-import { EXAMS, META, TEXT_PROBLEMS } from '../lib/data';
-import { CONTEST_LABEL } from '../lib/routes';
-import { fmtCount, publicSite, SITE_DESCRIPTION, SITE_DESCRIPTOR, SITE_NAME } from '../lib/site';
+import { contestFacts, EXAMS, META } from '../lib/data';
+import { CONTEST_LABEL, examPath } from '../lib/routes';
+import { publicSite, SITE_DESCRIPTION, SITE_DESCRIPTOR, SITE_NAME } from '../lib/site';
 
-const nProblems = TEXT_PROBLEMS.size;
-// The closing band offers the newest exam of each scored contest beside its call to action (density
-// review DENS-08), so the band's right half is a way in, not a blank.
-const featuredContests = (['amc8', 'amc10', 'amc12', 'aime'] as const).filter((id) => EXAMS.some((exam) => exam.contest === id));
-const newest = featuredContests
-  .map((c) =>
-    EXAMS.filter((e) => e.contest === c && e.has_text === true).sort(
-      (a, b) => b.year - a.year || a.variant.localeCompare(b.variant),
-    )[0],
-  )
-  .filter((e): e is (typeof EXAMS)[number] => e !== undefined);
+const tracks = (['amc8', 'amc10', 'amc12', 'aime'] as const).flatMap((id) => {
+  const papers = EXAMS.filter((exam) => exam.contest === id).sort(
+    (left, right) => right.year - left.year || left.variant.localeCompare(right.variant),
+  );
+  if (papers.length === 0) return [];
+  const latest = papers.find((exam) => exam.has_text) ?? papers[0];
+  return latest ? [{ id, label: CONTEST_LABEL[id], facts: contestFacts(id), latest, count: papers.length }] : [];
+});
 // The site's name and identity for search (SEO plan 2026-11-25): WebSite gives Google the site name to
 // show, with a more specific alternate, since "Lemma" alone is a common math word.
 const pub = publicSite(Astro.site);
@@ -52,77 +49,64 @@ const identity = pub
 
 <Base section="home">
   {identity && <script slot="head" type="application/ld+json" is:inline set:html={identity} />}
-  <div class="study-home">
-    <section class="study-masthead" aria-labelledby="landing-h1">
-      <div class="study-intro">
-        <p class="t-overline landing-overline">AMC and AIME</p>
-        <h1 id="landing-h1" class="t-display landing-h1">Contest math</h1>
-        <p class="t-lede landing-lede">Solve past problems, take timed mocks, and review your misses.</p>
-        <div class="btn-row landing-ctas">
-          <a class="btn btn-primary study-start" href="/shuffle">Start practice <span aria-hidden="true">→</span></a>
-          <a class="btn study-archive" href="/problems">Problem archive</a>
-        </div>
+  <div class="edition">
+    <section class="edition-opener" aria-label="Try an original problem">
+      <Specimen />
+    </section>
+
+    <section class="edition-contests" aria-labelledby="edition-contests-title">
+      <div class="edition-index-head">
+        <h2 id="edition-contests-title">Practice by contest</h2>
+        <form class="edition-search" action="/problems">
+          <label class="visually-hidden" for="edition-search">Search the problem archive</label>
+          <input type="hidden" name="c" value="all" />
+          <input id="edition-search" type="search" name="k" placeholder="Find a problem by name or keyword" required />
+          <button class="btn" type="submit">Search</button>
+        </form>
       </div>
-      {featuredContests.length > 0 && (
-        <nav class="study-contests" aria-labelledby="study-contests-title">
-          <h2 id="study-contests-title">Practice by contest</h2>
-          <ul>
-            {featuredContests.map((id) => (
-              <li><a href={`/shuffle?c=${id}`}>{CONTEST_LABEL[id]} <span aria-hidden="true">→</span></a></li>
+      {tracks.length > 0 && (
+        <fieldset class="edition-tracks">
+          <legend class="visually-hidden">Choose a contest</legend>
+          <div class="edition-track-options">
+            {tracks.map((track, index) => (
+              <label class="edition-track-option">
+                <input
+                  type="radio"
+                  name="edition-track"
+                  value={track.id}
+                  checked={index === 0}
+                  aria-controls={`edition-${track.id}`}
+                />
+                <span>{track.label}</span>
+              </label>
             ))}
-          </ul>
-        </nav>
-      )}
-      {featuredContests.length > 0 && (
-        <details class="study-contest-menu">
-          <summary>Practice by contest</summary>
-          <ul>
-            {featuredContests.map((id) => (
-              <li><a href={`/shuffle?c=${id}`}>{CONTEST_LABEL[id]}</a></li>
-            ))}
-          </ul>
-        </details>
-      )}
-    </section>
-
-    <section class="study-desk" aria-labelledby="study-desk-title">
-      <div class="study-sheet">
-        <h2 id="study-desk-title" class="t-h2">Try a problem</h2>
-        <Specimen />
-      </div>
-      <nav class="study-paths" aria-labelledby="study-paths-title">
-        <h2 id="study-paths-title" class="t-h2">Pick a session</h2>
-        <ul>
-          <li><a href="/mini"><strong>Daily mini</strong><span>Five problems for a shorter session</span><b aria-hidden="true">→</b></a></li>
-          <li><a href="/exams"><strong>Timed mock</strong><span>Past exams with scoring and pacing</span><b aria-hidden="true">→</b></a></li>
-          <li><a href="/problems?c=all&amp;st=missed"><strong>Rework missed problems</strong><span>Revisit misses from individual practice</span><b aria-hidden="true">→</b></a></li>
-          <li><a href="/diagnostic" data-testid="landing-diagnostic"><strong>Find your level</strong><span>A 25-question diagnostic by subject</span><b aria-hidden="true">→</b></a></li>
-        </ul>
-        <p class="study-privacy t-small"><a href="/progress">View your progress</a> · No account needed</p>
-        <StorageStatus client:idle variant="compact" />
-      </nav>
-    </section>
-
-    <section class="study-daily" aria-label="Problem of the day">
-      <DailyProblem client:idle idxBase={`/idx/${META.idx_version}/`} />
-    </section>
-
-    {newest.length > 0 && (
-      <section class="study-recent" aria-labelledby="study-recent-title">
-        <header class="study-recent-head">
-          <div>
-            <h2 id="study-recent-title" class="t-h2">Recent contest papers</h2>
-            <p class="t-small muted" data-testid="landing-proof">{fmtCount(nProblems)} problems in the archive</p>
           </div>
-          <a href="/exams">All past exams <span aria-hidden="true">→</span></a>
-        </header>
-        <ul class="landing-close-exams" aria-label="Newest exams">
-          {newest.map((e) => (
-            <li><ExamCard exam={e} showContest /></li>
+          {tracks.map(({ id, label, facts, latest, count }) => (
+            <section class="edition-track" data-track={id} id={`edition-${id}`} aria-label={label}>
+              <dl class="edition-details">
+                <div><dt>Format</dt><dd>{facts.format === 'mc5' ? 'Multiple choice' : 'Integer answer'}</dd></div>
+                <div><dt>Problems</dt><dd>{latest.n_problems}</dd></div>
+                <div><dt>Time</dt><dd>{facts.minutes} min</dd></div>
+              </dl>
+              <div class="edition-track-actions">
+                <a class="btn btn-primary" href={`/shuffle?c=${id}`}>Practice {label}</a>
+                <a class="edition-text-link" href={examPath(latest.exam_id)}>Take {latest.label} <span aria-hidden="true">→</span></a>
+                <a class="edition-text-link" href={`/exams#${id}`}>All {count} {count === 1 ? 'paper' : 'papers'} <span aria-hidden="true">→</span></a>
+              </div>
+            </section>
           ))}
-        </ul>
-      </section>
-    )}
+        </fieldset>
+      )}
+    </section>
+
+    <section class="edition-work" aria-label="More ways to practice">
+      <DailyProblem client:idle idxBase={`/idx/${META.idx_version}/`} />
+      <nav aria-label="Review and placement">
+        <a class="edition-text-link" href="/problems?c=all&amp;st=missed">Rework missed problems <span aria-hidden="true">→</span></a>
+        <a class="edition-text-link" href="/diagnostic" data-testid="landing-diagnostic">Find your level <span aria-hidden="true">→</span></a>
+      </nav>
+      <StorageStatus client:idle variant="compact" />
+    </section>
     <div class="landing-install"><InstallPrompt client:idle /></div>
   </div>
 </Base>

@@ -30,7 +30,7 @@ async function edges(page: Page) {
     };
     return {
       topbar: x('.topbar .container > :first-child'),
-      h1: x('.study-masthead') ?? x('main h1'),
+      h1: x('.edition-opener') ?? x('main h1'),
       footer: x('.footer .container > :first-child'),
     };
   });
@@ -220,14 +220,9 @@ test.describe('specimen (§8.7-30)', () => {
           .locator('.choices [class*="correct"], .choices [class*="wrong"], .choices [class*="tried"]')
           .count(),
       ).toBe(0);
-      // Its real statement and figure, on the light plate.
       await expect(s.locator('.statement')).toContainText('Square');
-      const plate = await s.locator('.plate').evaluate((e) => ({
-        bg: getComputedStyle(e).backgroundColor,
-        h: e.getBoundingClientRect().height,
-      }));
-      expect(plate.bg).toBe('rgb(251, 250, 247)');
-      expect(plate.h).toBeLessThanOrEqual(240.5);
+      await expect(s.locator('.edition-figures')).toHaveCSS('background-color', 'rgb(242, 216, 80)');
+      await expect(s.locator('.edition-figures img')).toBeVisible();
       // The way in is a real link after it.
       const link = page.locator('.specimen-wrap > a.specimen-link');
       await expect(link).toHaveAttribute('href', '/p/o-0001');
@@ -254,16 +249,20 @@ test.describe('specimen (§8.7-30)', () => {
 });
 
 test.describe('type (§8.1-1, -5)', () => {
-  test('the narrow contest disclosure keeps its masthead contrast on hover', async ({ page }) => {
+  test('the contest selector swaps real practice and paper links by keyboard', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 740 });
-    for (const colorScheme of ['light', 'dark'] as const) {
-      await page.emulateMedia({ colorScheme });
-      await page.goto('/');
-      const summary = page.locator('.study-contest-menu > summary');
-      await expect(summary).toBeVisible();
-      await summary.hover();
-      await expect(summary).toHaveCSS('color', 'rgb(255, 248, 233)');
-    }
+    await page.goto('/');
+    const options = page.getByRole('group', { name: 'Choose a contest' }).getByRole('radio');
+    const first = options.first();
+    await expect(first).toBeChecked();
+    const link = page.locator('.edition-track:visible a').first();
+    await expect(link).toHaveAttribute('href', /\/shuffle\?c=/);
+    const initial = await link.getAttribute('href');
+    await first.focus();
+    await first.press('ArrowRight');
+    await expect(options.nth(1)).toBeChecked();
+    await expect(link).not.toHaveAttribute('href', initial ?? '');
+    await expect(page.locator('.edition-track:visible a').nth(1)).toHaveAttribute('href', /\/exams\//);
   });
 
   test('the landing H1 is a display step: ≥ 3 × body from 1024, ≥ 2.25 × on a phone', async ({ page }) => {
@@ -312,12 +311,14 @@ test.describe('layout (§8.4-13, -14, -19)', () => {
     });
   }
 
-  test('landing: the masthead, practice desk and daily problem have distinct sections', async ({ page }) => {
+  test('landing: the featured problem, contest index and daily problem have distinct sections', async ({
+    page,
+  }) => {
     for (const vp of [VIEWPORTS[0], VIEWPORTS[3]]) {
       await page.setViewportSize({ width: vp.w, height: vp.h });
       await page.goto('/');
       const gaps = await page.evaluate(() => {
-        const boxes = [...document.querySelectorAll('.study-home > section')].map((e) =>
+        const boxes = [...document.querySelectorAll('.edition > section')].map((e) =>
           e.getBoundingClientRect(),
         );
         return boxes.slice(1).map((box, i) => box.top - (boxes[i]?.bottom ?? 0));
@@ -327,51 +328,21 @@ test.describe('layout (§8.4-13, -14, -19)', () => {
     }
   });
 
-  test('1280 x 800: overline, H1, lede, both CTAs and specimen choice E in the first viewport', async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/');
-    await page.evaluate(() => document.fonts.ready);
-    const bottom = (sel: string) =>
-      page
-        .locator(sel)
-        .first()
-        .evaluate((e) => e.getBoundingClientRect().bottom);
-    for (const sel of [
-      '.landing-overline',
-      'main h1',
-      '.landing-lede',
-      '.landing-ctas .btn-primary',
-      '.landing-ctas .btn:not(.btn-primary)',
-    ]) {
-      expect(await bottom(sel), sel).toBeLessThanOrEqual(800);
-    }
-    expect(await bottom('[data-testid="specimen"] li[data-choice="E"]')).toBeLessThanOrEqual(800);
-  });
-
-  test('390 x 844: H1, lede and both CTAs above y = 600; the specimen starts on screen', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/');
-    await page.evaluate(() => document.fonts.ready);
-    for (const sel of [
-      'main h1',
-      '.landing-lede',
-      '.landing-ctas .btn-primary',
-      '.landing-ctas .btn:not(.btn-primary)',
-    ]) {
-      expect(
-        await page
-          .locator(sel)
-          .first()
-          .evaluate((e) => e.getBoundingClientRect().bottom),
-        sel,
-      ).toBeLessThanOrEqual(600);
-    }
-    expect(await page.getByTestId('specimen').evaluate((e) => e.getBoundingClientRect().top)).toBeLessThan(
-      844,
-    );
-  });
+  for (const viewport of [
+    { width: 1280, height: 800 },
+    { width: 390, height: 844 },
+    { width: 320, height: 740 },
+  ]) {
+    test(`${viewport.width} px: the homepage opens with live math and visible answers`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto('/');
+      await page.evaluate(() => document.fonts.ready);
+      const stem = await page.locator('.specimen-statement').boundingBox();
+      const last = await page.locator('[data-testid="specimen"] li[data-choice="E"]').boundingBox();
+      expect(stem?.y ?? Infinity).toBeLessThanOrEqual(280);
+      expect(last ? last.y + last.height : Infinity).toBeLessThanOrEqual(viewport.height);
+    });
+  }
 });
 
 test.describe('exams index (§4.4)', () => {

@@ -333,7 +333,7 @@ export default function ProblemFinder({ base, contests }: Props) {
   );
 
   return (
-    <div class="finder">
+    <div class={reviewAll ? 'finder is-review' : 'finder'}>
       <div class="finder-inputs">
         <div class="finder-search">
           <label for="finder-k" class="visually-hidden">
@@ -463,99 +463,101 @@ export default function ProblemFinder({ base, contests }: Props) {
         </button>
       </section>
 
-      <div class="finder-bar">
-        <div class="finder-summary">
-          <p class="finder-count" role="status" aria-live="polite">
-            {loading
-              ? 'Loading problems…'
-              : err ||
-                `${results.length.toLocaleString('en-US')} ${results.length === 1 ? 'problem' : 'problems'}`}
-          </p>
-          <p class="finder-scope t-small">
-            {saved ? 'Saved on this device' : st === 'missed' ? `Missed · ${contestScope}` : contestScope}
-          </p>
-        </div>
-        <div class="btn-row">
-          {changed && (
-            <button type="button" class="btn" onClick={reset}>
-              Reset
+      <div class="finder-results">
+        <div class="finder-bar">
+          <div class="finder-summary">
+            <p class="finder-count" role="status" aria-live="polite">
+              {loading
+                ? 'Loading problems…'
+                : err ||
+                  `${results.length.toLocaleString('en-US')} ${results.length === 1 ? 'problem' : 'problems'}`}
+            </p>
+            <p class="finder-scope t-small">
+              {saved ? 'Saved on this device' : st === 'missed' ? `Missed · ${contestScope}` : contestScope}
+            </p>
+          </div>
+          <div class="btn-row">
+            {changed && (
+              <button type="button" class="btn" onClick={reset}>
+                Reset
+              </button>
+            )}
+            <button type="button" class="btn" disabled={results.length === 0} onClick={random}>
+              Random problem
             </button>
-          )}
-          <button type="button" class="btn" disabled={results.length === 0} onClick={random}>
-            Random problem
-          </button>
+          </div>
         </div>
-      </div>
 
-      <ul class="finder-list" aria-label="Problems">
-        {results.slice(0, limit).map((r) => {
-          const s = status?.get(sid(r));
-          return (
-            <li key={r[0]}>
-              <a class={`frow${s ? ` is-${s}` : ''}`} href={r[0]}>
-                <span class="frow-mark" aria-hidden="true">
-                  {s === 'solved' ? (
-                    <Glyph name="check" />
-                  ) : s === 'missed' ? (
-                    <Glyph name="cross" />
-                  ) : s === 'tried' ? (
-                    '•'
-                  ) : (
-                    ''
-                  )}
-                </span>
-                <span class="frow-main">
-                  <span class="frow-label">
-                    {r[2]}
-                    {s && <span class="visually-hidden">, {s}</span>}
+        <ul class="finder-list" aria-label="Problems">
+          {results.slice(0, limit).map((r) => {
+            const s = status?.get(sid(r));
+            return (
+              <li key={r[0]}>
+                <a class={`frow${s ? ` is-${s}` : ''}`} href={r[0]}>
+                  <span class="frow-mark" aria-hidden="true">
+                    {s === 'solved' ? (
+                      <Glyph name="check" />
+                    ) : s === 'missed' ? (
+                      <Glyph name="cross" />
+                    ) : s === 'tried' ? (
+                      '•'
+                    ) : (
+                      ''
+                    )}
                   </span>
-                  <span class="frow-preview">
-                    {r[3] ? renderPreview(previewParts(r[3])) : 'Open to read the problem.'}
+                  <span class="frow-main">
+                    <span class="frow-label">
+                      {r[2]}
+                      {s && <span class="visually-hidden">, {s}</span>}
+                    </span>
+                    <span class="frow-preview">
+                      {r[3] ? renderPreview(previewParts(r[3])) : 'Open to read the problem.'}
+                    </span>
                   </span>
-                </span>
-                <span class="frow-meta">
-                  {r[7] & 1 ? (
-                    <span class="frow-fig" title="Has a figure">
-                      figure
-                    </span>
-                  ) : null}
-                  {r[4] !== null && (
-                    <span class="dchip" title="Difficulty, 0 (easiest) to 10">
-                      <span class={`dchip-dot ramp-${step(r[4])}`} aria-hidden="true" />D {r[4].toFixed(1)}
-                    </span>
-                  )}
-                </span>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-      {!loading && results.length === 0 && !err && saved && (marks?.size ?? 0) === 0 && (
-        <p class="finder-empty" data-testid="saved-empty">
-          Nothing saved yet. Press <strong>Save</strong> on any problem to keep it here, on this device.
-        </p>
-      )}
-      {!loading && noMisses && !err && (
-        <p class="finder-empty" data-testid="missed-empty">
-          No missed problems yet. Misses from individual practice appear here after you finish an attempt.{' '}
-          <a href="/shuffle">Start practicing</a>
-        </p>
-      )}
-      {!loading && results.length === 0 && !err && !noMisses && !(saved && (marks?.size ?? 0) === 0) && (
-        <p class="finder-empty">
-          No problems match.{' '}
-          <button type="button" class="link-button" onClick={reset}>
-            Reset the filters
-          </button>
-        </p>
-      )}
-      {results.length > limit && (
-        <p class="finder-more-row">
-          <button type="button" class="btn" onClick={() => setLimit((l) => l + PAGE * 2)}>
-            Show more ({(results.length - limit).toLocaleString('en-US')} left)
-          </button>
-        </p>
-      )}
+                  <span class="frow-meta">
+                    {r[7] & 1 ? (
+                      <span class="frow-fig" title="Has a figure">
+                        figure
+                      </span>
+                    ) : null}
+                    {r[4] !== null && (
+                      <span class="dchip" title="Difficulty, 0 (easiest) to 10">
+                        <span class={`dchip-dot ramp-${step(r[4])}`} aria-hidden="true" />D {r[4].toFixed(1)}
+                      </span>
+                    )}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        {!loading && results.length === 0 && !err && saved && (marks?.size ?? 0) === 0 && (
+          <p class="finder-empty" data-testid="saved-empty">
+            Nothing saved yet. Press <strong>Save</strong> on any problem to keep it here, on this device.
+          </p>
+        )}
+        {!loading && noMisses && !err && (
+          <p class="finder-empty" data-testid="missed-empty">
+            No missed problems yet. Misses from individual practice appear here after you finish an attempt.{' '}
+            <a href="/shuffle">Start practicing</a>
+          </p>
+        )}
+        {!loading && results.length === 0 && !err && !noMisses && !(saved && (marks?.size ?? 0) === 0) && (
+          <p class="finder-empty">
+            No problems match.{' '}
+            <button type="button" class="link-button" onClick={reset}>
+              Reset the filters
+            </button>
+          </p>
+        )}
+        {results.length > limit && (
+          <p class="finder-more-row">
+            <button type="button" class="btn" onClick={() => setLimit((l) => l + PAGE * 2)}>
+              Show more ({(results.length - limit).toLocaleString('en-US')} left)
+            </button>
+          </p>
+        )}
+      </div>
     </div>
   );
 }

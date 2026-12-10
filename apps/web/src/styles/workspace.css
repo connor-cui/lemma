@@ -269,6 +269,7 @@
   .problems-finder .finder {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 16rem;
+    grid-template-rows: max-content max-content minmax(0, 1fr);
     column-gap: var(--sp-5);
     align-items: start;
     max-width: none;
@@ -297,7 +298,7 @@
 
   .problems-finder .finder > .finder-controls {
     grid-column: 2;
-    grid-row: 1 / span 4;
+    grid-row: 1 / span 3;
   }
 
   .finder :is(.finder-filter-toggle, .finder-filter-done) {
@@ -316,4 +317,27 @@
 
 .finder-filter-done {
   margin-top: var(--sp-3);
+}
+
+.finder-fallback {
+  min-height: 11rem;
+}
+
+@media (min-width: 1024px) {
+  .problems-finder .finder > .finder-results {
+    grid-row: 3;
+  }
+
+  .problems-finder .finder.is-review:not(:has(.finder-controls.is-open)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .finder.is-review .finder-controls:not(.is-open) {
+    display: none;
+  }
+
+  .finder.is-review .finder-filter-toggle,
+  .finder.is-review .finder-filter-done {
+    display: inline-flex;
+  }
 }

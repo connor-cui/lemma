@@ -66,3 +66,16 @@ The first rendered version established a clear evergreen identity and passed the
 | The mobile contest disclosure used an inherited dark hover color. A WebKit regression check also found the desktop sample’s last option 7 px below the 1280 × 800 viewport. | Kept the ivory disclosure text in both themes and added a hover regression check. Reduced the space before the sample and answer rows. |
 
 The redesign includes no new claim about learning gains. A future student study could measure time to the first attempt, whether students find the review route unaided, and whether they revisit a missed problem.
+
+## Follow-up humanizer review
+
+The evergreen draft put its pitch, duplicate practice links, and a contest menu ahead of the actual problem. The independent reviewer measured the stem at y=478 on a 390 × 844 phone and y=521 on a 1440 × 900 desktop. The desktop figure was 200 px wide. In a fresh desktop missed-problem view, the filter rail pushed the empty message down to y=714.
+
+| Reference | Observed interaction | Application to Lemma |
+| --- | --- | --- |
+| [Apple’s iPhone site](https://www.apple.com/iphone/) | A single product leads the screen. Model choice and technical detail appear separately. | Open on a working problem and its actual diagram. Leave contest choice to the section that changes the practice and paper links. |
+| [Samsung’s smartphone index](https://www.samsung.com/us/smartphones/) | Browsing begins with named product families and dedicated paths. | Use the four contest names as a real selector. Each selection changes the format, duration, practice pool, and named paper in the same place. |
+| [NVIDIA Drivers](https://www.nvidia.com/en-us/drivers/) and [GeForce comparison](https://www.nvidia.com/en-us/geforce/graphics-cards/compare/) | Exact lookup and guided choice coexist. A comparison gives concrete specifications their own rows. | Put search beside the contest selector. Show actual problem counts, answer format, and time, and serve the archive lookup form before hydration. |
+| [Po-Shen Loh’s personal site](https://poshenloh.com/) and [LIVE’s 2026 AMC 8](https://live.poshenloh.com/past-contests/amc8/2026) | The personal site uses real photos and specific biographical details. The paper page uses the contest name, year, question count, time, and problem numbers to build context. | Use Lemma’s own diagram and sourced problem text. Name the paper before asking the student to open it. Keep the direct route to all papers for that contest. |
+
+The new opening uses navy for actions and sunflower behind the geometry artwork. The original math renderer, item attribution, and grading are the visual and functional source. The archive gives the local review queue its own results layout and collapses its optional filters. Shuffle presents a shorter utility header and quieter answer reveals. The references informed distinct interaction decisions and supplied no assets.

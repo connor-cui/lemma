@@ -75,7 +75,16 @@ const finderContests = [
           </div>
           <dl class="archive-total"><div><dt>Archive size</dt><dd>{fmtCount(allText)} problems</dd></div></dl>
         </header>
-        <ProblemFinder client:only="preact" base={`/idx/${META.idx_version}/`} contests={finderContests} />
+        <ProblemFinder client:only="preact" base={`/idx/${META.idx_version}/`} contests={finderContests}>
+          <div slot="fallback" class="finder finder-fallback">
+            <form class="finder-search" action="/problems">
+              <label class="visually-hidden" for="finder-loading-search">Search problems</label>
+              <input type="hidden" name="c" value="all" />
+              <input id="finder-loading-search" class="input" type="search" name="k" placeholder="Find a problem by name or keyword" required />
+            </form>
+            <p class="t-small muted">Loading the problem archive…</p>
+          </div>
+        </ProblemFinder>
         <nav aria-label="Browse by year" class="finder-years">
           <h2 class="t-h3">Browse by year</h2>
           <p class="t-small muted">Every exam as a grid of problem numbers, coloured by what you’ve solved.</p>
