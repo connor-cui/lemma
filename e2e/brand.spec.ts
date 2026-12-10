@@ -254,6 +254,18 @@ test.describe('specimen (§8.7-30)', () => {
 });
 
 test.describe('type (§8.1-1, -5)', () => {
+  test('the narrow contest disclosure keeps its masthead contrast on hover', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    for (const colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme });
+      await page.goto('/');
+      const summary = page.locator('.study-contest-menu > summary');
+      await expect(summary).toBeVisible();
+      await summary.hover();
+      await expect(summary).toHaveCSS('color', 'rgb(255, 248, 233)');
+    }
+  });
+
   test('the landing H1 is a display step: ≥ 3 × body from 1024, ≥ 2.25 × on a phone', async ({ page }) => {
     for (const vp of VIEWPORTS) {
       await page.setViewportSize({ width: vp.w, height: vp.h });

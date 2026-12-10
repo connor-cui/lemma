@@ -210,6 +210,14 @@ body[data-section="home"] main {
   font-weight: 500;
 }
 
+.study-sheet .specimen .answer-form {
+  margin-top: var(--sp-2);
+}
+
+.study-sheet .specimen .specimen-choices {
+  margin-top: var(--sp-2);
+}
+
 .study-sheet .specimen .answer-secondary > .btn {
   background: transparent;
   box-shadow: none;
@@ -324,6 +332,7 @@ body[data-section="home"] main {
 @media (min-width: 1024px) {
   .study-desk {
     grid-template-columns: minmax(0, 1.66fr) minmax(0, 1fr);
+    margin-top: var(--sp-5);
     column-gap: clamp(28px, 4vw, 60px);
   }
 }
@@ -374,6 +383,10 @@ body[data-section="home"] main {
     margin: 0 0 var(--sp-2) var(--sp-3);
   }
 
+  .study-sheet .specimen-statement {
+    line-height: var(--lh-prose);
+  }
+
   .study-sheet .specimen-statement::after {
     content: "";
     display: block;
@@ -408,7 +421,7 @@ body[data-section="home"] main {
     align-self: start;
   }
 
-  .study-contest-menu summary {
+  .study-masthead .study-contest-menu > summary {
     min-height: var(--target);
     align-content: center;
     border-top: 1px solid var(--study-pine-rule);
