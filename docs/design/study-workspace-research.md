@@ -1,6 +1,6 @@
 # Lemma study workspace redesign
 
-December 9, 2026
+December 10, 2026
 
 ## Product and tasks
 
@@ -53,3 +53,16 @@ Use self-hosted IBM Plex Sans for controls and section navigation, Source Serif 
 1. Home becomes a study workspace with a solid masthead, an authentic working problem, routes for short practice, timed exams and review, and direct archive entry points. Keep short practice visible without diluting the first answer action.
 2. Practice gives the diagram, statement and answer controls a shared reading surface. Style discovery and progress as indexes rather than stacks of interchangeable cards. Give the bank a visible review entry point using existing missed status.
 3. Verify the same tasks at 320, 390, 768, and 1440 px in light and dark, including a right and wrong answer, exact lookup, opening a mock exam, and keyboard focus. Have an independent critic compare the old and new screens blind to the written rationale first. Address any task blockage before finishing.
+
+## What changed after independent visual review
+
+The first rendered version established a clear evergreen identity and passed the direct AMC 10 practice, grading, timed mock, and missed-problem journeys. Review used the same routes and viewports on the prior branch revision and this design. The review included an original problem and a shared AMC 10/12 problem to verify that revisiting a miss follows the canonical archive entry.
+
+| Observation | Change |
+| --- | --- |
+| At 320 px the masthead stacked its actions. At 390 px it pushed the sample’s last answer row below the first screen. | Shortened the headline and actions, kept the two actions on one row, disclosed the contest links at the narrowest width, and tightened the sample spacing. |
+| At 390 px a geometry figure had returned to 306 px tall and the sticky bar covered its last answers. | Restored the height-aware phone preview and preserved enlargement and full-width reading when needed. At 320 px the Submit action remains in flow. |
+| The archive’s total competed with the heading and pushed Search down. The Exams strip hid AIME on phones. | Put the archive total below the heading and search description. Show AMC 8, AMC 10, AMC 12, and AIME as two visible rows and disclose other contests independently. |
+| The mobile contest disclosure used an inherited dark hover color. A WebKit regression check also found the desktop sample’s last option 7 px below the 1280 × 800 viewport. | Kept the ivory disclosure text in both themes and added a hover regression check. Reduced the space before the sample and answer rows. |
+
+The redesign includes no new claim about learning gains. A future student study could measure time to the first attempt, whether students find the review route unaided, and whether they revisit a missed problem.
