@@ -80,6 +80,9 @@ const GROUPS = [
   .map((g) => ({ name: g.name, items: byContest.filter((c) => g.ids.includes(c.contest)) }))
   .filter((g) => g.items.length > 0);
 
+const commonContests = byContest.filter((c) => ['amc8', 'amc10', 'amc12', 'aime'].includes(c.contest));
+const otherContests = byContest.filter((c) => !commonContests.includes(c));
+
 function range(exams: Exam[]): string {
   const ys = exams.map((e) => e.year);
   const lo = Math.min(...ys);
@@ -116,6 +119,21 @@ function range(exams: Exam[]): string {
       ) : (
         <div class="exams-layout">
           <nav aria-label="Contests" class="contest-index" data-testid="contest-index">
+            <ul class="ci-list ci-mobile-list">
+              {commonContests.map((c) => (
+                <li><a href={`#${c.contest}`}>{c.label}<span class="ci-n">{fmtCount(c.exams.length)}</span></a></li>
+              ))}
+            </ul>
+            {otherContests.length > 0 && (
+              <details class="ci-mobile-more">
+                <summary>Other contests</summary>
+                <ul class="ci-list">
+                  {otherContests.map((c) => (
+                    <li><a href={`#${c.contest}`}>{c.label}<span class="ci-n">{fmtCount(c.exams.length)}</span></a></li>
+                  ))}
+                </ul>
+              </details>
+            )}
             {GROUPS.map((g) => (
               <div class="ci-group">
                 <p class="ci-name t-overline">{g.name}</p>

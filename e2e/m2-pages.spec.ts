@@ -36,11 +36,11 @@ test('Tier C problem page: statement, choices, no hints, AoPS solution after res
   await expect(page.getByRole('link', { name: /Next:.*#4/ })).toBeVisible();
 });
 
-test('nav: Shuffle, Exams, Problems; the landing offers Shuffle problems', async ({ page }) => {
+test('nav: Shuffle, Exams, Problems; the landing offers Start practice', async ({ page }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main' });
   await expect(nav.getByRole('link', { name: 'Shuffle', exact: true })).toHaveAttribute('href', '/shuffle');
-  await page.getByRole('link', { name: 'Shuffle problems' }).first().click();
+  await page.getByRole('link', { name: 'Start practice' }).first().click();
   await expect(page).toHaveURL(/\/shuffle$/);
   await expect(nav.getByRole('link', { name: 'Shuffle', exact: true })).toHaveAttribute(
     'aria-current',

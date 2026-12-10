@@ -75,7 +75,7 @@ body[data-section="home"] main {
 .study-masthead {
   display: grid;
   gap: var(--sp-5);
-  padding: clamp(20px, 4vw, 40px);
+  padding: clamp(20px, 3vw, 36px);
   border-radius: var(--radius-sm);
   color: var(--study-on-pine);
   background: var(--study-pine);
@@ -141,20 +141,23 @@ body[data-section="home"] main {
 }
 
 .study-contests ul,
+.study-contest-menu ul,
 .study-paths ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.study-contests ul {
+.study-contests ul,
+.study-contest-menu ul {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
   gap: 0 var(--sp-2);
   border-top: 1px solid var(--study-pine-rule);
 }
 
-.study-contests a {
+.study-contests a,
+.study-contest-menu a {
   display: flex;
   min-height: var(--target);
   align-items: center;
@@ -167,7 +170,8 @@ body[data-section="home"] main {
   white-space: nowrap;
 }
 
-.study-contests a:hover {
+.study-contests a:hover,
+.study-contest-menu a:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -390,6 +394,34 @@ body[data-section="home"] main {
   }
 }
 
+.study-contest-menu {
+  display: none;
+}
+
+@media (max-width: 359px) {
+  .study-masthead .study-contests {
+    display: none;
+  }
+
+  .study-contest-menu {
+    display: block;
+    align-self: start;
+  }
+
+  .study-contest-menu summary {
+    min-height: var(--target);
+    align-content: center;
+    border-top: 1px solid var(--study-pine-rule);
+    color: var(--study-on-pine);
+    font-size: var(--fs-small);
+    cursor: pointer;
+  }
+
+  .study-contest-menu a {
+    justify-content: start;
+  }
+}
+
 /* Quiet index layout and a ruled running head for an individual problem. */
 .study-page-head {
   display: flex;
@@ -466,7 +498,30 @@ body[data-section="home"] main {
   font-variant-numeric: tabular-nums;
 }
 
+@media (max-width: 639px) {
+  .finder-head.study-page-head {
+    display: block;
+    margin-bottom: var(--sp-4);
+    padding-bottom: var(--sp-3);
+  }
+
+  .archive-total {
+    margin-top: var(--sp-2);
+  }
+
+  .archive-total div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+}
+
 @media (max-width: 479px) {
+  .study-masthead .landing-h1 {
+    font-size: var(--fs-display);
+    line-height: var(--lh-display);
+  }
+
   .shuffle-archive {
     display: none;
   }
@@ -488,5 +543,49 @@ body[data-section="home"] main {
 @media (min-width: 360px) and (max-width: 639px) {
   .problem-layout .statement {
     --fig-cap: clamp(8rem, 27svh, 13rem);
+  }
+}
+
+.contest-index :is(.ci-mobile-list, .ci-mobile-more) {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .contest-index {
+    display: grid;
+    gap: var(--sp-2);
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .contest-index .ci-group {
+    display: none;
+  }
+
+  .contest-index .ci-mobile-list,
+  .contest-index .ci-mobile-more > .ci-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-2);
+  }
+
+  .contest-index .ci-mobile-more {
+    display: block;
+  }
+
+  .ci-mobile-more summary {
+    min-height: var(--target);
+    align-content: center;
+    color: var(--accent);
+    cursor: pointer;
+  }
+
+  .contest-index .ci-list a {
+    display: flex;
+    justify-content: space-between;
+    padding-inline: var(--sp-2);
+    border-radius: var(--radius-xs);
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }

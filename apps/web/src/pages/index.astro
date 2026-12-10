@@ -55,12 +55,12 @@ const identity = pub
   <div class="study-home">
     <section class="study-masthead" aria-labelledby="landing-h1">
       <div class="study-intro">
-        <p class="t-overline landing-overline">Contest math practice</p>
-        <h1 id="landing-h1" class="t-display landing-h1">Train for contest math</h1>
-        <p class="t-lede landing-lede">Practice with past AMC and AIME problems, take a timed mock, and come back to the questions you missed.</p>
+        <p class="t-overline landing-overline">AMC and AIME</p>
+        <h1 id="landing-h1" class="t-display landing-h1">Contest math practice</h1>
+        <p class="t-lede landing-lede">Solve past problems, take timed mocks, and review your misses.</p>
         <div class="btn-row landing-ctas">
-          <a class="btn btn-primary study-start" href="/shuffle">Shuffle problems <span aria-hidden="true">→</span></a>
-          <a class="btn study-archive" href="/problems">Browse the archive</a>
+          <a class="btn btn-primary study-start" href="/shuffle">Start practice <span aria-hidden="true">→</span></a>
+          <a class="btn study-archive" href="/problems">Problem archive</a>
         </div>
       </div>
       {featuredContests.length > 0 && (
@@ -68,10 +68,20 @@ const identity = pub
           <h2 id="study-contests-title">Practice by contest</h2>
           <ul>
             {featuredContests.map((id) => (
-              <li><a href={`/shuffle?c=${id}`}>{CONTEST_LABEL[id]} <span aria-hidden="true">↗</span></a></li>
+              <li><a href={`/shuffle?c=${id}`}>{CONTEST_LABEL[id]} <span aria-hidden="true">→</span></a></li>
             ))}
           </ul>
         </nav>
+      )}
+      {featuredContests.length > 0 && (
+        <details class="study-contest-menu">
+          <summary>Practice by contest</summary>
+          <ul>
+            {featuredContests.map((id) => (
+              <li><a href={`/shuffle?c=${id}`}>{CONTEST_LABEL[id]}</a></li>
+            ))}
+          </ul>
+        </details>
       )}
     </section>
 
