@@ -1,0 +1,55 @@
+# Lemma study workspace redesign
+
+December 9, 2026
+
+## Product and tasks
+
+Lemma is a free, account-free competition math trainer for students practicing AMC 8, AMC 10, AMC 12, AIME and related contests. Its blueprint prioritizes the practice record and what the student does after an attempt. The current product adds an on-screen archive, scoring, an untimed shuffler, short minis, timed exams, a diagnostic rating and a local progress map. The blueprint is useful for product intent. The current route and data contracts govern what this branch actually delivers. [Blueprint](../blueprint/final_blueprint.md) · [Diagnostic design](../m2/diagnostic.md)
+
+| Student job | Today’s entry point | Design consequence |
+| --- | --- | --- |
+| I have ten minutes and want to solve something | Shuffle, daily problem, or Mini | Put a working problem and an untimed route ahead of setup. Expose practice by subject with existing filters and keep Skip available. |
+| I need that particular question or exam | Problems and Exams | Give exact lookup and year/contest browsing stable, separate entry points. Put visible counts next to the filters they describe. |
+| I want to replicate exam pacing | Exam runner | Describe timing, grading and pacing on entry. Preserve the runner’s timer, question navigation and answer behavior. |
+| I want to improve after a miss | Problem retry or solution, bank missed status, and progress | Offer next attempts beside the result and build a direct route to previously missed problems. Preserve device-local state and show what moves a rating. |
+
+Preserve canonical routes, server grading, content attribution, KaTeX and diagram zoom. Use existing links and real values from the repo. The account-free design cannot imply synchronized history or an adaptive plan the current product does not supply.
+
+## What the research changes
+
+| Evidence | Decision in Lemma | Boundary |
+| --- | --- | --- |
+| Tuch et al. found lower visual complexity and familiar structures improved screenshot first-impression ratings. Lindgaard et al. found fast aesthetic judgments correlated with longer judgments. | Give each page one clear entry hierarchy. Use headers, section rules and lists for an archive. Make the landing introduction one solid field and the working math a separate, legible sheet. | These are perception studies. They do not establish a learning or conversion lift. [Tuch et al.](https://doi.org/10.1016/j.ijhcs.2012.06.003) · [Lindgaard et al.](https://doi.org/10.1080/01449290500330448) |
+| Lavie and Tractinsky identified classical order and expressive originality as distinct aesthetic dimensions. Reinecke and Gajos found that preferences for colorfulness and complexity varied across nearly 40,000 respondents. | Keep conventional controls and a recognizable archive structure. Put visual character into the evergreen masthead, ruled working pages, a real diagram, and mixed type roles. Compare palettes against the same page rather than treating hue as a universal preference. | Aesthetic preferences vary. This palette is a design choice for this product. [Lavie and Tractinsky](https://doi.org/10.1016/j.ijhcs.2003.09.002) · [Reinecke and Gajos](https://eecs.harvard.edu/~kgajos/papers/2014/reinecke14visual.shtml) |
+| Hall and Hanna found that contrast generally aided readability. Their experiment found no significant retention effect from color combination. WCAG defines text contrast, non-text contrast and reflow. | Use measured foreground/background pairs. Keep pine for navigation and major calls to action. Reserve blue and rust with explicit text and icons for grading. Preserve the existing color-vision-tested ordering of difficulty and answer states. | Contrast is checked on rendered surfaces. Hue alone does not indicate correctness or difficulty. [Hall and Hanna](https://doi.org/10.1080/01449290410001669932) · [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Machado et al.](https://pubmed.ncbi.nlm.nih.gov/19834201/) |
+| Schroeder and Cenkci found benefits from spatially integrating related text and diagrams across 58 comparisons. Their pooled effect was g = 0.63. | Keep diagrams in the solving region and near the text they explain. On compact screens wrap the stem around small figures where practical and preserve the full-sized diagram affordance on problem pages. | A layout for a single diagram cannot be extrapolated to every proof or long figure. [Spatial contiguity meta-analysis](https://doi.org/10.1007/s10648-018-9435-9) |
+| Barbieri et al. estimated a worked-example effect of g = 0.48 across 55 mathematics studies. Shute’s review emphasizes specific, timely feedback. IES recommends alternating worked examples with independent practice. | Use the existing answer, retry, solution and next-problem flow. Give the student a visible route back to misses and preserve explicit grading feedback. | These studies support the workflow. They do not validate a particular button label or guarantee transfer to AMC scores. [Barbieri et al.](https://doi.org/10.1007/s10648-023-09745-1) · [Shute](https://doi.org/10.3102/0034654307313795) · [IES practice guide](https://ies.ed.gov/ncee/wwc/PracticeGuide/1) |
+| Wadinambiarachchi et al. found more fixation with image-generator assistance in a 60-person visual ideation experiment. | Begin with an exam booklet, the site’s own problem data and three alternative material palettes. Use real tasks as visual content. Audit repeated cards, generalized slogans, ornamental gradients and labels without a function. | This is evidence on ideation, not a reliable way to detect an AI-authored website. The concrete UI audit is a craft decision. [CHI 2024 study](https://arxiv.org/abs/2403.11164) |
+
+## References tested against the product
+
+- LIVE by Po-Shen Loh makes contest, year, topic, and difficulty browsing recognizable. Lemma should make the practice-to-review path equally recognizable alongside its own archive. [LIVE past contests](https://live.poshenloh.com/past-contests)
+- AMC Trainer gets directly into working a question. Use that entry speed and keep contest selection available without loading a setup screen first. [AMC Trainer](https://www.amctrainer.com/)
+- ProblemLab shows hints before an attempt and offers worked solutions after a miss. Use that action sequence where Lemma has the supporting content. [ProblemLab](https://www.problemlab.net/)
+- Bluebook separates timer, navigation, and flagging from the question. Lemma already has those mechanics in its exam runner. Leave their positions stable while restyling the route into an exam. [Bluebook testing tools](https://bluebook.collegeboard.org/students/tools)
+
+## Palette and type
+
+Considered a graphite-and-cobalt palette, plum with parchment, and evergreen with ivory. Graphite and cobalt would be too close to the last branch revision. Plum is a viable expressive option, but pairing it with the existing blue and rust grading colors gives this study workspace more competing hues. Evergreen gives the home a recognizable silhouette and carries to links and primary navigation at low visual density. These are design judgments. Confirm usability with render and interaction checks.
+
+| Role | Value | Measured pair |
+| --- | --- | --- |
+| Paper and brand field | Ivory `#F5F2E9`, pine `#123D35` | Pine on paper 10.75:1 |
+| Masthead headline and secondary copy | `#FFF8E9` and `#D7E4CD` | 11.38:1 and 9.10:1 on pine |
+| Light brand link and main button | `#005E4B` | 6.94:1 on ivory, ivory button text 7.35:1 |
+| Dark base and mint | `#151E1B`, `#BCE3CE` | Mint on dark base 12.18:1 |
+| Dark button ink | `#15342B` | 9.64:1 on mint |
+| Data and feedback | Existing cividis, blue correct, rust miss | Preserve current visual meanings and test non-color cues |
+
+Use self-hosted IBM Plex Sans for controls and section navigation, Source Serif 4 for problem statements and the opening headline, and IBM Plex Mono only for aligned archive numbers and time. Serif is an editorial choice that complements the mathematical text in this project. Keep 18 px statements on phones, diagram labels usable, and controls approximately 44 px. Reflow at 320 px.
+
+## Implementation and critique plan
+
+1. Home becomes a study workspace with a solid masthead, an authentic working problem, routes for short practice, timed exams and review, and direct archive entry points. Keep short practice visible without diluting the first answer action.
+2. Practice gives the diagram, statement and answer controls a shared reading surface. Style discovery and progress as indexes rather than stacks of interchangeable cards. Give the bank a visible review entry point using existing missed status.
+3. Verify the same tasks at 320, 390, 768, and 1440 px in light and dark, including a right and wrong answer, exact lookup, opening a mock exam, and keyboard focus. Have an independent critic compare the old and new screens blind to the written rationale first. Address any task blockage before finishing.
