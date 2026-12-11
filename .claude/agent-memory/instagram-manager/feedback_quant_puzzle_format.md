@@ -31,3 +31,4 @@ interactive feel.
 - Voice: deep, edge-tts en-US-ChristopherNeural at -4Hz; problem lines 6% faster (+6%), hook and ending normal. Music: music.mjs calm, low under the voice.
 - Answer only in the pinned comment. Original puzzles that can be simulated; pick from the
   research's list of 21 puzzles that animate well.
+- Before posting: turn on Instagram's AI label (Dec 2 2026 rule: unlabeled realistic AI audio gets no recommendations). Reference accounts, ranking signals and the ranked elevation checklist are in the format doc (sections added 2026-12-11).

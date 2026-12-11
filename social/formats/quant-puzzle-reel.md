@@ -75,3 +75,51 @@ QuantProf's proven hits are older: four elevators (reel/DY7JBsusPqo, ~1M plays, 
   420 px, \dfrac labels at 46 px. End card: the real Lemma mark (cream right triangle on the ink tile)
   with a white border, and "Leave your answers in the comments below", spoken and shown.
 - Renderer: social/scripts/quant-reel.mjs (puzzles are defined at the top; drafts go to social/drafts/<id>/).
+
+## Before posting: the AI label (required)
+Instagram, Dec 2 2026 (creators.instagram.com/blog/evolving-our-approach-to-labeling-ai-generated-content,
+checked by the Lead): unlabeled realistic AI content, including realistic-sounding AI audio, is not
+recommended until it is labeled, and repeat offenders can lose recommendations for the whole profile.
+The label itself is not penalized; clearly stylized animation needs no label. Our animation is fine;
+the edge-tts voice needs the label. Turn on the AI label every time (in the app; for the API publisher,
+confirm the field before relying on it), or have the owner record the voice.
+
+## What Instagram promotes (from Meta's own ranking pages; reports/2026-12-11_competitor-researcher_reel-growth.md)
+Scored: skips within the first 2 s, watch-through compared with same-length reels, sends/shares, comments,
+follows from the reel, sound-on viewing, saves (Explore and Search). Not recommended: reposted or
+unoriginal content, engagement bait ("99% fail"), coordinated comment pods. Myths: "sends are worth 3-5x
+a like", "the first hour decides everything". Trial Reels need roughly 200-1,000 followers.
+
+## Elevating each post (ranked; test by alternating versions over at least 4 posts each)
+1. AI label on (see above).
+2. Puzzle on screen and moving from frame 0; research suggests cutting the logo opener to under 1 s
+   or dropping it (owner's call: logos stay until the owner decides; A/B it).
+3. A concrete object and a tempting wrong answer that splits the comments.
+4. A specific send prompt in the last 3 s, spoken and shown ("Send this to the friend who'd say 1/2").
+5. 20-35 s, ending on the open question and looping back to frame 0.
+6. Pin the answer; post a part 2 solution 24-48 h later (carousel or reel).
+7. Reply to every comment in the first hour, with a hint, not the answer.
+8. Custom cover: puzzle name plus the object, inside the central 3:4.
+9. Voice plus a quiet original music bed; 3-5 niche hashtags (#probability #quant #mathpuzzle
+   #brainteaser #AMC); 3-5 reels a week at fixed times; collabs with school math and quant clubs.
+
+## Reference accounts (look at these when choosing and making problems)
+| Account | Why look | Best post |
+|---|---|---|
+| 3Blue1Brown (@3blue1brown, 951K IG) | Problem choice; simulations running; "The ___ puzzle" titles; answer held back | Phone-number puzzle: 155K likes IG, 794K YT views |
+| @sixforeightofficial (71K) | Quant puzzles that explode in comments | Egg drop: 222K likes, 2.6K comments |
+| @quantprof_dot_org (65K) | Direct format model (beats), plus a warning: newest reels get ~100 likes | Four elevators: 1M views |
+| @animathions_ (52.6K) | Visual proofs | 911K-view proof |
+| @mathsy.io (175K) | Probability as geometry; caption keywords for search | "Why do we multiply probabilities?": 823K views |
+| @gravityassistus (514K) | "Not your regular ___"; problems where the shortcut fails | 3-4-5 triangle: 6M views, 3,801 comments |
+| @the.puzzleparlor (7.5K) | Proof a small account can hit 1M: "one is lying", answer pinned | Ruby necklace case: 1M views |
+| @explained.by.vara (254K) | Famous riddles retold; part-2 solution model | Three Gods riddle: 2.5M views |
+| @michael.dicostanzo (528K) | "Putting it to the test": live counters | Birthday paradox test: 1.3M views |
+| MindYourDecisions (YT 3.28M) | "Wall Street interview puzzle" framing without naming a firm | 437K views |
+| TED-Ed riddles (YT 23M) | Proven riddle structures (hats, bridges, liars); write original variants | Prisoner hat riddle: ~36M plays |
+| @mathswithmuza (410K) | Famous results animated cleanly | Euler's identity: 5.7M views |
+| @shetalkswork (78.4K) | Quant interview hook copy | Random points in a circle: 655K |
+Contrasts (don't copy): @dedicated_distraction (13M views, 0.1% likes per view: reach without our
+audience), @geometryriddles (bare "Geometry puzzle" captions: views without a following).
+Puzzle types that drew the most engagement: "one of them is lying" logic cases, pick-one choices,
+classic paradoxes retold as a story, geometry where the obvious shortcut fails.
