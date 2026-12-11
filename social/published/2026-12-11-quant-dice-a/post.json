@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "published",
   "title": "Quant puzzle #1: Twelve loaded dice (A, logo opener)",
   "type": "reel",
   "format": "quant-puzzle-reel",
@@ -15,5 +15,10 @@
   "baked_audio": "AI voiceover (edge-tts en-US-ChristopherNeural, pitch -4Hz), original calm music from social/scripts/music.mjs, synthesized sound effects. No third-party audio.",
   "ai_label": "The voice is AI. The publishing API has no AI-label field, so the caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
   "approved": "Owner, 2026-12-11: post both versions now, A first.",
-  "source": "social/drafts/dice-multiple-of-6/ (social/scripts/quant-reel.mjs)"
+  "source": "social/drafts/dice-multiple-of-6/ (social/scripts/quant-reel.mjs)",
+  "published_at": "2026-12-11T17:06:14+0000",
+  "media_id": "17966075423998135",
+  "permalink": "https://www.instagram.com/reel/Dg0ObEHNAa5/",
+  "comment_id": "18136301104816204",
+  "comment_pinned": false
 }
