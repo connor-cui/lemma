@@ -26,3 +26,9 @@ Lemma HQ is the team's floor plan page: https://claude.ai/artifact/Q7EHwowd4CQhj
   Needs you), its "Now" or "Last" line with the date, and the "Waiting on you" list.
 - Then publish `ops/hq/lemma-hq.html` with the Artifact tool, passing that URL as `url`
   (read it first if this conversation hasn't), and update `STATUS.md`.
+
+## Reel formats
+- Quant puzzle reels (owner, 2026-12-11) follow `social/formats/quant-puzzle-reel.md`: firm-logo
+  intro, a puzzle that runs as a live animation, lime header, word-by-word captions with red key
+  words, deep AI voice, Lemma-logo end card saying "Leave your answers in the comments below".
+  Read it before making one; renderer `social/scripts/quant-reel.mjs`, voice `social/scripts/tts.py`.
