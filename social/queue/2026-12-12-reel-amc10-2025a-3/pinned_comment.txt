@@ -1,0 +1,5 @@
+Answer: (D) 3037.
+Two sides equal 2025: the third side can be 1 to 2025, so 2025 triangles.
+Only the longest side is 2025: the equal sides a need a < 2025 and a + a > 2025, so a = 1013 to 2024, which is 1012 more.
+2025 + 1012 = 3037. The trap: stopping at 2025.
+Did you get it? More like this: link in bio.

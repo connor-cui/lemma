@@ -1,0 +1,4 @@
+Answer: (B) 0.
+6! = 720 = 8 x 9 x 10, so 7! x 6! = 7! x 8 x 9 x 10 = 10!.
+That makes 10! - 7! x 6! = 10! - 10! = 0.
+Did you get it? More like this: link in bio.
