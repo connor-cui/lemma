@@ -57,6 +57,9 @@ async function rectOf(el: Locator) {
 }
 
 test.describe('dark theme (C20 on every diagram page)', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('theme', 'system'));
+  });
   test.use({ colorScheme: 'dark', viewport: { width: 1280, height: 800 } });
 
   test('the fixture has diagram pages to check', () => {

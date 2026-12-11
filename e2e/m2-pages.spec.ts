@@ -146,7 +146,7 @@ test.describe('dark theme plates', () => {
     await expect
       .poll(() => plate.locator('img').evaluate((i) => (i as HTMLImageElement).naturalWidth))
       .toBeGreaterThan(0);
-    expect(await plate.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(251, 250, 247)');
+    expect(await plate.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(247, 250, 248)');
     await page.locator('.q-panel:not([hidden]) button.plate-zoom').first().click();
     const dlg = page.locator('dialog.zoom-dialog[open]');
     await expect(dlg).toBeVisible();
@@ -163,7 +163,7 @@ test.describe('dark theme plates', () => {
     }
     const p2 = page.getByTestId('shuffle-problem').locator('[data-testid="diagram-plate"]').first();
     await expect(p2).toBeVisible();
-    expect(await p2.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(251, 250, 247)');
+    expect(await p2.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(247, 250, 248)');
     await page.getByTestId('shuffle-problem').locator('button.plate-zoom').first().click();
     await expect(page.locator('dialog.zoom-dialog[open]')).toBeVisible();
   });

@@ -5,6 +5,12 @@ import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { expect, LETTERS, loadKeys, ROOT, test, WEB, wrongLetter } from './fixtures';
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('theme')) localStorage.setItem('theme', 'system');
+  });
+});
+
 const { KEYS, EXAMS } = loadKeys();
 const ANSWER1 = KEYS['o-0001']?.answer ?? 'A';
 const WRONG1 = wrongLetter(ANSWER1);
@@ -319,7 +325,7 @@ for (const scheme of ['light', 'dark'] as const) {
       await expect(page.locator('.score-num')).toHaveCSS('font-variant-numeric', 'tabular-nums');
     });
 
-    test('plates keep #fbfaf7 and a radius of at most 6 px (8.2-12)', async ({ page }) => {
+    test('plates keep #f7faf8 and a radius of at most 6 px (8.2-12)', async ({ page }) => {
       for (const path of ['/p/o-0001', '/p/o-0005']) {
         await ready(page, path);
         const plates = await page.locator('[data-testid="diagram-plate"]').evaluateAll((els) =>
@@ -330,7 +336,7 @@ for (const scheme of ['light', 'dark'] as const) {
         );
         expect(plates.length).toBeGreaterThan(0);
         for (const p of plates) {
-          expect(p.bg).toBe('rgb(251, 250, 247)');
+          expect(p.bg).toBe('rgb(247, 250, 248)');
           expect(p.r).toBeLessThanOrEqual(6);
         }
       }
