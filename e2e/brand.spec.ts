@@ -49,8 +49,8 @@ test.describe('name (§8.7-27)', () => {
     const m = await res.json();
     expect(m.short_name).toBe(SITE_NAME);
     expect(m.name).toBe(`${SITE_NAME}: ${SITE_DESCRIPTOR}`);
-    expect(m.theme_color.toLowerCase()).toBe('#f5f2e9');
-    expect(m.background_color.toLowerCase()).toBe('#f5f2e9');
+    expect(m.theme_color.toLowerCase()).toBe('#0b100d');
+    expect(m.background_color.toLowerCase()).toBe('#0b100d');
     expect(m.icons.map((i: { src: string }) => i.src)).toContain('/favicon.svg');
   });
 
@@ -73,6 +73,7 @@ test.describe('mark and wordmark (§8.7-28)', () => {
   for (const scheme of ['light', 'dark'] as const) {
     test(`top bar: inline 20 x 20 mark before the serif wordmark (${scheme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
+      await page.addInitScript(() => localStorage.setItem('theme', 'system'));
       for (const vp of VIEWPORTS) {
         await page.setViewportSize({ width: vp.w, height: vp.h });
         await page.goto('/');
@@ -186,7 +187,7 @@ test.describe('icons (§8.7-29)', () => {
     const theme = await page
       .locator('meta[name="theme-color"]')
       .evaluateAll((els) => els.map((e) => e.getAttribute('content')?.toLowerCase()));
-    expect(theme).toEqual(['#f5f2e9', '#151e1b']);
+    expect(theme).toEqual(['#0b100d', '#0b100d']);
   });
 });
 
@@ -194,6 +195,7 @@ test.describe('specimen (§8.7-30)', () => {
   for (const scheme of ['light', 'dark'] as const) {
     test(`answerable on the landing, never the key answer (${scheme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
+      await page.addInitScript(() => localStorage.setItem('theme', 'system'));
       const { KEYS } = loadKeys();
       const key = KEYS['o-0001'];
       expect(key?.format).toBe('mc5');
@@ -221,7 +223,7 @@ test.describe('specimen (§8.7-30)', () => {
           .count(),
       ).toBe(0);
       await expect(s.locator('.statement')).toContainText('Square');
-      await expect(s.locator('.edition-figures')).toHaveCSS('background-color', 'rgb(242, 216, 80)');
+      await expect(s.locator('.edition-figures')).toHaveCSS('background-color', 'rgb(156, 222, 176)');
       await expect(s.locator('.edition-figures [data-fig-inline] img')).toBeVisible();
       // The way in is a real link after it.
       const link = page.locator('.specimen-wrap > a.specimen-link');
@@ -294,7 +296,7 @@ test.describe('type (§8.1-1, -5)', () => {
       });
       expect(r.ratio, `${vp.w}`).toBeGreaterThanOrEqual(vp.w >= 1024 ? 3 : 2.25);
       expect(r.tracking, `${vp.w} tracking`).toBeLessThan(0);
-      expect(r.family.replace(/["']/g, ''), `${vp.w}`).toMatch(/^Source Serif 4/);
+      expect(r.family.replace(/["']/g, ''), `${vp.w}`).toMatch(/^IBM Plex Sans/);
       expect(r.weight).toBe('600');
     }
   });
@@ -304,6 +306,7 @@ test.describe('layout (§8.4-13, -14, -19)', () => {
   for (const scheme of ['light', 'dark'] as const) {
     test(`one left edge on / and /exams, and the chrome on /p (${scheme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
+      await page.addInitScript(() => localStorage.setItem('theme', 'system'));
       for (const vp of VIEWPORTS) {
         await page.setViewportSize({ width: vp.w, height: vp.h });
         for (const path of ['/', '/exams', '/p/o-0001']) {
@@ -330,7 +333,7 @@ test.describe('layout (§8.4-13, -14, -19)', () => {
       await page.setViewportSize({ width: vp.w, height: vp.h });
       await page.goto('/');
       const gaps = await page.evaluate(() => {
-        const boxes = [...document.querySelectorAll('.edition > section')].map((e) =>
+        const boxes = [...document.querySelectorAll('.edition-content > section')].map((e) =>
           e.getBoundingClientRect(),
         );
         return boxes.slice(1).map((box, i) => box.top - (boxes[i]?.bottom ?? 0));
@@ -355,6 +358,51 @@ test.describe('layout (§8.4-13, -14, -19)', () => {
       expect(last ? last.y + last.height : Infinity).toBeLessThanOrEqual(viewport.height);
     });
   }
+});
+
+test.describe('geometry in motion', () => {
+  test('the default is the new dark palette, with a light theme still available', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(11, 16, 13)');
+    await page.goto('/settings');
+    await page.getByTestId('theme-choice').getByText('Light', { exact: true }).click();
+    await page.goto('/');
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(241, 245, 243)');
+  });
+
+  test('the tiles follow the chapters and settle after scrolling in either direction', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 740 });
+    await page.goto('/');
+    const stage = page.locator('.edition-stage');
+    const pieces = stage.locator('[data-flow-shape]');
+    await expect(pieces).toHaveAttribute('data-flow-shape', 'problem');
+    await stage.getByRole('link', { name: 'Contests' }).click();
+    await expect(pieces).toHaveAttribute('data-flow-shape', 'contest');
+    await expect(stage).not.toHaveAttribute('data-flow-drift', /.+/);
+    await stage.getByRole('link', { name: 'Review' }).click();
+    await expect(pieces).toHaveAttribute('data-flow-shape', 'review');
+    await stage.getByRole('link', { name: 'Solve' }).click();
+    await expect(pieces).toHaveAttribute('data-flow-shape', 'problem');
+    await expect(pieces.locator('.flow-tile-a')).toHaveCSS('translate', /0(?:%|px) 100%/);
+    await expect(stage).not.toHaveAttribute('data-flow-drift', /.+/);
+  });
+
+  test('reduced motion uses static compositions and leaves normal navigation intact', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const stage = page.locator('.edition-stage');
+    await stage.getByRole('link', { name: 'Contests' }).click();
+    const tile = stage.locator('.flow-tile').first();
+    await expect(tile).toHaveCSS('transition-property', 'none');
+    await expect(tile).toHaveCSS('view-transition-name', 'none');
+    await expect(stage).not.toHaveAttribute('data-flow-drift', /.+/);
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Exams' }).click();
+    await expect(page).toHaveURL(/\/exams$/);
+    await expect(page.locator('.topbar .wordmark .mark')).toBeVisible();
+  });
 });
 
 test.describe('exams index (§4.4)', () => {

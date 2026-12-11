@@ -6,19 +6,19 @@
   color-scheme: light;
 
   /* §2.3 colour, light */
-  --paper: #f5f2e9;
+  --paper: #f1f5f3;
   --surface: #ffffff;
-  --surface-2: #efede8;
-  --surface-hover: #f2f0eb;
-  --plate: #fbfaf7;
+  --surface-2: #e8efeb;
+  --surface-hover: #eef4f0;
+  --plate: #f7faf8;
   --ink: #1b1d22;
   --ink-2: #4a4f59;
   --ink-3: #5f6572;
   --rule: #858a94;
-  --line: #e3e0d9;
-  --line-strong: #cdc9bf;
-  --accent: #253b68;
-  --accent-wash: #e6eafa;
+  --line: #d7e2db;
+  --line-strong: #b5c6bc;
+  --accent: #005638;
+  --accent-wash: #d8eee2;
   --action: #1b1d22;
   --action-hover: #33363d;
   --action-press: #0f1013;
@@ -250,19 +250,19 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #151e1b;
-    --surface: #1d1f24;
-    --surface-2: #26292f;
-    --surface-hover: #24272d;
-    --plate: #fbfaf7;
-    --ink: #eceae4;
-    --ink-2: #b9bcc4;
-    --ink-3: #9499a3;
+    --paper: #0b100d;
+    --surface: #121a15;
+    --surface-2: #1b2820;
+    --surface-hover: #203026;
+    --plate: #f7faf8;
+    --ink: #eff7f1;
+    --ink-2: #b6c8bb;
+    --ink-3: #9fb1a4;
     --rule: #737882;
-    --line: #2e3138;
-    --line-strong: #3b3e46;
-    --accent: #c1d0f8;
-    --accent-wash: #252f4a;
+    --line: #26382c;
+    --line-strong: #3e5848;
+    --accent: #6ef298;
+    --accent-wash: #1b3526;
     --action: #eceae4;
     --action-hover: #ffffff;
     --action-press: #d6d4cd;
@@ -312,19 +312,19 @@
 /* The theme chosen in Settings (COL-12), set on <html> before first paint; System follows the OS. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #151e1b;
-  --surface: #1d1f24;
-  --surface-2: #26292f;
-  --surface-hover: #24272d;
-  --plate: #fbfaf7;
-  --ink: #eceae4;
-  --ink-2: #b9bcc4;
-  --ink-3: #9499a3;
+  --paper: #0b100d;
+  --surface: #121a15;
+  --surface-2: #1b2820;
+  --surface-hover: #203026;
+  --plate: #f7faf8;
+  --ink: #eff7f1;
+  --ink-2: #b6c8bb;
+  --ink-3: #9fb1a4;
   --rule: #737882;
-  --line: #2e3138;
-  --line-strong: #3b3e46;
-  --accent: #c1d0f8;
-  --accent-wash: #252f4a;
+  --line: #26382c;
+  --line-strong: #3e5848;
+  --accent: #6ef298;
+  --accent-wash: #1b3526;
   --action: #eceae4;
   --action-hover: #ffffff;
   --action-press: #d6d4cd;

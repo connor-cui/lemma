@@ -1,28 +1,28 @@
 /* Lemma's study surfaces. Color roles and their evidence are in docs/design/study-workspace-research.md. */
 :root {
-  --study-button: #253b68;
-  --study-button-hover: #1a2d55;
-  --study-on-button: #fff8e9;
-  --study-tint: #e7eaf0;
-  --study-crease: #ddd9cb;
+  --study-button: #00633d;
+  --study-button-hover: #004c2f;
+  --study-on-button: #f2fff7;
+  --study-tint: #e1eee6;
+  --study-crease: #c8d9ce;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --study-button: #c1d0f8;
-    --study-button-hover: #dbe4fd;
-    --study-on-button: #172440;
-    --study-tint: #252c3b;
-    --study-crease: #434a5c;
+    --study-button: #43e982;
+    --study-button-hover: #8bffa8;
+    --study-on-button: #0b1b10;
+    --study-tint: #1a2b20;
+    --study-crease: #3a5644;
   }
 }
 
 :root[data-theme="dark"] {
-  --study-button: #c1d0f8;
-  --study-button-hover: #dbe4fd;
-  --study-on-button: #172440;
-  --study-tint: #252c3b;
-  --study-crease: #434a5c;
+  --study-button: #43e982;
+  --study-button-hover: #8bffa8;
+  --study-on-button: #0b1b10;
+  --study-tint: #1a2b20;
+  --study-crease: #3a5644;
 }
 
 .topbar .wordmark {

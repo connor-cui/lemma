@@ -1,16 +1,89 @@
 /* The homepage starts with a working problem. The diagram carries the visual weight. */
 .edition {
-  --edition-figure: #f2d850;
-  --edition-figure-ink: #242016;
+  --edition-figure: #9cdeb0;
+  --edition-figure-ink: #0d2517;
+  display: grid;
+  grid-template-columns: minmax(0, 1.68fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+
+.edition-content {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.edition-stage {
+  position: sticky;
+  top: calc(var(--topbar-h) + 16px);
+  grid-column: 2;
+  grid-row: 1;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.edition-stage-art {
+  padding: clamp(18px, 3.6vw, 54px);
+  background-color: #101e16;
+  background-image:
+    linear-gradient(90deg, #223629 1px, transparent 1px),
+    linear-gradient(#223629 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center;
+}
+
+.edition-stage-nav {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.edition-stage-nav a {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: var(--target);
+  border-bottom: 2px solid transparent;
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: var(--fs-ui);
+  font-weight: 500;
+}
+
+.edition-stage-nav a[aria-current="location"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-wash);
+}
+
+.edition-stage-nav a:hover {
+  color: var(--accent);
+}
+
+.edition [data-flow-chapter] {
+  scroll-margin-top: calc(var(--topbar-h) + 20px);
+}
+
+.edition-work h2 {
+  margin: 0 0 var(--sp-4);
+}
+
+.edition .specimen .btn-submit:not(:disabled):not([data-empty="true"]) {
+  background: var(--study-button);
+  color: var(--study-on-button);
+}
+
+.edition .specimen .btn-submit:not(:disabled):not([data-empty="true"]):hover {
+  background: var(--study-button-hover);
 }
 
 .edition .specimen {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.8fr);
   grid-template-areas: "head art" "stem art" "answer art";
   align-items: start;
-  column-gap: clamp(24px, 5vw, 72px);
-  padding: clamp(24px, 4vw, 56px);
+  column-gap: clamp(16px, 2.6vw, 40px);
+  padding: clamp(16px, 2.8vw, 40px);
   border: 1px solid var(--line-strong);
   border-radius: 0;
   background: var(--surface);
@@ -32,7 +105,7 @@
 .edition-problem-head h1 {
   margin: 0;
   color: var(--ink);
-  font-family: var(--font-statement);
+  font-family: var(--font-ui);
   font-size: clamp(2.25rem, 4.3vw, 4rem);
   font-weight: 600;
   line-height: 1.03;
@@ -54,7 +127,7 @@
   align-items: center;
   justify-items: center;
   min-width: 0;
-  padding: clamp(8px, 3vw, 42px);
+  padding: clamp(8px, 1.5vw, 24px);
   background: var(--edition-figure);
   color: var(--edition-figure-ink);
 }
@@ -171,7 +244,7 @@
 
 .edition-index-head h2 {
   margin: 0;
-  font: 600 var(--fs-title) / var(--lh-title) var(--font-statement);
+  font: 600 var(--fs-title) / var(--lh-title) var(--font-ui);
   letter-spacing: var(--tr-title);
 }
 
@@ -304,6 +377,36 @@
 @media (max-width: 1023px) {
   .edition-tracks:has(.edition-track-option input:checked) .edition-track {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 899px) {
+  .edition {
+    display: block;
+  }
+
+  .edition-stage {
+    --flow-travel: 5px;
+    top: var(--topbar-h);
+    z-index: 5;
+    display: flex;
+    margin-bottom: var(--sp-3);
+  }
+
+  .edition-stage-art {
+    display: grid;
+    width: 52px;
+    place-items: center;
+    padding: 6px;
+    background-size: 12px 12px;
+  }
+
+  .edition-stage-nav {
+    flex: 1;
+  }
+
+  .edition [data-flow-chapter] {
+    scroll-margin-top: calc(var(--topbar-h) + 64px);
   }
 }
 

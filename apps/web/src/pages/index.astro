@@ -1,5 +1,6 @@
 ---
 // Home pairs the entry points with a real, answerable problem.
+import FlowTiles from '../components/FlowTiles.astro';
 import Specimen from '../components/Specimen.astro';
 import '../styles/practice.css';
 import '../styles/edition.css';
@@ -50,63 +51,128 @@ const identity = pub
 <Base section="home">
   {identity && <script slot="head" type="application/ld+json" is:inline set:html={identity} />}
   <div class="edition">
-    <section class="edition-opener" aria-label="Try an original problem">
-      <Specimen />
-    </section>
-
-    <section class="edition-contests" aria-labelledby="edition-contests-title">
-      <div class="edition-index-head">
-        <h2 id="edition-contests-title">Practice by contest</h2>
-        <form class="edition-search" action="/problems">
-          <label class="visually-hidden" for="edition-search">Search the problem archive</label>
-          <input type="hidden" name="c" value="all" />
-          <input id="edition-search" type="search" name="k" placeholder="Problem name or keyword" required />
-          <button class="btn" type="submit">Search</button>
-        </form>
+    <aside class="edition-stage" aria-label="On this page">
+      <div class="edition-stage-art">
+        <FlowTiles shape="problem" />
       </div>
-      {tracks.length > 0 && (
-        <fieldset class="edition-tracks">
-          <legend class="visually-hidden">Choose a contest</legend>
-          <div class="edition-track-options">
-            {tracks.map((track, index) => (
-              <label class="edition-track-option">
-                <input
-                  type="radio"
-                  name="edition-track"
-                  value={track.id}
-                  checked={index === 0}
-                  aria-controls={`edition-${track.id}`}
-                />
-                <span>{track.label}</span>
-              </label>
-            ))}
-          </div>
-          {tracks.map(({ id, label, facts, latest, count }) => (
-            <section class="edition-track" data-track={id} id={`edition-${id}`} aria-label={label}>
-              <dl class="edition-details">
-                <div><dt>Format</dt><dd>{facts.format === 'mc5' ? 'Multiple choice' : 'Integer answer'}</dd></div>
-                <div><dt>Problems</dt><dd>{latest.n_problems}</dd></div>
-                <div><dt>Time</dt><dd>{facts.minutes} min</dd></div>
-              </dl>
-              <div class="edition-track-actions">
-                <a class="btn btn-primary" href={`/shuffle?c=${id}`}>Practice {label}</a>
-                <a class="edition-text-link" href={examPath(latest.exam_id)}>Take {latest.label} <span aria-hidden="true">→</span></a>
-                <a class="edition-text-link" href={`/exams#${id}`}>All {count} {count === 1 ? 'paper' : 'papers'} <span aria-hidden="true">→</span></a>
-              </div>
-            </section>
-          ))}
-        </fieldset>
-      )}
-    </section>
-
-    <section class="edition-work" aria-label="More ways to practice">
-      <DailyProblem client:idle idxBase={`/idx/${META.idx_version}/`} />
-      <nav aria-label="Review and placement">
-        <a class="edition-text-link" href="/problems?c=all&amp;st=missed">Rework missed problems <span aria-hidden="true">→</span></a>
-        <a class="edition-text-link" href="/diagnostic" data-testid="landing-diagnostic">Find your level <span aria-hidden="true">→</span></a>
+      <nav class="edition-stage-nav" aria-label="Practice sections">
+        <a href="#try" aria-current="location">Solve</a>
+        <a href="#contests">Contests</a>
+        <a href="#review">Review</a>
       </nav>
-      <StorageStatus client:idle variant="compact" />
-    </section>
-    <div class="landing-install"><InstallPrompt client:idle /></div>
+    </aside>
+    <div class="edition-content">
+      <section class="edition-opener" id="try" data-flow-chapter="problem" aria-label="Try an original problem">
+        <Specimen />
+      </section>
+
+      <section class="edition-contests" id="contests" data-flow-chapter="contest" aria-labelledby="edition-contests-title">
+        <div class="edition-index-head">
+          <h2 id="edition-contests-title">Practice by contest</h2>
+          <form class="edition-search" action="/problems">
+            <label class="visually-hidden" for="edition-search">Search the problem archive</label>
+            <input type="hidden" name="c" value="all" />
+            <input id="edition-search" type="search" name="k" placeholder="Problem name or keyword" required />
+            <button class="btn" type="submit">Search</button>
+          </form>
+        </div>
+        {tracks.length > 0 && (
+          <fieldset class="edition-tracks">
+            <legend class="visually-hidden">Choose a contest</legend>
+            <div class="edition-track-options">
+              {tracks.map((track, index) => (
+                <label class="edition-track-option">
+                  <input
+                    type="radio"
+                    name="edition-track"
+                    value={track.id}
+                    checked={index === 0}
+                    aria-controls={`edition-${track.id}`}
+                  />
+                  <span>{track.label}</span>
+                </label>
+              ))}
+            </div>
+            {tracks.map(({ id, label, facts, latest, count }) => (
+              <section class="edition-track" data-track={id} id={`edition-${id}`} aria-label={label}>
+                <dl class="edition-details">
+                  <div><dt>Format</dt><dd>{facts.format === 'mc5' ? 'Multiple choice' : 'Integer answer'}</dd></div>
+                  <div><dt>Problems</dt><dd>{latest.n_problems}</dd></div>
+                  <div><dt>Time</dt><dd>{facts.minutes} min</dd></div>
+                </dl>
+                <div class="edition-track-actions">
+                  <a class="btn btn-primary" href={`/shuffle?c=${id}`}>Practice {label}</a>
+                  <a class="edition-text-link" href={examPath(latest.exam_id)}>Take {latest.label} <span aria-hidden="true">→</span></a>
+                  <a class="edition-text-link" href={`/exams#${id}`}>All {count} {count === 1 ? 'paper' : 'papers'} <span aria-hidden="true">→</span></a>
+                </div>
+              </section>
+            ))}
+          </fieldset>
+        )}
+      </section>
+
+      <section class="edition-work" id="review" data-flow-chapter="review" aria-labelledby="edition-review-title">
+        <h2 id="edition-review-title">Keep practicing</h2>
+        <DailyProblem client:idle idxBase={`/idx/${META.idx_version}/`} />
+        <nav aria-label="Review and placement">
+          <a class="edition-text-link" href="/problems?c=all&amp;st=missed">Rework missed problems <span aria-hidden="true">→</span></a>
+          <a class="edition-text-link" href="/diagnostic" data-testid="landing-diagnostic">Find your level <span aria-hidden="true">→</span></a>
+        </nav>
+        <StorageStatus client:idle variant="compact" />
+      </section>
+      <div class="landing-install"><InstallPrompt client:idle /></div>
+    </div>
   </div>
 </Base>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('.edition-stage');
+  const tiles = stage?.querySelector<HTMLElement>('[data-flow-shape]');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.edition-stage-nav a')];
+  const chapters = [...document.querySelectorAll<HTMLElement>('[data-flow-chapter]')];
+
+  if (stage && tiles && chapters.length) {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let previousScroll = window.scrollY;
+    let pendingFrame = 0;
+    let settleTimer = 0;
+
+    function update() {
+      pendingFrame = 0;
+      let active = 0;
+      const readingLine = Math.min(window.innerHeight * 0.52, 440);
+      for (const [index, chapter] of chapters.entries()) {
+        if (chapter.getBoundingClientRect().top <= readingLine) active = index;
+      }
+      const scrollEnd = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollEnd > 0 && window.scrollY >= scrollEnd - 4) active = chapters.length - 1;
+
+      const chapter = chapters[active];
+      const shape = chapter?.dataset.flowChapter;
+      if (!tiles || !shape || shape === tiles.dataset.flowShape) return;
+      tiles.dataset.flowShape = shape;
+      for (const [index, link] of links.entries()) {
+        if (index === active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+
+    function schedule() {
+      if (!pendingFrame) pendingFrame = requestAnimationFrame(update);
+    }
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.scrollY;
+      if (!reducedMotion.matches && currentScroll !== previousScroll) {
+        stage.dataset.flowDrift = currentScroll > previousScroll ? 'down' : 'up';
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(() => delete stage.dataset.flowDrift, 140);
+      }
+      previousScroll = currentScroll;
+      schedule();
+    }, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('pageshow', schedule);
+    schedule();
+  }
+</script>

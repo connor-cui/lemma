@@ -23,8 +23,8 @@ import Base from '../layouts/Base.astro';
                inline script in Base.astro. System follows the device setting. -->
           <fieldset class="theme-choice" aria-labelledby="theme-label" data-testid="theme-choice">
             <label><input type="radio" name="theme" value="light" />Light</label>
-            <label><input type="radio" name="theme" value="dark" />Dark</label>
-            <label><input type="radio" name="theme" value="system" checked />System</label>
+            <label><input type="radio" name="theme" value="dark" checked />Dark</label>
+            <label><input type="radio" name="theme" value="system" />System</label>
           </fieldset>
         </div>
       </div>
@@ -54,13 +54,15 @@ import Base from '../layouts/Base.astro';
 <script>
   // The theme choice (COL-12): Light, Dark or System, kept per device. Base.astro's inline script applies
   // it before first paint on every page; this only reflects and changes it.
+  import { DARK_PAPER, LIGHT_PAPER } from '../lib/theme-boot.mjs';
+
   const KEY = 'theme';
   const root = document.documentElement;
   const read = (): string => {
     try {
-      return localStorage.getItem(KEY) ?? 'system';
+      return localStorage.getItem(KEY) ?? 'dark';
     } catch {
-      return 'system';
+      return 'dark';
     }
   };
   const current = read();
@@ -70,8 +72,7 @@ import Base from '../layouts/Base.astro';
       if (!input.checked) return;
       const v = input.value;
       try {
-        if (v === 'system') localStorage.removeItem(KEY);
-        else localStorage.setItem(KEY, v);
+        localStorage.setItem(KEY, v);
       } catch {
         // Storage blocked: the choice still applies to this page view.
       }
@@ -80,7 +81,7 @@ import Base from '../layouts/Base.astro';
       // The browser chrome follows (RB-COL-03): one colour for a chosen theme, the media pair for System.
       for (const m of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
         const dark = (m.media || '').includes('dark');
-        m.content = v === 'light' ? '#f5f2e9' : v === 'dark' ? '#151e1b' : dark ? '#151e1b' : '#f5f2e9';
+        m.content = v === 'light' ? LIGHT_PAPER : v === 'dark' ? DARK_PAPER : dark ? DARK_PAPER : LIGHT_PAPER;
       }
     });
   }

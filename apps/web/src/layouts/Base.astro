@@ -25,10 +25,12 @@ import '../styles/chat.css';
 import '../styles/density.css';
 import '../styles/workspace.css';
 import '../styles/study.css';
+import '../styles/flow.css';
+import FlowTiles from '../components/FlowTiles.astro';
 import Mark from '../components/Mark.astro';
 import MathChat from '../islands/MathChat';
 import { TEXT_PROBLEMS } from '../lib/data';
-import { THEME_BOOT } from '../lib/theme-boot.mjs';
+import { DARK_PAPER, LIGHT_PAPER, THEME_BOOT } from '../lib/theme-boot.mjs';
 import {
   pageTitle,
   publicSite,
@@ -63,6 +65,11 @@ const nav = [
 ] as const;
 const moreNav = [...nav.filter((item) => item.id !== 'problems'), { href: '/settings', label: 'Settings', id: 'settings' }];
 const fullTitle = pageTitle(title);
+const flowShape = section === 'exams' || section === 'problems'
+  ? 'contest'
+  : section === 'progress' || section === 'diagnostic' || section === 'settings'
+    ? 'review'
+    : 'problem';
 // M2: once contest problem text is published, the footer says whose it is.
 const HAS_TEXT = TEXT_PROBLEMS.size > 0;
 // WEB-10: canonical only with a real site address (omitted while `site` is trainer.invalid).
@@ -78,7 +85,7 @@ const chatProblemId = /^\/p\/([a-z0-9]+(?:-[a-z0-9]+)+)$/.exec(
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <!-- No interactive-widget key (TA-08): WebKit logs an error for it on every page, and the sticky
@@ -87,8 +94,8 @@ const chatProblemId = /^\/p\/([a-z0-9]+(?:-[a-z0-9]+)+)$/.exec(
     <!-- The theme chosen in Settings (COL-12), applied before first paint. Inline, whose hash astro.config.mjs
          adds to script-src (the CSP stays hash-only). -->
     <!-- Browser chrome colour: before the theme boot, which repaints both metas for a chosen theme (RB-COL-03). -->
-    <meta name="theme-color" content="#f5f2e9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#151e1b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content={LIGHT_PAPER} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={DARK_PAPER} media="(prefers-color-scheme: dark)" />
     <script is:inline set:html={THEME_BOOT} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -119,6 +126,7 @@ const chatProblemId = /^\/p\/([a-z0-9]+(?:-[a-z0-9]+)+)$/.exec(
       <div class="container">
         <a class="wordmark" href="/">
           <Mark />
+          {section !== 'home' && <FlowTiles shape={flowShape} compact />}
           <span class="wordmark-text">{SITE_NAME}</span>
         </a>
         <div class="header-actions">

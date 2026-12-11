@@ -1,0 +1,12 @@
+---
+interface Props {
+  shape: 'problem' | 'contest' | 'review';
+  compact?: boolean;
+}
+
+const { shape, compact = false } = Astro.props;
+---
+
+<div class:list={['flow-tiles', { 'flow-tiles-compact': compact }]} data-flow-shape={shape} aria-hidden="true">
+  {['a', 'b', 'c', 'd', 'e', 'f'].map((tile) => <span class={`flow-tile flow-tile-${tile}`} />)}
+</div>

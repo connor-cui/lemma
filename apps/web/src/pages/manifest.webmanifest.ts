@@ -3,10 +3,9 @@
 import type { APIRoute } from 'astro';
 import { pageTitle, SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
 
-export const prerender = true;
+import { DARK_PAPER } from '../lib/theme-boot.mjs';
 
-/** Page tint (`--paper`, light). Also the background while the installed app starts. */
-const PAPER = '#f5f2e9';
+export const prerender = true;
 
 export const GET: APIRoute = () => {
   const manifest = {
@@ -20,8 +19,8 @@ export const GET: APIRoute = () => {
     orientation: 'any',
     lang: 'en',
     dir: 'ltr',
-    background_color: PAPER,
-    theme_color: PAPER,
+    background_color: DARK_PAPER,
+    theme_color: DARK_PAPER,
     categories: ['education'],
     icons: [
       { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },

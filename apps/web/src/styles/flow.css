@@ -1,0 +1,123 @@
+/* The same six pieces form the homepage compositions and the destination mark. */
+.flow-tiles {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  color: #43e982;
+  pointer-events: none;
+}
+
+.flow-tile {
+  position: absolute;
+  top: 12.5%;
+  left: 12.5%;
+  width: 25%;
+  aspect-ratio: 1;
+  translate: calc(var(--x) * 100%) calc(var(--y) * 100% + var(--lift, 0px));
+  transition: translate 480ms cubic-bezier(0.22, 0.72, 0.22, 1);
+}
+
+.flow-tile::before {
+  position: absolute;
+  inset: 4%;
+  background: var(--tile-color);
+  content: "";
+  rotate: var(--angle, 0deg);
+  transition: rotate 480ms cubic-bezier(0.22, 0.72, 0.22, 1);
+}
+
+.flow-tile:nth-child(n + 4)::before {
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+.flow-tile-a { --tile-color: #166842; }
+.flow-tile-b { --tile-color: #238854; }
+.flow-tile-c { --tile-color: #4ade80; }
+.flow-tile-d { --tile-color: #a8ee85; }
+.flow-tile-e { --tile-color: #6ef298; }
+.flow-tile-f { --tile-color: #36b571; }
+
+[data-flow-shape="problem"] .flow-tile-a { --x: 0; --y: 1; }
+[data-flow-shape="problem"] .flow-tile-b { --x: 0; --y: 2; }
+[data-flow-shape="problem"] .flow-tile-c { --x: 1; --y: 2; }
+[data-flow-shape="problem"] .flow-tile-d { --x: 0; --y: 0; }
+[data-flow-shape="problem"] .flow-tile-e { --x: 1; --y: 1; }
+[data-flow-shape="problem"] .flow-tile-f { --x: 2; --y: 2; }
+
+[data-flow-shape="contest"] .flow-tile-a { --x: 0; --y: 2; }
+[data-flow-shape="contest"] .flow-tile-b { --x: 1; --y: 1; }
+[data-flow-shape="contest"] .flow-tile-c { --x: 2; --y: 0; }
+[data-flow-shape="contest"] .flow-tile-d { --x: 1; --y: 2; --angle: 90deg; }
+[data-flow-shape="contest"] .flow-tile-e { --x: 2; --y: 1; --angle: 90deg; }
+[data-flow-shape="contest"] .flow-tile-f { --x: 2; --y: 2; --angle: 180deg; }
+
+[data-flow-shape="review"] .flow-tile-a { --x: 0; --y: 1; }
+[data-flow-shape="review"] .flow-tile-b { --x: 1; --y: 2; }
+[data-flow-shape="review"] .flow-tile-c { --x: 2; --y: 1; }
+[data-flow-shape="review"] .flow-tile-d { --x: 0; --y: 2; --angle: 270deg; }
+[data-flow-shape="review"] .flow-tile-e { --x: 1; --y: 1; --angle: 180deg; }
+[data-flow-shape="review"] .flow-tile-f { --x: 2; --y: 0; }
+
+.edition-stage {
+  --flow-travel: 10px;
+}
+
+.edition-stage[data-flow-drift="down"] .flow-tile:nth-child(odd),
+.edition-stage[data-flow-drift="up"] .flow-tile:nth-child(even) {
+  --lift: var(--flow-travel);
+}
+
+.edition-stage[data-flow-drift="down"] .flow-tile:nth-child(even),
+.edition-stage[data-flow-drift="up"] .flow-tile:nth-child(odd) {
+  --lift: calc(-1 * var(--flow-travel));
+}
+
+.wordmark .flow-tiles-compact {
+  width: 20px;
+  flex: none;
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* Only the blocks travel. The new document's navigation and work area are already in place. */
+  :root {
+    view-transition-name: none;
+  }
+
+  .wordmark:has(.flow-tiles-compact) .mark {
+    display: none;
+  }
+
+  .wordmark .flow-tiles-compact {
+    display: block;
+  }
+
+  .flow-tile-a { view-transition-name: lemma-block-a; }
+  .flow-tile-b { view-transition-name: lemma-block-b; }
+  .flow-tile-c { view-transition-name: lemma-block-c; }
+  .flow-tile-d { view-transition-name: lemma-block-d; }
+  .flow-tile-e { view-transition-name: lemma-block-e; }
+  .flow-tile-f { view-transition-name: lemma-block-f; }
+
+  ::view-transition-group(*) {
+    animation-duration: 460ms;
+    animation-timing-function: cubic-bezier(0.22, 0.72, 0.22, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-tile,
+  .flow-tile::before {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .flow-tile::before {
+    background: CanvasText;
+  }
+}

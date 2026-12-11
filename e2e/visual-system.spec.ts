@@ -845,12 +845,12 @@ test('RB-COL-03: the browser chrome colour follows the chosen theme', async ({ p
     page.evaluate(() =>
       [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')].map((m) => m.content),
     );
-  expect(new Set(await metas())).toEqual(new Set(['#151e1b']));
+  expect(new Set(await metas())).toEqual(new Set(['#0b100d']));
   await page.goto('/p/o-0001');
-  expect(new Set(await metas())).toEqual(new Set(['#151e1b']));
+  expect(new Set(await metas())).toEqual(new Set(['#0b100d']));
   await page.goto('/settings');
   await page.getByTestId('theme-choice').getByText('System').click();
-  expect(await metas()).toEqual(['#f5f2e9', '#151e1b']);
+  expect(await metas()).toEqual(['#f1f5f3', '#0b100d']);
 });
 
 test('RB-COL-01: the chosen theme segment is filled with the selection ink', async ({ page }) => {

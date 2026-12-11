@@ -47,46 +47,46 @@ const tok = (theme: Record<string, string>, name: string): string => {
 // §2.3.2: [foreground, background] → [published light, published dark, minimum]. A minimum of 0 marks a
 // decorative step that only has to match the published value.
 const TABLE: [string, string, number, number, number][] = [
-  ['ink', 'paper', 15.06, 14.15, 4.5],
-  ['ink', 'surface', 16.86, 13.7, 4.5],
-  ['ink-2', 'paper', 7.35, 8.96, 4.5],
-  ['ink-2', 'surface', 8.22, 8.68, 4.5],
-  ['ink-2', 'surface-2', 7.03, 7.67, 4.5],
-  ['ink-3', 'paper', 5.22, 5.95, 4.5],
-  ['ink-3', 'surface', 5.85, 5.77, 4.5],
-  ['ink-3', 'surface-2', 5.0, 5.1, 4.5],
-  ['ink-3', 'correct-wash', 5.16, 5.54, 4.5],
-  ['ink-3', 'wrong-wash', 5.19, 5.59, 4.5],
-  ['ink', 'correct-wash', 14.86, 13.16, 4.5],
-  ['ink', 'wrong-wash', 14.96, 13.29, 4.5],
-  ['ink', 'accent-wash', 14.06, 11.02, 4.5],
-  ['ink', 'warn-wash', 15.39, 12.69, 4.5],
-  ['rule', 'paper', 3.1, 3.84, 3],
-  ['rule', 'surface', 3.47, 3.72, 3],
-  ['rule', 'plate', 3.32, 4.25, 3],
-  ['accent', 'paper', 9.85, 11.06, 4.5],
-  ['accent', 'surface', 11.03, 10.71, 4.5],
-  ['accent', 'accent-wash', 9.2, 8.61, 4.5],
+  ['ink', 'paper', 15.33, 17.59, 4.5],
+  ['ink', 'surface', 16.86, 16.25, 4.5],
+  ['ink-2', 'paper', 7.48, 10.94, 4.5],
+  ['ink-2', 'surface', 8.22, 10.11, 4.5],
+  ['ink-2', 'surface-2', 7.04, 8.73, 4.5],
+  ['ink-3', 'paper', 5.32, 8.50, 4.5],
+  ['ink-3', 'surface', 5.85, 7.85, 4.5],
+  ['ink-3', 'surface-2', 5.01, 6.78, 4.5],
+  ['ink-3', 'correct-wash', 5.16, 7.01, 4.5],
+  ['ink-3', 'wrong-wash', 5.19, 7.08, 4.5],
+  ['ink', 'correct-wash', 14.86, 14.51, 4.5],
+  ['ink', 'wrong-wash', 14.96, 14.65, 4.5],
+  ['ink', 'accent-wash', 13.85, 12.15, 4.5],
+  ['ink', 'warn-wash', 15.39, 13.99, 4.5],
+  ['rule', 'paper', 3.15, 4.33, 3],
+  ['rule', 'surface', 3.47, 4.00, 3],
+  ['rule', 'plate', 3.30, 4.22, 3],
+  ['accent', 'paper', 8.00, 13.54, 4.5],
+  ['accent', 'surface', 8.79, 12.51, 4.5],
+  ['accent', 'accent-wash', 7.22, 9.36, 4.5],
   ['on-action', 'action', 16.86, 15.03, 4.5],
-  ['on-action', 'action-hover', 12.1, 18.08, 4.5],
+  ['on-action', 'action-hover', 12.10, 18.08, 4.5],
   ['on-action', 'action-press', 19.02, 12.19, 4.5],
-  ['action', 'surface', 16.86, 13.7, 3],
-  ['correct', 'paper', 5.45, 7.38, 4.5],
-  ['correct', 'surface', 6.1, 7.15, 4.5],
+  ['action', 'surface', 16.86, 14.74, 3],
+  ['correct', 'paper', 5.55, 8.32, 4.5],
+  ['correct', 'surface', 6.10, 7.68, 4.5],
   ['correct', 'correct-wash', 5.38, 6.86, 4.5],
-  ['on-correct', 'correct', 6.1, 7.83, 4.5],
-  ['wrong', 'paper', 4.99, 8.19, 4.5],
-  ['wrong', 'surface', 5.59, 7.93, 4.5],
-  ['wrong', 'wrong-wash', 4.96, 7.7, 4.5],
-  ['warn', 'paper', 5.29, 8.97, 4.5],
+  ['on-correct', 'correct', 6.10, 7.83, 4.5],
+  ['wrong', 'paper', 5.08, 9.24, 4.5],
+  ['wrong', 'surface', 5.59, 8.53, 4.5],
+  ['wrong', 'wrong-wash', 4.96, 7.70, 4.5],
+  ['warn', 'paper', 5.39, 10.11, 4.5],
   ['warn', 'warn-wash', 5.41, 8.04, 4.5],
-  ['danger', 'paper', 5.87, 6.74, 4.5],
-  ['danger', 'surface', 6.57, 6.52, 4.5],
+  ['danger', 'paper', 5.98, 7.60, 4.5],
+  ['danger', 'surface', 6.57, 7.02, 4.5],
   ['danger', 'danger-wash', 5.75, 6.41, 4.5],
-  ['surface', 'paper', 1.12, 1.03, 0],
-  ['surface-2', 'paper', 1.05, 1.17, 0],
-  ['line', 'paper', 1.18, 1.31, 0],
-  ['plate', 'paper', 1.07, 16.31, 0],
+  ['surface', 'paper', 1.10, 1.08, 0],
+  ['surface-2', 'paper', 1.06, 1.25, 0],
+  ['line', 'paper', 1.21, 1.54, 0],
+  ['plate', 'paper', 1.05, 18.26, 0],
 ];
 
 describe('§2.3.2 colour pairs', () => {
@@ -103,7 +103,7 @@ describe('§2.3.2 colour pairs', () => {
     });
   }
 
-  it('the one known pair under 3:1 is --rule on --surface-2 in light (2.96): never a control there', () => {
+  it('the one known pair under 3:1 is --rule on --surface-2 in light (2.92): never a control there', () => {
     expect(ratio(tok(light, 'rule'), tok(light, 'surface-2'))).toBeLessThan(3);
   });
 
@@ -138,9 +138,9 @@ describe('§2.3.2 colour pairs', () => {
     expect(Object.keys(forced).length).toBeGreaterThan(30);
   });
 
-  it('the diagram plate is #fbfaf7 in both themes (C20)', () => {
-    expect(light.plate).toBe('#fbfaf7');
-    expect(dark.plate).toBe('#fbfaf7');
+  it('the diagram plate is #f7faf8 in both themes (C20)', () => {
+    expect(light.plate).toBe('#f7faf8');
+    expect(dark.plate).toBe('#f7faf8');
   });
 
   it('the removed tokens are gone', () => {
