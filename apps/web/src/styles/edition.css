@@ -47,6 +47,7 @@
 }
 
 .edition-figures {
+  --fig-cap: 32rem;
   grid-area: art;
   display: grid;
   align-self: stretch;
@@ -64,7 +65,12 @@
   margin: 0;
 }
 
-.edition .specimen-figure .plate {
+.edition .specimen-figure > .plate-figure {
+  display: block;
+  margin: 0;
+}
+
+.edition .specimen-figure > .plate-figure > .plate {
   display: block;
   padding: 0;
   border: 0;
@@ -73,11 +79,26 @@
   box-shadow: none;
 }
 
-.edition .specimen-figure .plate img {
+.edition .specimen-figure [data-fig-inline] img {
   width: 100%;
   max-width: none;
   max-height: none;
   mix-blend-mode: multiply;
+}
+
+.edition .specimen-figure .plate-caption {
+  justify-content: center;
+  color: var(--edition-figure-ink);
+}
+
+.edition .specimen-figure .plate-zoom,
+.edition .specimen-figure .plate-desc > summary {
+  color: var(--edition-figure-ink);
+}
+
+.edition .specimen-figure .plate-zoom {
+  padding-inline: 0;
+  min-width: 0;
 }
 
 .edition-answer {
@@ -305,6 +326,17 @@
   .edition-figures {
     align-self: start;
     padding: var(--sp-2);
+  }
+
+  .edition .specimen .answer-secondary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--sp-2);
+  }
+
+  .edition .specimen .answer-secondary > .btn {
+    width: auto;
+    padding-inline: var(--sp-1);
   }
 
   .edition-contests,

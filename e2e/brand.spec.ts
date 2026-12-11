@@ -222,13 +222,25 @@ test.describe('specimen (§8.7-30)', () => {
       ).toBe(0);
       await expect(s.locator('.statement')).toContainText('Square');
       await expect(s.locator('.edition-figures')).toHaveCSS('background-color', 'rgb(242, 216, 80)');
-      await expect(s.locator('.edition-figures img')).toBeVisible();
+      await expect(s.locator('.edition-figures [data-fig-inline] img')).toBeVisible();
       // The way in is a real link after it.
       const link = page.locator('.specimen-wrap > a.specimen-link');
       await expect(link).toHaveAttribute('href', '/p/o-0001');
       await expect(link).toBeVisible();
     });
   }
+
+  test('the homepage diagram can be enlarged and dismissed at 320 px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto('/');
+    const enlarge = page.getByRole('button', { name: 'Enlarge diagram' });
+    await enlarge.click();
+    const dialog = page.getByRole('dialog', { name: 'Diagram, enlarged' });
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(enlarge).toBeFocused();
+  });
 
   test('on a phone it shows all five choices (no fade), plate at most 200 px', async ({ page }) => {
     // Density review DENS-03: a cut-off choice list looked like a broken problem, so all five show.
@@ -266,9 +278,9 @@ test.describe('type (§8.1-1, -5)', () => {
   });
 
   test('the landing H1 is a display step: ≥ 3 × body from 1024, ≥ 2.25 × on a phone', async ({ page }) => {
+    await page.goto('/');
     for (const vp of VIEWPORTS) {
       await page.setViewportSize({ width: vp.w, height: vp.h });
-      await page.goto('/');
       const r = await page.evaluate(() => {
         const h1 = document.querySelector('main h1') as HTMLElement;
         const cs = getComputedStyle(h1);

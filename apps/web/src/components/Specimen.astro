@@ -7,9 +7,8 @@
 //
 // Answer safety (AT-M1-03): no key data is imported here; grading goes through /api/grade.
 //
-// The statement is split on its diagram anchors exactly as ProblemStatement does (and inserted
-// verbatim, CONTRACTS round-A rule 2), but the figure is the plate alone (DiagramPlate part="image"):
-// the full figure's Enlarge button, description and zoom dialog stay on the problem page.
+// Split the statement at its diagram anchors, as ProblemStatement does, to render the same
+// accessible figure and enlargement beside the original stem.
 import 'katex/dist/katex.min.css';
 import AnswerBox from '../islands/AnswerBox';
 import { META, PROBLEMS } from '../lib/data';
@@ -45,8 +44,8 @@ const choices = (p?.choices ?? []).map((c) => ({
         </div>
         <div class="edition-figures">
           {statementDiagrams.map((d) => (
-            <div class="specimen-figure" role="img" aria-label={d.alt}>
-              <DiagramPlate diagram={d} uid={`specimen-${d.n}`} part="image" />
+            <div class="specimen-figure">
+              <DiagramPlate diagram={d} uid={`specimen-${d.n}`} name="diagram" />
             </div>
           ))}
         </div>
