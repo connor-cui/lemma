@@ -2,8 +2,9 @@
 //
 // Each reel is one HTML page (KaTeX + site fonts, via lib.mjs) whose state is a pure function of
 // time, window.frame(t). Playwright screenshots it at 30 fps into a scratch folder on D:
-// (social/.tmp), ffmpeg synthesises an original sound bed (clock ticks, soft tones; no third-party
-// music) and muxes everything into reel.mp4.
+// (social/.tmp), ffmpeg synthesises the sound effects (clock ticks, cue tones), music.mjs writes an
+// original lo-fi music bed (no third-party music, so the API can post it as is), and ffmpeg mixes
+// both and muxes everything into reel.mp4.
 //
 // Owner rule: challenge reels never reveal the answer. After the countdown the reel holds on a
 // "Comment A-E / Answer in the pinned comment" card, then fades back to the opening frame so it
@@ -12,12 +13,13 @@
 // a few check frames (check-*.jpg in the scratch folder) for proofreading.
 //
 // Usage (from the repo root):  node social/scripts/reel.mjs [post-dir-name ...]
+// A post-dir-name not in REELS is rendered from the "render" spec in its post.json (see below).
 // Output: social/queue/<post>/ (or $LEMMA_SOCIAL_OUT/<post>/). Problems come from content/, or from
 // the live site when content/ is missing; browser and ffmpeg are found as lib.mjs describes.
 // Never publishes anything.
 
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   C,
@@ -36,6 +38,10 @@ import {
   tex,
   url,
 } from './lib.mjs';
+import { renderMusic, seedOf, writeWav } from './music.mjs';
+
+// Music level under the ticks and cues (music.mjs peaks at about -1 dB before this).
+const MUSIC_GAIN = 0.32;
 
 const W = 1080,
   H = 1920,
@@ -74,6 +80,32 @@ const REELS = {
     };
   },
 };
+
+// A post can also describe its reel in post.json, so a plan PR needs no code:
+//   "render": { "kind": "reel", "problem": "amc10-2024a-7", "answer": "B",
+//               "hook": "AMC 10 Problem 7.<br>No calculator. 10 seconds.", "seconds": 10 }
+// "answer" is checked against the bank (the reel never shows it). Timing follows the reels above.
+function fromPostJson(name) {
+  const file = join(OUT_ROOT, name, 'post.json');
+  if (!existsSync(file)) return null;
+  const spec = JSON.parse(readFileSync(file, 'utf8')).render;
+  if (!spec || spec.kind !== 'reel') return null;
+  for (const k of ['problem', 'answer', 'hook'])
+    if (!spec[k]) throw new Error(`${name}: post.json render.${k} is missing`);
+  return async () => {
+    const p = await loadProblem(spec.problem);
+    expectAnswer(p, spec.answer);
+    const dur = Number(spec.seconds || 10);
+    return {
+      p,
+      hook: spec.hook,
+      total: dur + 6,
+      countdown: { t0: 1, dur },
+      commentAt: dur + 1,
+      cta: { at: dur + 2.5 },
+    };
+  };
+}
 
 // ---------- page ----------
 
@@ -167,11 +199,7 @@ function audioExpr(r) {
   const terms = [];
   const at = (a, body, k) => `gte(t,${a})*${body}*exp(-${k}*max(t-${a},0))`;
   const tone = (a, f, amp, k) => at(a, `${amp}*sin(2*PI*${f}*t)`, k);
-  // soft pad, faded in and out
-  const T = r.total;
-  terms.push(
-    `0.035*(sin(2*PI*110*t)+0.6*sin(2*PI*164.81*t)+0.3*sin(2*PI*220*t))*min(1,t/1.5)*min(1,max(0,(${T}-t)/1.5))`,
-  );
+  // (the music bed comes from music.mjs and is mixed in under these sound effects)
   // clock: tick on each second, quieter tock on the half second, last three ticks brighter
   const { t0, dur } = r.countdown;
   for (let i = 0; i < dur; i++) {
@@ -197,8 +225,9 @@ try {
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   const tab = await ctx.newPage();
   for (const name of names) {
-    if (!REELS[name]) throw new Error(`unknown reel ${name}`);
-    const r = await REELS[name]();
+    const make = REELS[name] || fromPostJson(name);
+    if (!make) throw new Error(`unknown reel ${name} (not in REELS, no render spec in post.json)`);
+    const r = await make();
     const outDir = join(OUT_ROOT, name);
     mkdirSync(outDir, { recursive: true });
     const tmp = scratch(`reel-${name}-`);
@@ -206,6 +235,18 @@ try {
     writeFileSync(f, pageHtml(r));
     await tab.goto(url(f));
     await tab.evaluate(() => document.fonts.ready);
+
+    // long statements: shrink the statement (and the hook a little) until the stage fits the safe
+    // band, down to 44px statement text; the check below still fails anything that won't fit
+    for (let size = 56; size >= 44; size -= 4) {
+      const bottom = await tab.evaluate(() => document.getElementById('stage').getBoundingClientRect().bottom);
+      if (bottom <= SAFE_BOTTOM) break;
+      await tab.evaluate((s) => {
+        document.querySelector('.stmt').style.fontSize = `${s}px`;
+        document.querySelector('h1').style.fontSize = `${Math.round(s * 1.05)}px`;
+        for (const c of document.querySelectorAll('.chip')) c.style.fontSize = `${Math.min(52, s)}px`;
+      }, size);
+    }
 
     // layout checks: nothing critical below the safe band; no answer markup in the page
     const box = await tab.evaluate(() => {
@@ -242,6 +283,8 @@ try {
     }
 
     const expr = audioExpr(r).replace(/,/g, '\\,');
+    const musicWav = join(tmp, 'music.wav');
+    writeWav(musicWav, renderMusic({ seconds: r.total, mood: 'calm', seed: seedOf(name) }));
     const mp4 = join(outDir, 'reel.mp4');
     execFileSync(FFMPEG, [
       '-y',
@@ -256,8 +299,15 @@ try {
       'lavfi',
       '-i',
       `aevalsrc=exprs=${expr}:s=48000:d=${r.total}`,
-      '-filter:a',
-      `lowpass=f=9000,afade=t=out:st=${r.total - 0.6}:d=0.6,alimiter=limit=0.8`,
+      '-i',
+      musicWav,
+      '-filter_complex',
+      `[1:a]lowpass=f=9000,pan=stereo|c0=c0|c1=c0[fx];[2:a]volume=${MUSIC_GAIN}[m];` +
+        `[fx][m]amix=inputs=2:normalize=0:duration=first,afade=t=out:st=${r.total - 0.6}:d=0.6,alimiter=limit=0.8[a]`,
+      '-map',
+      '0:v',
+      '-map',
+      '[a]',
       '-vf',
       'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
       '-c:v',

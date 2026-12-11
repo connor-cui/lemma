@@ -2,6 +2,8 @@
 
 `render.mjs` makes images and carousels (1080x1350 JPEG). `reel.mjs` makes reels (1080x1920 MP4 plus
 `cover.jpg`). Each script writes the posts it defines into `social/queue/<post>/`.
+`music.mjs` writes the original music under each reel (no samples, no dependencies); to make a track
+on its own: `node social/scripts/music.mjs out.wav 32 launch`.
 
 ## In the cloud (no content/ folder)
 

@@ -43,6 +43,15 @@ After a post goes out, the run summary (Actions > Instagram publish > the run) l
 reminds you to **pin the answer comment by hand**: open the post in Instagram, tap the comment,
 then tap **Pin**. The API can post the comment but can't pin it.
 
+## Media is rendered inside the pull request
+A plan PR can hold just the words: `post.json` (with a `"render"` spec: problem, answer letter,
+hook, and steps for a carousel), `caption.txt` and `pinned_comment.txt`. When the PR opens, the
+"Instagram render (PR)" workflow (`instagram-render-pr.yml`) renders each reel or carousel from the
+live site (`social/scripts/render-due.mjs`) and commits it to the PR branch as "Render: <posts>".
+Give it a few minutes, then open the videos in the PR's Files tab and merge to approve, as before.
+If a render fails, the workflow fails and GitHub emails you; don't merge until the media is there.
+To re-run it by hand: Actions > Instagram render (PR) > Run workflow, with the branch name.
+
 ## Post-time emails
 When an approved post comes due, you get an email with the media, caption, pinned comment, sound
 and steps, so you can post or pin from your phone.

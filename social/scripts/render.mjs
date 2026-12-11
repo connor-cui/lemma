@@ -15,7 +15,7 @@
 //
 // This script never publishes anything. It only writes image files.
 
-import { mkdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   C,
@@ -173,6 +173,75 @@ ${cycleRow(3, [3, 9, 7, 1], -1)}
   },
 };
 
+// A solution carousel can also be described in post.json, so a plan PR needs no code. Text fields
+// take inline TeX like \\(2^{10}\\) (escape backslashes in JSON):
+//   "render": { "kind": "carousel", "problem": "amc10-2023b-8", "answer": "A",
+//     "hook": "One digit. Two giant powers.",
+//     "steps": [ { "title": "Only the last digit matters.", "lines": ["..."], "big": "\\(8+9=17\\)" } ],
+//     "trap": { "title": "...", "text": "..." },          (optional)
+//     "your_turn": "Then try \\(7^{2024}\\): what is its units digit? Comment it." }
+// Slides: the problem, one per step (the answer goes on the last step), the trap, "your turn".
+// post.json "slides" must list them: ["post.jpg", "slide-2.jpg", ...]; at most 10.
+function fromPostJson(name) {
+  const file = join(OUT_ROOT, name, 'post.json');
+  if (!existsSync(file)) return null;
+  const meta = JSON.parse(readFileSync(file, 'utf8'));
+  const s = meta.render;
+  if (!s || s.kind !== 'carousel') return null;
+  for (const k of ['problem', 'answer', 'hook', 'steps', 'your_turn'])
+    if (!s[k] || (k === 'steps' && !s.steps.length)) throw new Error(`${name}: post.json render.${k} is missing`);
+  const n = 1 + s.steps.length + (s.trap ? 1 : 0) + 1;
+  const want = Array.from({ length: n }, (_, i) => (i === 0 ? 'post.jpg' : `slide-${i + 1}.jpg`));
+  if (n > 10) throw new Error(`${name}: ${n} slides (max 10)`);
+  if (JSON.stringify(meta.slides) !== JSON.stringify(want))
+    throw new Error(`${name}: post.json "slides" should be ${JSON.stringify(want)}`);
+  return async () => {
+    const p = await loadProblem(s.problem);
+    expectAnswer(p, s.answer);
+    const tag = p.short;
+    const pg = (i) => `${i}/${n}`;
+    const value = p.choices.find((c) => c.label === p.answer)?.src || '';
+    const slides = [
+      page({
+        tag,
+        pageNo: pg(1),
+        body: `<div class="hook">${s.hook}</div>
+<div class="stmt">${tex(p.statement)}</div>${chips(p, false)}<div class="swipe">Comment A&ndash;E, then swipe for the solution &rarr;</div>`,
+      }),
+    ];
+    s.steps.forEach((st, i) => {
+      const last = i === s.steps.length - 1;
+      slides.push(
+        page({
+          tag,
+          pageNo: pg(slides.length + 1),
+          body: `<h2>Step ${i + 1}</h2><h1>${tex(st.title)}</h1>
+${st.big ? `<div class="big">${tex(st.big)}</div>` : ''}${(st.lines || []).map((l) => `<p>${tex(l)}</p>`).join('')}
+${last ? `<div class="ans">Answer: (${p.answer}) ${tex(value)}</div>${chips(p, true)}` : ''}`,
+        }),
+      );
+    });
+    if (s.trap)
+      slides.push(
+        page({
+          tag,
+          pageNo: pg(slides.length + 1),
+          body: `<h2>The trap</h2><h1>${tex(s.trap.title)}</h1><div class="warn">${tex(s.trap.text)}</div>`,
+        }),
+      );
+    slides.push(
+      page({
+        tag: 'Your turn',
+        pageNo: pg(n),
+        body: `<h1>Send this to your AMC partner.</h1>
+<p>${tex(s.your_turn)}</p>
+<p>More AMC 10, AMC 12 and AIME problems, free, with answer checking: link in bio.</p>`,
+      }),
+    );
+    return slides;
+  };
+}
+
 // ---------- render ----------
 
 const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(POSTS);
@@ -182,8 +251,9 @@ try {
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   const tab = await ctx.newPage();
   for (const name of names) {
-    if (!POSTS[name]) throw new Error(`unknown post ${name}`);
-    const slides = await POSTS[name]();
+    const make = POSTS[name] || fromPostJson(name);
+    if (!make) throw new Error(`unknown post ${name} (not in POSTS, no render spec in post.json)`);
+    const slides = await make();
     mkdirSync(join(OUT_ROOT, name), { recursive: true });
     for (const [i, html] of slides.entries()) {
       const f = join(tmp, `${name}-${i}.html`);
