@@ -1,0 +1,11 @@
+Can you solve this quant interview puzzle?
+
+Twelve dice. Three land on six half the time, three land on one three quarters of the time, three are fair, and three only ever land on two or five. What is the probability the total is a multiple of 6?
+
+Leave your answer in the comments. The answer is in the pinned comment.
+
+Quant puzzle #1. An original puzzle in the style firms ask; not affiliated with any firm. AI voiceover.
+
+Free AMC and AIME practice: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #quantfinance

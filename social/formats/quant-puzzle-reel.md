@@ -128,9 +128,13 @@ classic paradoxes retold as a story, geometry where the obvious shortcut fails.
 - A = logo opener (`node social/scripts/quant-reel.mjs <id>` → reel.mp4).
   B = cold open (`--cold` → reel-cold.mp4): no logos; the objects are on screen and moving from frame 0
   while the hook is spoken.
-- Owner's rule (2026-12-11, replaces "alternate by puzzle"): post BOTH versions of every puzzle, on
-  different days, and post at least one reel a day. If Trial Reels are available, post both versions
-  as Trial Reels instead. Same time slot, same caption template, AI label on for all.
+- Owner's rule (2026-12-11, replaces "alternate by puzzle"): post BOTH versions of every puzzle, and
+  keep Lemma posting every day (at least one post a day). Whenever we're unsure between two versions
+  (opener, hook, cover, length), post both on the same day, a few hours apart (first one at the day's
+  slot or earlier, second at the next good slot), with different captions (the publisher skips an
+  exact-duplicate caption). If Trial Reels are available, post both versions as Trial Reels instead.
+  AI voiceover noted in the caption; AI label on in the app where it can be set.
+  First pair: 2026-12-11, A at 12 pm ET, B at 4 pm ET.
   Risk to watch: Instagram can treat a second cut of the same puzzle as a repost; if B's reach is far
   below A's on the same puzzle, tell the owner.
 - Compare per version from Insights: 3-second view rate / skip rate, average watch time as % of length,

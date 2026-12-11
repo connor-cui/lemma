@@ -32,6 +32,7 @@ interactive feel.
 - Answer only in the pinned comment. Original puzzles that can be simulated; pick from the
   research's list of 21 puzzles that animate well.
 - Posting (owner, 2026-12-11): make both versions of every puzzle, A = logo opener and B = cold open
-  (`--cold`), and post both on different days, at least one reel a day. When Trial Reels are
+  (`--cold`), and post both. Lemma keeps posting every day. When unsure between two versions of
+  anything, post both the same day, a few hours apart, with different captions. When Trial Reels are
   available, post both as Trial Reels. Log every post in social/formats/ab-log.md.
 - Before posting: turn on Instagram's AI label (Dec 2 2026 rule: unlabeled realistic AI audio gets no recommendations). Reference accounts, ranking signals and the ranked elevation checklist are in the format doc (sections added 2026-12-11).
