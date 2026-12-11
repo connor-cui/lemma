@@ -33,7 +33,7 @@ Preserve canonical routes, server grading, content attribution, KaTeX and diagra
 - ProblemLab shows hints before an attempt and offers worked solutions after a miss. Use that action sequence where Lemma has the supporting content. [ProblemLab](https://www.problemlab.net/)
 - Bluebook separates timer, navigation, and flagging from the question. Lemma already has those mechanics in its exam runner. Leave their positions stable while restyling the route into an exam. [Bluebook testing tools](https://bluebook.collegeboard.org/students/tools)
 
-## Palette and type
+## First iteration palette and type
 
 Considered a graphite-and-cobalt palette, plum with parchment, and evergreen with ivory. Graphite and cobalt would be too close to the last branch revision. Plum is a viable expressive option, but pairing it with the existing blue and rust grading colors gives this study workspace more competing hues. Evergreen gives the home a recognizable silhouette and carries to links and primary navigation at low visual density. These are design judgments. Confirm usability with render and interaction checks.
 
@@ -79,3 +79,15 @@ The evergreen draft put its pitch, duplicate practice links, and a contest menu 
 | [Po-Shen Loh’s personal site](https://poshenloh.com/) and [LIVE’s 2026 AMC 8](https://live.poshenloh.com/past-contests/amc8/2026) | The personal site uses real photos and specific biographical details. The paper page uses the contest name, year, question count, time, and problem numbers to build context. | Use Lemma’s own diagram and sourced problem text. Name the paper before asking the student to open it. Keep the direct route to all papers for that contest. |
 
 The new opening uses navy for actions and sunflower behind the geometry artwork. The original math renderer, item attribution, and grading are the visual and functional source. The archive gives the local review queue its own results layout and collapses its optional filters. Shuffle presents a shorter utility header and quieter answer reveals. The references informed distinct interaction decisions and supplied no assets.
+
+### Current palette and verified layout
+
+| Role | Values | Contrast |
+| --- | --- | --- |
+| Light links and selected controls | Navy `#253B68` on ivory `#F5F2E9` or white `#FFFFFF` | 9.85:1 on ivory, 11.03:1 on white |
+| Dark links and selected controls | Pale blue `#C1D0F8` on `#151E1B` or `#1D1F24` | 11.06:1 on the page, 10.71:1 on the working surface |
+| Geometry illustration | Near-black `#242016` and sunflower `#F2D850` | 11.38:1 |
+
+The problem keeps Source Serif 4 for the heading and mathematical prose, and IBM Plex Sans for navigation and controls. The yellow surface belongs to the diagram in both themes. Correctness remains a separate state with a written result.
+
+On the 390 × 844 comparison, the statement moved from y=478 to y=158 and Submit moved from y=842 to y=578. At 1440 × 900 the diagram grew from 200 px to 313 px wide and the missed-problem empty state moved from y=714 to y=396. The 320 × 740 phone fits all five answers and Submit. In Chromium, the exact archive search opened the named problem's result, the home problem accepted a graded answer, and a newly missed home problem appeared in the review queue.
