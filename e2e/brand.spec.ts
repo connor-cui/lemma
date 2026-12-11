@@ -389,6 +389,27 @@ test.describe('geometry in motion', () => {
     await expect(stage).not.toHaveAttribute('data-flow-drift', /.+/);
   });
 
+  test('the desktop art column leaves room for answer labels and the daily title', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const labels = page.getByTestId('specimen').locator('.choice');
+    expect(await labels.evaluateAll((choices) => choices.every((choice) => {
+      const body = choice.querySelector('.choice-body');
+      return !!body && body.getBoundingClientRect().right <= choice.getBoundingClientRect().right;
+    }))).toBe(true);
+
+    const daily = page.locator('.edition-work .card.daily');
+    await expect(daily).not.toHaveClass(/is-loading/);
+    const parts = await daily.evaluate((card) => {
+      const text = card.querySelector('.daily-text')?.getBoundingClientRect();
+      const actions = card.querySelector('.daily-side')?.getBoundingClientRect();
+      return { width: text?.width ?? 0, bottom: text?.bottom ?? Infinity, actions: actions?.top ?? 0 };
+    });
+    expect(parts.width).toBeGreaterThan(200);
+    expect(parts.actions).toBeGreaterThanOrEqual(parts.bottom);
+  });
+
   test('reduced motion uses static compositions and leaves normal navigation intact', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 390, height: 844 });
