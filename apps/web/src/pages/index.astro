@@ -145,7 +145,14 @@ const identity = pub
         if (chapter.getBoundingClientRect().top <= readingLine) active = index;
       }
       const scrollEnd = document.documentElement.scrollHeight - window.innerHeight;
-      if (scrollEnd > 0 && window.scrollY >= scrollEnd - 4) active = chapters.length - 1;
+      if (scrollEnd > 0 && window.scrollY >= scrollEnd - 4) {
+        // Nearby anchors can reach the same scroll limit on tall screens.
+        const target = chapters.findIndex((chapter) =>
+          `#${chapter.id}` === location.hash &&
+          chapter.getBoundingClientRect().top >= parseFloat(getComputedStyle(chapter).scrollMarginTop) - 4,
+        );
+        active = target < 0 ? chapters.length - 1 : target;
+      }
 
       const chapter = chapters[active];
       const shape = chapter?.dataset.flowChapter;
@@ -173,6 +180,7 @@ const identity = pub
     }, { passive: true });
     window.addEventListener('resize', schedule);
     window.addEventListener('pageshow', schedule);
+    window.addEventListener('hashchange', schedule);
     schedule();
   }
 </script>

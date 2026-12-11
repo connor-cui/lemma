@@ -80,7 +80,7 @@
 .edition .specimen {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.8fr);
-  grid-template-areas: "head art" "stem art" "answer art";
+  grid-template-areas: "head art" "stem art" "answer answer";
   align-items: start;
   column-gap: clamp(16px, 2.6vw, 40px);
   padding: clamp(16px, 2.8vw, 40px);
@@ -123,7 +123,7 @@
   --fig-cap: 32rem;
   grid-area: art;
   display: grid;
-  align-self: stretch;
+  align-self: start;
   align-items: center;
   justify-items: center;
   min-width: 0;
@@ -327,9 +327,8 @@
 .edition-tracks:has([value="amc12"]:checked) [data-track="amc12"],
 .edition-tracks:has([value="aime"]:checked) [data-track="aime"] {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--sp-3) var(--sp-6);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-3);
 }
 
 .edition-details {
@@ -363,6 +362,7 @@
 }
 
 .edition-work .card.daily {
+  grid-template-columns: minmax(0, 1fr);
   border: 1px solid var(--line-strong);
   border-radius: 0;
   box-shadow: none;
@@ -371,12 +371,6 @@
 @media (min-width: 1024px) {
   .edition-problem-head h1 {
     font-size: clamp(3rem, 4.3vw, 4rem);
-  }
-}
-
-@media (max-width: 1023px) {
-  .edition-tracks:has(.edition-track-option input:checked) .edition-track {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -427,7 +421,6 @@
   }
 
   .edition-figures {
-    align-self: start;
     padding: var(--sp-2);
   }
 
