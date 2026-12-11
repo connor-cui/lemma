@@ -1,0 +1,19 @@
+{
+  "status": "approved",
+  "title": "Quant puzzle #1: Twelve loaded dice (A, logo opener)",
+  "type": "reel",
+  "format": "quant-puzzle-reel",
+  "ab_version": "A (logo opener)",
+  "puzzle": "dice-multiple-of-6",
+  "answer": "1/6",
+  "scheduled": "2026-12-11T12:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "alt_text": "Quant interview puzzle reel. Jane Street, HRT and Susquehanna logo cards, then twelve dice in four rows: three roll a six half the time, three roll a one three quarters of the time, three are fair, three only land on two or five. The dice keep re-rolling with a live counter while the question asks for the probability that the total is a multiple of six. Ends on the Lemma logo and Leave your answers in the comments below.",
+  "answer_shown_in_media": false,
+  "pinned_comment": "pinned_comment.txt",
+  "baked_audio": "AI voiceover (edge-tts en-US-ChristopherNeural, pitch -4Hz), original calm music from social/scripts/music.mjs, synthesized sound effects. No third-party audio.",
+  "ai_label": "The voice is AI. The publishing API has no AI-label field, so the caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
+  "approved": "Owner, 2026-12-11: post both versions now, A first.",
+  "source": "social/drafts/dice-multiple-of-6/ (social/scripts/quant-reel.mjs)"
+}

@@ -1,0 +1,11 @@
+Nine of these twelve dice are rigged. Does it matter?
+
+Three land on six half the time, three land on one three quarters of the time, three only ever land on two or five, and three are fair. You roll all twelve. What is the probability the total is a multiple of 6?
+
+Comment your answer. It's in the pinned comment.
+
+Quant puzzle #1, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover.
+
+Free AMC and AIME practice: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #quantfinance
