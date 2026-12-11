@@ -128,8 +128,11 @@ classic paradoxes retold as a story, geometry where the obvious shortcut fails.
 - A = logo opener (`node social/scripts/quant-reel.mjs <id>` → reel.mp4).
   B = cold open (`--cold` → reel-cold.mp4): no logos; the objects are on screen and moving from frame 0
   while the hook is spoken.
-- Never post the same puzzle twice (Instagram demotes reposts). Alternate by puzzle: A, B, A, B...,
-  at least 4 posts each, same time slot, same caption template, AI label on for all.
+- Owner's rule (2026-12-11, replaces "alternate by puzzle"): post BOTH versions of every puzzle, on
+  different days, and post at least one reel a day. If Trial Reels are available, post both versions
+  as Trial Reels instead. Same time slot, same caption template, AI label on for all.
+  Risk to watch: Instagram can treat a second cut of the same puzzle as a repost; if B's reach is far
+  below A's on the same puzzle, tell the owner.
 - Compare per version from Insights: 3-second view rate / skip rate, average watch time as % of length,
   sends per reach, comments per reach, follows. Decide after 8 posts; the winner becomes the default.
 - Trial Reels (once the account has about 200-1,000 followers) can run A and B on the same puzzle to
