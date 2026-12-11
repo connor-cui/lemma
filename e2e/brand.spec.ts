@@ -253,7 +253,7 @@ test.describe('specimen (§8.7-30)', () => {
         els.filter((e) => (e as HTMLElement).offsetParent !== null).map((e) => e.getAttribute('data-choice')),
       );
     expect(shown).toEqual(['A', 'B', 'C', 'D', 'E']);
-    expect(await s.locator('.plate').evaluate((e) => e.getBoundingClientRect().height)).toBeLessThanOrEqual(
+    expect(await s.locator('[data-fig-inline]').evaluate((e) => e.getBoundingClientRect().height)).toBeLessThanOrEqual(
       200.5,
     );
     expect(await s.evaluate((e) => getComputedStyle(e, '::after').content)).toBe('none');
@@ -530,7 +530,7 @@ test.describe('CSP hygiene (§8.7-31)', () => {
       await page.goto(path);
       const extra = await page.evaluate(() =>
         [...document.querySelectorAll('[style]')]
-          .filter((e) => !e.closest('.katex') && !e.classList.contains('plate') && !e.closest('astro-island'))
+          .filter((e) => !e.closest('.katex, .plate, astro-island'))
           .map((e) => e.outerHTML.slice(0, 80)),
       );
       expect(extra, path).toEqual([]);
