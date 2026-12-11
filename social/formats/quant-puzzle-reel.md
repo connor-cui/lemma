@@ -123,3 +123,16 @@ Contrasts (don't copy): @dedicated_distraction (13M views, 0.1% likes per view: 
 audience), @geometryriddles (bare "Geometry puzzle" captions: views without a following).
 Puzzle types that drew the most engagement: "one of them is lying" logic cases, pick-one choices,
 classic paradoxes retold as a story, geometry where the obvious shortcut fails.
+
+## A/B test: logo opener vs cold open (owner chose to test both, 2026-12-11)
+- A = logo opener (`node social/scripts/quant-reel.mjs <id>` → reel.mp4).
+  B = cold open (`--cold` → reel-cold.mp4): no logos; the objects are on screen and moving from frame 0
+  while the hook is spoken.
+- Never post the same puzzle twice (Instagram demotes reposts). Alternate by puzzle: A, B, A, B...,
+  at least 4 posts each, same time slot, same caption template, AI label on for all.
+- Compare per version from Insights: 3-second view rate / skip rate, average watch time as % of length,
+  sends per reach, comments per reach, follows. Decide after 8 posts; the winner becomes the default.
+- Trial Reels (once the account has about 200-1,000 followers) can run A and B on the same puzzle to
+  non-followers; switch to that when eligible.
+- Results log: social/formats/ab-log.md (one row per post: date, puzzle, version, reach, 3-s rate,
+  avg watch %, sends, comments, follows).

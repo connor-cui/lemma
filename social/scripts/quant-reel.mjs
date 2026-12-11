@@ -57,13 +57,15 @@ const PUZZLES = {
 
 // ---------- timeline from the voice ----------
 
-function timeline(P, voDir) {
+function timeline(P, voDir, cold) {
   const wj = JSON.parse(readFileSync(join(voDir, 'words.json'), 'utf8'));
   if (wj.lines.length !== P.lines.length) throw new Error('words.json has a different number of lines; rerun tts.py');
-  // line 0 plays over the logo intro; the last line ("leave your answers...") plays over the end card
-  const INTRO = 3.1;
-  const starts = [0.45];
-  let t = INTRO;
+  // line 0 plays over the logo intro; the last line ("leave your answers...") plays over the end card.
+  // Cold open (--cold, the A/B test against the logos): no intro; the dice are on screen and tumbling
+  // from frame 0 while the hook is spoken, and settle as the next line starts.
+  const INTRO = cold ? 0 : 3.1;
+  const starts = [cold ? 0.15 : 0.45];
+  let t = cold ? 0.15 + wj.lines[0].words.at(-1).end + 0.35 : INTRO;
   const last = wj.lines.length - 1;
   for (let i = 1; i < last; i++) {
     starts.push(t);
@@ -71,7 +73,9 @@ function timeline(P, voDir) {
   }
   const endAt = t + 1.2; // hold on the full question
   starts.push(endAt + 0.35);
-  return { wj, starts, INTRO, endAt, total: endAt + 0.35 + wj.lines[last].words.at(-1).end + 1.8 };
+  const popAt = cold ? 0 : starts[P.popLine];
+  const tumbleEnd = cold ? starts[P.popLine] + 0.3 : popAt + 1.35;
+  return { wj, starts, INTRO, cold, popAt, tumbleEnd, endAt, total: endAt + 0.35 + wj.lines[last].words.at(-1).end + 1.8 };
 }
 
 // ---------- dice simulation ----------
@@ -100,13 +104,12 @@ function simulate(P, T, seed) {
   const anyFace = () => 1 + Math.floor(r() * 6);
   const rest = P.rows.flatMap((row) => row.faces);
   const ev = [];
-  const popAt = T.starts[P.popLine] + 0.15;
-  for (let t = popAt; t < popAt + 1.2; t += 0.09) ev.push({ t, faces: rest.map(anyFace), shake: 1 });
-  ev.push({ t: popAt + 1.2, faces: rest });
+  for (let t = T.popAt + (T.cold ? 0 : 0.15); t < T.tumbleEnd; t += 0.09) ev.push({ t, faces: rest.map(anyFace), shake: 1 });
+  ev.push({ t: T.tumbleEnd, faces: rest });
   const q0 = T.starts[T.starts.length - 2];
   let n = 0,
     hits = 0;
-  for (let t = q0 + 0.2; t < T.endAt - 0.3; t += 0.62) {
+  for (let t = q0 + 0.2; t < T.endAt - 0.8; t += 0.62) {
     ev.push({ t, faces: rest.map(anyFace), shake: 1 }, { t: t + 0.1, faces: rest.map(anyFace), shake: 1 });
     const faces = P.rows.flatMap((row) => row.faces.map(() => pick(row.odds)));
     const total = faces.reduce((a, b) => a + b, 0);
@@ -159,7 +162,8 @@ function captions(P, T) {
       const words = runs
         .map((r) => `<span class="w${r.k ? ' kb' : ''}" data-at="${r.at.toFixed(3)}">${esc(r.text.join(' '))}</span>`)
         .join(' ');
-      return `<div class="cap${i === 0 ? ' cap0' : ''}" data-in="${s.toFixed(3)}" data-out="${(i === 0 ? T.INTRO : next).toFixed(3)}">${words}</div>`;
+      const intro = i === 0 && !T.cold;
+      return `<div class="cap${intro ? ' cap0' : ''}" data-in="${s.toFixed(3)}" data-out="${(intro ? T.INTRO : next).toFixed(3)}">${words}</div>`;
     })
     .join('');
 }
@@ -172,7 +176,7 @@ function pageHtml(P, T) {
     TOP = 440,
     LEFT = 64;
   let k = 0;
-  const popAt = T.starts[P.popLine];
+  const popAt = T.cold ? -0.15 : T.popAt; // cold open: dice already on screen at frame 0
   const grid = P.rows
     .map((r, i) => {
       const on = T.starts[r.line];
@@ -319,11 +323,12 @@ function sfxExpr(P, T) {
   const tone = (a, f, amp, k) => `gte(t,${a})*${amp}*sin(2*PI*${f}*t)*exp(-${k}*max(t-${a},0))`;
   const sweep = (a, f0, f1, d, amp) =>
     `gte(t,${a})*lt(t,${a + d})*${amp}*sin(2*PI*(${f0}*(t-${a})+${(f1 - f0) / (2 * d)}*(t-${a})*(t-${a})))*sin(PI*(t-${a})/${d})`;
-  terms.push(tone(0.12, 220, 0.12, 7), tone(0.12, 440, 0.05, 9)); // logo hit
-  terms.push(sweep(0.95, 300, 1200, 0.45, 0.05), sweep(1.45, 300, 1200, 0.45, 0.05)); // swooshes
-  terms.push(sweep(T.INTRO - 0.35, 1400, 250, 0.4, 0.05));
-  const popAt = T.starts[P.popLine];
-  for (let k = 0; k < 12; k++) terms.push(tone(popAt + 0.15 + k * 0.05 + 0.1, 700 + (k % 4) * 90, 0.05, 40));
+  if (!T.cold) {
+    terms.push(tone(0.12, 220, 0.12, 7), tone(0.12, 440, 0.05, 9)); // logo hit
+    terms.push(sweep(0.95, 300, 1200, 0.45, 0.05), sweep(1.45, 300, 1200, 0.45, 0.05)); // swooshes
+    terms.push(sweep(T.INTRO - 0.35, 1400, 250, 0.4, 0.05));
+    for (let k = 0; k < 12; k++) terms.push(tone(T.popAt + 0.15 + k * 0.05 + 0.1, 700 + (k % 4) * 90, 0.05, 40));
+  }
   for (const r of P.rows) terms.push(tone(T.starts[r.line], 330, 0.07, 18));
   // dice rattle while they tumble, and a soft chime when a roll's total is a multiple of 6
   for (const [i, e] of T.sim.ev.entries()) {
@@ -336,7 +341,10 @@ function sfxExpr(P, T) {
 
 // ---------- render ----------
 
-const id = process.argv[2] || Object.keys(PUZZLES)[0];
+// --cold renders the A/B variant without the logo intro: reel-cold.mp4 and cover-cold.jpg
+const COLD = process.argv.includes('--cold');
+const id = process.argv.slice(2).find((a) => !a.startsWith('--')) || Object.keys(PUZZLES)[0];
+const suffix = COLD ? '-cold' : '';
 const P = PUZZLES[id];
 if (!P) throw new Error(`unknown puzzle ${id}`);
 const outDir = join(DRAFTS, id);
@@ -354,7 +362,7 @@ if (existsSync(join(voDir, 'words.json'))) {
 }
 if (!existsSync(join(voDir, 'words.json')))
   throw new Error(`no voice yet: python social/scripts/tts.py "${join(outDir, 'lines.json')}" "${voDir}"`);
-const T = timeline(P, voDir);
+const T = timeline(P, voDir, COLD);
 // pick a seed whose run shows one or two multiples of 6 (about what 1/6 predicts), so it looks fair
 for (let seed = seedOf(id); ; seed++) {
   const sm = simulate(P, T, seed);
@@ -371,7 +379,7 @@ writeFileSync(
 );
 
 const { ffmpeg: FFMPEG } = findFfmpeg();
-const tmp = scratch(`quant-${id}-`);
+const tmp = scratch(`quant-${id}${suffix}-`);
 const browser = await chromium.launch({ executablePath: findBrowser() });
 try {
   const tab = await (await browser.newContext({ viewport: { width: W, height: H } })).newPage();
@@ -384,7 +392,7 @@ try {
     await tab.evaluate((t) => window.frame(t), i / FPS);
     await tab.screenshot({ path: join(tmp, `f${String(i).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 93 });
   }
-  const checks = [0.5, 1.2, 1.8, 2.6, T.starts[2] + 1.5, T.starts[5] + 2, T.endAt - 0.2, T.endAt + 1];
+  const checks = [0.05, 0.5, 1.2, 2.6, T.starts[2] + 1.5, T.starts[5] + 2, T.endAt - 0.2, T.endAt + 1];
   for (const [i, t] of checks.entries()) {
     await tab.evaluate((x) => window.frame(x), t);
     await tab.screenshot({ path: join(tmp, `check-${i}.png`) });
@@ -392,7 +400,7 @@ try {
   await tab.evaluate((x) => window.frame(x), T.endAt - 0.2);
   await sharp(await tab.screenshot({ type: 'png' }))
     .jpeg({ quality: 92 })
-    .toFile(join(outDir, 'cover.jpg'));
+    .toFile(join(outDir, `cover${suffix}.jpg`));
 } finally {
   await browser.close();
 }
@@ -411,7 +419,7 @@ T.wj.lines.forEach((l, i) => {
   mix += `[v${i}]`;
 });
 graph += `;${mix}amix=inputs=${2 + T.wj.lines.length}:normalize=0:duration=first,afade=t=out:st=${T.total - 0.8}:d=0.8,alimiter=limit=0.9[a]`;
-const mp4 = join(outDir, 'reel.mp4');
+const mp4 = join(outDir, `reel${suffix}.mp4`);
 execFileSync(FFMPEG, [
   '-y', '-hide_banner', '-loglevel', 'error', ...inputs,
   '-filter_complex', graph, '-map', '0:v', '-map', '[a]',
