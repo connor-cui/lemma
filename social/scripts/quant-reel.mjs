@@ -342,7 +342,16 @@ if (!P) throw new Error(`unknown puzzle ${id}`);
 const outDir = join(DRAFTS, id);
 const voDir = join(outDir, 'vo');
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, 'lines.json'), `${JSON.stringify(P.lines, null, 1)}\n`);
+// The lines that lay out the problem (everything between the intro hook and the closing line) are
+// read a touch faster than the hook and the ending (owner, 2026-12-11).
+const PROBLEM_RATE = '+6%';
+const voLines = P.lines.map((text, i) => (i > 0 && i < P.lines.length - 1 ? { text, rate: PROBLEM_RATE } : text));
+writeFileSync(join(outDir, 'lines.json'), `${JSON.stringify(voLines, null, 1)}\n`);
+if (existsSync(join(voDir, 'words.json'))) {
+  const old = JSON.parse(readFileSync(join(voDir, 'words.json'), 'utf8')).lines.map((l) => l.rate);
+  const want = voLines.map((l) => (typeof l === 'string' ? undefined : l.rate));
+  if (want.some((r, i) => r && r !== old[i])) throw new Error('voice speeds changed; rerun tts.py');
+}
 if (!existsSync(join(voDir, 'words.json')))
   throw new Error(`no voice yet: python social/scripts/tts.py "${join(outDir, 'lines.json')}" "${voDir}"`);
 const T = timeline(P, voDir);

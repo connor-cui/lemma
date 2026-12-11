@@ -62,7 +62,9 @@ QuantProf's proven hits are older: four elevators (reel/DY7JBsusPqo, ~1M plays, 
   objects pop in, the row being read gets a lime outline, blue arrow + LaTeX label write on,
   word-by-word captions with red keyword boxes, footer "@lemma_math_prep · answer in the pinned
   comment", end card with a lime Lemma mark and "Follow @lemma_math_prep for more!".
-- Voice (owner wants it deep): edge-tts en-US-ChristopherNeural at pitch -4Hz, made by
+- Voice (owner wants it deep): edge-tts en-US-ChristopherNeural at pitch -4Hz; the lines that lay out
+  the problem (between the hook and the closing line) are read 6% faster, ever so slightly (owner,
+  2026-12-11), while the hook and the ending stay at normal speed; made by
   social/scripts/tts.py, which also saves word timings; the whole cut is timed from them.
   Answer goes in the pinned comment, as with the AMC reels.
 - The puzzle runs on screen: the dice tumble when they land, and during the question they keep

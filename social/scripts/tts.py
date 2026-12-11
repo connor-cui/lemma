@@ -37,17 +37,20 @@ async def main():
     os.makedirs(out, exist_ok=True)
     lines = json.load(open(src, encoding="utf-8"))
     res = []
-    for i, text in enumerate(lines):
+    for i, item in enumerate(lines):
+        # an entry is a string, or {"text": ..., "rate": "+6%"} to change that line's speed
+        text = item["text"] if isinstance(item, dict) else item
+        line_rate = item.get("rate", rate) if isinstance(item, dict) else rate
         name = f"{i + 1:02d}.mp3"
         for attempt in range(3):
             try:
-                words = await line(text, os.path.join(out, name), voice, pitch, rate)
+                words = await line(text, os.path.join(out, name), voice, pitch, line_rate)
                 break
             except Exception:
                 if attempt == 2:
                     raise
                 await asyncio.sleep(2)
-        res.append({"file": name, "text": text, "words": words})
+        res.append({"file": name, "text": text, "rate": line_rate, "words": words})
         print(name, text)
     json.dump({"voice": voice, "pitch": pitch, "rate": rate, "lines": res}, open(os.path.join(out, "words.json"), "w"), indent=1)
 

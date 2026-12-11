@@ -28,6 +28,6 @@ interactive feel.
    the "@lemma_math_prep · leave your answer below" footer stay above IG's bottom 420 px.
 6. End card: the real Lemma mark (cream right triangle on the #1b1d22 tile) with a white border, and
    "Leave your answers in the comments below", spoken and shown word by word.
-- Voice: deep, edge-tts en-US-ChristopherNeural at -4Hz. Music: music.mjs calm, low under the voice.
+- Voice: deep, edge-tts en-US-ChristopherNeural at -4Hz; problem lines 6% faster (+6%), hook and ending normal. Music: music.mjs calm, low under the voice.
 - Answer only in the pinned comment. Original puzzles that can be simulated; pick from the
   research's list of 21 puzzles that animate well.
