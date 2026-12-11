@@ -1,0 +1,76 @@
+# Renders Instagram media inside the pull request. When a claude/instagram-* PR adds post folders
+# whose post.json has a "render" spec but no media yet, this renders the reel or carousel from the
+# live site (social/scripts/render-due.mjs) and commits it to the PR branch. The owner then reviews a
+# PR with the real videos in it and approves by merging, as before. No Claude usage; no Instagram
+# access; nothing is published here.
+name: Instagram render (PR)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "social/queue/**"
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "claude/instagram-* branch to render"
+        required: true
+
+permissions:
+  contents: write # commit the rendered media to the PR branch
+
+concurrency:
+  group: instagram-render-${{ github.head_ref || inputs.branch }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    # same-repo claude/instagram-* branches only (never forks)
+    if: >-
+      (github.event_name == 'workflow_dispatch' && startsWith(inputs.branch, 'claude/instagram')) ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       startsWith(github.head_ref, 'claude/instagram'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BRANCH: ${{ github.head_ref || inputs.branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BRANCH }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Find posts to render
+        id: due
+        env:
+          RENDER_LEAD_HOURS: "400"
+        run: |
+          list="$(node social/scripts/render-due.mjs --list)"
+          echo "${list:-nothing to render}"
+          { echo 'names<<EOF'; echo "$list"; echo 'EOF'; } >> "$GITHUB_OUTPUT"
+
+      - name: Install render tools
+        if: steps.due.outputs.names != ''
+        run: |
+          corepack enable
+          corepack pnpm install --frozen-lockfile
+
+      - name: Render and commit to the PR branch
+        if: steps.due.outputs.names != ''
+        env:
+          RENDER_LEAD_HOURS: "400"
+          LEMMA_PROBLEM_SOURCE: site
+          NAMES: ${{ steps.due.outputs.names }}
+        run: |
+          status=0
+          node social/scripts/render-due.mjs || status=$?
+          git add -- 'social/queue/*/reel.mp4' 'social/queue/*/cover.jpg' 'social/queue/*/post.jpg' 'social/queue/*/slide-*.jpg'
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -q -m "Render: $(echo $NAMES)"
+            git push -q origin "HEAD:$BRANCH"
+          fi
+          exit $status

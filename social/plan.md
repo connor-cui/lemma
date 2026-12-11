@@ -23,8 +23,12 @@ v1 (a "meet Lemma" product post, a static problem image and a 4-slide solution) 
   folder has `pinned_comment.txt` (answer letter + value, 2-4 line plain-text solution, "Did you get
   it? More like this: link in bio"), posted from the account and pinned right after publishing.
   Walkthrough carousels may still show the answer on a later slide, and also get a pinned comment;
-- cadence (owner, 2026-12-06): post once every day, 7 a week, one per day (was every other day), at the playbook's ET slots
-  (weekday Reels 4 p.m., carousels 7:30 p.m., Sunday 8 p.m.).
+- cadence (owner, 2026-12-06): post once every day, 7 a week, one per day (was every other day), at
+  each day's best time (ET): Sun 8 p.m., Mon 4 p.m., Tue 7:30 p.m., Wed 4 p.m., Thu 7:30 p.m.,
+  Fri 4 p.m., Sat 10 a.m. Media is rendered automatically inside each Instagram PR from the `render`
+  spec in its post.json (`instagram-render-pr.yml` runs `social/scripts/render-due.mjs`);
+- research first (owner rule, 2026-12-06): each week's plan starts with research on competitors'
+  most successful reels, and the posts mimic their formats and hooks (never their content).
 
 | # | Date (ET) | Format | Problem id | Key (pinned comment only) | Hook (first line of caption / on-screen title) | Status |
 |---|-----------|--------|------------|-----|-----------------------------------------------|--------|
@@ -61,8 +65,10 @@ AAC 48 kHz stereo, 16 s (inside the 14-18 s target).
 - Safe zones: everything critical sits between y = 250 and about 1370 (the script fails if the
   stage runs past 1480), side margins 80 px; a small site/credit line sits at y = 1470. The cover
   (`cover.jpg`) is the opening frame, with the title inside the central 1080x1440 grid crop.
-- Audio: an original bed made with ffmpeg (pad, tick-tock, cue tones; no reveal ding). No songs.
-  `post.json` has `app_audio_suggestion` for a library track if the owner posts by hand.
+- Audio: tick-tock and cue tones from ffmpeg (no reveal ding) over an original lo-fi music bed
+  from `social/scripts/music.mjs` (120 BPM, so the ticks land on the beat; the melody changes per
+  post). No library songs, so the publisher posts reels with their music on its own (owner,
+  2026-12-11).
 
 **Carousel (`social/scripts/render.mjs`).** 1080x1350 (4:5) sRGB JPEGs, 7-10 slides.
 Slide 1: hook + problem + choices + "Comment A-E, then swipe" (never the answer). Slide 2: "Step 1" written as a
@@ -96,9 +102,9 @@ matches what a hand-written solution assumes. `reel.mjs` probes each MP4 with ff
 1. **Reveal: decided 2026-11-25.** Reels end on "Comment A-E / Answer in the pinned comment"; the
    answer and a short solution go in a pinned comment from the account. Someone must post and pin
    that comment right after each publish (by hand, or the publish script if it gains that step).
-2. **Audio.** The baked bed is original and quiet (mean about -29 dB). Keep it, or add a library
-   track in the app (see `app_audio_suggestion`). If posting through the API, attaching library
-   audio needs Facebook Login and a linked Page.
+2. **Audio: decided 2026-12-11.** Music is built into every reel (original, made by
+   `music.mjs`), so nothing is added by hand. The launch reel now has its own upbeat track in place
+   of the Steve Lacy song.
 3. **Carousels need music added in the app** (the API cannot), and the publish script must
    support 9-image carousels and Reels with a custom cover.
 4. **Account setup from the research:** Creator account rather than Business (wider music
