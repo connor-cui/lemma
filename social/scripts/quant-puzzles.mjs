@@ -139,7 +139,7 @@ export const PUZZLES = {
     simLine: 2,
     seedOk: (st) => st.lens.length >= 3 && st.maxLen <= 24 && st.lens.some((x) => x >= 7) && st.lens.some((x) => x <= 3) && !st.lens.includes(6),
     answer:
-      '6. Let E be the expected number of flips. A first flip of tails wastes one flip: E + 1. Heads then tails wastes two: E + 2. Heads then heads is done in 2. So E = (1/2)(E + 1) + (1/4)(E + 2) + (1/4)(2), which gives E = 6. Waiting for heads then tails takes only 4 on average, which is the tempting answer.',
+      '6. Let E be the expected number of flips. A first flip of tails wastes one flip: E + 1. Heads then tails wastes two: E + 2. Heads then heads is done in 2. So E = (1/2)(E + 1) + (1/4)(E + 2) + (1/4)(2), which gives E = 6. The tempting answer is 4 (two heads have a 1 in 4 chance on any two flips), but a near miss (H then T) sends you all the way back to the start, which is why it takes longer.',
     wrong: '4',
   },
 
@@ -193,5 +193,25 @@ export const PUZZLES = {
     answer:
       '1/8. Each of the 4 ants has 2 choices: 2^4 = 16 equally likely outcomes. No collision only when all four go the same way round (all clockwise or all counterclockwise): 2 of 16 = 1/8. Same idea as the triangle, one more ant: n ants give 2/2^n.',
     wrong: '1/16',
+  },
+  'coin-ht': {
+    number: 8,
+    name: 'Waiting for heads, tails',
+    scene: 'coins',
+    pattern: 'HT',
+    lines: [
+      HOOK,
+      'You flip a fair coin, again and again.',
+      'This time you stop the moment you see heads, then tails.',
+      'On average, how many flips does that take?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['fair', 'coin'], ['heads', 'then', 'tails'], ['on', 'average'], []],
+    popLine: 1,
+    simLine: 2,
+    seedOk: (st) => st.lens.length >= 3 && st.maxLen <= 16 && st.lens.some((x) => x >= 6) && st.lens.some((x) => x <= 3) && !st.lens.includes(4),
+    answer:
+      '4. Wait for the first heads: 2 flips on average. After that, any heads keeps you exactly where you are (you still have a heads to build on), so you just wait for the first tails: 2 more flips. 2 + 2 = 4. Heads, heads takes 6, because a tails there sends you all the way back to the start.',
+    wrong: '6',
   },
 };
