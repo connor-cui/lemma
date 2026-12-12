@@ -1,5 +1,8 @@
 # Format: quant puzzle reel (studied 2026-12-11)
 
+> **Quant-only (owner, 2026-12-12):** Instagram posts ONLY this animated quant puzzle reel format (A and B). AMC challenge reels and carousels are ditched; the ones that were queued moved to social/shelved/amc/. Post volume comes from making more new quant puzzles every day.
+
+
 Reference: instagram.com/p/DL9wf3NMoFx/ by @quantprof_dot_org, July 11 2025. 22 s, 1080x1920,
 about 5K likes and 115 comments (most comments are people posting an answer: the format's goal).
 Caption: "Can you solve this Jane Street quant interview question?" plus a follow-us line and

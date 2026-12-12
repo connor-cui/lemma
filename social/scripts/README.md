@@ -63,7 +63,11 @@ pull request is merged.
   `node social/scripts/quant-cover.mjs <art.png> <cover.jpg> <N> "<name>" "<question with *red words*>"`
   puts Claude's header and question on top.
 
-## fill-queue.mjs: post every hour (owner, 2026-12-12)
+## fill-queue.mjs: RETIRED (owner, 2026-12-12: quant puzzle reels only)
+
+Don't run this: the account posts only animated quant puzzle reels now. Kept for reference.
+
+### What it did
 
 `node social/scripts/fill-queue.mjs --days 7` puts a new AMC challenge reel into every hour of the
 next 7 days that the publisher would otherwise leave empty (it posts one per hourly run at :07),
