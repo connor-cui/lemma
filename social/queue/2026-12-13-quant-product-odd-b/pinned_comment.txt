@@ -1,0 +1,1 @@
+Answer: 1/4. A product is odd only when both numbers are odd: 1/2 x 1/2 = 1/4. One even number anywhere makes the whole product even. (1/2 is the tempting guess.)

@@ -1,0 +1,12 @@
+Three of a kind on three dice. Is it 1/216?
+
+You roll three fair dice. You win if all three show the same number. What is the probability that you win?
+
+Comment your answer. It's in the pinned comment.
+Send this to the friend who'd say 1/216.
+
+Quant puzzle #20, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover.
+
+Free AMC and AIME practice: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #dice

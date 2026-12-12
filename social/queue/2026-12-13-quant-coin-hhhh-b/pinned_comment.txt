@@ -1,0 +1,1 @@
+Answer: 30. Each extra head in a row doubles the wait and adds 2: one head takes 2 flips, two take 6, three take 14, four take 30 (E = 2^(n+1) - 2). A tails anywhere sends you back to the start. (16 is the tempting answer: four heads have a 1 in 16 chance on any four flips.)

@@ -1,0 +1,1 @@
+Answer: 20. A pattern that overlaps itself takes longer. H T H T overlaps itself after two flips (its end, H T, is its start), and the average wait is 2^4 + 2^2 = 20 instead of 16. H H T T, which has no overlap, takes exactly 16. (16 is the tempting answer.)

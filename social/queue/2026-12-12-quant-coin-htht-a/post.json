@@ -1,0 +1,20 @@
+{
+  "status": "approved",
+  "title": "Quant puzzle #23: Heads, tails, heads, tails (A (logo opener))",
+  "type": "reel",
+  "format": "quant-puzzle-reel",
+  "ab_version": "A (logo opener)",
+  "puzzle": "coin-htht",
+  "answer": "20",
+  "tempting_wrong_answer": "16",
+  "scheduled": "2026-12-12T20:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "alt_text": "Quant interview puzzle reel: coins flip one by one until heads, tails, heads, tails appears, which lights up lime; then it starts again, with a list of how many flips each try took. Asks the average number of flips until heads, tails, heads, tails. Ends on the Lemma logo.",
+  "answer_shown_in_media": false,
+  "pinned_comment": "pinned_comment.txt",
+  "baked_audio": "AI voiceover (edge-tts en-US-ChristopherNeural, pitch -4Hz), original calm music from social/scripts/music.mjs, synthesized sound effects. No third-party audio.",
+  "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
+  "approval": "Merging this pull request approves it (owner, 2026-12-12: quant puzzle reels only, as often as possible).",
+  "source": "social/scripts/quant-reel.mjs coin-htht (scene: coins, puzzles in social/scripts/quant-puzzles.mjs)"
+}

@@ -1,0 +1,1 @@
+Answer: 671/1296, about 51.8%: just better than a coin flip. No six on four dice has probability (5/6)^4 = 625/1296, so at least one six is 671/1296. The tempting 4 x 1/6 = 2/3 counts rolls with several sixes more than once. This exact bet won the Chevalier de Méré money in the 1600s.
