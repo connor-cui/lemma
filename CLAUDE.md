@@ -32,3 +32,7 @@ Lemma HQ is the team's floor plan page: https://claude.ai/artifact/Q7EHwowd4CQhj
   intro, a puzzle that runs as a live animation, lime header, word-by-word captions with red key
   words, deep AI voice, Lemma-logo end card saying "Leave your answers in the comments below".
   Read it before making one; renderer `social/scripts/quant-reel.mjs`, voice `social/scripts/tts.py`.
+- ChatGPT is linked for reel and image generation only (owner, 2026-12-12): in a local session,
+  prompt it in the built-in browser pane (chatgpt.com, the owner's sign-in) for art it does better
+  (illustrated objects, backgrounds, covers, B-roll) and composite it under Claude's own text,
+  math and simulations. Rules and the who-makes-what split: `social/formats/chatgpt-assist.md`.
