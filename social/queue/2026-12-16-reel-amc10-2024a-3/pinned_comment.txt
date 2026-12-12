@@ -1,0 +1,6 @@
+Answer: (B) 7.
+If 2 is one of the five primes, the sum is even and bigger than 2, so it is not prime. So all five are odd.
+The five smallest odd primes give 3+5+7+11+13 = 39 = 3*13, not prime. 41 cannot be built from five distinct odd primes, and 43 = 3+5+7+11+17 works.
+Digits: 4 + 3 = 7.
+The trap: 2+3+5+7+11 = 28 is not prime, but it tempts you toward 10.
+Did you get it? More like this: link in bio.

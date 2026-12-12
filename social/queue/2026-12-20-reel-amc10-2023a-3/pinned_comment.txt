@@ -1,0 +1,5 @@
+Answer: (A) 8.
+A square is divisible by 5 only if its root is, so the squares are (5k)^2 = 25k^2.
+25k^2 < 2023 means k^2 < 80.9, so k = 1 to 8.
+The trap: sqrt(2023) is about 44.97, and 44/5 = 8.8 tempts you to round up to 9.
+Did you get it? More like this: link in bio.

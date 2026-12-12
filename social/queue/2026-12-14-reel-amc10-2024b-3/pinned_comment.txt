@@ -1,0 +1,5 @@
+Answer: (E) 21.
+|2x| <= 7pi means |x| <= 3.5pi, which is about 10.996, so x runs over the integers from -10 to 10.
+That is 10 negatives, 10 positives and 0: 21 values.
+The trap: forgetting 0 gives 20; rounding 3.5pi up to 11 gives 23.
+Did you get it? More like this: link in bio.

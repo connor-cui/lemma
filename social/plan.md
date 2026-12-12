@@ -116,3 +116,24 @@ matches what a hand-written solution assumes. `reel.mjs` probes each MP4 with ff
    diagnostic's start page. On 2026-11-25 the live diagnostic could not start for a new visitor (the
    bank index's `diagnostic.json` was an empty list, so the page says "You've seen almost every
    problem"). Fix that before Nov 29, or set this post to `"status": "hold"`.
+
+# Week of 2026-12-14 to 2026-12-20 (one post a day)
+
+Research: `reports/2026-12-12_instagram-manager_reel-research.md`. All media is rendered from each
+`post.json` "render" spec by the "Instagram render (PR)" workflow after the PR opens. Answer letters
+were checked against public answer keys (search results), not the live site, which the cloud
+environment cannot reach; a wrong letter fails the render. Problems not used before (checked against
+`social/queue`, `social/published` and the open Instagram PR).
+
+| Date (ET) | Format | Problem id | Key (pinned comment only) | Copies |
+|---|---|---|---|---|
+| Mon 12-14 16:00 | Challenge reel, 10 s | `amc10-2024b-3` | E (21) | 10-second challenge + tempting wrong answer (20) |
+| Tue 12-15 19:30 | Carousel, 6 slides | `amc10-2023b-3` | D (25/169) | Slide-2-as-hook carousel with trap slide |
+| Wed 12-16 16:00 | Challenge reel, 10 s | `amc10-2024a-3` | B (7) | 10-second challenge + tempting wrong answer (10) |
+| Thu 12-17 19:30 | Challenge reel, 10 s | `amc10-2023b-4` | C (1,625) | 10-second challenge + tempting wrong answer (162.5) |
+| Fri 12-18 16:00 | Carousel, 7 slides | `amc10-2022b-4` | A (15 s after 4:58) | Slide-2-as-hook carousel with trap slide |
+| Sat 12-19 10:00 | Challenge reel, 10 s | `amc10-2023a-5` | E (18) | 10-second challenge + tempting wrong answer (15) |
+| Sun 12-20 20:00 | Challenge reel, 10 s | `amc10-2023a-3` | A (8) | 10-second challenge + tempting wrong answer (9) |
+
+Every caption starts with the contest and problem number, and ends with "Send this to the friend who'd
+say <wrong answer>". The Dec 7-13 plan-only PR (#10) and its drafts are separate from this week.

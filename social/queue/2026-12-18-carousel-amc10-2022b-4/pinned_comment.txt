@@ -1,0 +1,5 @@
+Answer: (A) 15 seconds after 4:58.
+The 700th hiccup comes after 699 gaps of 5 seconds: 699*5 = 3495 seconds = 58 minutes 15 seconds.
+4:00 + 58:15 = 4:58:15.
+The trap: 700*5 = 3500 gives 20 seconds after 4:58.
+Did you get it? More like this: link in bio.

@@ -1,0 +1,20 @@
+{
+  "status": "approved",
+  "title": "AMC 10 challenge: least prime that is a sum of five distinct primes (2024 AMC 10A #3)",
+  "type": "reel",
+  "problem": "amc10-2024a-3",
+  "scheduled": "2026-12-16T16:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "pinned_comment": "pinned_comment.txt",
+  "alt_text": "AMC 10 challenge reel, 2024 AMC 10A Problem 3: the least prime number that can be written as the sum of five distinct primes; what is the sum of its digits? Choices 5, 7, 8, 10, 13, a 10-second countdown, then Comment A to E. The answer is not shown.",
+  "answer_shown_in_media": false,
+  "app_audio_suggestion": "Original lo-fi bed and clock ticks are baked in; no added song needed.",
+  "render": {
+    "kind": "reel",
+    "problem": "amc10-2024a-3",
+    "answer": "B",
+    "hook": "Five different primes.<br>Their sum is prime. 10 seconds.",
+    "seconds": 10
+  }
+}

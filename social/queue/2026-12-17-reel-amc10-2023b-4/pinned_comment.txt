@@ -1,0 +1,5 @@
+Answer: (C) 1,625.
+Convert first: 6.5 mm = 0.65 cm and 25 m = 2,500 cm.
+Area = 0.65 * 2,500 = 1,625 square cm.
+The trap: a slipped decimal point lands on 162.5 or 16,250, and both are answer choices.
+Did you get it? More like this: link in bio.

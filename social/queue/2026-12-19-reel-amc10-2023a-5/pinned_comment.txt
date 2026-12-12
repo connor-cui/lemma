@@ -1,0 +1,5 @@
+Answer: (E) 18.
+Break into primes: 8^5 = 2^15, 15^5 = 3^5 * 5^5, so the product is 2^15 * 5^15 * 3^5 = 10^15 * 243.
+243 followed by 15 zeros has 3 + 15 = 18 digits.
+The trap: stopping at 10^15 and saying 15 or 16.
+Did you get it? More like this: link in bio.
