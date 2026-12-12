@@ -237,6 +237,11 @@ for (let pass = 0; pass < 8 && want() > 0 && cursor < order.length; pass++) {
 ${out.stderr}`;
     failed = new Set([...text.matchAll(/^FAIL (\S+?):/gm)].map((m) => m[1]));
     const passed = new Set([...text.matchAll(/^ok (\S+)/gm)].map((m) => m[1]));
+    if (!passed.size && !failed.size) {
+      // the checker itself didn't run (no browser, missing deps): stop, keep what was written
+      console.error(`layout check could not run; nothing removed. Fix it, then run reel.mjs --check on the new posts.\n${text.slice(-2000)}`);
+      process.exit(2);
+    }
     for (const r of round) if (!passed.has(r[1])) failed.add(r[1]); // no verdict = treat as failed
     for (const name of failed) rmSync(join(OUT_ROOT, name), { recursive: true, force: true }); // written by this run
     console.log(`pass ${pass + 1}: ${round.length - failed.size} fit, ${failed.size} too long (replaced)`);
