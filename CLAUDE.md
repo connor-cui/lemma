@@ -36,3 +36,4 @@ Lemma HQ is the team's floor plan page: https://claude.ai/artifact/Q7EHwowd4CQhj
   prompt it in the built-in browser pane (chatgpt.com, the owner's sign-in) for art it does better
   (illustrated objects, backgrounds, covers, B-roll) and composite it under Claude's own text,
   math and simulations. Rules and the who-makes-what split: `social/formats/chatgpt-assist.md`.
+  Unfinished work (paused 2026-12-12): read `social/formats/chatgpt-HANDOFF.md` before continuing.
