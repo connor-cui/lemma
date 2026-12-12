@@ -7,6 +7,10 @@ next: "Critics' fix list done; waiting on the owner for the next task"
 
 # Lemma status
 
+> **PAUSED 2026-12-12, resume here:** ChatGPT reel-art setup. Read `social/formats/chatgpt-HANDOFF.md`
+> (branch `claude/chatgpt-reel-assist`, PR #22). Next step: save the generated dice cover art to disk,
+> then composite it into the puzzle #1 cover.
+
 - Live at lemma.math-prep.workers.dev. Last commit 2026-11-25: problem of the day and problem map.
 - In progress (uncommitted): a "mini" feature (page, API, DB migration 0002).
 - Team: technical-qa, website-qa, visual-reviewer, visual-critic, instagram-manager (drafts only).
