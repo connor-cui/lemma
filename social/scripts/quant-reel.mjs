@@ -15,6 +15,8 @@ import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } 
 import { join, resolve } from 'node:path';
 import { chromium, esc, findBrowser, findFfmpeg, KATEX_CSS, ROOT, scratch, sharp, tex, url } from './lib.mjs';
 import { renderMusic, seedOf, writeWav } from './music.mjs';
+import { PUZZLES } from './quant-puzzles.mjs';
+import { SCENES } from './quant-scenes.mjs';
 
 const W = 1080,
   H = 1920,
@@ -25,35 +27,8 @@ const LIME = '#b8f03a',
   RED = '#e5484d',
   BLUE = '#bdbdbd';
 
-// ---------- puzzles ----------
-// lines: what the voice says (also in lines.json for tts.py). Line 0 plays over the logo intro.
-// rows[i].line: the voice line that introduces that row. keys: words to box in red, per line.
-const PUZZLES = {
-  'dice-multiple-of-6': {
-    number: 1,
-    name: 'Twelve loaded dice',
-    lines: [
-      'Can you solve this quant interview puzzle?',
-      'You roll twelve dice.',
-      'These three land on six half the time.',
-      'These three land on one, three quarters of the time.',
-      'These three are fair.',
-      'And these three only ever land on two or five.',
-      'What is the probability that the total is a multiple of six?',
-      'Leave your answers in the comments below.',
-    ],
-    keys: [['quant', 'interview'], ['twelve'], ['six'], ['three', 'quarters'], ['fair'], ['two', 'five'], ['multiple', 'of', 'six'], []],
-    popLine: 1,
-    rows: [
-      { line: 2, faces: [6, 6, 3], odds: [1, 1, 1, 1, 1, 5], label: '\\(P(6) = \\dfrac12\\)' },
-      { line: 3, faces: [1, 1, 4], odds: [15, 1, 1, 1, 1, 1], label: '\\(P(1) = \\dfrac34\\)' },
-      { line: 4, faces: [2, 5, 3], odds: [1, 1, 1, 1, 1, 1], label: '\\(P(k) = \\dfrac16\\)' },
-      { line: 5, faces: [5, 2, 2], odds: [0, 1, 0, 0, 1, 0], label: '\\(P(2) = P(5) = \\dfrac12\\)' },
-    ],
-    answer:
-      '1/6. Look at the total mod 6. Whatever the other eleven dice add up to, the fair die adds 1, 2, 3, 4, 5 or 6 with equal chance, and those hit every remainder mod 6 exactly once. So exactly 1 in 6 of its outcomes makes the total a multiple of 6, no matter how the rigged dice are loaded.',
-  },
-};
+// Puzzles live in social/scripts/quant-puzzles.mjs; their scenes (dice, ants, stick, coins) in
+// social/scripts/quant-scenes.mjs.
 
 // ---------- timeline from the voice ----------
 
@@ -78,11 +53,6 @@ function timeline(P, voDir, cold) {
   return { wj, starts, INTRO, cold, popAt, tumbleEnd, endAt, total: endAt + 0.35 + wj.lines[last].words.at(-1).end + 1.8 };
 }
 
-// ---------- dice simulation ----------
-// The dice tumble when they land, then sit on their rest faces while the rows are explained. During
-// the question they keep re-rolling with their real odds while a counter tracks the total and how
-// often it is a multiple of 6: the puzzle runs on screen, like the elevators in QuantProf's 1M-view reel.
-
 function rng(seed) {
   let a = seed >>> 0;
   return () => {
@@ -93,56 +63,7 @@ function rng(seed) {
   };
 }
 
-function simulate(P, T, seed) {
-  const r = rng(seed);
-  const pick = (odds) => {
-    const sum = odds.reduce((a, b) => a + b, 0);
-    let x = r() * sum;
-    for (let f = 0; f < 6; f++) if ((x -= odds[f]) < 0) return f + 1;
-    return 6;
-  };
-  const anyFace = () => 1 + Math.floor(r() * 6);
-  const rest = P.rows.flatMap((row) => row.faces);
-  const ev = [];
-  for (let t = T.popAt + (T.cold ? 0 : 0.15); t < T.tumbleEnd; t += 0.09) ev.push({ t, faces: rest.map(anyFace), shake: 1 });
-  ev.push({ t: T.tumbleEnd, faces: rest });
-  const q0 = T.starts[T.starts.length - 2];
-  let n = 0,
-    hits = 0;
-  for (let t = q0 + 0.2; t < T.endAt - 0.8; t += 0.62) {
-    ev.push({ t, faces: rest.map(anyFace), shake: 1 }, { t: t + 0.1, faces: rest.map(anyFace), shake: 1 });
-    const faces = P.rows.flatMap((row) => row.faces.map(() => pick(row.odds)));
-    const total = faces.reduce((a, b) => a + b, 0);
-    n++;
-    if (total % 6 === 0) hits++;
-    ev.push({ t: t + 0.2, faces, total, n, hits, hit: total % 6 === 0 });
-  }
-  return { ev, hits, n };
-}
-
 // ---------- page ----------
-
-const PIPS = {
-  1: [[50, 50]],
-  2: [[28, 28], [72, 72]],
-  3: [[28, 28], [50, 50], [72, 72]],
-  4: [[28, 28], [72, 28], [28, 72], [72, 72]],
-  5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]],
-  6: [[28, 26], [72, 26], [28, 50], [72, 50], [28, 74], [72, 74]],
-};
-function die(n, k) {
-  const pips = [1, 2, 3, 4, 5, 6]
-    .map(
-      (f) =>
-        `<g class="f" data-f="${f}"${f === n ? '' : ' style="display:none"'}>${PIPS[f].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8.2" fill="url(#pip)"/>`).join('')}</g>`,
-    )
-    .join('');
-  const rot = ((seedOf(`d${k}`) % 15) - 7) * 0.9;
-  return `<svg class="die" viewBox="-6 -6 112 112" style="--r:${rot.toFixed(1)}deg">
-<rect class="glow" x="-2" y="-2" width="104" height="104" rx="23" fill="none" stroke="${LIME}" stroke-width="6"/>
-<rect x="3" y="3" width="94" height="94" rx="19" fill="url(#ivory)" stroke="#bdb39f" stroke-width="1.5"/>
-<rect x="7" y="6" width="86" height="40" rx="16" fill="#fff" opacity=".35"/>${pips}</svg>`;
-}
 
 function captions(P, T) {
   return T.wj.lines
@@ -169,35 +90,7 @@ function captions(P, T) {
 }
 
 function pageHtml(P, T) {
-  const SIM = T.sim;
-  const DIE = 116,
-    GAP = 26,
-    ROW = DIE + GAP,
-    TOP = 440,
-    LEFT = 64;
-  let k = 0;
-  const popAt = T.cold ? -0.15 : T.popAt; // cold open: dice already on screen at frame 0
-  const grid = P.rows
-    .map((r, i) => {
-      const on = T.starts[r.line];
-      const off = r.line + 1 < T.starts.length ? T.starts[r.line + 1] : T.endAt;
-      return r.faces
-        .map((f, j) => {
-          const html = `<div class="cell" data-rest="${f}" data-pop="${(popAt + 0.15 + k * 0.05).toFixed(3)}" data-hi="${on.toFixed(3)}" data-lo="${off.toFixed(3)}" style="left:${LEFT + j * (DIE + GAP)}px;top:${TOP + i * ROW}px">${die(f, k)}</div>`;
-          k++;
-          return html;
-        })
-        .join('');
-    })
-    .join('');
-  const labelX = LEFT + 3 * DIE + 2 * GAP + 18;
-  const labels = P.rows
-    .map(
-      (r, i) => `<div class="lab" data-hi="${T.starts[r.line].toFixed(3)}" data-lo="${(r.line + 1 < T.starts.length - 1 ? T.starts[r.line + 1] : T.endAt).toFixed(3)}" style="left:${labelX}px;top:${TOP + i * ROW + DIE / 2}px">
-<div class="arrow" data-grow="${T.starts[r.line].toFixed(3)}"><i></i><b></b></div>
-<div class="write m" data-write="${(T.starts[r.line] + 0.3).toFixed(3)}" data-dur="0.8">${tex(r.label)}</div></div>`,
-    )
-    .join('');
+  const S = T.scene;
   const logo = (file, h) => `<img src="${url(join(FIRMS, file))}" style="height:${h}px">`;
   return `<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="${url(KATEX_CSS)}"><style>
@@ -212,20 +105,14 @@ body{position:relative;font-family:KaTeX_Main,serif}
 .head{position:absolute;left:0;right:0;top:240px;text-align:center;font-family:'Segoe UI',system-ui,sans-serif}
 .head .t{font-size:60px;font-weight:800;font-style:italic;color:${LIME};letter-spacing:-.01em}
 .head .s{margin-top:14px;font-size:32px;font-weight:600;color:#bdbdbd}
-.cell{position:absolute;width:${DIE}px;height:${DIE}px}
-.die{width:100%;height:100%;transform:rotate(var(--r));filter:drop-shadow(0 6px 8px rgba(0,0,0,.55));overflow:visible}
-.glow{opacity:0}
 .sim{position:absolute;left:64px;right:150px;top:996px;font-family:'Segoe UI',system-ui,sans-serif;font-size:36px;color:#bdbdbd;display:flex;align-items:baseline;gap:14px}
 .sim b{color:#fff;font-size:44px;font-variant-numeric:tabular-nums;min-width:56px}
 .sim b.hit{color:${LIME}}
 .sim i{font-style:normal;color:${LIME};font-weight:700}
 .sim .r{margin-left:auto;font-variant-numeric:tabular-nums}
-.lab{position:absolute;display:flex;align-items:center;gap:18px;transform:translateY(-50%)}
-.lab.on .arrow i{background:${LIME}}
-.lab.on .arrow b{border-left-color:${LIME}}
-.arrow{position:relative;width:56px;height:20px;transform-origin:left center}
-.arrow i{position:absolute;left:0;top:8px;width:42px;height:4px;background:${BLUE};border-radius:2px}
-.arrow b{position:absolute;right:0;top:0;border-left:18px solid ${BLUE};border-top:10px solid transparent;border-bottom:10px solid transparent}
+.sim b.bad{color:${RED}}
+.sim .dim{color:#8a8a8a}
+${S.css}
 .m{font-size:46px;white-space:nowrap}
 .m .katex{font-size:1em}
 .cap{position:absolute;left:90px;right:90px;top:1075px;text-align:center;font-family:'Segoe UI',system-ui,sans-serif;font-weight:700;
@@ -257,8 +144,8 @@ body{position:relative;font-family:KaTeX_Main,serif}
 
 <div class="scene" data-in="${T.INTRO}" data-out="${T.endAt}">
   <div class="head"><div class="t">Quant Interview Question</div><div class="s">#${P.number}. ${esc(P.name)}</div></div>
-  ${grid}${labels}
-  <div class="sim" id="sim"><span>Total</span> <b id="tot">0</b> <i id="ok"></i><span class="r" id="runs"></span></div>
+  ${S.html}
+  <div class="sim" id="sim"><span id="simL"></span> <i id="ok"></i><span class="r" id="runs"></span></div>
   <div class="foot"><b>@lemma_math_prep</b> &middot; leave your answer below</div>
 </div>
 ${captions(P, T)}
@@ -289,23 +176,17 @@ function introAt(t){
   const out=ease((t-(INTRO-0.35))/0.35);
   intro.style.opacity=1-out; intro.style.transform='scale('+(1+out*0.12).toFixed(3)+')';
 }
-const EV=${JSON.stringify(SIM.ev.map((e) => ({ ...e, t: +e.t.toFixed(3) })))};
-const cells=$('.cell'), sim=document.getElementById('sim'), tot=document.getElementById('tot'), ok=document.getElementById('ok'), runs=document.getElementById('runs');
-function dice(t){
-  let e=null, s=null; for(const x of EV){ if(x.t<=t){ e=x; if(x.total!==undefined) s=x; } else break; }
-  cells.forEach((c,i)=>{ const f=e?e.faces[i]:+c.dataset.rest; for(const g of c.querySelectorAll('.f')) g.style.display=+g.dataset.f===f?'':'none';
-    const j=e&&e.shake?(((i*37+Math.floor(t*30))%9)-4):0; c.querySelector('.die').style.translate=(j*2)+'px '+(-Math.abs(j)*2)+'px'; c.querySelector('.die').style.rotate=(j*3)+'deg'; });
-  sim.style.opacity=s?1:0;
-  if(s){ tot.textContent=s.total; tot.classList.toggle('hit',s.hit); ok.textContent=s.hit?'multiple of 6':''; runs.textContent=s.hits+' of '+s.n+' rolls'; }
-}
+const sim=document.getElementById('sim'), simL=document.getElementById('simL'), okEl=document.getElementById('ok'), runsEl=document.getElementById('runs');
+function setSim(on,l,hit,ok,r){ sim.style.opacity=on?1:0; if(!on) return; simL.innerHTML=l; okEl.textContent=ok||''; runsEl.innerHTML=r||''; }
+${S.js}
 window.frame=(t)=>{
-  dice(t);
+  scene(t);
   for(const s of scenes) s.style.display = t>=+s.dataset.in && t<+s.dataset.out ? '' : 'none';
   for(const g of tags) g.style.opacity=cl((t-+g.dataset.in)/0.3);
   introAt(t);
   for(const p of pops){const x=(t-+p.dataset.pop)/0.3; p.style.opacity=cl(x*3);
     const hi=t>=+p.dataset.hi&&t<+p.dataset.lo; p.style.transform='scale('+((x<=0?0:back(x))*(hi?1.03:1)).toFixed(3)+')';
-    p.querySelector('.glow').style.opacity=hi?1:0;}
+    const gl=p.querySelector('.glow'); if(gl) gl.style.opacity=hi?1:0;}
   for(const l of labs) l.classList.toggle('on', t>=+l.dataset.hi&&t<+l.dataset.lo);
   for(const g of grows){const x=cl((t-+g.dataset.grow)/0.3); g.style.opacity=x>0?1:0; g.style.transform='scaleX('+x.toFixed(3)+')';}
   for(const w of writes){const x=cl((t-+w.dataset.write)/+w.dataset.dur); w.style.clipPath='inset(-30px '+((1-x)*100).toFixed(2)+'% -30px -4px)'; w.style.opacity=x>0?1:0;}
@@ -327,14 +208,12 @@ function sfxExpr(P, T) {
     terms.push(tone(0.12, 220, 0.12, 7), tone(0.12, 440, 0.05, 9)); // logo hit
     terms.push(sweep(0.95, 300, 1200, 0.45, 0.05), sweep(1.45, 300, 1200, 0.45, 0.05)); // swooshes
     terms.push(sweep(T.INTRO - 0.35, 1400, 250, 0.4, 0.05));
-    for (let k = 0; k < 12; k++) terms.push(tone(T.popAt + 0.15 + k * 0.05 + 0.1, 700 + (k % 4) * 90, 0.05, 40));
   }
-  for (const r of P.rows) terms.push(tone(T.starts[r.line], 330, 0.07, 18));
-  // dice rattle while they tumble, and a soft chime when a roll's total is a multiple of 6
-  for (const [i, e] of T.sim.ev.entries()) {
-    if (e.shake) terms.push(tone(+e.t.toFixed(3), 1500 + (i % 5) * 160, 0.035, 70));
-    if (e.hit) terms.push(tone(+e.t.toFixed(3), 1046.5, 0.07, 7));
-  }
+  const S = T.scene;
+  S.pops.forEach((t, k) => terms.push(tone(+t.toFixed(3), 700 + (k % 4) * 90, 0.05, 40)));
+  for (const t of S.ticks) terms.push(tone(+t.toFixed(3), 330, 0.07, 18));
+  // the scene's own sounds: dice rattles, footsteps, crashes, chimes on a hit
+  for (const [t, f, amp, k] of S.sfx) if (t >= 0 && t < T.total) terms.push(tone(+t.toFixed(3), f, amp, k));
   terms.push(tone(T.endAt, 523.25, 0.08, 6), tone(T.endAt + 0.1, 783.99, 0.06, 6));
   return terms.join('+');
 }
@@ -343,6 +222,8 @@ function sfxExpr(P, T) {
 
 // --cold renders the A/B variant without the logo intro: reel-cold.mp4 and cover-cold.jpg
 const COLD = process.argv.includes('--cold');
+// --preview renders only the check frames (into social/drafts/<id>/checks/), to look before a full render
+const PREVIEW = process.argv.includes('--preview');
 const id = process.argv.slice(2).find((a) => !a.startsWith('--')) || Object.keys(PUZZLES)[0];
 const suffix = COLD ? '-cold' : '';
 const P = PUZZLES[id];
@@ -363,13 +244,16 @@ if (existsSync(join(voDir, 'words.json'))) {
 if (!existsSync(join(voDir, 'words.json')))
   throw new Error(`no voice yet: python social/scripts/tts.py "${join(outDir, 'lines.json')}" "${voDir}"`);
 const T = timeline(P, voDir, COLD);
-// pick a seed whose run shows one or two multiples of 6 (about what 1/6 predicts), so it looks fair
-for (let seed = seedOf(id); ; seed++) {
-  const sm = simulate(P, T, seed);
-  if (sm.hits >= 1 && sm.hits <= 2) {
-    T.sim = sm;
+// pick a seed whose live run looks typical and doesn't give the answer away (each puzzle's seedOk)
+const build = SCENES[P.scene];
+if (!build) throw new Error(`unknown scene ${P.scene}`);
+for (let seed = seedOf(id + suffix); ; seed++) {
+  const sc = build(P, T, rng(seed));
+  if (sc.ok) {
+    T.scene = sc;
     break;
   }
+  if (seed > seedOf(id + suffix) + 20000) throw new Error('no seed passed seedOk');
 }
 writeFileSync(
   join(outDir, 'voiceover.txt'),
@@ -387,15 +271,18 @@ try {
   writeFileSync(f, pageHtml(P, T));
   await tab.goto(url(f));
   await tab.evaluate(() => document.fonts.ready);
-  const n = Math.round(T.total * FPS);
+  const n = PREVIEW ? 0 : Math.round(T.total * FPS);
   for (let i = 0; i < n; i++) {
     await tab.evaluate((t) => window.frame(t), i / FPS);
     await tab.screenshot({ path: join(tmp, `f${String(i).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 93 });
   }
-  const checks = [0.05, 0.5, 1.2, 2.6, T.starts[2] + 1.5, T.starts[5] + 2, T.endAt - 0.2, T.endAt + 1];
+  const q = T.starts[T.starts.length - 2];
+  const checks = [0.05, 1.2, 2.6, T.starts[1] + 1, T.starts[2] + 1, q + 1.5, T.endAt - 0.2, T.endAt + 1];
   for (const [i, t] of checks.entries()) {
     await tab.evaluate((x) => window.frame(x), t);
-    await tab.screenshot({ path: join(tmp, `check-${i}.png`) });
+    const cdir = PREVIEW ? join(outDir, 'checks') : tmp;
+    mkdirSync(cdir, { recursive: true });
+    await tab.screenshot({ path: join(cdir, `check${suffix}-${i}.png`) });
   }
   await tab.evaluate((x) => window.frame(x), T.endAt - 0.2);
   await sharp(await tab.screenshot({ type: 'png' }))
@@ -403,6 +290,10 @@ try {
     .toFile(join(outDir, `cover${suffix}.jpg`));
 } finally {
   await browser.close();
+}
+if (PREVIEW) {
+  console.log(`preview checks in ${join(outDir, 'checks')}`);
+  process.exit(0);
 }
 
 const music = join(tmp, 'music.wav');

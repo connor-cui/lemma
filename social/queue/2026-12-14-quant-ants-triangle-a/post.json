@@ -1,0 +1,20 @@
+{
+  "status": "approved",
+  "title": "Quant puzzle #2: Three ants on a triangle (A (logo opener))",
+  "type": "reel",
+  "format": "quant-puzzle-reel",
+  "ab_version": "A (logo opener)",
+  "puzzle": "ants-triangle",
+  "answer": "1/4",
+  "tempting_wrong_answer": "1/8",
+  "scheduled": "2026-12-14T12:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "alt_text": "Quant interview puzzle reel: three ants on the corners of a triangle each pick a random direction and walk along an edge; the run repeats live with collisions flashing red and safe runs turning lime, while a counter tracks safe runs. Asks the probability that no two ants collide. Ends on the Lemma logo.",
+  "answer_shown_in_media": false,
+  "pinned_comment": "pinned_comment.txt",
+  "baked_audio": "AI voiceover (edge-tts en-US-ChristopherNeural, pitch -4Hz), original calm music from social/scripts/music.mjs, synthesized sound effects. No third-party audio.",
+  "ai_label": "The voice is AI and the cover art is AI (ChatGPT object art with Claude text on top). The caption says AI voiceover and visuals; the owner turns on the AI label in the app after posting if Edit offers it.",
+  "approval": "Merging this pull request approves it (owner rule: post both versions of every quant puzzle the same day).",
+  "source": "social/scripts/quant-reel.mjs ants-triangle (scene: ants, puzzles in social/scripts/quant-puzzles.mjs)"
+}

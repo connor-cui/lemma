@@ -1,0 +1,1 @@
+Answer: 6. Let E be the expected number of flips. A first flip of tails wastes one flip: E + 1. Heads then tails wastes two: E + 2. Heads then heads is done in 2. So E = (1/2)(E + 1) + (1/4)(E + 2) + (1/4)(2), which gives E = 6. Waiting for heads then tails takes only 4 on average, which is the tempting answer.

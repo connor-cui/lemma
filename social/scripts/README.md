@@ -40,3 +40,25 @@ files pixel for pixel.
 
 Nothing here publishes. Publishing is `social/publish/publish.mjs`, run by GitHub Actions after a
 pull request is merged.
+
+## Quant puzzle reels (scenes) and ChatGPT cover art
+
+- `quant-puzzles.mjs`: one entry per puzzle (voice lines, red key words, scene, answer for the
+  pinned comment, the tempting wrong answer, and `seedOk`, which picks a live run that looks typical and
+  doesn't give the answer away). `quant-scenes.mjs`: the scenes, each running the puzzle live on
+  screen: `dice` (rows of fair or loaded dice, re-rolling with a counter), `ants` (ants walking the
+  edges of a triangle or square, collisions flash red), `stick` (a stick cut at two random points,
+  pieces tested against half the length, the triangle drawn when it works), `coins` (flips until a
+  pattern like HH, each try listed). Every scene keeps the same structure: lime "Quant Interview
+  Question" header, word-by-word captions with red key words, deep AI voice, live counter, Lemma end
+  card, answer only in the pinned comment.
+- Make one: `python social/scripts/tts.py social/drafts/<id>/lines.json social/drafts/<id>/vo`
+  (run `node social/scripts/quant-reel.mjs <id> --preview` once first to write lines.json), then
+  `node social/scripts/quant-reel.mjs <id>` (A, logo opener) and `... <id> --cold` (B, cold open).
+  `--preview` renders only the check frames into `social/drafts/<id>/checks/`.
+- Covers with ChatGPT art (`social/formats/chatgpt-assist.md`): ChatGPT makes the object art in the
+  "Lemma Reels" project; it can't be downloaded from the browser pane, so the image is shown 2x2 at
+  1030x1828 and each quarter is screenshotted (the pane must be visible on screen), then
+  `node social/scripts/stitch-art.mjs <art.png> <tl> <tr> <bl> <br>` joins them at 1080x1920 and
+  `node social/scripts/quant-cover.mjs <art.png> <cover.jpg> <N> "<name>" "<question with *red words*>"`
+  puts Claude's header and question on top.

@@ -1,0 +1,12 @@
+Snap a stick in two random places. Can the pieces make a triangle?
+
+You break a stick at two random points and get three pieces. What is the probability that the three pieces can form a triangle?
+
+Comment your answer. It's in the pinned comment.
+Send this to the friend who'd say 1/2.
+
+Quant puzzle #4, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover and visuals.
+
+Free AMC and AIME practice: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #geometry
