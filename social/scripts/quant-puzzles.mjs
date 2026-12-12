@@ -214,4 +214,198 @@ export const PUZZLES = {
       '4. Wait for the first heads: 2 flips on average. After that, any heads keeps you exactly where you are (you still have a heads to build on), so you just wait for the first tails: 2 more flips. 2 + 2 = 4. Heads, heads takes 6, because a tails there sends you all the way back to the start.',
     wrong: '6',
   },
+  // Second daily slot (owner, 2026-12-12: post more to grow followers and impressions).
+  'product-even': {
+    number: 9,
+    name: 'An even product',
+    scene: 'dice',
+    die: 170,
+    labelW: 0,
+    lines: [
+      HOOK,
+      'You roll three fair dice.',
+      'Then you multiply the three numbers together.',
+      'What is the probability that the product is even?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['three', 'fair', 'dice'], ['multiply'], ['even'], []],
+    popLine: 1,
+    rows: [{ line: 2, faces: [3, 5, 2] }],
+    step: 0.34,
+    trial(faces, st) {
+      const prod = faces.reduce((a, b) => a * b, 1);
+      st.n++;
+      const hit = prod % 2 === 0;
+      if (hit) st.hits++;
+      return { l: `Product <b class="${hit ? 'hit' : ''}">${prod}</b>`, hit, r: `${st.hits} even in ${st.n} rolls` };
+    },
+    seedOk: (st) => st.n >= 6 && st.n - st.hits >= 1 && st.n - st.hits <= 2 && st.hits * 8 !== st.n * 7,
+    answer:
+      '7/8. The product is odd only when all three dice are odd: (1/2)^3 = 1/8. Every other roll has an even number somewhere, which makes the whole product even. So 1 - 1/8 = 7/8. (1/2 is the tempting guess.)',
+    wrong: '1/2',
+  },
+
+  'coin-hth': {
+    number: 10,
+    name: 'Heads, tails, heads',
+    scene: 'coins',
+    pattern: 'HTH',
+    lines: [
+      HOOK,
+      'You flip a fair coin, again and again.',
+      'You stop the moment you see heads, tails, heads.',
+      'On average, how many flips does that take?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['fair', 'coin'], ['heads', 'tails', 'heads'], ['on', 'average'], []],
+    popLine: 1,
+    simLine: 2,
+    seedOk: (st) => st.lens.length >= 2 && st.maxLen <= 22 && !st.lens.includes(10) && !st.lens.includes(8),
+    answer:
+      '10. Track how much of H T H you have: nothing, H, or H T. From nothing, heads moves you to H. From H, tails moves you to H T (heads keeps you at H). From H T, heads finishes, but tails sends you all the way back to nothing. Writing the average wait from each state: E0 = 1 + E0/2 + E1/2, E1 = 1 + E1/2 + E2/2, E2 = 1 + E0/2. That gives E2 = 6, E1 = 8, E0 = 10. The tempting answer is 8, since any three flips match with chance 1/8, but a miss after H T throws the whole run away.',
+    wrong: '8',
+  },
+
+  'first-bigger': {
+    number: 11,
+    name: 'Beat the second die',
+    scene: 'dice',
+    die: 200,
+    labelW: 0,
+    lines: [
+      HOOK,
+      'You roll two fair dice, one after the other.',
+      'You win if the first number is strictly bigger.',
+      'What is the probability that you win?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['two', 'fair', 'dice'], ['strictly', 'bigger'], ['you', 'win'], []],
+    popLine: 1,
+    rows: [{ line: 2, faces: [5, 2] }],
+    step: 0.42,
+    trial(faces, st) {
+      st.n++;
+      const hit = faces[0] > faces[1];
+      if (hit) st.hits++;
+      if (faces[0] === faces[1]) st.ties = (st.ties || 0) + 1;
+      const l = hit ? '<b class="hit">First is bigger</b>' : faces[0] === faces[1] ? '<b>Tie</b>' : '<b>Second is bigger</b>';
+      return { l, hit, r: `${st.hits} wins in ${st.n} rolls` };
+    },
+    seedOk: (st) => st.n >= 5 && st.ties >= 1 && st.hits >= 1 && st.hits * 2 !== st.n && st.hits * 12 !== st.n * 5,
+    answer:
+      '5/12. Six of the 36 rolls are ties. The other 30 split evenly between "first bigger" and "second bigger", so the first die wins in 15 of 36 = 5/12. (1/2 forgets the ties.)',
+    wrong: '1/2',
+  },
+
+  'sum7-different': {
+    number: 12,
+    name: 'Seven, no doubles',
+    scene: 'dice',
+    die: 200,
+    labelW: 0,
+    lines: [
+      HOOK,
+      'You roll two fair dice, and a friend peeks.',
+      'They tell you the dice show different numbers.',
+      'What is the probability that they add up to seven?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['two', 'fair', 'dice'], ['different', 'numbers'], ['add', 'up', 'to', 'seven'], []],
+    popLine: 1,
+    rows: [{ line: 2, faces: [3, 4] }],
+    step: 0.42,
+    trial(faces, st) {
+      if (faces[0] === faces[1]) return { l: '<span class="dim">doubles, roll again</span>', hit: false, r: st.n ? `${st.hits} sevens in ${st.n} rolls` : '' };
+      st.n++;
+      const sum = faces[0] + faces[1];
+      const hit = sum === 7;
+      if (hit) st.hits++;
+      return { l: `Sum <b class="${hit ? 'hit' : ''}">${sum}</b>`, hit, r: `${st.hits} sevens in ${st.n} rolls` };
+    },
+    seedOk: (st) => st.n >= 4 && st.hits >= 1 && st.hits * 5 !== st.n && st.hits * 6 !== st.n,
+    answer:
+      '1/5. Of the 36 rolls, 6 are doubles, so 30 show different numbers. All 6 rolls that make seven (1-6, 2-5, 3-4 and the reverse) use different numbers, so the chance is 6/30 = 1/5. Ruling out doubles removes rolls that could never make seven, which pushes the odds up from 1/6.',
+    wrong: '1/6',
+  },
+
+  'product-square': {
+    number: 13,
+    name: 'A perfect square',
+    scene: 'dice',
+    die: 200,
+    labelW: 0,
+    lines: [
+      HOOK,
+      'You roll two fair dice.',
+      'Then you multiply the two numbers.',
+      'What is the probability that the product is a perfect square?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['two', 'fair', 'dice'], ['multiply'], ['perfect', 'square'], []],
+    popLine: 1,
+    rows: [{ line: 2, faces: [2, 3] }],
+    step: 0.42,
+    trial(faces, st) {
+      st.n++;
+      const prod = faces[0] * faces[1];
+      const hit = Number.isInteger(Math.sqrt(prod));
+      if (hit) st.hits++;
+      if (hit && faces[0] !== faces[1]) st.mixed = (st.mixed || 0) + 1;
+      return { l: `Product <b class="${hit ? 'hit' : ''}">${prod}</b>`, hit, r: `${st.hits} squares in ${st.n} rolls` };
+    },
+    seedOk: (st) => st.n >= 5 && st.hits >= 1 && !st.mixed && st.hits * 9 !== st.n * 2,
+    answer:
+      '2/9. Doubles always make a square: that is 6 of the 36 rolls. But so do 1 x 4 and 4 x 1, which make 4. That is 8 of 36 = 2/9. (1/6 counts only the doubles.)',
+    wrong: '1/6',
+  },
+
+  'coin-hhh': {
+    number: 14,
+    name: 'Three heads in a row',
+    scene: 'coins',
+    pattern: 'HHH',
+    lines: [
+      HOOK,
+      'You flip a fair coin, again and again.',
+      'You stop the moment you see three heads in a row.',
+      'On average, how many flips does that take?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['fair', 'coin'], ['three', 'heads', 'in', 'a', 'row'], ['on', 'average'], []],
+    popLine: 1,
+    simLine: 2,
+    seedOk: (st) => st.lens.length >= 2 && st.maxLen <= 22 && st.lens.some((x) => x >= 9) && !st.lens.includes(14) && !st.lens.includes(8),
+    answer:
+      '14. First get two heads in a row: 6 flips on average. Then flip once more. Half the time it is heads and you are done; half the time it is tails and you are back at the start. So E = 6 + 1 + E/2, which gives E = 14. (8 is the tempting answer: three heads have a 1 in 8 chance on any three flips.)',
+    wrong: '8',
+  },
+
+  'all-different': {
+    number: 15,
+    name: 'Three different numbers',
+    scene: 'dice',
+    die: 170,
+    labelW: 0,
+    lines: [
+      HOOK,
+      'You roll three fair dice.',
+      'You win if all three show different numbers.',
+      'What is the probability that you win?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['three', 'fair', 'dice'], ['all', 'three', 'different'], ['you', 'win'], []],
+    popLine: 1,
+    rows: [{ line: 2, faces: [1, 4, 6] }],
+    step: 0.34,
+    trial(faces, st) {
+      st.n++;
+      const hit = new Set(faces).size === 3;
+      if (hit) st.hits++;
+      return { l: hit ? '<b class="hit">All different</b>' : '<b>A repeat</b>', hit, r: `${st.hits} wins in ${st.n} rolls` };
+    },
+    seedOk: (st) => st.n >= 6 && st.hits >= 2 && st.n - st.hits >= 2 && st.hits * 9 !== st.n * 5,
+    answer:
+      '5/9. The second die has to miss the first: 5/6. The third has to miss both: 4/6. So 5/6 x 4/6 = 20/36 = 5/9, a bit better than even. (1/2 is the tempting guess.)',
+    wrong: '1/2',
+  },
 };

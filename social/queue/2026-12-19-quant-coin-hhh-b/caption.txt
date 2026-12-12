@@ -1,0 +1,12 @@
+H, H, H. On average, how many flips until you see it?
+
+You flip a fair coin again and again, and stop the moment you see three heads in a row. On average, how many flips does that take?
+
+Comment your answer. It's in the pinned comment.
+Send this to the friend who'd say 8.
+
+Quant puzzle #14, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover and visuals.
+
+Free AMC and AIME practice: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #expectedvalue

@@ -1,0 +1,12 @@
+Roll two dice. First one strictly bigger wins. Fifty-fifty?
+
+You roll two fair dice, one after the other. You win if the first number is strictly bigger. What is the probability that you win?
+
+Comment your answer. It's in the pinned comment.
+Send this to the friend who'd say 1/2.
+
+Quant puzzle #11, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover and visuals.
+
+Free AMC and AIME practice: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #dice

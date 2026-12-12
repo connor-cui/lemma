@@ -1,0 +1,1 @@
+Answer: 14. First get two heads in a row: 6 flips on average. Then flip once more. Half the time it is heads and you are done; half the time it is tails and you are back at the start. So E = 6 + 1 + E/2, which gives E = 14. (8 is the tempting answer: three heads have a 1 in 8 chance on any three flips.)
