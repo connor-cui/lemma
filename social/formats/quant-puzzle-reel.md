@@ -70,11 +70,26 @@ QuantProf's proven hits are older: four elevators (reel/DY7JBsusPqo, ~1M plays, 
 - The puzzle runs on screen: the dice tumble when they land, and during the question they keep
   re-rolling with their real odds while a counter shows the total and "x of n rolls" hit a multiple
   of 6. Pick puzzles that can be simulated like this.
+- Scenes beyond dice (owner, 2026-12-12: "make more than just the dice problem ... prioritize growing
+  the account and maintaining the quant problem challenge structure"): `ants` (ants walk the edges of a
+  triangle or square; a crash flashes red, a clean run turns lime; "safe in x of k runs"), `stick` (two
+  random cuts, pieces stacked against a half-length line, the triangle drawn when it works), `coins`
+  (flips until HH, each try listed). Every scene keeps the same frame: logo intro or cold open, lime
+  header, red-key captions, live counter, Lemma end card, answer only in the pinned comment. The live
+  run is chosen (`seedOk`) to look typical and never to show the answer outright (for example the
+  coin run never shows a try of exactly 6 flips).
+- Every puzzle names its tempting wrong answer; the caption adds "Send this to the friend who'd say
+  <wrong answer>." (sends are Meta's strongest signal for reaching non-followers).
+- Covers: ChatGPT makes the photoreal object art (social/formats/chatgpt-assist.md), Claude puts the
+  lime header, "#N. <name>" and a short question with a red key on top (social/scripts/quant-cover.mjs).
+  A and B share the cover so the A/B test only compares the opener. Captions then say "AI voiceover
+  and visuals".
 - Colour and spacing follow reports/2026-12-11_visual-critic_quant-reel.md: grey arrows (lime only on
   the row being read), one red keyword box per run of key words, footer and captions above IG's bottom
   420 px, \dfrac labels at 46 px. End card: the real Lemma mark (cream right triangle on the ink tile)
   with a white border, and "Leave your answers in the comments below", spoken and shown.
-- Renderer: social/scripts/quant-reel.mjs (puzzles are defined at the top; drafts go to social/drafts/<id>/).
+- Renderer: social/scripts/quant-reel.mjs (puzzles in quant-puzzles.mjs, scenes in quant-scenes.mjs;
+  drafts go to social/drafts/<id>/; `--preview` renders only the check frames).
 
 ## Before posting: the AI label (required)
 Instagram, Dec 2 2026 (creators.instagram.com/blog/evolving-our-approach-to-labeling-ai-generated-content,

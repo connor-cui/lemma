@@ -1,0 +1,12 @@
+Four ants, four corners. The triangle version had a twist. So does this one.
+
+Four ants sit on the corners of a square. Each one picks a direction at random and walks along an edge. What is the probability that no two ants collide?
+
+Comment your answer. It's in the pinned comment.
+Send this to the friend who'd say 1/16.
+
+Quant puzzle #7, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover and visuals.
+
+Free AMC and AIME practice: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #quantfinance

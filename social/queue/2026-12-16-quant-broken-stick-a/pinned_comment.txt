@@ -1,0 +1,1 @@
+Answer: 1/4. Three lengths make a triangle exactly when each is shorter than the other two put together, which here means every piece is shorter than half the stick. Plot the two break points as a random point in a square: the region where no piece reaches half is 1/4 of the square. (1/2 is the tempting guess.)

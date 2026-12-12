@@ -1,0 +1,1 @@
+Answer: 1/8. Each of the 4 ants has 2 choices: 2^4 = 16 equally likely outcomes. No collision only when all four go the same way round (all clockwise or all counterclockwise): 2 of 16 = 1/8. Same idea as the triangle, one more ant: n ants give 2/2^n.

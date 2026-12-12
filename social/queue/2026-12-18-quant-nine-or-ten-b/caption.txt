@@ -1,0 +1,12 @@
+Both totals have six combinations. So they are equally likely... right?
+
+You roll three fair dice and add them up. Nine and ten can each be made from six different combinations. So which total comes up more often: nine, or ten?
+
+Comment your answer. It's in the pinned comment.
+Send this to the friend who'd say they're equal.
+
+Quant puzzle #6, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover and visuals.
+
+Free AMC and AIME practice: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #mathhistory
