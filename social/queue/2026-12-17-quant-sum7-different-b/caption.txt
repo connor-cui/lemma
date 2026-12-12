@@ -1,0 +1,12 @@
+No doubles. Now what are the odds of rolling a seven?
+
+You roll two fair dice and a friend peeks. They tell you the dice show different numbers. What is the probability that they add up to seven?
+
+Comment your answer. It's in the pinned comment.
+Send this to the friend who'd say 1/6.
+
+Quant puzzle #12, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover and visuals.
+
+Free AMC and AIME practice: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #dice

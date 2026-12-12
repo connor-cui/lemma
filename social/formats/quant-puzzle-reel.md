@@ -78,6 +78,10 @@ QuantProf's proven hits are older: four elevators (reel/DY7JBsusPqo, ~1M plays, 
   header, red-key captions, live counter, Lemma end card, answer only in the pinned comment. The live
   run is chosen (`seedOk`) to look typical and never to show the answer outright (for example the
   coin run never shows a try of exactly 6 flips).
+- Volume (owner, 2026-12-12, to maximize followers and impressions): two quant puzzles a day, each
+  posted as A and B, on top of the daily AMC post: 5 posts a day. Slot 1: A 12 pm, B 9 pm ET; slot 2:
+  A 9 am, B 6 pm ET (Saturday's slot-2 A at 8 am, clear of the 10 am AMC post). More volume comes from
+  new puzzles, never more cuts of the same one.
 - Every puzzle names its tempting wrong answer; the caption adds "Send this to the friend who'd say
   <wrong answer>." (sends are Meta's strongest signal for reaching non-followers).
 - Covers: ChatGPT makes the photoreal object art (social/formats/chatgpt-assist.md), Claude puts the

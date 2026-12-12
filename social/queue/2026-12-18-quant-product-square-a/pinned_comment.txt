@@ -1,0 +1,1 @@
+Answer: 2/9. Doubles always make a square: that is 6 of the 36 rolls. But so do 1 x 4 and 4 x 1, which make 4. That is 8 of 36 = 2/9. (1/6 counts only the doubles.)
