@@ -5,9 +5,19 @@ ChatGPT for the pieces it's better at, then cuts them together with Claude's own
 Nothing else in Lemma (research, code, captions, planning, replies) goes through ChatGPT.
 
 ## How it's connected
-- ChatGPT runs in the owner's signed-in ChatGPT session in the Claude desktop app's built-in browser
-  pane (chatgpt.com). Only **local** sessions on the owner's computer can use it; cloud routines
+- ChatGPT runs in the owner's signed-in ChatGPT session (Plus plan) in the Claude desktop app's built-in
+  browser pane (chatgpt.com). Only **local** sessions on the owner's computer can use it; cloud routines
   can't, so they plan with Claude-only formats and leave ChatGPT pieces to a local session.
+- Mode: regular **ChatGPT** (not Work, not Codex): image generation lives there, and Claude owns all
+  code. Temporary chats can't generate images.
+- Everything happens in the ChatGPT project **Lemma Reels** (project-only memory, so it neither reads
+  nor leaks into the owner's other chats). Its instructions are `chatgpt-project-instructions.md`
+  (re-paste that file if they ever change). Sources: the reel spec as a pasted text source.
+- The chat "Summarize Asset Briefing" in that project is the standing briefing: ChatGPT confirmed the
+  seven hard rules there. Send asset requests in that chat (or a new chat in the project) using the
+  ASSET / POST / SIZE / SCENE / MUST / AVOID block.
+- GitHub: the OpenAI GitHub plugin is connected to the owner's account and can read connor-cui/lemma
+  (tested 2026-12-12). ChatGPT uses it read-only for reference; it never edits the repo or opens PRs.
 - Claude types prompts in the pane, waits for the result and saves the image or clip to
   `social/.tmp/chatgpt/<post>/` (git-ignored). The owner can watch in the pane at any time.
 - Never type or change the owner's ChatGPT password, settings, plan or memory, and never use the
