@@ -1,0 +1,5 @@
+Answer: (D) 7.
+a + b = 90. b = 2, 3, 5 give 88, 87, 85: not prime.
+b = 7 gives 83, which is prime.
+The trap: Starting at 2 without checking 88.
+Did you get it? More like this: link in bio.

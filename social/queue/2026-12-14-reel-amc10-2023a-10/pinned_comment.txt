@@ -1,0 +1,5 @@
+Answer: (D) 7.
+n quizzes, mean m. One 11: n + m = 10. Three 11s: 2n + 3m = 27.
+So m = 7 (and n = 3).
+The trap: Plugging in choices works, but only if you check both clues.
+Did you get it? More like this: link in bio.

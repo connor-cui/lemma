@@ -1,0 +1,5 @@
+Answer: (D) 23.
+2024 = 8 · 11 · 23.
+n! needs the prime 23, so n = 23.
+The trap: 11 handles the 8 and the 11 but forgets the 23.
+Did you get it? More like this: link in bio.

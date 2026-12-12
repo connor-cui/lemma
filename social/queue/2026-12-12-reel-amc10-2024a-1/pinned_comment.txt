@@ -1,0 +1,5 @@
+Answer: (A) 2.
+9901·101 = 1,000,001 and 99·10101 = 999,999.
+Difference: 2.
+The trap: Multiplying it out by hand eats the clock; the numbers are built to land next to a million.
+Did you get it? More like this: link in bio.

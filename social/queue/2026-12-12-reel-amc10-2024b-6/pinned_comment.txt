@@ -1,0 +1,5 @@
+Answer: (B) 180.
+Make the sides as close as possible: 2024 = 44 · 46.
+Perimeter 2(44 + 46) = 180.
+The trap: Stopping at 2024 = 22 · 92 gives 228; the closest pair is 44 and 46.
+Did you get it? More like this: link in bio.

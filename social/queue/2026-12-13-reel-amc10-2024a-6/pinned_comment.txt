@@ -1,0 +1,5 @@
+Answer: (D) 15.
+Each adjacent swap fixes at most one out-of-order pair.
+Every one of the 6·5/2 = 15 pairs is out of order, so 15 swaps.
+The trap: Guessing 6 or 10 undercounts the pairs that must flip.
+Did you get it? More like this: link in bio.

@@ -1,0 +1,4 @@
+Answer: (B) 2022.
+Count 1012 people to the left, 1009 to the right, plus the person: 1012 + 1009 + 1 = 2022.
+The trap: Adding 1013 + 1010 counts that person twice: 2023.
+Did you get it? More like this: link in bio.

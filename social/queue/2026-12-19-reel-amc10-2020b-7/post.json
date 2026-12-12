@@ -1,0 +1,20 @@
+{
+  "status": "approved",
+  "title": "AMC challenge: 2020 AMC 10B Problem 7",
+  "type": "reel",
+  "problem": "amc10-2020b-7",
+  "scheduled": "2026-12-19T21:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "pinned_comment": "pinned_comment.txt",
+  "alt_text": "AMC challenge reel, 2020 AMC 10B Problem 7: how many even multiples of 3 below 2020 are perfect squares? Five answer choices, a 10-second countdown, then Comment A to E. The answer is not shown.",
+  "answer_shown_in_media": false,
+  "app_audio_suggestion": "Original lo-fi bed and clock ticks are baked in; no added song needed.",
+  "render": {
+    "kind": "reel",
+    "problem": "amc10-2020b-7",
+    "answer": "A",
+    "hook": "Even, multiple of 3,<br>perfect square.",
+    "seconds": 10
+  }
+}

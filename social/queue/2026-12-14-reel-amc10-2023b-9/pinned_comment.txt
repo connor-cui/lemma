@@ -1,0 +1,5 @@
+Answer: (B) 1011.
+(n+1)^2 − n^2 = 2n + 1 ≤ 2023, so n ≤ 1011.
+n runs from 1 to 1011: 1011 pairs.
+The trap: Off by one: 1010.
+Did you get it? More like this: link in bio.

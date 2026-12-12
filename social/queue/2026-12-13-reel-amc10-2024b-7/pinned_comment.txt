@@ -1,0 +1,5 @@
+Answer: (A) 0.
+Factor out 7^2024: 7^2024 (1 + 7 + 49) = 7^2024 · 57.
+57 = 3 · 19, so the remainder is 0.
+The trap: No need for cycles of powers mod 19; factor first.
+Did you get it? More like this: link in bio.

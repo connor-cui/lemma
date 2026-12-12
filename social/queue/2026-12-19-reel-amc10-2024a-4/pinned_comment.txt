@@ -1,0 +1,5 @@
+Answer: (B) 21.
+The biggest is 99, and 20 · 99 = 1980 < 2024.
+So at least 21, and 21 works.
+The trap: 2024 / 99 ≈ 20.4, rounded down to 20.
+Did you get it? More like this: link in bio.

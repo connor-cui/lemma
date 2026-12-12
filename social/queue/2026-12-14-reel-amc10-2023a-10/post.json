@@ -1,0 +1,20 @@
+{
+  "status": "approved",
+  "title": "AMC challenge: 2023 AMC 10A Problem 10",
+  "type": "reel",
+  "problem": "amc10-2023a-10",
+  "scheduled": "2026-12-14T14:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "pinned_comment": "pinned_comment.txt",
+  "alt_text": "AMC challenge reel, 2023 AMC 10A Problem 10: one 11 raises Maureen's mean by 1; three 11s raise it by 2. Current mean? Five answer choices, a 15-second countdown, then Comment A to E. The answer is not shown.",
+  "answer_shown_in_media": false,
+  "app_audio_suggestion": "Original lo-fi bed and clock ticks are baked in; no added song needed.",
+  "render": {
+    "kind": "reel",
+    "problem": "amc10-2023a-10",
+    "answer": "D",
+    "hook": "Her quiz average.<br>Two clues, one answer.",
+    "seconds": 15
+  }
+}

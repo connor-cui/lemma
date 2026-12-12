@@ -1,0 +1,5 @@
+Answer: (C) 30.
+Total 5 · 15 = 75, so a + b = 75 − 15 = 60.
+Their average is 30.
+The trap: Assuming a and b average 15 too.
+Did you get it? More like this: link in bio.

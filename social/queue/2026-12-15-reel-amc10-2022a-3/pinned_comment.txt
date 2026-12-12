@@ -1,0 +1,5 @@
+Answer: (E) 5.
+Third = c, second = c + 40, first = 6c. Sum 8c + 40 = 96, so c = 7.
+First 42, second 47, difference 5.
+The trap: Mixing up which number is 40 less.
+Did you get it? More like this: link in bio.
