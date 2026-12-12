@@ -1,0 +1,5 @@
+Answer: (A) 7.
+Such squares are (6k)^2 = 36k^2 < 2020, so 6k ≤ 44.
+k = 1 to 7: 7 squares.
+The trap: Counting k = 0 gives 8.
+Did you get it? More like this: link in bio.

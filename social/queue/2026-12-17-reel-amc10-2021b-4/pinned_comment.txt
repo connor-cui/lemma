@@ -1,0 +1,5 @@
+Answer: (B) 32.
+23 blue-blue pairs use 46 blue shirts; the other 11 blue are in mixed pairs.
+That leaves 75 − 11 = 64 yellow shirts: 32 pairs.
+The trap: Assuming the answer mirrors the blue count: 23.
+Did you get it? More like this: link in bio.

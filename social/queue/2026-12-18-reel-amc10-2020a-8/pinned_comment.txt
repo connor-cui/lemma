@@ -1,0 +1,5 @@
+Answer: (B) 9900.
+Each block of four is (4k−3)+(4k−2)+(4k−1)−4k = 8k − 6.
+Sum over k = 1..50: 8·1275 − 300 = 9900.
+The trap: Rounding to a nice 10,000.
+Did you get it? More like this: link in bio.

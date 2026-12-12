@@ -1,0 +1,5 @@
+Answer: (D) 6.
+Each ball has volume (4/3)π·8 ≈ 33.5; the cube holds 216.
+216 / 33.5 ≈ 6.4, so 6.
+The trap: Packing them as rigid spheres gives far fewer, but the clay can be reshaped.
+Did you get it? More like this: link in bio.

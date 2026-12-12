@@ -1,0 +1,5 @@
+Answer: (B) 8.
+Roots multiply to 36: 1·36, 2·18, 3·12, 4·9 (6·6 is not distinct).
+Each pair works positive or negative: 8 values of k.
+The trap: Forgetting the negative roots gives 4.
+Did you get it? More like this: link in bio.

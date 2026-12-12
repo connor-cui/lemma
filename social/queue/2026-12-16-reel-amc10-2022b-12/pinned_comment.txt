@@ -1,0 +1,5 @@
+Answer: (C) 4.
+P(no 7 in n rolls) = (5/6)^n must drop below 1/2.
+(5/6)^3 ≈ 0.58, (5/6)^4 ≈ 0.48, so n = 4.
+The trap: Adding probabilities (1/6 + 1/6 + 1/6) gives 3.
+Did you get it? More like this: link in bio.

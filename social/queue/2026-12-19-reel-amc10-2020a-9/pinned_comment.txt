@@ -1,0 +1,5 @@
+Answer: (B) 18.
+With x adults and x children: x/7 + x/11 = N, so N = 18x/77.
+Least x = 77 gives N = 18.
+The trap: 77 is the number of people of each kind, not benches.
+Did you get it? More like this: link in bio.

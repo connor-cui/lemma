@@ -1,0 +1,5 @@
+Answer: (D) 6.
+42 has 8 divisors, and they pair up to multiply to 42, so N = 42^4.
+Units digit of 2^4 = 16 is 6.
+The trap: There is no factor of 10 hiding in there, so it is not 0.
+Did you get it? More like this: link in bio.

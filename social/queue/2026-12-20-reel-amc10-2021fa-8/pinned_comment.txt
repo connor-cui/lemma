@@ -1,0 +1,5 @@
+Answer: (B) 1.
+10a + b = a + b² means 9a = b(b − 1).
+Only b = 9 works (72 = 9 · 8): the number 89. Just 1.
+The trap: Missing 89 and answering 0.
+Did you get it? More like this: link in bio.

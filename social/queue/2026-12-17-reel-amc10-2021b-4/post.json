@@ -1,0 +1,20 @@
+{
+  "status": "approved",
+  "title": "AMC challenge: 2021 AMC 10B Problem 4",
+  "type": "reel",
+  "problem": "amc10-2021b-4",
+  "scheduled": "2026-12-17T07:30:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "pinned_comment": "pinned_comment.txt",
+  "alt_text": "AMC challenge reel, 2021 AMC 10B Problem 4: 57 blue shirts, 75 yellow, 66 pairs, exactly 23 blue-blue pairs. How many yellow-yellow pairs? Five answer choices, a 10-second countdown, then Comment A to E. The answer is not shown.",
+  "answer_shown_in_media": false,
+  "app_audio_suggestion": "Original lo-fi bed and clock ticks are baked in; no added song needed.",
+  "render": {
+    "kind": "reel",
+    "problem": "amc10-2021b-4",
+    "answer": "B",
+    "hook": "57 blue, 75 yellow.<br>Count the pairs.",
+    "seconds": 10
+  }
+}

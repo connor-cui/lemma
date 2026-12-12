@@ -1,0 +1,5 @@
+Answer: (B) 22.
+30 with single digits is only 5·6, so 24 must be 3·8 (4·6 reuses 6).
+3 + 8 + 5 + 6 = 22.
+The trap: Using 4·6 for 24 repeats the 6.
+Did you get it? More like this: link in bio.

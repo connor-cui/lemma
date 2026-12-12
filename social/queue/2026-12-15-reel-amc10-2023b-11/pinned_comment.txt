@@ -1,0 +1,5 @@
+Answer: (B) 21.
+20a + 50b + 100c = 800 forces b even; write b = 2k.
+Then a = 5(8 − k − c), so k + c ≤ 7 with k, c ≥ 1: 1 + 2 + … + 6 = 21.
+The trap: Forgetting at least one of each gives 28.
+Did you get it? More like this: link in bio.

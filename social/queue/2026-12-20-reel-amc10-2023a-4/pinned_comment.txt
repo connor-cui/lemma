@@ -1,0 +1,5 @@
+Answer: (D) 12.
+Any side must be less than the sum of the other three, so less than 13.
+12 works (4, 5, 5, 12).
+The trap: 13 makes a flat shape, not a quadrilateral.
+Did you get it? More like this: link in bio.
