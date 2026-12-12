@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "published",
   "title": "Quant puzzle #16: At least one six (A (logo opener))",
   "type": "reel",
   "format": "quant-puzzle-reel",
@@ -16,5 +16,10 @@
   "baked_audio": "AI voiceover (edge-tts en-US-ChristopherNeural, pitch -4Hz), original calm music from social/scripts/music.mjs, synthesized sound effects. No third-party audio.",
   "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
   "approval": "Merging this pull request approves it (owner, 2026-12-12: quant puzzle reels only, as often as possible).",
-  "source": "social/scripts/quant-reel.mjs a-six-in-two (scene: dice, puzzles in social/scripts/quant-puzzles.mjs)"
+  "source": "social/scripts/quant-reel.mjs a-six-in-two (scene: dice, puzzles in social/scripts/quant-puzzles.mjs)",
+  "published_at": "2026-12-12T19:06:18+0000",
+  "media_id": "18007312370801014",
+  "permalink": "https://www.instagram.com/reel/Dg3A9PEB_5T/",
+  "comment_id": "18113601020193914",
+  "comment_pinned": false
 }
