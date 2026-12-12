@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "published",
   "title": "AMC 10 challenge: isosceles triangles with longest side 2025 (2025 AMC 10A #3)",
   "type": "reel",
   "problem": "amc10-2025a-3",
@@ -16,5 +16,10 @@
     "answer": "D",
     "hook": "The obvious answer is wrong.<br>10 seconds.",
     "seconds": 10
-  }
+  },
+  "published_at": "2026-12-12T15:06:17+0000",
+  "media_id": "17966273318999876",
+  "permalink": "https://www.instagram.com/reel/Dg2lfQixdGA/",
+  "comment_id": "18157530940543734",
+  "comment_pinned": false
 }
