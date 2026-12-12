@@ -408,4 +408,224 @@ export const PUZZLES = {
       '5/9. The second die has to miss the first: 5/6. The third has to miss both: 4/6. So 5/6 x 4/6 = 20/36 = 5/9, a bit better than even. (1/2 is the tempting guess.)',
     wrong: '1/2',
   },
+
+  // Quant-only from 2026-12-12 (owner): more puzzles a day, all animations.
+
+  'a-six-in-two': {
+    number: 16,
+    name: 'At least one six',
+    scene: 'dice',
+    die: 200,
+    labelW: 0,
+    lines: [
+      HOOK,
+      'You roll two fair dice.',
+      'You win if at least one of them shows a six.',
+      'What is the probability that you win?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['two', 'fair', 'dice'], ['at', 'least', 'one', 'six'], ['you', 'win'], []],
+    popLine: 1,
+    rows: [{ line: 2, faces: [6, 3] }],
+    step: 0.42,
+    trial(faces, st) {
+      st.n++;
+      const hit = faces.includes(6);
+      if (hit) st.hits++;
+      return { l: hit ? '<b class="hit">A six</b>' : '<b>No six</b>', hit, r: `${st.hits} wins in ${st.n} rolls` };
+    },
+    seedOk: (st) => st.n >= 6 && st.hits >= 1 && st.n - st.hits >= 3 && st.hits * 3 !== st.n && st.hits * 36 !== st.n * 11,
+    answer:
+      '11/36. Count the rolls with no six: 5 x 5 = 25 of 36. Everything else has a six: 36 - 25 = 11, so 11/36. The tempting 1/6 + 1/6 = 1/3 counts double six twice.',
+    wrong: '1/3',
+  },
+
+  'sum-prime': {
+    number: 17,
+    name: 'A prime sum',
+    scene: 'dice',
+    die: 200,
+    labelW: 0,
+    lines: [
+      HOOK,
+      'You roll two fair dice and add them.',
+      'You win if the sum is a prime number.',
+      'What is the probability that you win?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['two', 'fair', 'dice'], ['prime', 'number'], ['you', 'win'], []],
+    popLine: 1,
+    rows: [{ line: 2, faces: [2, 5] }],
+    step: 0.42,
+    trial(faces, st) {
+      st.n++;
+      const sum = faces[0] + faces[1];
+      const hit = [2, 3, 5, 7, 11].includes(sum);
+      if (hit) st.hits++;
+      return { l: `Sum <b class="${hit ? 'hit' : ''}">${sum}</b>`, hit, r: `${st.hits} primes in ${st.n} rolls` };
+    },
+    seedOk: (st) => st.n >= 6 && st.hits >= 2 && st.n - st.hits >= 2 && st.hits * 2 !== st.n && st.hits * 12 !== st.n * 5,
+    answer:
+      '5/12. The prime sums are 2, 3, 5, 7 and 11. They come up in 1 + 2 + 4 + 6 + 2 = 15 of the 36 rolls: 15/36 = 5/12. Five of the eleven possible sums are prime, but the sums are not equally likely.',
+    wrong: '5/11',
+  },
+
+  'differ-by-one': {
+    number: 18,
+    name: 'One apart',
+    scene: 'dice',
+    die: 200,
+    labelW: 0,
+    lines: [
+      HOOK,
+      'You roll two fair dice.',
+      'You win if the numbers are exactly one apart.',
+      'What is the probability that you win?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['two', 'fair', 'dice'], ['exactly', 'one', 'apart'], ['you', 'win'], []],
+    popLine: 1,
+    rows: [{ line: 2, faces: [3, 4] }],
+    step: 0.42,
+    trial(faces, st) {
+      st.n++;
+      const hit = Math.abs(faces[0] - faces[1]) === 1;
+      if (hit) st.hits++;
+      return { l: hit ? '<b class="hit">One apart</b>' : '<b>Not one apart</b>', hit, r: `${st.hits} wins in ${st.n} rolls` };
+    },
+    seedOk: (st) => st.n >= 6 && st.hits >= 1 && st.n - st.hits >= 2 && st.hits * 3 !== st.n && st.hits * 18 !== st.n * 5,
+    answer:
+      '5/18. There are 5 neighbouring pairs (1-2, 2-3, 3-4, 4-5, 5-6), and each can land in either order: 10 of 36 rolls = 5/18. (1/3 is the tempting guess.)',
+    wrong: '1/3',
+  },
+
+  'product-odd': {
+    number: 19,
+    name: 'An odd product',
+    scene: 'dice',
+    die: 200,
+    labelW: 0,
+    lines: [
+      HOOK,
+      'You roll two fair dice.',
+      'Then you multiply the two numbers.',
+      'What is the probability that the product is odd?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['two', 'fair', 'dice'], ['multiply'], ['odd'], []],
+    popLine: 1,
+    rows: [{ line: 2, faces: [3, 5] }],
+    step: 0.42,
+    trial(faces, st) {
+      st.n++;
+      const prod = faces[0] * faces[1];
+      const hit = prod % 2 === 1;
+      if (hit) st.hits++;
+      return { l: `Product <b class="${hit ? 'hit' : ''}">${prod}</b>`, hit, r: `${st.hits} odd in ${st.n} rolls` };
+    },
+    seedOk: (st) => st.n >= 6 && st.hits >= 1 && st.n - st.hits >= 2 && st.hits * 4 !== st.n && st.hits * 2 !== st.n,
+    answer:
+      '1/4. A product is odd only when both numbers are odd: 1/2 x 1/2 = 1/4. One even number anywhere makes the whole product even. (1/2 is the tempting guess.)',
+    wrong: '1/2',
+  },
+
+  'three-same': {
+    number: 20,
+    name: 'Three of a kind',
+    scene: 'dice',
+    die: 170,
+    labelW: 0,
+    lines: [
+      HOOK,
+      'You roll three fair dice.',
+      'You win if all three show the same number.',
+      'What is the probability that you win?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['three', 'fair', 'dice'], ['all', 'three', 'the', 'same'], ['you', 'win'], []],
+    popLine: 1,
+    rows: [{ line: 2, faces: [4, 4, 4] }],
+    step: 0.34,
+    trial(faces, st) {
+      st.n++;
+      const hit = faces[0] === faces[1] && faces[1] === faces[2];
+      if (hit) st.hits++;
+      return { l: hit ? '<b class="hit">Three of a kind</b>' : '<b>Not all the same</b>', hit, r: `${st.hits} wins in ${st.n} rolls` };
+    },
+    seedOk: (st) => st.n >= 8 && st.hits <= 1,
+    answer:
+      '1/36. The first die can be anything. The second must match it (1/6) and so must the third (1/6): 1/36. The tempting 1/216 is the chance of three sixes, one particular triple, not any triple.',
+    wrong: '1/216',
+  },
+
+  'six-in-four': {
+    number: 21,
+    name: 'A six in four rolls',
+    scene: 'dice',
+    die: 160,
+    labelW: 0,
+    lines: [
+      HOOK,
+      'You roll four fair dice.',
+      'You win if at least one of them shows a six.',
+      'Is this better than a coin flip? What are the odds?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['four', 'fair', 'dice'], ['at', 'least', 'one', 'six'], ['coin', 'flip'], []],
+    popLine: 1,
+    rows: [{ line: 2, faces: [6, 2, 5, 3] }],
+    step: 0.34,
+    trial(faces, st) {
+      st.n++;
+      const hit = faces.includes(6);
+      if (hit) st.hits++;
+      return { l: hit ? '<b class="hit">A six</b>' : '<b>No six</b>', hit, r: `${st.hits} wins in ${st.n} rolls` };
+    },
+    seedOk: (st) => st.n >= 6 && st.hits >= 2 && st.n - st.hits >= 2 && st.hits * 3 !== st.n * 2 && st.hits * 2 !== st.n,
+    answer:
+      '671/1296, about 51.8%: just better than a coin flip. No six on four dice has probability (5/6)^4 = 625/1296, so at least one six is 671/1296. The tempting 4 x 1/6 = 2/3 counts rolls with several sixes more than once. This exact bet won the Chevalier de Méré money in the 1600s.',
+    wrong: '2/3',
+  },
+
+  'coin-hhhh': {
+    number: 22,
+    name: 'Four heads in a row',
+    scene: 'coins',
+    pattern: 'HHHH',
+    lines: [
+      HOOK,
+      'You flip a fair coin, again and again.',
+      'You stop the moment you see four heads in a row.',
+      'On average, how many flips does that take?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['fair', 'coin'], ['four', 'heads', 'in', 'a', 'row'], ['on', 'average'], []],
+    popLine: 1,
+    simLine: 2,
+    seedOk: (st) => st.lens.length >= 1 && st.maxLen <= 26 && !st.lens.includes(30) && !st.lens.includes(16),
+    answer:
+      '30. Each extra head in a row doubles the wait and adds 2: one head takes 2 flips, two take 6, three take 14, four take 30 (E = 2^(n+1) - 2). A tails anywhere sends you back to the start. (16 is the tempting answer: four heads have a 1 in 16 chance on any four flips.)',
+    wrong: '16',
+  },
+
+  'coin-htht': {
+    number: 23,
+    name: 'Heads, tails, heads, tails',
+    scene: 'coins',
+    pattern: 'HTHT',
+    lines: [
+      HOOK,
+      'You flip a fair coin, again and again.',
+      'You stop the moment you see heads, tails, heads, tails.',
+      'On average, how many flips does that take?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['fair', 'coin'], ['heads', 'tails', 'heads', 'tails'], ['on', 'average'], []],
+    popLine: 1,
+    simLine: 2,
+    seedOk: (st) => st.lens.length >= 1 && st.maxLen <= 26 && !st.lens.includes(20) && !st.lens.includes(16),
+    answer:
+      '20. A pattern that overlaps itself takes longer. H T H T overlaps itself after two flips (its end, H T, is its start), and the average wait is 2^4 + 2^2 = 20 instead of 16. H H T T, which has no overlap, takes exactly 16. (16 is the tempting answer.)',
+    wrong: '16',
+  },
 };

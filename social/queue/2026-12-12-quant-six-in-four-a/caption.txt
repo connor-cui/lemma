@@ -1,0 +1,12 @@
+A six in four rolls. Better than a coin flip?
+
+You roll four fair dice. You win if at least one of them shows a six. Is that better than a coin flip? What are the odds?
+
+Comment your answer. It's in the pinned comment.
+Send this to the friend who'd say 2/3.
+
+Quant puzzle #21, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover.
+
+Free AMC and AIME practice: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #dice

@@ -1,0 +1,20 @@
+{
+  "status": "approved",
+  "title": "Quant puzzle #16: At least one six (A (logo opener))",
+  "type": "reel",
+  "format": "quant-puzzle-reel",
+  "ab_version": "A (logo opener)",
+  "puzzle": "a-six-in-two",
+  "answer": "11/36",
+  "tempting_wrong_answer": "1/3",
+  "scheduled": "2026-12-12T14:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "alt_text": "Quant interview puzzle reel: two dice re-roll, sixes light up lime, with a running count of wins. Asks the probability that at least one of two dice shows a six. Ends on the Lemma logo.",
+  "answer_shown_in_media": false,
+  "pinned_comment": "pinned_comment.txt",
+  "baked_audio": "AI voiceover (edge-tts en-US-ChristopherNeural, pitch -4Hz), original calm music from social/scripts/music.mjs, synthesized sound effects. No third-party audio.",
+  "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
+  "approval": "Merging this pull request approves it (owner, 2026-12-12: quant puzzle reels only, as often as possible).",
+  "source": "social/scripts/quant-reel.mjs a-six-in-two (scene: dice, puzzles in social/scripts/quant-puzzles.mjs)"
+}

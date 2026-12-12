@@ -1,0 +1,12 @@
+Two dice. Odds at least one is a six?
+
+You roll two fair dice. You win if at least one of them shows a six. What is the probability that you win?
+
+Comment your answer. It's in the pinned comment.
+Send this to the friend who'd say 1/3.
+
+Quant puzzle #16, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover.
+
+Free AMC and AIME practice: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #dice
