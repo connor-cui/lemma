@@ -1,0 +1,21 @@
+{
+  "status": "approved",
+  "title": "AMC challenge: 2019 AMC 10A Problem 3",
+  "type": "reel",
+  "problem": "amc10-2019a-3",
+  "scheduled": "2026-12-20T09:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "pinned_comment": "pinned_comment.txt",
+  "alt_text": "AMC challenge reel, 2019 AMC 10A Problem 3: Ana and Bonita were born on the same date in different years, n years apart. Last year Ana was 5 times as old as Bonita. This year Ana’s age is the square of Bonita’s age. What is n? Five answer choices, a 10-second countdown, then Comment A to E. The answer is not shown.",
+  "answer_shown_in_media": false,
+  "app_audio_suggestion": "Original lo-fi bed and clock ticks are baked in; no added song needed.",
+  "source": "fill-queue.mjs",
+  "render": {
+    "kind": "reel",
+    "problem": "amc10-2019a-3",
+    "answer": "D",
+    "hook": "2019 AMC 10A #3.<br>No calculator. Beat the clock.",
+    "seconds": 10
+  }
+}

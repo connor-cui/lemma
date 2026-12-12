@@ -62,3 +62,17 @@ pull request is merged.
   `node social/scripts/stitch-art.mjs <art.png> <tl> <tr> <bl> <br>` joins them at 1080x1920 and
   `node social/scripts/quant-cover.mjs <art.png> <cover.jpg> <N> "<name>" "<question with *red words*>"`
   puts Claude's header and question on top.
+
+## fill-queue.mjs: post every hour (owner, 2026-12-12)
+
+`node social/scripts/fill-queue.mjs --days 7` puts a new AMC challenge reel into every hour of the
+next 7 days that the publisher would otherwise leave empty (it posts one per hourly run at :07),
+except 3-6 am ET, which stay free as slack for late or skipped GitHub runs. Problems come from the
+bank (no diagram, short, five choices, never used before; the AMC 10/12 duplicates count once), the
+answer and its value come from the answer key, and every post passes `reel.mjs --check` (the problem
+fits the frame) or is swapped for another. Each post is a render spec only: CI renders it 3 hours
+before it goes out. The daily Social routine runs this, then upgrades the next day's hooks and
+pinned comments by hand.
+
+`node social/scripts/reel.mjs --check <post>...` runs only the layout checks and prints `ok` or
+`FAIL` for each post, without rendering frames.

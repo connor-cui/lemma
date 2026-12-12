@@ -1,0 +1,21 @@
+{
+  "status": "approved",
+  "title": "AMC challenge: 2023 AMC 10B Problem 6",
+  "type": "reel",
+  "problem": "amc10-2023b-6",
+  "scheduled": "2026-12-16T22:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "pinned_comment": "pinned_comment.txt",
+  "alt_text": "AMC challenge reel, 2023 AMC 10B Problem 6: Let L_1=1, L_2=3, and L_n+2=L_n+1+L_n for n≥ 1. How many terms in the sequence L_1, L_2, L_3,...,L_2023 are even? Five answer choices, a 15-second countdown, then Comment A to E. The answer is not shown.",
+  "answer_shown_in_media": false,
+  "app_audio_suggestion": "Original lo-fi bed and clock ticks are baked in; no added song needed.",
+  "source": "fill-queue.mjs",
+  "render": {
+    "kind": "reel",
+    "problem": "amc10-2023b-6",
+    "answer": "E",
+    "hook": "Real contest problem.<br>2023 AMC 10B #6. Go.",
+    "seconds": 15
+  }
+}
