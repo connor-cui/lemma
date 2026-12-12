@@ -239,7 +239,7 @@ export const PUZZLES = {
       if (hit) st.hits++;
       return { l: `Product <b class="${hit ? 'hit' : ''}">${prod}</b>`, hit, r: `${st.hits} even in ${st.n} rolls` };
     },
-    seedOk: (st) => st.n >= 6 && st.n - st.hits >= 1 && st.n - st.hits <= 2,
+    seedOk: (st) => st.n >= 6 && st.n - st.hits >= 1 && st.n - st.hits <= 2 && st.hits * 8 !== st.n * 7,
     answer:
       '7/8. The product is odd only when all three dice are odd: (1/2)^3 = 1/8. Every other roll has an even number somewhere, which makes the whole product even. So 1 - 1/8 = 7/8. (1/2 is the tempting guess.)',
     wrong: '1/2',
@@ -291,7 +291,7 @@ export const PUZZLES = {
       const l = hit ? '<b class="hit">First is bigger</b>' : faces[0] === faces[1] ? '<b>Tie</b>' : '<b>Second is bigger</b>';
       return { l, hit, r: `${st.hits} wins in ${st.n} rolls` };
     },
-    seedOk: (st) => st.n >= 5 && st.ties >= 1 && st.hits >= 1 && st.hits * 2 !== st.n,
+    seedOk: (st) => st.n >= 5 && st.ties >= 1 && st.hits >= 1 && st.hits * 2 !== st.n && st.hits * 12 !== st.n * 5,
     answer:
       '5/12. Six of the 36 rolls are ties. The other 30 split evenly between "first bigger" and "second bigger", so the first die wins in 15 of 36 = 5/12. (1/2 forgets the ties.)',
     wrong: '1/2',
@@ -353,7 +353,7 @@ export const PUZZLES = {
       if (hit && faces[0] !== faces[1]) st.mixed = (st.mixed || 0) + 1;
       return { l: `Product <b class="${hit ? 'hit' : ''}">${prod}</b>`, hit, r: `${st.hits} squares in ${st.n} rolls` };
     },
-    seedOk: (st) => st.n >= 5 && st.hits >= 1 && !st.mixed,
+    seedOk: (st) => st.n >= 5 && st.hits >= 1 && !st.mixed && st.hits * 9 !== st.n * 2,
     answer:
       '2/9. Doubles always make a square: that is 6 of the 36 rolls. But so do 1 x 4 and 4 x 1, which make 4. That is 8 of 36 = 2/9. (1/6 counts only the doubles.)',
     wrong: '1/6',
@@ -403,7 +403,7 @@ export const PUZZLES = {
       if (hit) st.hits++;
       return { l: hit ? '<b class="hit">All different</b>' : '<b>A repeat</b>', hit, r: `${st.hits} wins in ${st.n} rolls` };
     },
-    seedOk: (st) => st.n >= 6 && st.hits >= 2 && st.n - st.hits >= 2,
+    seedOk: (st) => st.n >= 6 && st.hits >= 2 && st.n - st.hits >= 2 && st.hits * 9 !== st.n * 5,
     answer:
       '5/9. The second die has to miss the first: 5/6. The third has to miss both: 4/6. So 5/6 x 4/6 = 20/36 = 5/9, a bit better than even. (1/2 is the tempting guess.)',
     wrong: '1/2',
