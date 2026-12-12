@@ -1,0 +1,21 @@
+{
+  "status": "approved",
+  "title": "AMC challenge: 2015 AMC 12B Problem 3",
+  "type": "reel",
+  "problem": "amc12-2015b-3",
+  "scheduled": "2026-12-21T07:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "pinned_comment": "pinned_comment.txt",
+  "alt_text": "AMC challenge reel, 2015 AMC 12B Problem 3: Isaac has written down one integer two times and another integer three times. The sum of the five numbers is 100, and one of the numbers is 28. What is the other number? Five answer choices, a 10-second countdown, then Comment A to E. The answer is not shown.",
+  "answer_shown_in_media": false,
+  "app_audio_suggestion": "Original lo-fi bed and clock ticks are baked in; no added song needed.",
+  "source": "fill-queue.mjs",
+  "render": {
+    "kind": "reel",
+    "problem": "amc12-2015b-3",
+    "answer": "A",
+    "hook": "2015 AMC 12B #3.<br>Pause if you need to.",
+    "seconds": 10
+  }
+}

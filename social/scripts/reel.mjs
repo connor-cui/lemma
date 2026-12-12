@@ -219,12 +219,16 @@ function audioExpr(r) {
 // ---------- render ----------
 
 const { ffmpeg: FFMPEG, ffprobe: FFPROBE } = findFfmpeg();
-const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(REELS);
+// --check: layout checks only (no frames, no video); prints "ok <name>" or "FAIL <name>: why" and keeps going.
+const CHECK = process.argv.includes('--check');
+const argNames = process.argv.slice(2).filter((a) => a !== '--check');
+const names = argNames.length ? argNames : Object.keys(REELS);
 const browser = await chromium.launch({ executablePath: findBrowser() });
 try {
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   const tab = await ctx.newPage();
   for (const name of names) {
+   try {
     const make = REELS[name] || fromPostJson(name);
     if (!make) throw new Error(`unknown reel ${name} (not in REELS, no render spec in post.json)`);
     const r = await make();
@@ -257,6 +261,10 @@ try {
     if (box.bottom > SAFE_BOTTOM)
       throw new Error(`${name}: stage ends at ${box.bottom}px, past ${SAFE_BOTTOM}`);
     if (box.leak) throw new Error(`${name}: answer markup found; challenge reels must not reveal the answer`);
+    if (CHECK) {
+      console.log(`ok ${name}`);
+      continue;
+    }
 
     const n = Math.round(r.total * FPS);
     for (let i = 0; i < n; i++) {
@@ -362,6 +370,10 @@ try {
     writeFileSync(join(tmp, 'probe.json'), JSON.stringify(info, null, 2));
     console.log(`wrote ${mp4}`, JSON.stringify(info), `\nscratch: ${tmp}`);
     for (let i = 0; i < n; i++) rmSync(join(tmp, `f${String(i).padStart(5, '0')}.jpg`));
+   } catch (e) {
+    if (!CHECK) throw e;
+    console.log(`FAIL ${name}: ${e.message.split('\n')[0]}`);
+   }
   }
 } finally {
   await browser.close();

@@ -1,0 +1,21 @@
+{
+  "status": "approved",
+  "title": "AMC challenge: 2015 AMC 10A Problem 8",
+  "type": "reel",
+  "problem": "amc12-2015a-6",
+  "scheduled": "2026-12-16T15:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "pinned_comment": "pinned_comment.txt",
+  "alt_text": "AMC challenge reel, 2015 AMC 10A Problem 8: Two years ago Pete was three times as old as his cousin Claire. Two years before that, Pete was four times as old as Claire. In how many years will the ratio of their ages be 2 : 1 ? Five answer choices, a 15-second countdown, then Comment A to E. The answer is not shown.",
+  "answer_shown_in_media": false,
+  "app_audio_suggestion": "Original lo-fi bed and clock ticks are baked in; no added song needed.",
+  "source": "fill-queue.mjs",
+  "render": {
+    "kind": "reel",
+    "problem": "amc12-2015a-6",
+    "answer": "B",
+    "hook": "Can you solve 2015 AMC 10A #8<br>before the timer?",
+    "seconds": 15
+  }
+}

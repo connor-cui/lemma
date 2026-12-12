@@ -1,0 +1,21 @@
+{
+  "status": "approved",
+  "title": "AMC challenge: 2013 AMC 12B Problem 3",
+  "type": "reel",
+  "problem": "amc12-2013b-3",
+  "scheduled": "2026-12-21T11:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "pinned_comment": "pinned_comment.txt",
+  "alt_text": "AMC challenge reel, 2013 AMC 12B Problem 3: When counting from 3 to 201, 53 is the 51^st number counted. When counting backwards from 201 to 3, 53 is the n^th number counted. What is n? Five answer choices, a 10-second countdown, then Comment A to E. The answer is not shown.",
+  "answer_shown_in_media": false,
+  "app_audio_suggestion": "Original lo-fi bed and clock ticks are baked in; no added song needed.",
+  "source": "fill-queue.mjs",
+  "render": {
+    "kind": "reel",
+    "problem": "amc12-2013b-3",
+    "answer": "D",
+    "hook": "2013 AMC 12B #3.<br>Most people rush this one.",
+    "seconds": 10
+  }
+}
