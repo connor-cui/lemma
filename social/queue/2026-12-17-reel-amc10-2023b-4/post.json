@@ -1,0 +1,20 @@
+{
+  "status": "approved",
+  "title": "AMC 10 challenge: paintbrush strip, 6.5 mm by 25 m (2023 AMC 10B #4)",
+  "type": "reel",
+  "problem": "amc10-2023b-4",
+  "scheduled": "2026-12-17T19:30:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "pinned_comment": "pinned_comment.txt",
+  "alt_text": "AMC 10 challenge reel, 2023 AMC 10B Problem 4: Jackson paints a strip 6.5 millimeters wide and 25 meters long; how many square centimeters of paper can he cover? Choices 162,500, 162.5, 1,625, 1,625,000, 16,250, a 10-second countdown, then Comment A to E. The answer is not shown.",
+  "answer_shown_in_media": false,
+  "app_audio_suggestion": "Original lo-fi bed and clock ticks are baked in; no added song needed.",
+  "render": {
+    "kind": "reel",
+    "problem": "amc10-2023b-4",
+    "answer": "C",
+    "hook": "6.5 millimeters wide. 25 meters long.<br>How many square centimeters?",
+    "seconds": 10
+  }
+}

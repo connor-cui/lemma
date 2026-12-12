@@ -1,0 +1,62 @@
+{
+  "status": "approved",
+  "title": "AMC 10 walkthrough: the 700th hiccup (2022 AMC 10B #4)",
+  "type": "solution_carousel",
+  "problem": "amc10-2022b-4",
+  "scheduled": "2026-12-18T16:00:00-05:00",
+  "pinned_comment": "pinned_comment.txt",
+  "alt_text": "Solution carousel for 2022 AMC 10B Problem 4: the 700th hiccup comes after 699 gaps of 5 seconds, 3495 seconds, which is 15 seconds after 4:58, answer A.",
+  "answer_shown_in_media": "later slide (slide 1 shows only the problem and choices)",
+  "app_audio_suggestion": "Add music in the app when posting (the API cannot add music to carousels): a calm lo-fi study instrumental from Instagram's library, no lyrics.",
+  "slides": [
+    "post.jpg",
+    "slide-2.jpg",
+    "slide-3.jpg",
+    "slide-4.jpg",
+    "slide-5.jpg",
+    "slide-6.jpg",
+    "slide-7.jpg"
+  ],
+  "render": {
+    "kind": "carousel",
+    "problem": "amc10-2022b-4",
+    "answer": "A",
+    "hook": "A donkey hiccups every 5 seconds.<br>When is hiccup number 700?",
+    "steps": [
+      {
+        "title": "Count the gaps, not the hiccups.",
+        "lines": [
+          "The 1st hiccup is at 4:00 exactly.",
+          "The 700th hiccup comes after \\(699\\) gaps."
+        ],
+        "big": "\\(700 - 1 = 699\\)"
+      },
+      {
+        "title": "Turn gaps into seconds.",
+        "lines": [
+          "Each gap is \\(5\\) seconds."
+        ],
+        "big": "\\(699 \\cdot 5 = 3495\\text{ s}\\)"
+      },
+      {
+        "title": "Turn seconds into minutes.",
+        "lines": [
+          "\\(3495 = 58\\cdot 60 + 15\\)",
+          "So it is \\(58\\) minutes and \\(15\\) seconds after 4:00."
+        ]
+      },
+      {
+        "title": "Read the clock.",
+        "lines": [
+          "4:00 plus 58 minutes 15 seconds is 4:58:15."
+        ],
+        "big": "15 s after 4:58"
+      }
+    ],
+    "trap": {
+      "title": "The fencepost trap.",
+      "text": "Using \\(700\\cdot 5 = 3500\\) lands on 20 seconds after 4:58. The first hiccup is at time zero, so only \\(699\\) gaps count."
+    },
+    "your_turn": "Then try: how many seconds after 4:00 is the 50th hiccup? Comment it."
+  }
+}

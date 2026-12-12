@@ -2,3 +2,4 @@
 - [Content format feedback](feedback_content_format.md) — v1 static images + product opener rejected; do challenge reels + payoff carousels
 - [Pinned-comment answers](feedback_pinned_comment_answers.md) — challenge posts never reveal the answer; it goes in a pinned comment
 - [Quant puzzle reel format](feedback_quant_puzzle_format.md) — owner-approved format: firm-logo intro, rolling simulation, lime header, red-box captions, deep voice, Lemma end card
+- [Week of 2026-12-14](project_week_2026-12-14.md) — 5 challenge reels + 2 carousels planned; answers from public keys because the site is blocked; formats copied

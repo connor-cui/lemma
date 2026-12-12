@@ -1,0 +1,52 @@
+{
+  "status": "approved",
+  "title": "AMC 10 walkthrough: two circles, two right triangles (2023 AMC 10B #3)",
+  "type": "solution_carousel",
+  "problem": "amc10-2023b-3",
+  "scheduled": "2026-12-15T19:30:00-05:00",
+  "pinned_comment": "pinned_comment.txt",
+  "alt_text": "Solution carousel for 2023 AMC 10B Problem 3: the hypotenuse of each right triangle is a diameter of its circle, so the diameters are 5 and 13 and the area ratio is 25/169, answer D.",
+  "answer_shown_in_media": "later slide (slide 1 shows only the problem and choices)",
+  "app_audio_suggestion": "Add music in the app when posting (the API cannot add music to carousels): a calm lo-fi study instrumental from Instagram's library, no lyrics.",
+  "slides": [
+    "post.jpg",
+    "slide-2.jpg",
+    "slide-3.jpg",
+    "slide-4.jpg",
+    "slide-5.jpg",
+    "slide-6.jpg"
+  ],
+  "render": {
+    "kind": "carousel",
+    "problem": "amc10-2023b-3",
+    "answer": "D",
+    "hook": "Two circles. Two right triangles.<br>No area formula needed yet.",
+    "steps": [
+      {
+        "title": "Right triangle, so the hypotenuse is a diameter.",
+        "lines": [
+          "A right angle inscribed in a circle always sits opposite a diameter (Thales)."
+        ]
+      },
+      {
+        "title": "Read off both diameters.",
+        "lines": [
+          "\\(3\\text{-}4\\text{-}5\\) in circle A: the diameter is \\(5\\).",
+          "\\(5\\text{-}12\\text{-}13\\) in circle B: the diameter is \\(13\\)."
+        ]
+      },
+      {
+        "title": "Areas scale with the square.",
+        "lines": [
+          "Same shape, so the area ratio is the square of the diameter ratio."
+        ],
+        "big": "\\(\\left(\\tfrac{5}{13}\\right)^2 = \\tfrac{25}{169}\\)"
+      }
+    ],
+    "trap": {
+      "title": "Squaring is the whole problem.",
+      "text": "The diameters are in ratio \\(5:13\\), but areas go with the square, so \\(\\tfrac{5}{13}\\) is not the answer and neither is a ratio of the triangle sides."
+    },
+    "your_turn": "Then try: a \\(6\\text{-}8\\text{-}10\\) right triangle is inscribed in a circle. What is the circle's area? Comment it."
+  }
+}

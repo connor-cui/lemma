@@ -1,0 +1,5 @@
+Answer: (D) 25/169.
+The hypotenuse of a right triangle is a diameter of its circle, so the diameters are 5 and 13.
+Areas go with the square of the diameter: (5/13)^2 = 25/169.
+The trap: stopping at 5/13.
+Did you get it? More like this: link in bio.
