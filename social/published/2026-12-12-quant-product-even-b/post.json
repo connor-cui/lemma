@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "published",
   "title": "Quant puzzle #9: An even product (B (cold open))",
   "type": "reel",
   "format": "quant-puzzle-reel",
@@ -16,5 +16,10 @@
   "baked_audio": "AI voiceover (edge-tts en-US-ChristopherNeural, pitch -4Hz), original calm music from social/scripts/music.mjs, synthesized sound effects. No third-party audio.",
   "ai_label": "The voice is AI and the cover art is AI (ChatGPT object art with Claude text on top). The caption says AI voiceover and visuals; the owner turns on the AI label in the app after posting if Edit offers it.",
   "approval": "Merging this pull request approves it (owner rule: post both versions of every quant puzzle the same day).",
-  "source": "social/scripts/quant-reel.mjs product-even --cold (scene: dice, puzzles in social/scripts/quant-puzzles.mjs)"
+  "source": "social/scripts/quant-reel.mjs product-even --cold (scene: dice, puzzles in social/scripts/quant-puzzles.mjs)",
+  "published_at": "2026-12-12T23:06:18+0000",
+  "media_id": "18125449106061673",
+  "permalink": "https://www.instagram.com/reel/Dg3catKoTGs/",
+  "comment_id": "18205154563390894",
+  "comment_pinned": false
 }
