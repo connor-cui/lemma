@@ -1,0 +1,1 @@
+Answer: none of them. All 11 pads are equally likely to be last, 1/11 each. For a pad to be last, the frog has to reach one of its neighbours, then walk all the way round to the other neighbour without touching it. That walk succeeds with chance 1/11 wherever the pad is. The trap: pad 7, straight across, because it's farthest away.

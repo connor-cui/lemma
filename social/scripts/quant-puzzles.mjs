@@ -653,4 +653,52 @@ export const PUZZLES = {
       '1/2. Watch the first time anyone sits in seat 1 or seat 100. Every random pick until then is equally likely to land on either one. If seat 1 goes first, everyone after, including the last person, gets their own seat; if seat 100 goes first, the last person cannot. So it is a coin flip: 1/2, for 100 seats or for 8. (1/100 is the tempting answer.)',
     wrong: '1/100',
   },
+
+  'ticket-queue': {
+    number: 25,
+    name: 'No change at the cinema',
+    scene: 'queue',
+    topic: 'Probability',
+    n: 20,
+    lines: [
+      HOOK,
+      'Twenty people queue for tickets at five dollars.',
+      'Ten hold a five, ten hold a ten.',
+      'The till starts empty, and the queue is random.',
+      'What is the chance nobody ever waits for change?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['twenty', 'people'], ['five', 'ten'], ['empty', 'random'], ['nobody', 'waits'], []],
+    popLine: 1,
+    simLine: 2,
+    seedOk: (st) =>
+      st.n >= 4 && st.ok === 1 && st.n !== 11 && st.n !== 2 && st.n !== 3 && st.stops[0] >= 0 && st.stops.some((x) => x >= 4),
+    answer:
+      '1/11. Write the queue as a path: a five steps up, a ten steps down. Nobody waits exactly when the path never dips below zero. Of the C(20,10) = 184,756 equally likely orders, 16,796 (the 10th Catalan number) never dip, and 16,796/184,756 = 1/11. With n fives and n tens it is 1/(n+1). (1/2 is the tempting guess.)',
+    wrong: '1/2',
+  },
+
+  // Animal scenes: a frog on lily pads.
+  'frog-last-pad': {
+    number: 26,
+    name: 'The last lily pad',
+    scene: 'pond',
+    topic: 'Probability',
+    n: 12,
+    lines: [
+      HOOK,
+      'A frog hops around a pond of twelve pads.',
+      'It starts on one, and jumps left or right, randomly.',
+      'It stops once it has visited every single pad.',
+      'Which pad is the most likely to be the last?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['twelve', 'pads'], ['left', 'right'], ['every', 'single', 'pad'], ['most', 'likely'], []],
+    popLine: 1,
+    simLine: 2,
+    seedOk: (st) => st.n >= 2 && ![1, 6, 11].includes(st.lasts[0]) && new Set(st.lasts).size === st.lasts.length && st.lasts.filter((x) => x === 6).length <= 1,
+    answer:
+      'None: all eleven other pads are equally likely, 1/11 each. For a pad to be last, the frog first has to reach one of its two neighbours, then walk all the way round the long way to the other neighbour without touching it. That second walk succeeds with chance 1/11 whichever pad you pick, so distance from the start never matters. (The tempting answer is the pad straight across, number 7.)',
+    wrong: 'the pad straight across (7)',
+  },
 };
