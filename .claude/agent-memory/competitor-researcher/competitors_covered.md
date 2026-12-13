@@ -26,3 +26,5 @@ Coverage log (update each run; diff numbers against these next time).
 
 **Why:** caller wants to build on prior work, not repeat it.
 **How to apply:** next social pass, re-check these counts and look in-app for TikTok #AMC10/#AIME creators. See [[research-access-limits]].
+
+- **2026-12-11 weekly scan** (reports/2026-12-11_competitor-researcher_weekly.md): search-only run (WebFetch blocked on instagram.com, developers.facebook.com, live.poshenloh.com, releasebot.io, techcrunch.com). LIVE has timed-exam pages for 2026 AMC 10A/10B/12A; AoPS no classes Dec 21-Jan 3; Brilliant last tracker change Oct 5 2026 (AI tutoring); 7+ small free AMC apps; IG repost-detection tool Nov 17; unverified Graph API items (AI flag at publish, 400 on FB-only params). No follower diffs. Next: re-check once hosts are allowed and verify Graph API changelog.
