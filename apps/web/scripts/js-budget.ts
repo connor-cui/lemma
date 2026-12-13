@@ -4,7 +4,7 @@
 // Run after the build: `node scripts/js-budget.ts` (exit 1 if a budgeted page is over).
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
 const BUDGET = 35 * 1024;
@@ -19,15 +19,20 @@ function walk(dir: string): string[] {
 
 const gz = (s: string | Buffer) => gzipSync(s).length;
 
+// One spelling per file on every OS, so the seen-set never counts a chunk twice. (Building a URL from
+// `file:///${dir}` gave Linux paths an extra leading slash per import level, and each spelling of the
+// same chunk counted again.)
+const resolveSpec = (spec: string, from: string) =>
+  fileURLToPath(new URL(spec, pathToFileURL(from))).replace(/\\/g, '/');
+
 function staticDeps(file: string, seen: Set<string>) {
   if (seen.has(file) || !existsSync(file)) return;
   seen.add(file);
   const src = readFileSync(file, 'utf8');
-  const dir = file.slice(0, file.lastIndexOf('/') + 1);
   for (const m of src.matchAll(
     /(?:^|[;\s}])(?:import|export)\s*(?:[\w*{}\s,$]*?from\s*)?["'`](\.{1,2}\/[^"'`]+)["'`]/g,
   )) {
-    staticDeps(new URL(m[1] as string, `file:///${dir}`).pathname.replace(/^\/([A-Za-z]:)/, '$1'), seen);
+    staticDeps(resolveSpec(m[1] as string, file), seen);
   }
 }
 
@@ -35,10 +40,9 @@ function dynamicDeps(files: Set<string>): Set<string> {
   const out = new Set<string>();
   for (const f of files) {
     const src = readFileSync(f, 'utf8');
-    const dir = f.slice(0, f.lastIndexOf('/') + 1);
     for (const m of src.matchAll(/import\(\s*["'`](\.{1,2}\/[^"'`]+)["'`]\s*\)/g)) {
       const seen = new Set<string>();
-      staticDeps(new URL(m[1] as string, `file:///${dir}`).pathname.replace(/^\/([A-Za-z]:)/, '$1'), seen);
+      staticDeps(resolveSpec(m[1] as string, f), seen);
       for (const s of seen) if (!files.has(s)) out.add(s);
     }
   }

@@ -132,12 +132,14 @@ jobs:
         run: docker build -t trainer-asy-sandbox -f tools/asy-sandbox/Dockerfile tools/asy-sandbox
 
       - name: Sandbox tests inside the container (no network, read-only root, 512 MB, 2 CPUs)
+        # main() writes its figures to build/asy, so that one folder is mounted writable, as in the render run.
         run: |
+          mkdir -p build/asy
           docker run --rm \
             --network none --read-only --tmpfs /tmp:rw,nosuid,size=256m \
             --memory 512m --memory-swap 512m --cpus 2 --pids-limit 256 \
             --cap-drop ALL --security-opt no-new-privileges \
-            -e VITEST_CACHE_DIR=/tmp/vitest -v "$PWD:/work:ro" \
+            -e VITEST_CACHE_DIR=/tmp/vitest -v "$PWD:/work:ro" -v "$PWD/build/asy:/work/build/asy:rw" \
             --entrypoint node trainer-asy-sandbox \
             node_modules/vitest/vitest.mjs run --root /work tools/asy-sandbox/test --configLoader runner
 
