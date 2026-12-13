@@ -1,0 +1,1 @@
+Answer: 1/11. Write the queue as a path: a $5 steps up, a $10 steps down. Nobody waits exactly when the path never dips below zero. Of the C(20,10) = 184,756 equally likely orders, 16,796 (a Catalan number) never dip, and that is exactly 1/11. With n fives and n tens it's 1/(n+1). The trap: 1/2, as if it were a coin flip.

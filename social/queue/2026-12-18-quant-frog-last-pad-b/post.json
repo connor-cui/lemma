@@ -1,0 +1,20 @@
+{
+  "status": "approved",
+  "title": "Quant puzzle #26: The last lily pad (B (cold open))",
+  "type": "reel",
+  "format": "quant-puzzle-reel",
+  "ab_version": "B (cold open)",
+  "puzzle": "frog-last-pad",
+  "answer": "all 11 equally likely (1/11 each)",
+  "tempting_wrong_answer": "the pad straight across (7)",
+  "scheduled": "2026-12-18T17:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "alt_text": "Quant interview puzzle reel: a white frog hops around a ring of twelve numbered lily pads, left or right at random; visited pads turn lime, and when the last pad is reached it gets a red ring and the pond resets, with a list of last pads so far. Asks which pad is most likely to be last. Ends on the Lemma Math logo and link.",
+  "answer_shown_in_media": false,
+  "pinned_comment": "pinned_comment.txt",
+  "baked_audio": "AI voiceover (edge-tts en-US-ChristopherNeural, pitch -4Hz), original calm music from social/scripts/music.mjs, synthesized sound effects. No third-party audio.",
+  "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
+  "approval": "Merged by the daily quant-reel run (owner rule 2026-12-12: automated flow, post both versions of every quant puzzle).",
+  "source": "quant-daily"
+}

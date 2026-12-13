@@ -456,5 +456,211 @@ function scene(t){
   };
 }
 
-export const SCENES = { dice, ants, stick, coins, plane };
+// ---------------------------------------------------------------- a ticket queue and a till with no change
+// Twenty people in two rows, ten holding a $5 note and ten a $10, shuffled each run. A five goes into the
+// till; a ten takes one out as change. An empty till when a ten steps up stops the run.
+function queue(P, T, r) {
+  const n = P.n || 20,
+    per = n / 2;
+  const SP = 92,
+    L = Math.round(540 - ((per - 1) * SP) / 2);
+  const ROWY = [640, 820];
+  const at = (i) => [L + (i % per) * SP, ROWY[Math.floor(i / per)]];
+  const STEP = 0.2,
+    HOLD = 0.8;
+  const t0 = simStart(P, T);
+  const runs = [];
+  const st = { n: 0, ok: 0, stops: [] };
+  let t = t0;
+  while (true) {
+    const q = [...Array(per).fill(5), ...Array(per).fill(10)];
+    for (let i = n - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      [q[i], q[j]] = [q[j], q[i]];
+    }
+    let till = 0,
+      stop = -1;
+    const lv = [0];
+    for (let i = 0; i < n; i++) {
+      if (q[i] === 5) till++;
+      else if (till === 0) {
+        stop = i;
+        break;
+      } else till--;
+      lv.push(till);
+    }
+    const served = stop < 0 ? n : stop + 1;
+    if (t + served * STEP + 0.3 > simEnd(T) + 0.2) break;
+    st.n++;
+    if (stop < 0) st.ok++;
+    st.stops.push(stop);
+    runs.push({ t0: r3(t), q, stop, lv, k: st.n, ok: st.ok });
+    t += served * STEP + HOLD;
+  }
+  const sfx = [];
+  for (const run of runs) {
+    const served = run.stop < 0 ? n : run.stop + 1;
+    for (let i = 0; i < served - (run.stop < 0 ? 0 : 1); i++) sfx.push([run.t0 + i * STEP + 0.1, run.q[i] === 5 ? 1400 : 1000, 0.035, 35]);
+    const e = run.t0 + served * STEP;
+    if (run.stop < 0) sfx.push([e, 1046.5, 0.08, 6], [e + 0.08, 1318.5, 0.06, 6]);
+    else sfx.push([e - STEP + 0.1, 160, 0.12, 9]);
+  }
+  const pops = T.cold ? [] : [...Array(n)].map((_, i) => T.popAt + 0.2 + i * 0.03);
+  const people = [...Array(n)].map((_, i) => PERSON('', 'q' + i)).join('');
+  const tags = [...Array(n)].map((_, i) => `<text class="qt" id="qt${i}" x="${at(i)[0]}" y="${at(i)[1] + 82}"></text>`).join('');
+  const NOTE = 46,
+    NG = 10,
+    NX = 540 - (per * NOTE + (per - 1) * NG) / 2 + 60;
+  const notes = [...Array(per)].map((_, i) => `<rect class="note" id="nt${i}" x="${NX + i * (NOTE + NG)}" y="430" width="${NOTE}" height="70" rx="7"/>`).join('');
+  const popAt = T.cold ? -1 : T.popAt;
+  return {
+    html: `<svg class="queue" viewBox="0 0 1080 1920" width="1080" height="1920">
+<text class="tl" x="${NX - 28}" y="478">till</text><rect class="tillbox" x="${NX - 12}" y="418" width="${per * NOTE + (per - 1) * NG + 24}" height="94" rx="14"/>${notes}
+${people}${tags}<polyline id="lvl" class="lvl" points=""/><line class="zero" x1="${L - 30}" y1="960" x2="${L + (per - 1) * SP + 30}" y2="960"/></svg>`,
+    css: `.queue{position:absolute;left:0;top:0;overflow:visible}
+.person{fill:#f4f4f4}
+.person.done{fill:#6d6d6d}
+.person.cur{fill:#fff}
+.person.hit{fill:${LIME}}
+.person.bad{fill:${RED}}
+.qt{fill:#d8d8d8;font:700 28px 'Segoe UI',system-ui,sans-serif;text-anchor:middle}
+.qt.ten{fill:#f0a640}
+.tillbox{fill:none;stroke:#555;stroke-width:3}
+.tl{fill:#9a9a9a;font:600 32px 'Segoe UI',system-ui,sans-serif;text-anchor:end}
+.note{fill:#6fae55;stroke:#cfe8c4;stroke-width:2;opacity:0}
+.lvl{fill:none;stroke:${LIME};stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.zero{stroke:#555;stroke-width:3;stroke-dasharray:10 10}`,
+    js: `const RUNS=${JSON.stringify(runs)}, N=${n}, PER=${per}, SP=${SP}, L=${L}, ROWY=${JSON.stringify(ROWY)}, STEP=${STEP}, HOLD=${HOLD}, POP=${popAt.toFixed(3)};
+const qp=[...Array(N)].map((_,i)=>document.getElementById('q'+i)), qt=[...Array(N)].map((_,i)=>document.getElementById('qt'+i));
+const nts=[...Array(PER)].map((_,i)=>document.getElementById('nt'+i)), lvl=document.getElementById('lvl');
+const at=(i)=>[L+(i%PER)*SP, ROWY[Math.floor(i/PER)]];
+function scene(t){
+  let run=RUNS[0], done=null; for(const x of RUNS){ if(t>=x.t0) run=x; const sv=x.stop<0?N:x.stop+1; if(t>=x.t0+sv*STEP) done=x; }
+  const u=t-run.t0, served=run.stop<0?N:run.stop+1;
+  const k = u<0 ? -1 : Math.min(served-1, Math.floor(u/STEP));
+  const fin = u >= served*STEP;
+  for(let i=0;i<N;i++){
+    const pop = POP<0 ? 1 : back((t-POP-0.2-i*0.03)/0.35);
+    const [x,y]=at(i); let cls='', sc=0.62, dy=0;
+    if(i<k || (i===k && fin)){ cls='done'; if(fin && run.stop<0) cls='hit'; if(i===run.stop) cls='bad'; }
+    if(i===k && !fin){ cls = i===run.stop ? 'bad' : 'cur'; sc=0.7; dy=-8; }
+    if(fin && i===run.stop) { cls='bad'; sc=0.7; }
+    const g=qp[i]; g.setAttribute('transform','translate('+x+' '+(y+dy)+') scale('+(sc*Math.max(0,pop)).toFixed(3)+')');
+    g.style.opacity = POP<0 ? 1 : cl((t-POP-0.2-i*0.03)/0.15);
+    g.setAttribute('class','person '+cls);
+    const v = run.q[i]; qt[i].textContent='$'+v; qt[i].setAttribute('class','qt'+(v===10?' ten':''));
+    qt[i].style.opacity = (POP<0 ? 1 : cl((t-POP-0.6)/0.3)) * (i<k||(i===k&&fin) ? (i===run.stop?1:0.35) : 1);
+  }
+  const till = k<0 ? 0 : run.lv[Math.min(k+1, run.lv.length-1)];
+  nts.forEach((e,i)=>{ e.style.opacity = i<till ? 1 : 0; });
+  const pts=[]; const m = k<0 ? 0 : Math.min(k+1, run.lv.length-1);
+  for(let i=0;i<=m;i++){ const x=L-30+i*((PER-1)*SP+60)/N, y=960-Math.min(run.lv[i],6)*13; pts.push(x.toFixed(1)+','+y.toFixed(1)); }
+  if(run.stop>=0 && k===run.stop){ const x=L-30+(run.stop+1)*((PER-1)*SP+60)/N; pts.push(x.toFixed(1)+','+(960+13).toFixed(1)); }
+  lvl.setAttribute('points', u<0 ? '' : pts.join(' ')); lvl.style.stroke = run.stop>=0 && k===run.stop ? '${RED}' : '${LIME}';
+  if(done) setSim(true, done.stop<0 ? '<b class="hit">Everyone served</b>' : 'Stuck at person <b class="bad">'+(done.stop+1)+'</b>', done.stop<0, '', 'no waiting: '+done.ok+' of '+done.k+' queues'); else setSim(false);
+}`,
+    sfx,
+    pops,
+    ticks: [],
+    ok: P.seedOk(st),
+    state: st,
+  };
+}
+
+// ---------------------------------------------------------------- a frog hopping round a ring of lily pads
+// The frog starts on pad 1 and hops to a random neighbour; pads it has visited turn lime. The run ends when
+// the last unvisited pad is reached (red ring), then the pond resets.
+function pond(P, T, r) {
+  const n = P.n || 12;
+  const cx = 540,
+    cy = 690,
+    R = 215;
+  const C = [...Array(n)].map((_, i) => {
+    const a = ((-90 + (360 / n) * i) * Math.PI) / 180;
+    return [r3(cx + R * Math.cos(a)), r3(cy + R * Math.sin(a))];
+  });
+  const t0 = simStart(P, T);
+  const runs = [];
+  const st = { n: 0, lasts: [], hops: [] };
+  let t = t0;
+  while (true) {
+    const hop = st.n === 0 ? P.hop || 0.11 : P.fastHop || 0.075;
+    const path = [0];
+    const seen = new Set([0]);
+    while (seen.size < n) {
+      const p = path.at(-1);
+      const q = (p + (r() < 0.5 ? 1 : n - 1)) % n;
+      path.push(q);
+      seen.add(q);
+    }
+    const end = t + (path.length - 1) * hop;
+    if (end + 0.3 > simEnd(T) + 0.2) break;
+    st.n++;
+    st.lasts.push(path.at(-1));
+    st.hops.push(path.length - 1);
+    runs.push({ t0: r3(t), hop, path, last: path.at(-1), k: st.n, lasts: [...st.lasts] });
+    t = end + 0.9;
+  }
+  const sfx = [];
+  for (const run of runs) {
+    run.path.slice(1).forEach((_, i) => {
+      if (i % (run.hop > 0.09 ? 2 : 4) === 0) sfx.push([run.t0 + (i + 1) * run.hop, 1700 + (i % 3) * 140, 0.025, 45]);
+    });
+    const e = run.t0 + (run.path.length - 1) * run.hop;
+    sfx.push([e, 1046.5, 0.08, 6], [e + 0.08, 1318.5, 0.06, 6]);
+  }
+  const pads = C.map((p, i) => `<g class="pad" id="pd${i}" transform="translate(${p[0]} ${p[1]})"><path d="M0 0 L38 -14 A40 40 0 1 0 38 14 Z" transform="rotate(${(-90 + (360 / n) * i + 180).toFixed(1)})"/></g>`).join('');
+  const labels = C.map((p, i) => {
+    const a = ((-90 + (360 / n) * i) * Math.PI) / 180;
+    return `<text class="pn" x="${r3(cx + (R - 72) * Math.cos(a))}" y="${r3(cy + (R - 72) * Math.sin(a) + 11)}">${i + 1}</text>`;
+  }).join('');
+  const frog = `<g id="frog"><g class="frog">
+<path d="M-14 8 Q-34 14 -36 34 M14 8 Q34 14 36 34 M-12 -10 Q-30 -16 -32 -30 M12 -10 Q30 -16 32 -30" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/>
+<ellipse cx="0" cy="4" rx="19" ry="23" fill="currentColor"/><ellipse cx="0" cy="-18" rx="16" ry="12" fill="currentColor"/>
+<circle cx="-9" cy="-26" r="6.5" fill="currentColor"/><circle cx="9" cy="-26" r="6.5" fill="currentColor"/>
+<circle cx="-9" cy="-27" r="2.6" fill="#111"/><circle cx="9" cy="-27" r="2.6" fill="#111"/></g></g>`;
+  const popAt = T.cold ? -1 : T.popAt;
+  return {
+    html: `<svg class="pond" viewBox="0 0 1080 1920" width="1080" height="1920"><circle class="water" cx="${cx}" cy="${cy}" r="${R + 40}"/>
+${pads}${labels}<circle id="ring" class="ring" r="58" cx="0" cy="0"/>${frog}</svg>`,
+    css: `.pond{position:absolute;left:0;top:0;overflow:visible}
+.water{fill:#0b1a24;stroke:#1d3646;stroke-width:3}
+.pad path{fill:#1f2a1f;stroke:#6a7a6a;stroke-width:3}
+.pad.v path{fill:#4f7a1a;stroke:${LIME}}
+.pn{fill:#8a8a8a;font:600 30px 'Segoe UI',system-ui,sans-serif;text-anchor:middle}
+.pn.start{fill:#fff}
+.ring{fill:none;stroke:${RED};stroke-width:8;opacity:0}
+.frog{color:#f4f4f4}`,
+    js: `const C=${JSON.stringify(C)}, RUNS=${JSON.stringify(runs)}, N=${n}, CX=${cx}, CY=${cy}, R=${R}, POP=${popAt.toFixed(3)};
+const pds=[...Array(N)].map((_,i)=>document.getElementById('pd'+i)), frog=document.getElementById('frog'), ring=document.getElementById('ring'), pns=$('.pn');
+pns[0].classList.add('start');
+function scene(t){
+  let run=RUNS[0], done=null; for(const x of RUNS){ if(t>=x.t0) run=x; if(t>=x.t0+(x.path.length-1)*x.hop) done=x; }
+  const u=t-run.t0, H=run.path.length-1;
+  const s = u<0 ? 0 : Math.min(H, u/run.hop), k=Math.floor(s), f=s-k;
+  const fin = s>=H;
+  const seen=new Set(); for(let i=0;i<=Math.min(H,k);i++) seen.add(run.path[i]);
+  for(let i=0;i<N;i++){ const pop = POP<0 ? 1 : back((t-POP-0.2-i*0.04)/0.35);
+    pds[i].setAttribute('transform','translate('+C[i][0]+' '+C[i][1]+') scale('+Math.max(0,pop).toFixed(3)+')');
+    pds[i].classList.toggle('v', seen.has(i)); }
+  const a = run.path[Math.min(k,H)], b = run.path[Math.min(k+1,H)];
+  let ang0=-90+360/N*a, ang1=-90+360/N*b; if(ang1-ang0>180) ang1-=360; if(ang0-ang1>180) ang1+=360;
+  const g = fin ? 0 : ease(f), ang=(ang0+(ang1-ang0)*g)*Math.PI/180;
+  const x=CX+R*Math.cos(ang), y=CY+R*Math.sin(ang), lift = fin ? 0 : Math.sin(Math.PI*f);
+  const dir = ang1>=ang0 ? 1 : -1;
+  const fp = POP<0 ? 1 : back((t-POP-0.75)/0.35);
+  frog.setAttribute('transform','translate('+x.toFixed(1)+' '+(y-lift*18).toFixed(1)+') rotate('+(ang*180/Math.PI+90+(dir>0?90:-90)).toFixed(1)+') scale('+((1.05+lift*0.35)*Math.max(0,fp)).toFixed(3)+')');
+  frog.style.opacity = POP<0 ? 1 : cl((t-POP-0.75)/0.15);
+  if(fin && u < H*run.hop+0.85){ ring.setAttribute('cx',C[run.last][0]); ring.setAttribute('cy',C[run.last][1]); ring.style.opacity=cl((u-H*run.hop)/0.12); } else ring.style.opacity=0;
+  if(done) setSim(true, 'Last pad: <b class="bad">'+(done.last+1)+'</b>', false, '', 'last pads so far: '+done.lasts.map(x=>x+1).join(', ')); else setSim(false);
+}`,
+    sfx,
+    pops: T.cold ? [] : C.map((_, i) => T.popAt + 0.2 + i * 0.04),
+    ticks: [],
+    ok: P.seedOk(st),
+    state: st,
+  };
+}
+
+export const SCENES = { dice, ants, stick, coins, plane, queue, pond };
 export { esc };

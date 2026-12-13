@@ -1,0 +1,12 @@
+Ten fives, ten tens, and no change in the till.
+
+Twenty people queue for $5 tickets. Ten pay with a $5 note, ten with a $10. The till starts empty, and the order of the queue is random. What is the chance nobody ever has to wait for change?
+
+Comment your answer. It's in the pinned comment.
+Send this to the friend who'd say 1/2.
+
+Quant puzzle #25, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover.
+
+Practice free at Lemma Math: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #quantinterview
