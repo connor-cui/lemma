@@ -515,7 +515,7 @@ test.describe('placeholder signals (§8.6-25, -26)', () => {
 });
 
 test.describe('footer (§3.14)', () => {
-  test('mark + name, the promise, three links and the disclaimer', async ({ page }) => {
+  test('mark + name, the promise, five links and the disclaimer', async ({ page }) => {
     await page.goto('/');
     const f = page.locator('footer.footer');
     await expect(f.locator('svg.mark')).toHaveCount(1);
@@ -523,7 +523,10 @@ test.describe('footer (§3.14)', () => {
     await expect(f).toContainText(
       'Free contest math practice. No account; your answers stay on this device.',
     );
+    // Your progress and Diagnostic joined the footer in design batch 3 (344e149).
     await expect(f.getByRole('link')).toHaveText([
+      'Your progress',
+      'Diagnostic',
       'How difficulty works',
       'Where the problems come from',
       'Settings',

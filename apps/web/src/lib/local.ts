@@ -211,7 +211,13 @@ export async function logAttempts(items: readonly LogItem[], meta: LogMeta): Pro
   if (out.length > 0) {
     await saveAttempts(d, out);
     const gesture = meta.persist;
-    await onAttemptSaved(d, gesture ? { storage: { persist: () => gesture } } : {});
+    // Waited for at most a second: Firefox answers persist() only once the person responds to its
+    // permission prompt, and the attempt is already saved. Waiting longer would keep the form "saving"
+    // (and block what follows a save) until then; a late result is still recorded in meta when it arrives.
+    const recorded = onAttemptSaved(d, gesture ? { storage: { persist: () => gesture } } : {}).catch(
+      () => null,
+    );
+    await Promise.race([recorded, new Promise((r) => setTimeout(r, 1000))]);
   }
   return out;
 }

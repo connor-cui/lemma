@@ -19,7 +19,7 @@ async function axe(page: Page, label: string, skip: string[] = [], only?: string
 test('Tier C problem page: statement, choices, no hints, AoPS solution after resolving', async ({ page }) => {
   const { KEYS } = loadKeys();
   await page.goto('/p/amc10-1999z-3');
-  await expect(page.locator('h1')).toHaveText(/AMC 10.* #3/);
+  await expect(page.locator('h1')).toHaveText(/AMC 10.* Problem 3$/);
   await expect(page.locator('.problem-main .statement')).not.toBeEmpty();
   await expect(page.locator('.attribution')).toContainText('AoPS Wiki');
   await expect(page.getByRole('button', { name: 'Hint' })).toHaveCount(0);
@@ -33,7 +33,7 @@ test('Tier C problem page: statement, choices, no hints, AoPS solution after res
   await expect(sol).toHaveAttribute('href', /^https?:\/\/.+Problem_\d+$/);
   await expect(page.getByRole('button', { name: 'Show our solution' })).toHaveCount(0);
   // Prev/Next stay inside the exam.
-  await expect(page.getByRole('link', { name: /Next:.*#4/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Next:.* Problem 4$/ })).toBeVisible();
 });
 
 test('nav: Shuffle, Exams, Problems; the landing offers Shuffle problems', async ({ page }) => {
