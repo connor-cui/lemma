@@ -1,2 +1,3 @@
 - [Competitors covered](competitors_covered.md) — what was researched when, with follower/like counts to diff (last: viral launch post 2026-11-26)
 - [Research access limits](research_access_limits.md) — IG embed/captioned gives captions+likes; vidIQ for YouTube; TikTok not readable
+- [Viral quant reels](viral_quant_reels.md) — measured hits, common traits, puzzles already used (2026-12-13)
