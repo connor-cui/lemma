@@ -28,7 +28,9 @@ try {
   const tab = await (await browser.newContext({ viewport: { width: 1080, height: 1920 } })).newPage();
   await tab.goto(url(f));
   await tab.evaluate(() => document.fonts.ready);
-  await sharp(await tab.screenshot({ type: 'png' })).jpeg({ quality: 92 }).toFile(out);
+  await sharp(await tab.screenshot({ type: 'png' }))
+    .jpeg({ quality: 92 })
+    .toFile(out);
 } finally {
   await browser.close();
 }

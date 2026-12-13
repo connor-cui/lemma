@@ -215,7 +215,11 @@ test.describe('specimen (§8.7-30)', () => {
       expect(new Set(looks).size).toBe(1);
       expect(key?.answer).toMatch(/^[A-E]$/);
       // No graded state before an answer.
-      expect(await s.locator('.choices [class*="correct"], .choices [class*="wrong"], .choices [class*="tried"]').count()).toBe(0);
+      expect(
+        await s
+          .locator('.choices [class*="correct"], .choices [class*="wrong"], .choices [class*="tried"]')
+          .count(),
+      ).toBe(0);
       // Its real statement and figure, on the light plate.
       await expect(s.locator('.statement')).toContainText('Square');
       const plate = await s.locator('.plate').evaluate((e) => ({

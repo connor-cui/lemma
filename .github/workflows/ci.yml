@@ -41,6 +41,11 @@ jobs:
       - name: Lint
         run: corepack pnpm lint
 
+      # Typecheck needs the generated data (apps/web/src/data/generated, keys.generated.ts),
+      # which only the content build writes; it is git-ignored, so make it first.
+      - name: Generate content
+        run: corepack pnpm content:topics && corepack pnpm content:build
+
       - name: Typecheck
         run: |
           for p in packages/* tools/* apps/web e2e; do
@@ -117,7 +122,9 @@ jobs:
       - name: Enable corepack (pnpm 10.20.0)
         run: corepack enable
 
-      # node_modules is mounted read-only into the container (the image has no package manager run).
+      # node_modules is mounted read-only into the container (the image has no package manager run),
+      # so the tests use `--configLoader runner`: the default loader writes the bundled config to
+      # node_modules/.vite-temp, which fails on a read-only mount.
       - name: Install
         run: corepack pnpm install --frozen-lockfile
 
@@ -132,7 +139,7 @@ jobs:
             --cap-drop ALL --security-opt no-new-privileges \
             -e VITEST_CACHE_DIR=/tmp/vitest -v "$PWD:/work:ro" \
             --entrypoint node trainer-asy-sandbox \
-            node_modules/vitest/vitest.mjs run --root /work --dir tools/asy-sandbox/test
+            node_modules/vitest/vitest.mjs run --root /work --dir tools/asy-sandbox/test --configLoader runner
 
       - name: Documented render run (its self-check must pass; exit 0)
         run: |

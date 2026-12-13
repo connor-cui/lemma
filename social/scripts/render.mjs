@@ -189,7 +189,8 @@ function fromPostJson(name) {
   const s = meta.render;
   if (!s || s.kind !== 'carousel') return null;
   for (const k of ['problem', 'answer', 'hook', 'steps', 'your_turn'])
-    if (!s[k] || (k === 'steps' && !s.steps.length)) throw new Error(`${name}: post.json render.${k} is missing`);
+    if (!s[k] || (k === 'steps' && !s.steps.length))
+      throw new Error(`${name}: post.json render.${k} is missing`);
   const n = 1 + s.steps.length + (s.trap ? 1 : 0) + 1;
   const want = Array.from({ length: n }, (_, i) => (i === 0 ? 'post.jpg' : `slide-${i + 1}.jpg`));
   if (n > 10) throw new Error(`${name}: ${n} slides (max 10)`);

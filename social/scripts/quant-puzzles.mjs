@@ -30,7 +30,16 @@ export const PUZZLES = {
       'What is the probability that the total is a multiple of six?',
       BYE,
     ],
-    keys: [HOOK_KEYS, ['twelve'], ['six'], ['three', 'quarters'], ['fair'], ['two', 'five'], ['multiple', 'of', 'six'], []],
+    keys: [
+      HOOK_KEYS,
+      ['twelve'],
+      ['six'],
+      ['three', 'quarters'],
+      ['fair'],
+      ['two', 'five'],
+      ['multiple', 'of', 'six'],
+      [],
+    ],
     popLine: 1,
     rows: [
       { line: 2, faces: [6, 6, 3], odds: [1, 1, 1, 1, 1, 5], label: '\\(P(6) = \\dfrac12\\)' },
@@ -43,7 +52,12 @@ export const PUZZLES = {
       st.n++;
       const hit = total % 6 === 0;
       if (hit) st.hits++;
-      return { l: `Total <b class="${hit ? 'hit' : ''}">${total}</b>`, hit, ok: hit ? 'multiple of 6' : '', r: `${st.hits} of ${st.n} rolls` };
+      return {
+        l: `Total <b class="${hit ? 'hit' : ''}">${total}</b>`,
+        hit,
+        ok: hit ? 'multiple of 6' : '',
+        r: `${st.hits} of ${st.n} rolls`,
+      };
     },
     seedOk: (st) => st.hits >= 1 && st.hits <= 2,
     answer:
@@ -91,11 +105,20 @@ export const PUZZLES = {
     step: 0.42,
     trial(faces, st) {
       const six = faces.includes(6);
-      if (!six) return { l: '<span class="dim">no six, roll again</span>', hit: false, r: st.n ? `${st.hits} of ${st.n} rolls with a six` : '' };
+      if (!six)
+        return {
+          l: '<span class="dim">no six, roll again</span>',
+          hit: false,
+          r: st.n ? `${st.hits} of ${st.n} rolls with a six` : '',
+        };
       st.n++;
       const both = faces[0] === 6 && faces[1] === 6;
       if (both) st.hits++;
-      return { l: both ? '<b class="hit">Double six</b>' : '<b>One six</b>', hit: both, r: `${st.hits} of ${st.n} rolls with a six` };
+      return {
+        l: both ? '<b class="hit">Double six</b>' : '<b>One six</b>',
+        hit: both,
+        r: `${st.hits} of ${st.n} rolls with a six`,
+      };
     },
     seedOk: (st) => st.n >= 3 && st.hits === 0,
     answer:
@@ -138,7 +161,12 @@ export const PUZZLES = {
     keys: [HOOK_KEYS, ['fair', 'coin'], ['two', 'heads', 'in', 'a', 'row'], ['on', 'average'], []],
     popLine: 1,
     simLine: 2,
-    seedOk: (st) => st.lens.length >= 3 && st.maxLen <= 24 && st.lens.some((x) => x >= 7) && st.lens.some((x) => x <= 3) && !st.lens.includes(6),
+    seedOk: (st) =>
+      st.lens.length >= 3 &&
+      st.maxLen <= 24 &&
+      st.lens.some((x) => x >= 7) &&
+      st.lens.some((x) => x <= 3) &&
+      !st.lens.includes(6),
     answer:
       '6. Let E be the expected number of flips. A first flip of tails wastes one flip: E + 1. Heads then tails wastes two: E + 2. Heads then heads is done in 2. So E = (1/2)(E + 1) + (1/4)(E + 2) + (1/4)(2), which gives E = 6. The tempting answer is 4 (two heads have a 1 in 4 chance on any two flips), but a near miss (H then T) sends you all the way back to the start, which is why it takes longer.',
     wrong: '4',
@@ -157,7 +185,13 @@ export const PUZZLES = {
       'So which total comes up more often: nine, or ten?',
       BYE,
     ],
-    keys: [HOOK_KEYS, ['three', 'fair', 'dice'], ['six', 'different', 'combinations'], ['nine', 'or', 'ten'], []],
+    keys: [
+      HOOK_KEYS,
+      ['three', 'fair', 'dice'],
+      ['six', 'different', 'combinations'],
+      ['nine', 'or', 'ten'],
+      [],
+    ],
     popLine: 1,
     rows: [{ line: 2, faces: [3, 2, 4] }],
     step: 0.34,
@@ -167,7 +201,11 @@ export const PUZZLES = {
       st.c9 = (st.c9 || 0) + (total === 9 ? 1 : 0);
       st.c10 = (st.c10 || 0) + (total === 10 ? 1 : 0);
       const hit = total === 9 || total === 10;
-      return { l: `Total <b class="${hit ? 'hit' : ''}">${total}</b>`, hit, r: `nine: ${st.c9} &nbsp; ten: ${st.c10} &nbsp; (${st.n} rolls)` };
+      return {
+        l: `Total <b class="${hit ? 'hit' : ''}">${total}</b>`,
+        hit,
+        r: `nine: ${st.c9} &nbsp; ten: ${st.c10} &nbsp; (${st.n} rolls)`,
+      };
     },
     seedOk: (st) => st.c9 >= 1 && st.c9 === st.c10,
     answer:
@@ -210,7 +248,12 @@ export const PUZZLES = {
     keys: [HOOK_KEYS, ['fair', 'coin'], ['heads', 'then', 'tails'], ['on', 'average'], []],
     popLine: 1,
     simLine: 2,
-    seedOk: (st) => st.lens.length >= 3 && st.maxLen <= 16 && st.lens.some((x) => x >= 6) && st.lens.some((x) => x <= 3) && !st.lens.includes(4),
+    seedOk: (st) =>
+      st.lens.length >= 3 &&
+      st.maxLen <= 16 &&
+      st.lens.some((x) => x >= 6) &&
+      st.lens.some((x) => x <= 3) &&
+      !st.lens.includes(4),
     answer:
       '4. Wait for the first heads: 2 flips on average. After that, any heads keeps you exactly where you are (you still have a heads to build on), so you just wait for the first tails: 2 more flips. 2 + 2 = 4. Heads, heads takes 6, because a tails there sends you all the way back to the start.',
     wrong: '6',
@@ -238,7 +281,11 @@ export const PUZZLES = {
       st.n++;
       const hit = prod % 2 === 0;
       if (hit) st.hits++;
-      return { l: `Product <b class="${hit ? 'hit' : ''}">${prod}</b>`, hit, r: `${st.hits} even in ${st.n} rolls` };
+      return {
+        l: `Product <b class="${hit ? 'hit' : ''}">${prod}</b>`,
+        hit,
+        r: `${st.hits} even in ${st.n} rolls`,
+      };
     },
     seedOk: (st) => st.n >= 6 && st.n - st.hits >= 1 && st.n - st.hits <= 2 && st.hits * 8 !== st.n * 7,
     answer:
@@ -289,10 +336,15 @@ export const PUZZLES = {
       const hit = faces[0] > faces[1];
       if (hit) st.hits++;
       if (faces[0] === faces[1]) st.ties = (st.ties || 0) + 1;
-      const l = hit ? '<b class="hit">First is bigger</b>' : faces[0] === faces[1] ? '<b>Tie</b>' : '<b>Second is bigger</b>';
+      const l = hit
+        ? '<b class="hit">First is bigger</b>'
+        : faces[0] === faces[1]
+          ? '<b>Tie</b>'
+          : '<b>Second is bigger</b>';
       return { l, hit, r: `${st.hits} wins in ${st.n} rolls` };
     },
-    seedOk: (st) => st.n >= 5 && st.ties >= 1 && st.hits >= 1 && st.hits * 2 !== st.n && st.hits * 12 !== st.n * 5,
+    seedOk: (st) =>
+      st.n >= 5 && st.ties >= 1 && st.hits >= 1 && st.hits * 2 !== st.n && st.hits * 12 !== st.n * 5,
     answer:
       '5/12. Six of the 36 rolls are ties. The other 30 split evenly between "first bigger" and "second bigger", so the first die wins in 15 of 36 = 5/12. (1/2 forgets the ties.)',
     wrong: '1/2',
@@ -316,12 +368,21 @@ export const PUZZLES = {
     rows: [{ line: 2, faces: [3, 4] }],
     step: 0.42,
     trial(faces, st) {
-      if (faces[0] === faces[1]) return { l: '<span class="dim">doubles, roll again</span>', hit: false, r: st.n ? `${st.hits} sevens in ${st.n} rolls` : '' };
+      if (faces[0] === faces[1])
+        return {
+          l: '<span class="dim">doubles, roll again</span>',
+          hit: false,
+          r: st.n ? `${st.hits} sevens in ${st.n} rolls` : '',
+        };
       st.n++;
       const sum = faces[0] + faces[1];
       const hit = sum === 7;
       if (hit) st.hits++;
-      return { l: `Sum <b class="${hit ? 'hit' : ''}">${sum}</b>`, hit, r: `${st.hits} sevens in ${st.n} rolls` };
+      return {
+        l: `Sum <b class="${hit ? 'hit' : ''}">${sum}</b>`,
+        hit,
+        r: `${st.hits} sevens in ${st.n} rolls`,
+      };
     },
     seedOk: (st) => st.n >= 4 && st.hits >= 1 && st.hits * 5 !== st.n && st.hits * 6 !== st.n,
     answer:
@@ -352,7 +413,11 @@ export const PUZZLES = {
       const hit = Number.isInteger(Math.sqrt(prod));
       if (hit) st.hits++;
       if (hit && faces[0] !== faces[1]) st.mixed = (st.mixed || 0) + 1;
-      return { l: `Product <b class="${hit ? 'hit' : ''}">${prod}</b>`, hit, r: `${st.hits} squares in ${st.n} rolls` };
+      return {
+        l: `Product <b class="${hit ? 'hit' : ''}">${prod}</b>`,
+        hit,
+        r: `${st.hits} squares in ${st.n} rolls`,
+      };
     },
     seedOk: (st) => st.n >= 5 && st.hits >= 1 && !st.mixed && st.hits * 9 !== st.n * 2,
     answer:
@@ -375,7 +440,12 @@ export const PUZZLES = {
     keys: [HOOK_KEYS, ['fair', 'coin'], ['three', 'heads', 'in', 'a', 'row'], ['on', 'average'], []],
     popLine: 1,
     simLine: 2,
-    seedOk: (st) => st.lens.length >= 2 && st.maxLen <= 22 && st.lens.some((x) => x >= 9) && !st.lens.includes(14) && !st.lens.includes(8),
+    seedOk: (st) =>
+      st.lens.length >= 2 &&
+      st.maxLen <= 22 &&
+      st.lens.some((x) => x >= 9) &&
+      !st.lens.includes(14) &&
+      !st.lens.includes(8),
     answer:
       '14. First get two heads in a row: 6 flips on average. Then flip once more. Half the time it is heads and you are done; half the time it is tails and you are back at the start. So E = 6 + 1 + E/2, which gives E = 14. (8 is the tempting answer: three heads have a 1 in 8 chance on any three flips.)',
     wrong: '8',
@@ -402,7 +472,11 @@ export const PUZZLES = {
       st.n++;
       const hit = new Set(faces).size === 3;
       if (hit) st.hits++;
-      return { l: hit ? '<b class="hit">All different</b>' : '<b>A repeat</b>', hit, r: `${st.hits} wins in ${st.n} rolls` };
+      return {
+        l: hit ? '<b class="hit">All different</b>' : '<b>A repeat</b>',
+        hit,
+        r: `${st.hits} wins in ${st.n} rolls`,
+      };
     },
     seedOk: (st) => st.n >= 6 && st.hits >= 2 && st.n - st.hits >= 2 && st.hits * 9 !== st.n * 5,
     answer:
@@ -433,9 +507,14 @@ export const PUZZLES = {
       st.n++;
       const hit = faces.includes(6);
       if (hit) st.hits++;
-      return { l: hit ? '<b class="hit">A six</b>' : '<b>No six</b>', hit, r: `${st.hits} wins in ${st.n} rolls` };
+      return {
+        l: hit ? '<b class="hit">A six</b>' : '<b>No six</b>',
+        hit,
+        r: `${st.hits} wins in ${st.n} rolls`,
+      };
     },
-    seedOk: (st) => st.n >= 6 && st.hits >= 1 && st.n - st.hits >= 3 && st.hits * 3 !== st.n && st.hits * 36 !== st.n * 11,
+    seedOk: (st) =>
+      st.n >= 6 && st.hits >= 1 && st.n - st.hits >= 3 && st.hits * 3 !== st.n && st.hits * 36 !== st.n * 11,
     answer:
       '11/36. Count the rolls with no six: 5 x 5 = 25 of 36. Everything else has a six: 36 - 25 = 11, so 11/36. The tempting 1/6 + 1/6 = 1/3 counts double six twice.',
     wrong: '1/3',
@@ -463,9 +542,14 @@ export const PUZZLES = {
       const sum = faces[0] + faces[1];
       const hit = [2, 3, 5, 7, 11].includes(sum);
       if (hit) st.hits++;
-      return { l: `Sum <b class="${hit ? 'hit' : ''}">${sum}</b>`, hit, r: `${st.hits} primes in ${st.n} rolls` };
+      return {
+        l: `Sum <b class="${hit ? 'hit' : ''}">${sum}</b>`,
+        hit,
+        r: `${st.hits} primes in ${st.n} rolls`,
+      };
     },
-    seedOk: (st) => st.n >= 6 && st.hits >= 2 && st.n - st.hits >= 2 && st.hits * 2 !== st.n && st.hits * 12 !== st.n * 5,
+    seedOk: (st) =>
+      st.n >= 6 && st.hits >= 2 && st.n - st.hits >= 2 && st.hits * 2 !== st.n && st.hits * 12 !== st.n * 5,
     answer:
       '5/12. The prime sums are 2, 3, 5, 7 and 11. They come up in 1 + 2 + 4 + 6 + 2 = 15 of the 36 rolls: 15/36 = 5/12. Five of the eleven possible sums are prime, but the sums are not equally likely.',
     wrong: '5/11',
@@ -492,9 +576,14 @@ export const PUZZLES = {
       st.n++;
       const hit = Math.abs(faces[0] - faces[1]) === 1;
       if (hit) st.hits++;
-      return { l: hit ? '<b class="hit">One apart</b>' : '<b>Not one apart</b>', hit, r: `${st.hits} wins in ${st.n} rolls` };
+      return {
+        l: hit ? '<b class="hit">One apart</b>' : '<b>Not one apart</b>',
+        hit,
+        r: `${st.hits} wins in ${st.n} rolls`,
+      };
     },
-    seedOk: (st) => st.n >= 6 && st.hits >= 1 && st.n - st.hits >= 2 && st.hits * 3 !== st.n && st.hits * 18 !== st.n * 5,
+    seedOk: (st) =>
+      st.n >= 6 && st.hits >= 1 && st.n - st.hits >= 2 && st.hits * 3 !== st.n && st.hits * 18 !== st.n * 5,
     answer:
       '5/18. There are 5 neighbouring pairs (1-2, 2-3, 3-4, 4-5, 5-6), and each can land in either order: 10 of 36 rolls = 5/18. (1/3 is the tempting guess.)',
     wrong: '1/3',
@@ -522,9 +611,14 @@ export const PUZZLES = {
       const prod = faces[0] * faces[1];
       const hit = prod % 2 === 1;
       if (hit) st.hits++;
-      return { l: `Product <b class="${hit ? 'hit' : ''}">${prod}</b>`, hit, r: `${st.hits} odd in ${st.n} rolls` };
+      return {
+        l: `Product <b class="${hit ? 'hit' : ''}">${prod}</b>`,
+        hit,
+        r: `${st.hits} odd in ${st.n} rolls`,
+      };
     },
-    seedOk: (st) => st.n >= 6 && st.hits >= 1 && st.n - st.hits >= 2 && st.hits * 4 !== st.n && st.hits * 2 !== st.n,
+    seedOk: (st) =>
+      st.n >= 6 && st.hits >= 1 && st.n - st.hits >= 2 && st.hits * 4 !== st.n && st.hits * 2 !== st.n,
     answer:
       '1/4. A product is odd only when both numbers are odd: 1/2 x 1/2 = 1/4. One even number anywhere makes the whole product even. (1/2 is the tempting guess.)',
     wrong: '1/2',
@@ -551,7 +645,11 @@ export const PUZZLES = {
       st.n++;
       const hit = faces[0] === faces[1] && faces[1] === faces[2];
       if (hit) st.hits++;
-      return { l: hit ? '<b class="hit">Three of a kind</b>' : '<b>Not all the same</b>', hit, r: `${st.hits} wins in ${st.n} rolls` };
+      return {
+        l: hit ? '<b class="hit">Three of a kind</b>' : '<b>Not all the same</b>',
+        hit,
+        r: `${st.hits} wins in ${st.n} rolls`,
+      };
     },
     seedOk: (st) => st.n >= 8 && st.hits <= 1,
     answer:
@@ -580,9 +678,14 @@ export const PUZZLES = {
       st.n++;
       const hit = faces.includes(6);
       if (hit) st.hits++;
-      return { l: hit ? '<b class="hit">A six</b>' : '<b>No six</b>', hit, r: `${st.hits} wins in ${st.n} rolls` };
+      return {
+        l: hit ? '<b class="hit">A six</b>' : '<b>No six</b>',
+        hit,
+        r: `${st.hits} wins in ${st.n} rolls`,
+      };
     },
-    seedOk: (st) => st.n >= 6 && st.hits >= 2 && st.n - st.hits >= 2 && st.hits * 3 !== st.n * 2 && st.hits * 2 !== st.n,
+    seedOk: (st) =>
+      st.n >= 6 && st.hits >= 2 && st.n - st.hits >= 2 && st.hits * 3 !== st.n * 2 && st.hits * 2 !== st.n,
     answer:
       '671/1296, about 51.8%: just better than a coin flip. No six on four dice has probability (5/6)^4 = 625/1296, so at least one six is 671/1296. The tempting 4 x 1/6 = 2/3 counts rolls with several sixes more than once. This exact bet won the Chevalier de Méré money in the 1600s.',
     wrong: '2/3',
@@ -645,10 +748,23 @@ export const PUZZLES = {
       'What is the chance the last person gets their own seat?',
       BYE,
     ],
-    keys: [HOOK_KEYS, ['hundred', 'people'], ['random', 'seat'], ['random', 'free', 'one'], ['last', 'person'], []],
+    keys: [
+      HOOK_KEYS,
+      ['hundred', 'people'],
+      ['random', 'seat'],
+      ['random', 'free', 'one'],
+      ['last', 'person'],
+      [],
+    ],
     popLine: 1,
     simLine: 2,
-    seedOk: (st) => st.n >= 3 && st.hits >= 1 && st.hits * 2 !== st.n && st.hits * 8 !== st.n && st.first !== 0 && st.chain >= 1,
+    seedOk: (st) =>
+      st.n >= 3 &&
+      st.hits >= 1 &&
+      st.hits * 2 !== st.n &&
+      st.hits * 8 !== st.n &&
+      st.first !== 0 &&
+      st.chain >= 1,
     answer:
       '1/2. Watch the first time anyone sits in seat 1 or seat 100. Every random pick until then is equally likely to land on either one. If seat 1 goes first, everyone after, including the last person, gets their own seat; if seat 100 goes first, the last person cannot. So it is a coin flip: 1/2, for 100 seats or for 8. (1/100 is the tempting answer.)',
     wrong: '1/100',

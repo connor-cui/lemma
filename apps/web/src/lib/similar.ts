@@ -75,5 +75,7 @@ export function similarTo(p: ProblemAny, d: number, k = 3): Similar[] {
     scored.push({ r, s });
   }
   scored.sort((a, b) => b.s - a.s || a.r.slug.localeCompare(b.r.slug));
-  return scored.slice(0, k).map(({ r }) => ({ slug: r.slug, name: r.name, topics: r.topics, d: r.d, state: r.state }));
+  return scored
+    .slice(0, k)
+    .map(({ r }) => ({ slug: r.slug, name: r.name, topics: r.topics, d: r.d, state: r.state }));
 }

@@ -24,15 +24,43 @@ const r3 = (x) => +x.toFixed(3);
 // ---------------------------------------------------------------- dice
 const PIPS = {
   1: [[50, 50]],
-  2: [[28, 28], [72, 72]],
-  3: [[28, 28], [50, 50], [72, 72]],
-  4: [[28, 28], [72, 28], [28, 72], [72, 72]],
-  5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]],
-  6: [[28, 26], [72, 26], [28, 50], [72, 50], [28, 74], [72, 74]],
+  2: [
+    [28, 28],
+    [72, 72],
+  ],
+  3: [
+    [28, 28],
+    [50, 50],
+    [72, 72],
+  ],
+  4: [
+    [28, 28],
+    [72, 28],
+    [28, 72],
+    [72, 72],
+  ],
+  5: [
+    [28, 28],
+    [72, 28],
+    [50, 50],
+    [28, 72],
+    [72, 72],
+  ],
+  6: [
+    [28, 26],
+    [72, 26],
+    [28, 50],
+    [72, 50],
+    [28, 74],
+    [72, 74],
+  ],
 };
 function dieSvg(n, k) {
   const pips = [1, 2, 3, 4, 5, 6]
-    .map((f) => `<g class="f" data-f="${f}"${f === n ? '' : ' style="display:none"'}>${PIPS[f].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8.2" fill="url(#pip)"/>`).join('')}</g>`)
+    .map(
+      (f) =>
+        `<g class="f" data-f="${f}"${f === n ? '' : ' style="display:none"'}>${PIPS[f].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8.2" fill="url(#pip)"/>`).join('')}</g>`,
+    )
     .join('');
   const rot = (((k * 7919) % 15) - 7) * 0.9;
   return `<svg class="die" viewBox="-6 -6 112 112" style="--r:${rot.toFixed(1)}deg">
@@ -73,7 +101,9 @@ function dice(P, T, r) {
   const labels = P.rows
     .filter((row) => row.label)
     .map(
-      (row) => `<div class="lab" data-hi="${T.starts[row.line].toFixed(3)}" data-lo="${lineEnd(T, row.line).toFixed(3)}" style="left:${labelX}px;top:${TOP + P.rows.indexOf(row) * ROW + DIE / 2}px">
+      (
+        row,
+      ) => `<div class="lab" data-hi="${T.starts[row.line].toFixed(3)}" data-lo="${lineEnd(T, row.line).toFixed(3)}" style="left:${labelX}px;top:${TOP + P.rows.indexOf(row) * ROW + DIE / 2}px">
 <div class="arrow" data-grow="${T.starts[row.line].toFixed(3)}"><i></i><b></b></div>
 <div class="write m" data-write="${(T.starts[row.line] + 0.3).toFixed(3)}" data-dur="0.8">${tex(row.label)}</div></div>`,
     )
@@ -83,14 +113,18 @@ function dice(P, T, r) {
   const pick = (odds) => {
     const sum = odds.reduce((a, b) => a + b, 0);
     let x = r() * sum;
-    for (let f = 0; f < 6; f++) if ((x -= odds[f]) < 0) return f + 1;
+    for (let f = 0; f < 6; f++) {
+      x -= odds[f];
+      if (x < 0) return f + 1;
+    }
     return 6;
   };
   const anyFace = () => 1 + Math.floor(r() * 6);
   const rest = P.rows.flatMap((row) => row.faces);
   const ev = [];
   const tumbleEnd = T.cold ? T.starts[P.popLine] + 0.3 : T.popAt + 1.35;
-  for (let t = T.popAt + (T.cold ? 0 : 0.15); t < tumbleEnd; t += 0.09) ev.push({ t, faces: rest.map(anyFace), shake: 1 });
+  for (let t = T.popAt + (T.cold ? 0 : 0.15); t < tumbleEnd; t += 0.09)
+    ev.push({ t, faces: rest.map(anyFace), shake: 1 });
   ev.push({ t: tumbleEnd, faces: rest });
   const st = { n: 0, hits: 0 };
   const q0 = T.starts[P.simLine ?? T.starts.length - 2];
@@ -325,11 +359,16 @@ function coins(P, T, r) {
   }
   const sfx = [];
   for (const tr of tries) {
-    for (let i = 0; i < tr.seq.length; i++) sfx.push([tr.t0 + i * FLIP + 0.12, tr.seq[i] === 'H' ? 1900 : 1500, 0.04, 30]);
-    sfx.push([tr.t0 + tr.seq.length * FLIP, 1046.5, 0.08, 6], [tr.t0 + tr.seq.length * FLIP + 0.08, 1318.5, 0.06, 6]);
+    for (let i = 0; i < tr.seq.length; i++)
+      sfx.push([tr.t0 + i * FLIP + 0.12, tr.seq[i] === 'H' ? 1900 : 1500, 0.04, 30]);
+    sfx.push(
+      [tr.t0 + tr.seq.length * FLIP, 1046.5, 0.08, 6],
+      [tr.t0 + tr.seq.length * FLIP + 0.08, 1318.5, 0.06, 6],
+    );
   }
   const popAt = T.cold ? -1 : T.popAt;
-  const slot = (i) => `<div class="coin" id="cn${i}" style="left:${X0 + (i % PER) * (SZ + GAP)}px;top:${Y0 + Math.floor(i / PER) * (SZ + 24)}px"><span></span></div>`;
+  const slot = (i) =>
+    `<div class="coin" id="cn${i}" style="left:${X0 + (i % PER) * (SZ + GAP)}px;top:${Y0 + Math.floor(i / PER) * (SZ + 24)}px"><span></span></div>`;
   return {
     html: `<div class="big" id="big"><span>H</span></div>${[...Array(PER * 3)].map((_, i) => slot(i)).join('')}`,
     css: `.coin,.big{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Segoe UI',system-ui,sans-serif;font-weight:800;opacity:0;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 6px 12px rgba(0,0,0,.5)}
@@ -363,7 +402,6 @@ function scene(t){
   };
 }
 
-
 // ---------------------------------------------------------------- people boarding a plane (lost boarding pass)
 // White pictogram people (the reference look, owner 2026-12-12) queue under a row of seats, then board one by
 // one; person 1 sits anywhere, the rest take their own seat or a random free one. Runs repeat live.
@@ -373,17 +411,22 @@ export const PERSON = (cls = '', id = '') =>
 <rect x="-19" y="8" width="16" height="56" rx="7"/><rect x="3" y="8" width="16" height="56" rx="7"/></g>`;
 function plane(P, T, r) {
   const n = P.n || 8;
-  const SW = 96, GAP = 22, L = Math.round((1080 - (n * SW + (n - 1) * GAP)) / 2);
+  const SW = 96,
+    GAP = 22,
+    L = Math.round((1080 - (n * SW + (n - 1) * GAP)) / 2);
   const X = [...Array(n)].map((_, i) => L + SW / 2 + i * (SW + GAP));
-  const SY = 560, QY = 860; // seated figure centre, queue figure centre
-  const STEP = 0.24, HOLD = 0.75;
+  const SY = 560,
+    QY = 860; // seated figure centre, queue figure centre
+  const STEP = 0.24,
+    HOLD = 0.75;
   const D = n * STEP + HOLD;
   const t0 = simStart(P, T);
   const runs = [];
   const st = { n: 0, hits: 0, chain: 0 };
   for (let t = t0; t + n * STEP + 0.3 <= simEnd(T) + 0.25; t += D + 0.2) {
     const free = new Set(X.map((_, i) => i));
-    const seat = [], rand = [];
+    const seat = [],
+      rand = [];
     for (let k = 0; k < n; k++) {
       let s;
       if (k > 0 && free.has(k)) s = k;
@@ -405,14 +448,21 @@ function plane(P, T, r) {
   const pops = T.cold ? [] : X.map((_, i) => T.popAt + 0.25 + i * 0.07);
   const sfx = [];
   for (const run of runs) {
-    for (let k = 0; k < n; k++) sfx.push([run.t0 + k * STEP + 0.18, run.rand.includes(k) ? 520 : 880, 0.035, 30]);
+    for (let k = 0; k < n; k++)
+      sfx.push([run.t0 + k * STEP + 0.18, run.rand.includes(k) ? 520 : 880, 0.035, 30]);
     const e = run.t0 + n * STEP;
     if (run.hit) sfx.push([e, 1046.5, 0.08, 6], [e + 0.08, 1318.5, 0.06, 6]);
     else sfx.push([e, 160, 0.12, 9]);
   }
-  const seats = X.map((x, i) => `<g class="seat" transform="translate(${x} ${SY})"><rect x="-${SW / 2}" y="-70" width="${SW}" height="118" rx="18"/><rect class="back" x="-${SW / 2 - 8}" y="-62" width="${SW - 16}" height="22" rx="8"/><text y="98">${i + 1}</text></g>`).join('');
+  const seats = X.map(
+    (x, i) =>
+      `<g class="seat" transform="translate(${x} ${SY})"><rect x="-${SW / 2}" y="-70" width="${SW}" height="118" rx="18"/><rect class="back" x="-${SW / 2 - 8}" y="-62" width="${SW - 16}" height="22" rx="8"/><text y="98">${i + 1}</text></g>`,
+  ).join('');
   const people = X.map((_, i) => PERSON('', 'p' + i)).join('');
-  const tags = X.map((x, i) => `<text class="tk${i === 0 ? ' lost' : ''}" id="tk${i}" x="${x}" y="${QY + 112}">${i === 0 ? '?' : '#' + (i + 1)}</text>`).join('');
+  const tags = X.map(
+    (x, i) =>
+      `<text class="tk${i === 0 ? ' lost' : ''}" id="tk${i}" x="${x}" y="${QY + 112}">${i === 0 ? '?' : '#' + (i + 1)}</text>`,
+  ).join('');
   const popAt = T.cold ? -1 : T.popAt;
   return {
     html: `<svg class="plane" viewBox="0 0 1080 1920" width="1080" height="1920">

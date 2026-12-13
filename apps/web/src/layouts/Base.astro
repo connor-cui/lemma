@@ -41,7 +41,16 @@ interface Props {
   title?: string;
   description?: string;
   /** Which top-level section is current, for aria-current in the nav. */
-  section?: 'home' | 'shuffle' | 'mini' | 'exams' | 'problems' | 'progress' | 'diagnostic' | 'about' | 'settings';
+  section?:
+    | 'home'
+    | 'shuffle'
+    | 'mini'
+    | 'exams'
+    | 'problems'
+    | 'progress'
+    | 'diagnostic'
+    | 'about'
+    | 'settings';
   /** Show the CONTRACTS fixture-key line. */
   fixtureKeys?: boolean;
   /** Not for search engines (404, offline): robots noindex, and no canonical / og:url (WB-08). */

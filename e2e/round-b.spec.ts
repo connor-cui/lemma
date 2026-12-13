@@ -94,10 +94,16 @@ test.describe('no service worker (offline mode off, 2026-11-22)', () => {
     await page.goto('/p/o-0002');
     await expect(page.locator('h1')).toHaveText('Original problem 2');
     await page.waitForLoadState('load');
-    expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
+    expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(
+      0,
+    );
     expect(await page.evaluate(async () => (await caches.keys()).length)).toBe(0);
     await context.route(`${origin}/p/o-0002`, (r) =>
-      r.fulfill({ status: 404, contentType: 'text/html', body: '<!doctype html><title>Not found</title><h1>Gone</h1>' }),
+      r.fulfill({
+        status: 404,
+        contentType: 'text/html',
+        body: '<!doctype html><title>Not found</title><h1>Gone</h1>',
+      }),
     );
     const gone = await page.goto('/p/o-0002');
     expect(gone?.status()).toBe(404);
@@ -294,9 +300,9 @@ test('Take as exam: answers changed after time is up are graded but not counted 
   // 1 correct in time + 24 blanks = 6 + 36; row 2 (correct, but late) counts as a blank.
   await expect(page.getByTestId('score')).toContainText('42');
   await expect(page.getByTestId('late-note')).toContainText(
-    "1 answer came after time was up, so it doesn’t count",
+    '1 answer came after time was up, so it doesn’t count',
   );
-  await expect(page.getByTestId('late-note')).toContainText("you’d have scored 46.5");
+  await expect(page.getByTestId('late-note')).toContainText('you’d have scored 46.5');
   await expect(page.getByTestId('late-2')).toContainText('after time');
   await expect(page.getByTestId('summary')).toBeVisible();
   // The exam is logged at most at its limit, and the late row as a timeout (never clean).

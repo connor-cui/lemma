@@ -83,13 +83,13 @@ export function renderMusic({ seconds, mood = 'calm', seed = 1 }) {
   const env = (tau, attack, decay) => Math.min(1, tau / attack) * Math.exp(-decay * tau);
 
   // electric piano: sine with soft bell partials and a slow tremolo
-  const keys = (f, gain, pan, len, decay) =>
-    (at) =>
-      add(at, len, gain, pan, (tau) => {
-        const w = 2 * Math.PI * f * tau;
-        const bell = 0.22 * Math.sin(2 * w) * Math.exp(-6 * tau) + 0.06 * Math.sin(3.01 * w) * Math.exp(-9 * tau);
-        return (Math.sin(w) + bell) * env(tau, 0.006, decay) * (1 - 0.08 * Math.sin(2 * Math.PI * 4.5 * tau));
-      });
+  const keys = (f, gain, pan, len, decay) => (at) =>
+    add(at, len, gain, pan, (tau) => {
+      const w = 2 * Math.PI * f * tau;
+      const bell =
+        0.22 * Math.sin(2 * w) * Math.exp(-6 * tau) + 0.06 * Math.sin(3.01 * w) * Math.exp(-9 * tau);
+      return (Math.sin(w) + bell) * env(tau, 0.006, decay) * (1 - 0.08 * Math.sin(2 * Math.PI * 4.5 * tau));
+    });
 
   const kick = (at, gain) => {
     let ph = 0;
@@ -120,11 +120,15 @@ export function renderMusic({ seconds, mood = 'calm', seed = 1 }) {
     // keys: calm holds the chord with a re-strike on the "and" of 2; launch plays syncopated stabs
     const hits = launch ? [0, 0.75, 1.5, 2.5, 3.25] : [0, 1.5];
     for (const b of last ? [0] : hits)
-      chord.forEach((m, k) =>
-        keys(hz(m) * (1 + (k - 2) * 0.0007), launch ? 0.055 : 0.06, (k - 2) * 0.25, last ? BAR : 1.6, launch ? 2.6 : 1.1)(
-          t + b * BEAT + k * (launch ? 0 : 0.012),
-        ),
-      );
+      chord.forEach((m, k) => {
+        keys(
+          hz(m) * (1 + (k - 2) * 0.0007),
+          launch ? 0.055 : 0.06,
+          (k - 2) * 0.25,
+          last ? BAR : 1.6,
+          launch ? 2.6 : 1.1,
+        )(t + b * BEAT + k * (launch ? 0 : 0.012));
+      });
 
     // bass: root on 1, a passing octave/fifth later in the bar
     const bassAt = launch ? [0, 1.5, 2, 3.5] : [0, 2.5];
@@ -141,7 +145,8 @@ export function renderMusic({ seconds, mood = 'calm', seed = 1 }) {
         for (let b = 0; b < 4; b++) kick(t + b * BEAT, 0.7);
         snare(t + BEAT, 0.28);
         snare(t + 3 * BEAT, 0.28);
-        for (let e = 0; e < 8; e++) hiss(t + e * BEAT * 0.5, 0.08, e % 2 ? 0.14 : 0.05, e % 2 ? 0.35 : -0.35, 55);
+        for (let e = 0; e < 8; e++)
+          hiss(t + e * BEAT * 0.5, 0.08, e % 2 ? 0.14 : 0.05, e % 2 ? 0.35 : -0.35, 55);
       } else {
         kick(t, 0.45);
         kick(t + 1.75 * BEAT, 0.3);
@@ -160,7 +165,9 @@ export function renderMusic({ seconds, mood = 'calm', seed = 1 }) {
         const f = hz(SCALE[idx] + (launch ? 0 : -12));
         add(t + s * BEAT * 0.5, 0.9, launch ? 0.07 : 0.05, launch ? 0.2 : -0.2, (tau) => {
           const w = 2 * Math.PI * f * tau;
-          return (Math.sin(w) + 0.3 * Math.sin(2 * w) * Math.exp(-10 * tau)) * env(tau, 0.004, launch ? 5 : 4);
+          return (
+            (Math.sin(w) + 0.3 * Math.sin(2 * w) * Math.exp(-10 * tau)) * env(tau, 0.004, launch ? 5 : 4)
+          );
         });
       }
     }

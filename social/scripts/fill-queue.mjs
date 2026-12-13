@@ -22,7 +22,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { OUT_ROOT, loadProblem } from './lib.mjs';
+import { loadProblem, OUT_ROOT } from './lib.mjs';
 
 const arg = (k, d) => {
   const i = process.argv.indexOf(k);
@@ -51,7 +51,14 @@ function etOffsetHours(ms) {
 function etParts(ms) {
   const off = etOffsetHours(ms);
   const d = new Date(ms + off * 3600e3);
-  return { y: d.getUTCFullYear(), mo: d.getUTCMonth() + 1, da: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes(), off };
+  return {
+    y: d.getUTCFullYear(),
+    mo: d.getUTCMonth() + 1,
+    da: d.getUTCDate(),
+    h: d.getUTCHours(),
+    mi: d.getUTCMinutes(),
+    off,
+  };
 }
 const pad = (n) => String(n).padStart(2, '0');
 // The hourly run (at :07) that publishes a post scheduled at ms.
@@ -85,7 +92,11 @@ for (let r = runOf(FROM); r < FROM + DAYS * 86400e3; r += 3600e3) {
   // schedule on the hour, so it is due for exactly this run
   const at = r - 7 * 60e3;
   const q = etParts(at);
-  slots.push({ run: r, date: `${q.y}-${pad(q.mo)}-${pad(q.da)}`, iso: `${q.y}-${pad(q.mo)}-${pad(q.da)}T${pad(q.h)}:00:00${q.off === -4 ? '-04:00' : '-05:00'}` });
+  slots.push({
+    run: r,
+    date: `${q.y}-${pad(q.mo)}-${pad(q.da)}`,
+    iso: `${q.y}-${pad(q.mo)}-${pad(q.da)}T${pad(q.h)}:00:00${q.off === -4 ? '-04:00' : '-05:00'}`,
+  });
 }
 if (!slots.length) {
   console.log('queue already full: no free hours');
@@ -94,7 +105,8 @@ if (!slots.length) {
 
 // ---------- candidate problems ----------
 const DEFAULT_EXAMS = [];
-for (let y = 2025; y >= 2010; y--) for (const v of ['a', 'b']) DEFAULT_EXAMS.push(`amc10-${y}${v}`, `amc12-${y}${v}`);
+for (let y = 2025; y >= 2010; y--)
+  for (const v of ['a', 'b']) DEFAULT_EXAMS.push(`amc10-${y}${v}`, `amc12-${y}${v}`);
 DEFAULT_EXAMS.push('amc10-2021fa', 'amc10-2021fb', 'amc12-2021fa', 'amc12-2021fb');
 for (let y = 2020; y >= 2010; y--) DEFAULT_EXAMS.push(`amc8-${y}`);
 const EXAMS = (process.env.FILL_EXAMS || '').split(/\s+/).filter(Boolean);
@@ -125,14 +137,20 @@ function labels(id) {
   if (!m) return [id, id];
   const [, c, y, v, n] = m;
   const contest = c.replace('amc', 'AMC ');
-  const ex = v === 'fa' ? `${y} Fall ${contest}A` : v === 'fb' ? `${y} Fall ${contest}B` : `${y} ${contest}${(v || '').toUpperCase()}`;
+  const ex =
+    v === 'fa'
+      ? `${y} Fall ${contest}A`
+      : v === 'fb'
+        ? `${y} Fall ${contest}B`
+        : `${y} ${contest}${(v || '').toUpperCase()}`;
   return [`${ex} Problem ${n}`, `${ex} #${n}`];
 }
 
 function ok(p) {
   if (!p?.statement || !p.choices || p.choices.length !== 5) return false;
   if ((p.diagrams || []).length) return false;
-  if (/<img|\[asy|asy\]|figure|diagram|shown|picture|\.png|\.svg|graph below|table below/i.test(p.statement)) return false;
+  if (/<img|\[asy|asy\]|figure|diagram|shown|picture|\.png|\.svg|graph below|table below/i.test(p.statement))
+    return false;
   if (p.statement.length > 240) return false;
   if (p.choices.some((c) => c.src.length > 26)) return false;
   return true;
@@ -180,7 +198,9 @@ async function fillRound() {
     const isAmc8 = id.startsWith('amc8');
     const stmt = plain(p.statement);
     const hook = HOOKS[hookIx++ % HOOKS.length](short);
-    const tags = isAmc8 ? '#AMC8 #mathcompetition #mathchallenge #mathpuzzle #mathteacher' : '#AMC10 #AMC12 #mathcompetition #mathchallenge #mathpuzzle';
+    const tags = isAmc8
+      ? '#AMC8 #mathcompetition #mathchallenge #mathpuzzle #mathteacher'
+      : '#AMC10 #AMC12 #mathcompetition #mathchallenge #mathpuzzle';
     const caption = `${label}. ⏱️ ${sec} seconds, no calculator.
 
 Comment A–E before you check the pinned comment. Send this to a friend who's taking the AMC.
@@ -239,7 +259,9 @@ ${out.stderr}`;
     const passed = new Set([...text.matchAll(/^ok (\S+)/gm)].map((m) => m[1]));
     if (!passed.size && !failed.size) {
       // the checker itself didn't run (no browser, missing deps): stop, keep what was written
-      console.error(`layout check could not run; nothing removed. Fix it, then run reel.mjs --check on the new posts.\n${text.slice(-2000)}`);
+      console.error(
+        `layout check could not run; nothing removed. Fix it, then run reel.mjs --check on the new posts.\n${text.slice(-2000)}`,
+      );
       process.exit(2);
     }
     for (const r of round) if (!passed.has(r[1])) failed.add(r[1]); // no verdict = treat as failed
@@ -254,4 +276,6 @@ ${out.stderr}`;
 }
 made.sort((a, b) => a[0] - b[0]);
 console.log(made.map((r) => r[2]).join(`\n`));
-console.log(`${DRY ? 'would write' : 'wrote'} ${made.length} posts; ${slots.length} free hours in the next ${DAYS} days`);
+console.log(
+  `${DRY ? 'would write' : 'wrote'} ${made.length} posts; ${slots.length} free hours in the next ${DAYS} days`,
+);

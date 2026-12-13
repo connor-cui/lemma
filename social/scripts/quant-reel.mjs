@@ -34,7 +34,8 @@ const LIME = '#b8f03a',
 
 function timeline(P, voDir, cold) {
   const wj = JSON.parse(readFileSync(join(voDir, 'words.json'), 'utf8'));
-  if (wj.lines.length !== P.lines.length) throw new Error('words.json has a different number of lines; rerun tts.py');
+  if (wj.lines.length !== P.lines.length)
+    throw new Error('words.json has a different number of lines; rerun tts.py');
   // line 0 plays over the logo intro; the last line ("leave your answers...") plays over the end card.
   // Cold open (--cold, the A/B test against the logos): no intro; the dice are on screen and tumbling
   // from frame 0 while the hook is spoken, and settle as the next line starts.
@@ -50,7 +51,16 @@ function timeline(P, voDir, cold) {
   starts.push(endAt + 0.35);
   const popAt = cold ? 0 : starts[P.popLine];
   const tumbleEnd = cold ? starts[P.popLine] + 0.3 : popAt + 1.35;
-  return { wj, starts, INTRO, cold, popAt, tumbleEnd, endAt, total: endAt + 0.35 + wj.lines[last].words.at(-1).end + 1.8 };
+  return {
+    wj,
+    starts,
+    INTRO,
+    cold,
+    popAt,
+    tumbleEnd,
+    endAt,
+    total: endAt + 0.35 + wj.lines[last].words.at(-1).end + 1.8,
+  };
 }
 
 function rng(seed) {
@@ -81,7 +91,10 @@ function captions(P, T) {
         else runs.push({ k, at: s + w.start, text: [w.w] });
       }
       const words = runs
-        .map((r) => `<span class="w${r.k ? ' kb' : ''}" data-at="${r.at.toFixed(3)}">${esc(r.text.join(' '))}</span>`)
+        .map(
+          (r) =>
+            `<span class="w${r.k ? ' kb' : ''}" data-at="${r.at.toFixed(3)}">${esc(r.text.join(' '))}</span>`,
+        )
         .join(' ');
       const intro = i === 0 && !T.cold;
       return `<div class="cap${intro ? ' cap0' : ''}" data-in="${s.toFixed(3)}" data-out="${(intro ? T.INTRO : next).toFixed(3)}">${words}</div>`;
@@ -158,7 +171,10 @@ ${captions(P, T)}
   <div class="end"><div class="tile" id="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#f6f5f2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(12 12) scale(0.72) translate(-12 -12)"><path d="M4 4 L4 20 L20 20 Z"/><path d="M4 15 H9 V20"/></g></svg></div>
   <div class="a">${T.wj.lines
     .at(-1)
-    .words.map((w, i, a) => `<span class="w" data-at="${(T.starts.at(-1) + w.start).toFixed(3)}">${esc(w.w)}</span>${i === Math.floor(a.length / 2) - 1 ? '<br>' : ' '}`)
+    .words.map(
+      (w, i, a) =>
+        `<span class="w" data-at="${(T.starts.at(-1) + w.start).toFixed(3)}">${esc(w.w)}</span>${i === Math.floor(a.length / 2) - 1 ? '<br>' : ' '}`,
+    )
     .join('')}</div>
   <div class="lm"><span class="w" data-at="${(T.starts.at(-1) + lmAt(T)).toFixed(3)}">Lemma Math</span></div>
   <div class="url"><span class="w" data-at="${(T.starts.at(-1) + lmAt(T) + 0.3).toFixed(3)}">lemma.math-prep.workers.dev</span></div>
@@ -213,7 +229,9 @@ function sfxExpr(P, T) {
     terms.push(sweep(T.INTRO - 0.35, 1400, 250, 0.4, 0.05));
   }
   const S = T.scene;
-  S.pops.forEach((t, k) => terms.push(tone(+t.toFixed(3), 700 + (k % 4) * 90, 0.05, 40)));
+  S.pops.forEach((t, k) => {
+    terms.push(tone(+t.toFixed(3), 700 + (k % 4) * 90, 0.05, 40));
+  });
   for (const t of S.ticks) terms.push(tone(+t.toFixed(3), 330, 0.07, 18));
   // the scene's own sounds: dice rattles, footsteps, crashes, chimes on a hit
   for (const [t, f, amp, k] of S.sfx) if (t >= 0 && t < T.total) terms.push(tone(+t.toFixed(3), f, amp, k));
@@ -236,9 +254,21 @@ const FIRM_LOGOS = {
   hrt: { name: 'HRT', file: 'hrt.svg', h: 300 },
 };
 const firmKey = P.firm || (P.number % 2 ? 'hrt' : 'jane-street');
-const FIRM = { ...FIRM_LOGOS[firmKey], svg: `<img src="${url(join(FIRMS, FIRM_LOGOS[firmKey].file))}" style="height:${FIRM_LOGOS[firmKey].h}px">` };
+const FIRM = {
+  ...FIRM_LOGOS[firmKey],
+  svg: `<img src="${url(join(FIRMS, FIRM_LOGOS[firmKey].file))}" style="height:${FIRM_LOGOS[firmKey].h}px">`,
+};
 // The topic line under the logo, like "Geometric probability #5".
-const TOPIC = P.topic || { coins: 'Expected value', stick: 'Geometric probability', ants: 'Probability', dice: 'Probability', plane: 'Probability' }[P.scene] || 'Probability';
+const TOPIC =
+  P.topic ||
+  {
+    coins: 'Expected value',
+    stick: 'Geometric probability',
+    ants: 'Probability',
+    dice: 'Probability',
+    plane: 'Probability',
+  }[P.scene] ||
+  'Probability';
 if (!P) throw new Error(`unknown puzzle ${id}`);
 const outDir = join(DRAFTS, id);
 const voDir = join(outDir, 'vo');
@@ -246,7 +276,9 @@ mkdirSync(outDir, { recursive: true });
 // The lines that lay out the problem (everything between the intro hook and the closing line) are
 // read a touch faster than the hook and the ending (owner, 2026-12-11).
 const PROBLEM_RATE = '+6%';
-const voLines = P.lines.map((text, i) => (i > 0 && i < P.lines.length - 1 ? { text, rate: PROBLEM_RATE } : text));
+const voLines = P.lines.map((text, i) =>
+  i > 0 && i < P.lines.length - 1 ? { text, rate: PROBLEM_RATE } : text,
+);
 writeFileSync(join(outDir, 'lines.json'), `${JSON.stringify(voLines, null, 1)}\n`);
 if (existsSync(join(voDir, 'words.json'))) {
   const old = JSON.parse(readFileSync(join(voDir, 'words.json'), 'utf8')).lines.map((l) => l.rate);
@@ -286,7 +318,11 @@ try {
   const n = PREVIEW ? 0 : Math.round(T.total * FPS);
   for (let i = 0; i < n; i++) {
     await tab.evaluate((t) => window.frame(t), i / FPS);
-    await tab.screenshot({ path: join(tmp, `f${String(i).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 93 });
+    await tab.screenshot({
+      path: join(tmp, `f${String(i).padStart(5, '0')}.jpg`),
+      type: 'jpeg',
+      quality: 93,
+    });
   }
   const q = T.starts[T.starts.length - 2];
   const checks = [0.05, 1.2, 2.6, T.starts[1] + 1, T.starts[2] + 1, q + 1.5, T.endAt - 0.2, T.endAt + 1];
@@ -299,7 +335,11 @@ try {
   // Cover (owner, 2026-12-12): the logo intro page (serif title, firm logo, topic) without captions for A;
   // the full-question frame for the cold open.
   if (COLD) await tab.evaluate((x) => window.frame(x), T.endAt - 0.2);
-  else await tab.evaluate((x) => { window.frame(x); for (const c of document.querySelectorAll('.cap')) c.style.display = 'none'; }, T.INTRO - 0.45);
+  else
+    await tab.evaluate((x) => {
+      window.frame(x);
+      for (const c of document.querySelectorAll('.cap')) c.style.display = 'none';
+    }, T.INTRO - 0.45);
   await sharp(await tab.screenshot({ type: 'png' }))
     .jpeg({ quality: 92 })
     .toFile(join(outDir, `cover${suffix}.jpg`));
@@ -327,10 +367,41 @@ T.wj.lines.forEach((l, i) => {
 graph += `;${mix}amix=inputs=${2 + T.wj.lines.length}:normalize=0:duration=first,afade=t=out:st=${T.total - 0.8}:d=0.8,alimiter=limit=0.9[a]`;
 const mp4 = join(outDir, `reel${suffix}.mp4`);
 execFileSync(FFMPEG, [
-  '-y', '-hide_banner', '-loglevel', 'error', ...inputs,
-  '-filter_complex', graph, '-map', '0:v', '-map', '[a]',
-  '-vf', 'format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-r', String(FPS),
-  '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '2', '-shortest', '-movflags', '+faststart', mp4,
+  '-y',
+  '-hide_banner',
+  '-loglevel',
+  'error',
+  ...inputs,
+  '-filter_complex',
+  graph,
+  '-map',
+  '0:v',
+  '-map',
+  '[a]',
+  '-vf',
+  'format=yuv420p',
+  '-c:v',
+  'libx264',
+  '-preset',
+  'slow',
+  '-crf',
+  '18',
+  '-r',
+  String(FPS),
+  '-c:a',
+  'aac',
+  '-b:a',
+  '160k',
+  '-ar',
+  '48000',
+  '-ac',
+  '2',
+  '-shortest',
+  '-movflags',
+  '+faststart',
+  mp4,
 ]);
 for (let i = 0; i < Math.round(T.total * FPS); i++) rmSync(join(tmp, `f${String(i).padStart(5, '0')}.jpg`));
-console.log(`wrote ${mp4} (${(statSync(mp4).size / 1048576).toFixed(2)} MB, ${T.total.toFixed(1)} s)\nchecks: ${tmp}`);
+console.log(
+  `wrote ${mp4} (${(statSync(mp4).size / 1048576).toFixed(2)} MB, ${T.total.toFixed(1)} s)\nchecks: ${tmp}`,
+);

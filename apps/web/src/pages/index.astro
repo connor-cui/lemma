@@ -26,10 +26,11 @@ const overline = lead.map((c) => CONTEST_LABEL[c]).join(' · ');
 // The closing band offers the newest exam of each scored contest beside its call to action (density
 // review DENS-08), so the band's right half is a way in, not a blank.
 const newest = ['amc8', 'amc10', 'amc12', 'aime']
-  .map((c) =>
-    EXAMS.filter((e) => e.contest === c && e.has_text === true).sort(
-      (a, b) => b.year - a.year || a.variant.localeCompare(b.variant),
-    )[0],
+  .map(
+    (c) =>
+      EXAMS.filter((e) => e.contest === c && e.has_text === true).sort(
+        (a, b) => b.year - a.year || a.variant.localeCompare(b.variant),
+      )[0],
   )
   .filter((e): e is (typeof EXAMS)[number] => e !== undefined);
 // The site's name and identity for search (SEO plan 2026-11-25): WebSite gives Google the site name to
