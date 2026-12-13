@@ -25,3 +25,4 @@ next: "Critics' fix list done; waiting on the owner for the next task"
 - 2026-12-12 (owner): quant puzzle reels ONLY. 156 unpublished AMC posts moved to social/shelved/amc/; fill-queue.mjs retired; more quant puzzles (#16-#23) being rendered.
 - 2026-12-12: quant puzzles #16-#23 (A/B) rendered and queued: A today 2-11 pm ET, B Dec 13 7 am-4 pm ET (16 posts).
 - 2026-12-12 evening (owner): 5 posts a day (9/12/3/6/9 ET), hard animated quant puzzles only. 18 easy-dice posts moved to social/shelved/easy/; the 17 kept posts respaced through Dec 16 noon. Waiting on the owner's reference image for the intro look.
+- 2026-12-12 night (owner): new standard look: Computer Modern serif intro with ONE firm logo (Jane Street or HRT), pictogram-people scenes, Lemma Math end card with link, intro page as cover. New hard puzzle #24 (lost boarding pass, answer 1/2) in the people style; all 17 queued reels re-rendered in the new look; 5 a day through Dec 16 6 pm.

@@ -89,19 +89,23 @@ function captions(P, T) {
     .join('');
 }
 
+// when the closing line says "Lemma" (the Lemma Math name and link appear then)
+const lmAt = (T) => (T.wj.lines.at(-1).words.find((w) => /^lemma/i.test(w.w)) || { start: 0.3 }).start;
+
 function pageHtml(P, T) {
   const S = T.scene;
-  const logo = (file, h) => `<img src="${url(join(FIRMS, file))}" style="height:${h}px">`;
   return `<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="${url(KATEX_CSS)}"><style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:${W}px;height:${H}px;background:#000;color:#f4f4f4;overflow:hidden}
 body{position:relative;font-family:KaTeX_Main,serif}
 .scene{position:absolute;inset:0}
-.card{position:absolute;left:230px;width:620px;height:160px;border-radius:28px;background:#f4f4f4;display:flex;align-items:center;justify-content:center;}
+.ititle{position:absolute;left:0;right:0;top:300px;text-align:center;font-family:KaTeX_Main,serif;font-weight:700;font-size:112px;line-height:1.12;color:#f2f2f2}
+.ilogo{position:absolute;left:0;right:0;top:600px;height:380px;display:flex;align-items:center;justify-content:center}
+.ilogo img{filter:brightness(0) invert(1)}
+.itopic{position:absolute;left:0;right:0;top:1030px;text-align:center;font-family:KaTeX_Main,serif;font-size:66px;color:#f2f2f2}
 .tag{position:absolute;left:0;right:0;text-align:center;font-family:'Segoe UI',system-ui,sans-serif}
-.tag.a{top:985px;font-size:46px;font-weight:600;color:#e8e8e8}
-.tag.b{top:1060px;font-size:26px;color:#8b8b8b}
+.tag.b{top:1560px;font-size:26px;color:#8b8b8b}
 .head{position:absolute;left:0;right:0;top:240px;text-align:center;font-family:'Segoe UI',system-ui,sans-serif}
 .head .t{font-size:60px;font-weight:800;font-style:italic;color:${LIME};letter-spacing:-.01em}
 .head .s{margin-top:14px;font-size:32px;font-weight:600;color:#bdbdbd}
@@ -128,6 +132,8 @@ ${S.css}
 .end .a{margin-top:64px;font-size:64px;font-weight:700;line-height:1.25;color:#fff}
 .end .b{margin-top:28px;font-size:38px;color:#aaa}
 .end .b b{color:#fff}
+.end .lm{margin-top:56px;font-family:KaTeX_Main,serif;font-size:60px;font-weight:700;color:#fff}
+.end .url{margin-top:14px;font-size:44px;font-weight:700;color:${LIME}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <radialGradient id="ivory" cx="35%" cy="28%" r="85%"><stop offset="0" stop-color="#fffdf6"/><stop offset=".65" stop-color="#ece4d2"/><stop offset="1" stop-color="#cfc4ac"/></radialGradient>
@@ -135,11 +141,10 @@ ${S.css}
 </defs></svg>
 
 <div class="scene" id="intro" data-in="0" data-out="${T.INTRO}">
-  <div class="card" id="c1">${logo('jane-street.svg', 104)}</div>
-  <div class="card" id="c2">${logo('hrt.svg', 100)}</div>
-  <div class="card" id="c3">${logo('sig.png', 68)}</div>
-  <div class="tag a write" data-write="1.95" data-dur="0.7">The kind of puzzle quant firms ask</div>
-  <div class="tag b" data-in="2.3" data-out="99">Not affiliated with or endorsed by these firms.</div>
+  <div class="ititle write" data-write="0.1" data-dur="0.75">Quant Interview<br>Question</div>
+  <div class="ilogo" id="c1">${FIRM.svg}</div>
+  <div class="itopic write" data-write="1.35" data-dur="0.6">${esc(TOPIC)} #${P.number}</div>
+  <div class="tag b" data-in="1.6" data-out="99">Not affiliated with or endorsed by ${FIRM.name}.</div>
 </div>
 
 <div class="scene" data-in="${T.INTRO}" data-out="${T.endAt}">
@@ -155,6 +160,8 @@ ${captions(P, T)}
     .at(-1)
     .words.map((w, i, a) => `<span class="w" data-at="${(T.starts.at(-1) + w.start).toFixed(3)}">${esc(w.w)}</span>${i === Math.floor(a.length / 2) - 1 ? '<br>' : ' '}`)
     .join('')}</div>
+  <div class="lm"><span class="w" data-at="${(T.starts.at(-1) + lmAt(T)).toFixed(3)}">Lemma Math</span></div>
+  <div class="url"><span class="w" data-at="${(T.starts.at(-1) + lmAt(T) + 0.3).toFixed(3)}">lemma.math-prep.workers.dev</span></div>
   <div class="b">Follow <b>@lemma_math_prep</b> for more</div></div>
 </div>
 <script>
@@ -165,14 +172,11 @@ const back=(x)=>{const c=1.70158;x=cl(x)-1;return 1+(c+1)*x*x*x+c*x*x};
 const $=(s)=>[...document.querySelectorAll(s)];
 const scenes=$('.scene,.cap'), pops=$('[data-pop]'), grows=$('[data-grow]'), labs=$('.lab'), writes=$('[data-write]'), words=$('.w'), tags=$('.tag.b');
 const tile=document.getElementById('tile');
-const c1=document.getElementById('c1'),c2=document.getElementById('c2'),c3=document.getElementById('c3'),intro=document.getElementById('intro');
-// logo intro: Jane Street pops in the middle, slides up as HRT sweeps in from the right, then SIG from the left
+const c1=document.getElementById('c1'),intro=document.getElementById('intro');
+// logo intro (owner, 2026-12-12): serif title writes on, one firm logo pops in the middle, topic line writes on
 function introAt(t){
-  const p1=back((t-0.12)/0.45), up=ease((t-0.95)/0.45), in2=ease((t-0.95)/0.5), in3=ease((t-1.45)/0.5);
-  const y1=560-up*190, y2=560, y3=750;
-  c1.style.top=y1+'px'; c1.style.opacity=cl((t-0.12)/0.2); c1.style.transform='scale('+(0.55+0.45*p1).toFixed(3)+')';
-  c2.style.top=y2+'px'; c2.style.opacity=in2>0?1:0; c2.style.transform='translateX('+((1-in2)*1100).toFixed(1)+'px)';
-  c3.style.top=y3+'px'; c3.style.opacity=in3>0?1:0; c3.style.transform='translateX('+(-(1-in3)*1100).toFixed(1)+'px)';
+  const p1=back((t-0.65)/0.5);
+  c1.style.opacity=cl((t-0.65)/0.2); c1.style.transform='scale('+(0.55+0.45*p1).toFixed(3)+')';
   const out=ease((t-(INTRO-0.35))/0.35);
   intro.style.opacity=1-out; intro.style.transform='scale('+(1+out*0.12).toFixed(3)+')';
 }
@@ -205,8 +209,7 @@ function sfxExpr(P, T) {
   const sweep = (a, f0, f1, d, amp) =>
     `gte(t,${a})*lt(t,${a + d})*${amp}*sin(2*PI*(${f0}*(t-${a})+${(f1 - f0) / (2 * d)}*(t-${a})*(t-${a})))*sin(PI*(t-${a})/${d})`;
   if (!T.cold) {
-    terms.push(tone(0.12, 220, 0.12, 7), tone(0.12, 440, 0.05, 9)); // logo hit
-    terms.push(sweep(0.95, 300, 1200, 0.45, 0.05), sweep(1.45, 300, 1200, 0.45, 0.05)); // swooshes
+    terms.push(tone(0.65, 220, 0.12, 7), tone(0.65, 440, 0.05, 9)); // logo hit
     terms.push(sweep(T.INTRO - 0.35, 1400, 250, 0.4, 0.05));
   }
   const S = T.scene;
@@ -227,6 +230,15 @@ const PREVIEW = process.argv.includes('--preview');
 const id = process.argv.slice(2).find((a) => !a.startsWith('--')) || Object.keys(PUZZLES)[0];
 const suffix = COLD ? '-cold' : '';
 const P = PUZZLES[id];
+// One firm per reel, Jane Street or HRT only (owner, 2026-12-12): P.firm, else alternate by puzzle number.
+const FIRM_LOGOS = {
+  'jane-street': { name: 'Jane Street', file: 'jane-street.svg', h: 330 },
+  hrt: { name: 'HRT', file: 'hrt.svg', h: 300 },
+};
+const firmKey = P.firm || (P.number % 2 ? 'hrt' : 'jane-street');
+const FIRM = { ...FIRM_LOGOS[firmKey], svg: `<img src="${url(join(FIRMS, FIRM_LOGOS[firmKey].file))}" style="height:${FIRM_LOGOS[firmKey].h}px">` };
+// The topic line under the logo, like "Geometric probability #5".
+const TOPIC = P.topic || { coins: 'Expected value', stick: 'Geometric probability', ants: 'Probability', dice: 'Probability', plane: 'Probability' }[P.scene] || 'Probability';
 if (!P) throw new Error(`unknown puzzle ${id}`);
 const outDir = join(DRAFTS, id);
 const voDir = join(outDir, 'vo');
@@ -284,7 +296,10 @@ try {
     mkdirSync(cdir, { recursive: true });
     await tab.screenshot({ path: join(cdir, `check${suffix}-${i}.png`) });
   }
-  await tab.evaluate((x) => window.frame(x), T.endAt - 0.2);
+  // Cover (owner, 2026-12-12): the logo intro page (serif title, firm logo, topic) without captions for A;
+  // the full-question frame for the cold open.
+  if (COLD) await tab.evaluate((x) => window.frame(x), T.endAt - 0.2);
+  else await tab.evaluate((x) => { window.frame(x); for (const c of document.querySelectorAll('.cap')) c.style.display = 'none'; }, T.INTRO - 0.45);
   await sharp(await tab.screenshot({ type: 'png' }))
     .jpeg({ quality: 92 })
     .toFile(join(outDir, `cover${suffix}.jpg`));

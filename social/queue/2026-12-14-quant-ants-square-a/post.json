@@ -7,7 +7,7 @@
   "puzzle": "ants-square",
   "answer": "1/8",
   "tempting_wrong_answer": "1/16",
-  "scheduled": "2026-12-14T12:00:00-05:00",
+  "scheduled": "2026-12-14T18:00:00-05:00",
   "video": "reel.mp4",
   "cover": "cover.jpg",
   "alt_text": "Quant interview puzzle reel: four ants on the corners of a square pick random directions and walk the edges; collisions flash red and safe runs turn lime, with a live counter of safe runs. Asks the probability that no two ants collide. Ends on the Lemma logo.",

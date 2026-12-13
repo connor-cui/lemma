@@ -10,7 +10,8 @@
 // answer: the pinned comment. wrong: the tempting wrong answer (for the caption and planning).
 
 const HOOK = 'Can you solve this quant interview puzzle?';
-const BYE = 'Leave your answers in the comments below.';
+// End card (owner, 2026-12-12): answers in the comments, then Lemma Math and its link to practice.
+const BYE = 'Leave your answers below, and visit Lemma Math to practice.';
 const HOOK_KEYS = ['quant', 'interview'];
 
 export const PUZZLES = {
@@ -627,5 +628,29 @@ export const PUZZLES = {
     answer:
       '20. A pattern that overlaps itself takes longer. H T H T overlaps itself after two flips (its end, H T, is its start), and the average wait is 2^4 + 2^2 = 20 instead of 16. H H T T, which has no overlap, takes exactly 16. (16 is the tempting answer.)',
     wrong: '16',
+  },
+
+  // People scenes (owner, 2026-12-12: hard puzzles, little people, the reference reel's pictogram look).
+  'plane-seats': {
+    number: 24,
+    name: 'The lost boarding pass',
+    scene: 'plane',
+    topic: 'Probability',
+    n: 8,
+    lines: [
+      HOOK,
+      'A hundred people board a full plane, one at a time.',
+      'The first lost their pass, and sits in a random seat.',
+      'Everyone else takes their own seat, or a random free one.',
+      'What is the chance the last person gets their own seat?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['hundred', 'people'], ['random', 'seat'], ['random', 'free', 'one'], ['last', 'person'], []],
+    popLine: 1,
+    simLine: 2,
+    seedOk: (st) => st.n >= 3 && st.hits >= 1 && st.hits * 2 !== st.n && st.hits * 8 !== st.n && st.first !== 0 && st.chain >= 1,
+    answer:
+      '1/2. Watch the first time anyone sits in seat 1 or seat 100. Every random pick until then is equally likely to land on either one. If seat 1 goes first, everyone after, including the last person, gets their own seat; if seat 100 goes first, the last person cannot. So it is a coin flip: 1/2, for 100 seats or for 8. (1/100 is the tempting answer.)',
+    wrong: '1/100',
   },
 };
