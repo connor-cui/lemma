@@ -212,7 +212,8 @@ for (const [w, h] of [
           const zoom = dialog.getByTestId('zoom-plate');
           // MD-R01: a raster opens at fit; its toggle (shown when the figure can grow) gives the old size.
           const grow = dialog.locator('[data-zoom-toggle]');
-          if ((await grow.count()) > 0 && (await grow.isVisible())) await grow.click();
+          const grew = (await grow.count()) > 0 && (await grow.isVisible());
+          if (grew) await grow.click();
           const zoomed = await zoom.locator('img').evaluate((el) => el.getBoundingClientRect().width);
           expect(zoomed, `${p.slug} figure ${i}: zoom ${zoomed} vs inline ${inline}`).toBeGreaterThanOrEqual(
             Math.max(2 * d.width, 1.5 * inline) - 1,
@@ -221,13 +222,11 @@ for (const [w, h] of [
           const label = labelPx(d.url);
           if (label !== null)
             expect((label * zoomed) / d.width, `${p.slug} figure ${i} label`).toBeGreaterThanOrEqual(11);
-          // The bar states the real factor (a raster says "Whole figure." or "Actual size.", MD-R01) and
-          // mentions scrolling only when the pan region scrolls.
+          // The bar states the real factor and mentions scrolling only when the pan region scrolls. A raster
+          // that could not grow stays at fit, where the bar says "Whole figure." (MD-R01, zoom.ts).
           const bar = (await dialog.locator('[data-zoom-text]').textContent()) ?? '';
           expect(bar).toMatch(
-            isRaster(d.url)
-              ? /^(Whole figure|Actual size)\./
-              : /^Shown at \d+(\.\d)?× the size on the page\./,
+            isRaster(d.url) && !grew ? /^Whole figure\./ : /^Shown at \d+(\.\d)?× the size on the page\./,
           );
           const scrolls = await zoom.evaluate(
             (el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1,
