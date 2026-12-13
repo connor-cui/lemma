@@ -24,3 +24,4 @@ next: "Critics' fix list done; waiting on the owner for the next task"
 - 2026-12-12 (owner: post now, 5-10 a day minimum): posting started today. PR #27 moved the quant posts to Dec 12-18 (first one, puzzle #9A, went live 11:45 am ET). PR #28 adds 31 AMC challenge reels (CI renders each from the bank 3 hours ahead): 8 posts a day Dec 13-18, 7 today, 6 on Dec 19 and 5 on Dec 20 until new quant puzzles fill those days.
 - 2026-12-12 (owner): quant puzzle reels ONLY. 156 unpublished AMC posts moved to social/shelved/amc/; fill-queue.mjs retired; more quant puzzles (#16-#23) being rendered.
 - 2026-12-12: quant puzzles #16-#23 (A/B) rendered and queued: A today 2-11 pm ET, B Dec 13 7 am-4 pm ET (16 posts).
+- 2026-12-12 evening (owner): 5 posts a day (9/12/3/6/9 ET), hard animated quant puzzles only. 18 easy-dice posts moved to social/shelved/easy/; the 17 kept posts respaced through Dec 16 noon. Waiting on the owner's reference image for the intro look.
