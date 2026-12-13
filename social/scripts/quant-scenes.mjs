@@ -363,5 +363,98 @@ function scene(t){
   };
 }
 
-export const SCENES = { dice, ants, stick, coins };
+
+// ---------------------------------------------------------------- people boarding a plane (lost boarding pass)
+// White pictogram people (the reference look, owner 2026-12-12) queue under a row of seats, then board one by
+// one; person 1 sits anywhere, the rest take their own seat or a random free one. Runs repeat live.
+export const PERSON = (cls = '', id = '') =>
+  `<g class="person ${cls}"${id ? ` id="${id}"` : ''}><circle cx="0" cy="-62" r="17"/><rect x="-22" y="-40" width="44" height="54" rx="14"/>
+<rect x="-36" y="-38" width="12" height="46" rx="6"/><rect x="24" y="-38" width="12" height="46" rx="6"/>
+<rect x="-19" y="8" width="16" height="56" rx="7"/><rect x="3" y="8" width="16" height="56" rx="7"/></g>`;
+function plane(P, T, r) {
+  const n = P.n || 8;
+  const SW = 96, GAP = 22, L = Math.round((1080 - (n * SW + (n - 1) * GAP)) / 2);
+  const X = [...Array(n)].map((_, i) => L + SW / 2 + i * (SW + GAP));
+  const SY = 560, QY = 860; // seated figure centre, queue figure centre
+  const STEP = 0.24, HOLD = 0.75;
+  const D = n * STEP + HOLD;
+  const t0 = simStart(P, T);
+  const runs = [];
+  const st = { n: 0, hits: 0, chain: 0 };
+  for (let t = t0; t + n * STEP + 0.3 <= simEnd(T) + 0.25; t += D + 0.2) {
+    const free = new Set(X.map((_, i) => i));
+    const seat = [], rand = [];
+    for (let k = 0; k < n; k++) {
+      let s;
+      if (k > 0 && free.has(k)) s = k;
+      else {
+        const f = [...free];
+        s = f[Math.floor(r() * f.length)];
+        rand.push(k);
+      }
+      free.delete(s);
+      seat.push(s);
+    }
+    const hit = seat[n - 1] === n - 1;
+    st.n++;
+    if (hit) st.hits++;
+    if (rand.length > 2) st.chain++;
+    if (st.n === 1) st.first = seat[0];
+    runs.push({ t0: r3(t), seat, rand, hit, k: st.n, h: st.hits });
+  }
+  const pops = T.cold ? [] : X.map((_, i) => T.popAt + 0.25 + i * 0.07);
+  const sfx = [];
+  for (const run of runs) {
+    for (let k = 0; k < n; k++) sfx.push([run.t0 + k * STEP + 0.18, run.rand.includes(k) ? 520 : 880, 0.035, 30]);
+    const e = run.t0 + n * STEP;
+    if (run.hit) sfx.push([e, 1046.5, 0.08, 6], [e + 0.08, 1318.5, 0.06, 6]);
+    else sfx.push([e, 160, 0.12, 9]);
+  }
+  const seats = X.map((x, i) => `<g class="seat" transform="translate(${x} ${SY})"><rect x="-${SW / 2}" y="-70" width="${SW}" height="118" rx="18"/><rect class="back" x="-${SW / 2 - 8}" y="-62" width="${SW - 16}" height="22" rx="8"/><text y="98">${i + 1}</text></g>`).join('');
+  const people = X.map((_, i) => PERSON('', 'p' + i)).join('');
+  const tags = X.map((x, i) => `<text class="tk${i === 0 ? ' lost' : ''}" id="tk${i}" x="${x}" y="${QY + 112}">${i === 0 ? '?' : '#' + (i + 1)}</text>`).join('');
+  const popAt = T.cold ? -1 : T.popAt;
+  return {
+    html: `<svg class="plane" viewBox="0 0 1080 1920" width="1080" height="1920">
+<rect class="cabin" x="${L - 30}" y="${SY - 100}" width="${n * SW + (n - 1) * GAP + 60}" height="190" rx="40"/>${seats}${tags}${people}</svg>`,
+    css: `.plane{position:absolute;left:0;top:0;overflow:visible}
+.cabin{fill:#111;stroke:#3a3a3a;stroke-width:4}
+.seat rect{fill:#262626;stroke:#6a6a6a;stroke-width:3}
+.seat rect.back{fill:#333;stroke:none}
+.seat text{fill:#9a9a9a;font:600 34px 'Segoe UI',system-ui,sans-serif;text-anchor:middle}
+.person{fill:#f4f4f4}
+.person.rand{fill:#f0a640}
+.person.hit{fill:${LIME}}
+.person.bad{fill:${RED}}
+.tk{fill:#bdbdbd;font:600 34px 'Segoe UI',system-ui,sans-serif;text-anchor:middle}
+.tk.lost{fill:#f0a640;font-size:44px}
+.note{fill:#7a7a7a;font:500 28px 'Segoe UI',system-ui,sans-serif;text-anchor:middle}`,
+    js: `const X=${JSON.stringify(X)}, RUNS=${JSON.stringify(runs)}, N=${n}, STEP=${STEP}, D=${D}, SY=${SY}, QY=${QY}, POP=${popAt.toFixed(3)};
+const ppl=[...Array(N)].map((_,i)=>document.getElementById('p'+i)), tks=[...Array(N)].map((_,i)=>document.getElementById('tk'+i));
+function scene(t){
+  let run=null, done=null; for(const x of RUNS){ if(t>=x.t0) run=x; if(t>=x.t0+N*STEP) done=x; }
+  if(run && t>run.t0+D) run=null;
+  for(let i=0;i<N;i++){
+    const pop = POP<0 ? 1 : back((t-POP-0.25-i*0.07)/0.35);
+    let x=X[i], y=QY, sc=1, cls='';
+    if(run){ const u=(t-run.t0-i*STEP)/STEP; const p=ease(u); const s=run.seat[i];
+      if(u>0){ x=X[i]+(X[s]-X[i])*p; y=QY+(SY-QY)*p; sc=1-0.32*p - (u<1?0.06*Math.sin(Math.PI*u):0);
+        cls = run.rand.includes(i) ? 'rand' : '';
+        if(i===N-1 && u>=1) cls = run.hit ? 'hit' : 'bad'; } }
+    const g=ppl[i]; g.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+(sc*Math.max(0,pop)).toFixed(3)+')');
+    g.style.opacity = POP<0 ? 1 : cl((t-POP-0.25-i*0.07)/0.15);
+    g.setAttribute('class','person '+cls);
+    tks[i].style.opacity = (POP<0 ? 1 : cl((t-POP-0.6-i*0.07)/0.2)) * (run && t>run.t0+i*STEP ? 0.25 : 1);
+  }
+  if(done) setSim(true, 'Last: '+(done.hit?'<b class="hit">own seat</b>':'<b class="bad">wrong seat</b>'), done.hit, '', done.h+' of '+done.k+' runs'); else setSim(false);
+}`,
+    sfx,
+    pops,
+    ticks: [],
+    ok: P.seedOk(st),
+    state: st,
+  };
+}
+
+export const SCENES = { dice, ants, stick, coins, plane };
 export { esc };
