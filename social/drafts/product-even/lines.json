@@ -1,0 +1,16 @@
+[
+ "Can you solve this quant interview puzzle?",
+ {
+  "text": "You roll three fair dice.",
+  "rate": "+6%"
+ },
+ {
+  "text": "Then you multiply the three numbers together.",
+  "rate": "+6%"
+ },
+ {
+  "text": "What is the probability that the product is even?",
+  "rate": "+6%"
+ },
+ "Leave your answers in the comments below."
+]

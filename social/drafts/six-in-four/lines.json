@@ -1,0 +1,16 @@
+[
+ "Can you solve this quant interview puzzle?",
+ {
+  "text": "You roll four fair dice.",
+  "rate": "+6%"
+ },
+ {
+  "text": "You win if at least one of them shows a six.",
+  "rate": "+6%"
+ },
+ {
+  "text": "Is this better than a coin flip? What are the odds?",
+  "rate": "+6%"
+ },
+ "Leave your answers in the comments below."
+]

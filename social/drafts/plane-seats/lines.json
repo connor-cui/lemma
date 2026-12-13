@@ -1,0 +1,20 @@
+[
+ "Can you solve this quant interview puzzle?",
+ {
+  "text": "A hundred people board a full plane, one at a time.",
+  "rate": "+6%"
+ },
+ {
+  "text": "The first lost their pass, and sits in a random seat.",
+  "rate": "+6%"
+ },
+ {
+  "text": "Everyone else takes their own seat, or a random free one.",
+  "rate": "+6%"
+ },
+ {
+  "text": "What is the chance the last person gets their own seat?",
+  "rate": "+6%"
+ },
+ "Leave your answers below, and visit Lemma Math to practice."
+]

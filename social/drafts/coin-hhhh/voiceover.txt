@@ -1,0 +1,9 @@
+Voice: en-US-ChristopherNeural, pitch -4Hz, rate +0% (edge-tts)
+
+01  0.15s  Can you solve this quant interview puzzle?
+02  2.61s  You flip a fair coin, again and again.
+03  5.49s  You stop the moment you see four heads in a row.
+04  8.52s  On average, how many flips does that take?
+05  13.04s  Leave your answers below, and visit Lemma Math to practice.
+
+Answer (pinned comment only): 30. Each extra head in a row doubles the wait and adds 2: one head takes 2 flips, two take 6, three take 14, four take 30 (E = 2^(n+1) - 2). A tails anywhere sends you back to the start. (16 is the tempting answer: four heads have a 1 in 16 chance on any four flips.)

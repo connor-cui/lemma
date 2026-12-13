@@ -1,0 +1,262 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "pitch": "-4Hz",
+ "rate": "+0%",
+ "lines": [
+  {
+   "file": "01.mp3",
+   "text": "Can you solve this quant interview puzzle?",
+   "rate": "+0%",
+   "words": [
+    {
+     "w": "Can",
+     "start": 0.1,
+     "end": 0.263
+    },
+    {
+     "w": "you",
+     "start": 0.275,
+     "end": 0.388
+    },
+    {
+     "w": "solve",
+     "start": 0.4,
+     "end": 0.725
+    },
+    {
+     "w": "this",
+     "start": 0.738,
+     "end": 0.9
+    },
+    {
+     "w": "quant",
+     "start": 0.912,
+     "end": 1.238
+    },
+    {
+     "w": "interview",
+     "start": 1.25,
+     "end": 1.637
+    },
+    {
+     "w": "puzzle",
+     "start": 1.65,
+     "end": 2.112
+    }
+   ]
+  },
+  {
+   "file": "02.mp3",
+   "text": "You flip a fair coin, again and again.",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "You",
+     "start": 0.097,
+     "end": 0.286
+    },
+    {
+     "w": "flip",
+     "start": 0.298,
+     "end": 0.557
+    },
+    {
+     "w": "a",
+     "start": 0.569,
+     "end": 0.64
+    },
+    {
+     "w": "fair",
+     "start": 0.651,
+     "end": 0.923
+    },
+    {
+     "w": "coin",
+     "start": 0.934,
+     "end": 1.324
+    },
+    {
+     "w": "again",
+     "start": 1.524,
+     "end": 1.866
+    },
+    {
+     "w": "and",
+     "start": 1.878,
+     "end": 1.984
+    },
+    {
+     "w": "again",
+     "start": 1.996,
+     "end": 2.432
+    }
+   ]
+  },
+  {
+   "file": "03.mp3",
+   "text": "You stop the moment you see four heads in a row.",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "You",
+     "start": 0.097,
+     "end": 0.262
+    },
+    {
+     "w": "stop",
+     "start": 0.274,
+     "end": 0.616
+    },
+    {
+     "w": "the",
+     "start": 0.628,
+     "end": 0.687
+    },
+    {
+     "w": "moment",
+     "start": 0.699,
+     "end": 1.029
+    },
+    {
+     "w": "you",
+     "start": 1.041,
+     "end": 1.158
+    },
+    {
+     "w": "see",
+     "start": 1.17,
+     "end": 1.43
+    },
+    {
+     "w": "four",
+     "start": 1.442,
+     "end": 1.724
+    },
+    {
+     "w": "heads",
+     "start": 1.736,
+     "end": 2.031
+    },
+    {
+     "w": "in",
+     "start": 2.043,
+     "end": 2.114
+    },
+    {
+     "w": "a",
+     "start": 2.125,
+     "end": 2.161
+    },
+    {
+     "w": "row",
+     "start": 2.173,
+     "end": 2.574
+    }
+   ]
+  },
+  {
+   "file": "04.mp3",
+   "text": "On average, how many flips does that take?",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "On",
+     "start": 0.097,
+     "end": 0.309
+    },
+    {
+     "w": "average",
+     "start": 0.321,
+     "end": 0.816
+    },
+    {
+     "w": "how",
+     "start": 1.052,
+     "end": 1.182
+    },
+    {
+     "w": "many",
+     "start": 1.194,
+     "end": 1.383
+    },
+    {
+     "w": "flips",
+     "start": 1.394,
+     "end": 1.748
+    },
+    {
+     "w": "does",
+     "start": 1.76,
+     "end": 1.925
+    },
+    {
+     "w": "that",
+     "start": 1.937,
+     "end": 2.114
+    },
+    {
+     "w": "take",
+     "start": 2.125,
+     "end": 2.526
+    }
+   ]
+  },
+  {
+   "file": "05.mp3",
+   "text": "Leave your answers below, and visit Lemma Math to practice.",
+   "rate": "+0%",
+   "words": [
+    {
+     "w": "Leave",
+     "start": 0.1,
+     "end": 0.338
+    },
+    {
+     "w": "your",
+     "start": 0.35,
+     "end": 0.525
+    },
+    {
+     "w": "answers",
+     "start": 0.537,
+     "end": 0.925
+    },
+    {
+     "w": "below",
+     "start": 0.938,
+     "end": 1.375
+    },
+    {
+     "w": "and",
+     "start": 1.625,
+     "end": 1.775
+    },
+    {
+     "w": "visit",
+     "start": 1.788,
+     "end": 2.138
+    },
+    {
+     "w": "Lemma",
+     "start": 2.15,
+     "end": 2.4
+    },
+    {
+     "w": "Math",
+     "start": 2.413,
+     "end": 2.738
+    },
+    {
+     "w": "to",
+     "start": 2.75,
+     "end": 2.85
+    },
+    {
+     "w": "practice",
+     "start": 2.862,
+     "end": 3.55
+    }
+   ]
+  }
+ ]
+}

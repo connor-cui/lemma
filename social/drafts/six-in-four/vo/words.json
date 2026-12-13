@@ -1,0 +1,247 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "pitch": "-4Hz",
+ "rate": "+0%",
+ "lines": [
+  {
+   "file": "01.mp3",
+   "text": "Can you solve this quant interview puzzle?",
+   "rate": "+0%",
+   "words": [
+    {
+     "w": "Can",
+     "start": 0.1,
+     "end": 0.263
+    },
+    {
+     "w": "you",
+     "start": 0.275,
+     "end": 0.388
+    },
+    {
+     "w": "solve",
+     "start": 0.4,
+     "end": 0.725
+    },
+    {
+     "w": "this",
+     "start": 0.738,
+     "end": 0.9
+    },
+    {
+     "w": "quant",
+     "start": 0.912,
+     "end": 1.238
+    },
+    {
+     "w": "interview",
+     "start": 1.25,
+     "end": 1.637
+    },
+    {
+     "w": "puzzle",
+     "start": 1.65,
+     "end": 2.112
+    }
+   ]
+  },
+  {
+   "file": "02.mp3",
+   "text": "You roll four fair dice.",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "You",
+     "start": 0.097,
+     "end": 0.286
+    },
+    {
+     "w": "roll",
+     "start": 0.298,
+     "end": 0.51
+    },
+    {
+     "w": "four",
+     "start": 0.522,
+     "end": 0.84
+    },
+    {
+     "w": "fair",
+     "start": 0.852,
+     "end": 1.123
+    },
+    {
+     "w": "dice",
+     "start": 1.135,
+     "end": 1.654
+    }
+   ]
+  },
+  {
+   "file": "03.mp3",
+   "text": "You win if at least one of them shows a six.",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "You",
+     "start": 0.097,
+     "end": 0.262
+    },
+    {
+     "w": "win",
+     "start": 0.274,
+     "end": 0.474
+    },
+    {
+     "w": "if",
+     "start": 0.486,
+     "end": 0.604
+    },
+    {
+     "w": "at",
+     "start": 0.616,
+     "end": 0.722
+    },
+    {
+     "w": "least",
+     "start": 0.734,
+     "end": 0.97
+    },
+    {
+     "w": "one",
+     "start": 0.982,
+     "end": 1.111
+    },
+    {
+     "w": "of",
+     "start": 1.123,
+     "end": 1.194
+    },
+    {
+     "w": "them",
+     "start": 1.206,
+     "end": 1.383
+    },
+    {
+     "w": "shows",
+     "start": 1.394,
+     "end": 1.701
+    },
+    {
+     "w": "a",
+     "start": 1.713,
+     "end": 1.772
+    },
+    {
+     "w": "six",
+     "start": 1.784,
+     "end": 2.314
+    }
+   ]
+  },
+  {
+   "file": "04.mp3",
+   "text": "Is this better than a coin flip? What are the odds?",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "Is",
+     "start": 0.097,
+     "end": 0.274
+    },
+    {
+     "w": "this",
+     "start": 0.286,
+     "end": 0.463
+    },
+    {
+     "w": "better",
+     "start": 0.475,
+     "end": 0.746
+    },
+    {
+     "w": "than",
+     "start": 0.758,
+     "end": 0.875
+    },
+    {
+     "w": "a",
+     "start": 0.887,
+     "end": 0.946
+    },
+    {
+     "w": "coin",
+     "start": 0.958,
+     "end": 1.229
+    },
+    {
+     "w": "flip",
+     "start": 1.241,
+     "end": 1.618
+    },
+    {
+     "w": "What",
+     "start": 2.429,
+     "end": 2.594
+    },
+    {
+     "w": "are",
+     "start": 2.606,
+     "end": 2.677
+    },
+    {
+     "w": "the",
+     "start": 2.689,
+     "end": 2.818
+    },
+    {
+     "w": "odds",
+     "start": 2.83,
+     "end": 3.337
+    }
+   ]
+  },
+  {
+   "file": "05.mp3",
+   "text": "Leave your answers in the comments below.",
+   "rate": "+0%",
+   "words": [
+    {
+     "w": "Leave",
+     "start": 0.1,
+     "end": 0.35
+    },
+    {
+     "w": "your",
+     "start": 0.362,
+     "end": 0.537
+    },
+    {
+     "w": "answers",
+     "start": 0.55,
+     "end": 0.963
+    },
+    {
+     "w": "in",
+     "start": 0.975,
+     "end": 1.038
+    },
+    {
+     "w": "the",
+     "start": 1.05,
+     "end": 1.125
+    },
+    {
+     "w": "comments",
+     "start": 1.137,
+     "end": 1.6
+    },
+    {
+     "w": "below",
+     "start": 1.613,
+     "end": 2.112
+    }
+   ]
+  }
+ ]
+}

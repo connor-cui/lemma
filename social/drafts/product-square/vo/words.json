@@ -1,0 +1,222 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "pitch": "-4Hz",
+ "rate": "+0%",
+ "lines": [
+  {
+   "file": "01.mp3",
+   "text": "Can you solve this quant interview puzzle?",
+   "rate": "+0%",
+   "words": [
+    {
+     "w": "Can",
+     "start": 0.1,
+     "end": 0.263
+    },
+    {
+     "w": "you",
+     "start": 0.275,
+     "end": 0.388
+    },
+    {
+     "w": "solve",
+     "start": 0.4,
+     "end": 0.725
+    },
+    {
+     "w": "this",
+     "start": 0.738,
+     "end": 0.9
+    },
+    {
+     "w": "quant",
+     "start": 0.912,
+     "end": 1.238
+    },
+    {
+     "w": "interview",
+     "start": 1.25,
+     "end": 1.637
+    },
+    {
+     "w": "puzzle",
+     "start": 1.65,
+     "end": 2.112
+    }
+   ]
+  },
+  {
+   "file": "02.mp3",
+   "text": "You roll two fair dice.",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "You",
+     "start": 0.097,
+     "end": 0.286
+    },
+    {
+     "w": "roll",
+     "start": 0.298,
+     "end": 0.545
+    },
+    {
+     "w": "two",
+     "start": 0.557,
+     "end": 0.805
+    },
+    {
+     "w": "fair",
+     "start": 0.817,
+     "end": 1.076
+    },
+    {
+     "w": "dice",
+     "start": 1.088,
+     "end": 1.607
+    }
+   ]
+  },
+  {
+   "file": "03.mp3",
+   "text": "Then you multiply the two numbers.",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "Then",
+     "start": 0.097,
+     "end": 0.309
+    },
+    {
+     "w": "you",
+     "start": 0.321,
+     "end": 0.416
+    },
+    {
+     "w": "multiply",
+     "start": 0.427,
+     "end": 0.97
+    },
+    {
+     "w": "the",
+     "start": 0.982,
+     "end": 1.111
+    },
+    {
+     "w": "two",
+     "start": 1.123,
+     "end": 1.312
+    },
+    {
+     "w": "numbers",
+     "start": 1.324,
+     "end": 1.901
+    }
+   ]
+  },
+  {
+   "file": "04.mp3",
+   "text": "What is the probability that the product is a perfect square?",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "What",
+     "start": 0.097,
+     "end": 0.298
+    },
+    {
+     "w": "is",
+     "start": 0.309,
+     "end": 0.416
+    },
+    {
+     "w": "the",
+     "start": 0.427,
+     "end": 0.522
+    },
+    {
+     "w": "probability",
+     "start": 0.533,
+     "end": 1.182
+    },
+    {
+     "w": "that",
+     "start": 1.194,
+     "end": 1.324
+    },
+    {
+     "w": "the",
+     "start": 1.335,
+     "end": 1.418
+    },
+    {
+     "w": "product",
+     "start": 1.43,
+     "end": 1.854
+    },
+    {
+     "w": "is",
+     "start": 1.866,
+     "end": 1.96
+    },
+    {
+     "w": "a",
+     "start": 1.972,
+     "end": 2.031
+    },
+    {
+     "w": "perfect",
+     "start": 2.043,
+     "end": 2.42
+    },
+    {
+     "w": "square",
+     "start": 2.432,
+     "end": 2.88
+    }
+   ]
+  },
+  {
+   "file": "05.mp3",
+   "text": "Leave your answers in the comments below.",
+   "rate": "+0%",
+   "words": [
+    {
+     "w": "Leave",
+     "start": 0.1,
+     "end": 0.35
+    },
+    {
+     "w": "your",
+     "start": 0.362,
+     "end": 0.537
+    },
+    {
+     "w": "answers",
+     "start": 0.55,
+     "end": 0.963
+    },
+    {
+     "w": "in",
+     "start": 0.975,
+     "end": 1.038
+    },
+    {
+     "w": "the",
+     "start": 1.05,
+     "end": 1.125
+    },
+    {
+     "w": "comments",
+     "start": 1.137,
+     "end": 1.6
+    },
+    {
+     "w": "below",
+     "start": 1.613,
+     "end": 2.112
+    }
+   ]
+  }
+ ]
+}

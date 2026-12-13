@@ -1,0 +1,16 @@
+[
+ "Can you solve this quant interview puzzle?",
+ {
+  "text": "Three ants sit on the corners of a triangle.",
+  "rate": "+6%"
+ },
+ {
+  "text": "Each one picks a direction at random, and walks along an edge.",
+  "rate": "+6%"
+ },
+ {
+  "text": "What is the probability that no two ants collide?",
+  "rate": "+6%"
+ },
+ "Leave your answers below, and visit Lemma Math to practice."
+]

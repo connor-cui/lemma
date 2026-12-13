@@ -8,14 +8,12 @@
   "video": "reel.mp4",
   "cover": "cover.jpg",
   "alt_text": "Launch reel for Lemma, free AMC and AIME practice. A real AMC exam starts with the clock running under the text '75 minutes. 25 problems. And your practice is spread across 12 PDFs.' Then the problem finder narrows every real AMC and AIME problem by contest; an AMC 10 problem is answered wrong, then right on the second try, then the full solution. Today's mini starts: 5 problems in 15 minutes, the same five for everyone, then today's leaderboard (example names). The diagnostic starts, and it ends on: Free AMC & AIME practice, 16,926 real past problems, no account, lemma.math-prep.workers.dev, link in bio.",
-  "app_audio_suggestion": "Optional, only when posting by hand in the app: an upbeat, lyric-free electronic or future-bass instrumental from Instagram's library around 120 BPM (search \"tech product launch\" or \"upbeat electronic\"; prefer one with the trending arrow), music at about 30-40% and original audio at about 60% so the whooshes and drop still land. If unsure, keep the original audio.",
   "claims_checked": "16,926 problems from the live homepage on 2026-11-26; grading, one more try, solution, problem of the day, contest filters, 75-minute exam clock and the 25-question diagnostic all filmed on the live site the same day. Leaderboard is labelled EXAMPLE. No user counts or score claims.",
   "answer_shown_in_media": false,
   "pinned_comment": "pinned_comment.txt",
   "pinned_comment_note": "Owner-approved 2026-11-26: a question to drive comments plus the site link (links in captions are not clickable).",
-  "hold_reason": "Owner posts this one by hand in the Instagram app with licensed music (Steve Lacy), which the API cannot attach. 2026-11-26.",
-  "music": "\"O Yeah\" by Steve Lacy from Instagram's music library, song at about 30%, original audio at about 80% (owner's pick, 2026-11-26).",
-  "video_note": "reel.mp4 is 32 s, UI sounds only, no music. Once the owner sends the voiceover it gets mixed in and the cut is re-timed to it.",
+  "hold_reason": "Was held so the owner could add \"O Yeah\" by Steve Lacy by hand (the API cannot attach library songs). On 2026-12-11 the owner asked for music built into the video instead; it now has an original track. Still on hold until the owner picks a new date and approves it, and the voiceover is optional.",
+  "video_note": "reel.mp4 is 32 s: UI sounds plus the original music track. If the owner sends the voiceover, it gets mixed in on top and the cut re-timed.",
   "rescheduled": "Moved one day earlier on 2026-11-27 (owner): the launch slot the research picked is Sunday evening, which is Nov 29.",
   "version": "v4 (2026-12-03): owner said v3 was weak. Cut to a voiceover the owner records (voiceover.txt), no music bed, adds minis and a minis leaderboard with made-up names.",
   "voiceover": "voiceover.txt",
@@ -53,5 +51,7 @@
       32
     ]
   },
-  "build": "social/.tmp/announce/v4 (record.mjs, compose.mjs; git-ignored). The leaderboard and mini start were answered inside the recording browser, so nothing was written to the live leaderboard."
+  "build": "social/.tmp/announce/v4 (record.mjs, compose.mjs; git-ignored). The leaderboard and mini start were answered inside the recording browser, so nothing was written to the live leaderboard.",
+  "baked_audio": "Original 120 BPM electronic track made in code (social/scripts/music.mjs, mood \"launch\", seed 2026): piano stabs and bass from the start, drums drop in at 4 s, drums leave for the end card at 28 s. Mixed at about 50% under the UI sounds at 90%. No third-party music, so the API can post it as is (2026-12-11).",
+  "music_previous": "\"O Yeah\" by Steve Lacy from Instagram's music library, song at about 30%, original audio at about 80% (owner's pick, 2026-11-26)."
 }

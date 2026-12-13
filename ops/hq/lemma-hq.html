@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Lemma HQ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -196,17 +197,20 @@ dd { margin: 0; min-width: 0; font-size: 14px; }
 
   <div class="top">
     <section class="panel waiting" aria-labelledby="needs-h">
-      <div class="label" id="needs-h">Waiting on you · 9</div>
+      <div class="label" id="needs-h">Waiting on you · 12</div>
       <ol>
-        <li><strong>Merge PR #2, Lead: daily status</strong> (7 days old).</li>
-        <li><strong>Merge PR #5, Research: weekly scan</strong> (6 days old). It has merge conflicts with the default branch; resolve or ask the Lead to rebase it.</li>
-        <li><strong>PR #10, Instagram posts for Dec 7-13</strong> (5 days old; planned every other day, now needs 7 daily posts): not ready to merge, no media were rendered. Blocked until <code>lemma.math-prep.workers.dev</code> is on the environment's allowed hosts.</li>
-        <li><strong>Record the launch reel voiceover</strong> and send it back. The launch reel missed Nov 29; v4 (hook, minis, leaderboard with made-up names, no music) and the script are in your Gmail (2026-12-03). Then post it Thu Dec 3 or Fri Dec 4 at 7:30 p.m. ET.</li>
-        <li><strong>Pin the answer comment</strong> on the Dec 1 challenge reel (it posted on its own) and on the Sat Dec 5 reel.</li>
-        <li><strong>Post the carousel by hand</strong> the day after the launch reel, not the same evening. The Sat Dec 5 reel posts on its own at 8 p.m. ET.</li>
+        <li><strong>Quant puzzle reels post on their own, as many a day as we can make</strong> (AMC reels and carousels are retired). After each one: pin the answer comment, and in the app set the reel's cover (Edit, then Cover) to the question frame, because without image hosting Instagram uses the frame at 0.5 s. (2026-12-12)</li>
+        <li><strong>Merge PR #2, Lead: daily status</strong> (10 days old).</li>
+        <li><strong>Merge PR #5, Research: weekly scan</strong> (9 days old). It has merge conflicts with the default branch; resolve or ask the Lead to rebase it.</li>
+        <li><strong>PR #10, Instagram posts for Dec 7-13</strong> (8 days old; now needs 7 daily posts): not ready to merge. Media no longer has to be in the PR (it's rendered 3 hours before each post), but the plan needs redoing in the new format.</li>
+        <li><strong>Merge PR #14, Research: weekly scan 2026-12-04</strong> (2 days old). Report only.</li>
+        <li><strong>Posts due in the next 48 hours that aren't merged:</strong> the Dec 7 and Dec 8 posts (daily cadence) have no rendered media and aren't in <code>social/queue/</code>, so nothing will publish.</li>
+        <li><strong>Listen to the launch reel</strong> (now with built-in music) and pick a date; it can then post on its own. The voiceover is optional. (2026-12-11)</li>
+        <li><strong>Pin the answer comment</strong> on the Dec 1 and Dec 5 reels, and post the Dec 3 carousel by hand if you haven't.</li>
         <li><strong>Add the website link</strong> to @lemma_math_prep's bio in the Instagram app (Edit profile, then Links).</li>
         <li><strong>Confirm the minis database is live:</strong> run <code>wrangler d1 migrations apply trainer --remote</code> if migration 0002 isn't applied, and set the <code>MINI_SALT</code> secret.</li>
-        <li><strong>Blocked: QA can't reach the live site</strong> from cloud runs (checked again 2026-12-03). Allow <code>lemma.math-prep.workers.dev</code> and add a setup script that installs dependencies; the 2026-11-28 design and type changes are untested.</li>
+        <li><strong>Blocked: cloud runs can't reach the live site</strong> (proxy 403). Allow <code>lemma.math-prep.workers.dev</code> and add a setup script that installs dependencies; the 2026-11-28 design and type changes are untested.</li>
+        <li><strong>Blocked: Research can't read Instagram or Meta docs.</strong> Allow <code>www.instagram.com</code> and <code>developers.facebook.com</code> for follower diffs and changelog checks.</li>
       </ol>
     </section>
     <section class="panel live" aria-labelledby="live-h">
@@ -305,8 +309,10 @@ dd { margin: 0; min-width: 0; font-size: 14px; }
         <div class="bot" data-name="publisher (script)" data-state="idle"></div>
       </div>
       <dl>
-        <div><dt>Now</dt><dd>Launch reel v4 rebuilt to a voiceover script: a hook, minis and a leaderboard with made-up names, no music. Waiting on your voiceover, then it gets mixed in. <span class="date">2026-12-03</span></dd></div>
-        <div><dt>Next</dt><dd>Posting once every day from now on (your call, 2026-12-06): 7 posts a week, about 5 reels and 2 carousels. Saturday's planning run makes all 7. Dec 7-13 has no rendered posts yet (PR #10). <span class="date">2026-12-06</span></dd></div>
+        <div><dt>Rule</dt><dd><strong>Hard quant puzzle reels only, 4 a day (9 am, 1, 5, 9 pm ET; owner, Dec 13):</strong> serif "Quant Interview Question" intro with one firm logo (Jane Street or HRT), little people or animals in the animation, Lemma Math end card with the practice link; the intro page is the cover. No AMC posts, no easy dice puzzles. Daily flow: Research 6 am → Social 8 am (3 verified hard puzzles to the backlog) → your PC 10 am (builds scenes, renders 2 puzzles a day, queues, merges). <span class="date">2026-12-13</span></dd></div>
+        <div><dt>Now</dt><dd><strong>New look live from Dec 13:</strong> PR #43 re-rendered every queued reel in the new style and added puzzle #24, the lost boarding pass (stick-figure passengers, answer 1/2), at 1 pm Dec 13. PR #44 moved to 4 a day: 19 posts queued through Dec 17 5 pm. <span class="date">2026-12-13</span></dd></div>
+        <div><dt>Last</dt><dd>Quant puzzle #1 (twelve loaded dice) posted Dec 11, A at 12 pm and B at 4 pm ET. Music is built into the videos. <span class="date">2026-12-11</span></dd></div>
+        <div><dt>Next</dt><dd>One post every day at that day's best time (ET: Sun 8 pm, Mon 4 pm, Tue 7:30 pm, Wed 4 pm, Thu 7:30 pm, Fri 4 pm, Sat 10 am). Each week starts with research on competitors' best reels, which the posts copy in format. Media is now rendered automatically about 3 hours before each post by the hourly publisher. <span class="date">2026-12-06</span></dd></div>
         <div><dt>Email</dt><dd>When a post is due, you get its media, caption, pinned comment and sound by email. Live and tested: the test email reached your Gmail. <span class="date">2026-11-27</span></dd></div>
         <div><dt>Account</dt><dd>@lemma_math_prep, linked to the Lemma Publisher app.</dd></div>
       </dl>
@@ -323,7 +329,7 @@ dd { margin: 0; min-width: 0; font-size: 14px; }
       </div>
       <dl>
         <div><dt>Job</dt><dd>Tracks LIVE by Po-Shen Loh, AoPS, Brilliant and others: features, prices, content and how they grow on social media.</dd></div>
-        <div><dt>Last</dt><dd>How to make a launch video, and what makes a launch post go viral. <span class="date">2026-11-26</span></dd></div>
+        <div><dt>Last</dt><dd>Weekly scan 2026-12-04 (PR #14): no change at LIVE, AoPS or Brilliant; Instagram sites blocked. <span class="date">2026-12-04</span></dd></div>
       </dl>
       <button class="assign" data-prompt="Have competitor-researcher study how LIVE, AoPS and Brilliant market on Instagram and TikTok: what they post, how often, what gets engagement. Recommend what Lemma's Social room should copy.">Copy task prompt</button>
     </section>
@@ -337,7 +343,7 @@ dd { margin: 0; min-width: 0; font-size: 14px; }
         <div class="bot" data-name="approval gate" data-state="idle"></div>
       </div>
       <dl>
-        <div><dt>Posts</dt><dd>Dec 1 to Dec 5 posts approved. The launch reel (v4) is yours to post by hand once the voiceover is in.</dd></div>
+        <div><dt>Posts</dt><dd>Dec 1 to Dec 5 posts approved. The launch reel (v4, built-in music) is on hold until you pick a date; no hand posting needed.</dd></div>
         <div><dt>Deploys</dt><dd>Every deploy asks you first.</dd></div>
         <div><dt>Rules</dt><dd>Robots can't call the Instagram API; only the approved-post script publishes.</dd></div>
       </dl>
@@ -360,7 +366,7 @@ dd { margin: 0; min-width: 0; font-size: 14px; }
       <li>Each block is when a robot starts. Most runs take 1 to 15 minutes; they don't have working hours beyond that.</li>
       <li>Dotted lines: the publisher checks at 5 past every hour, all day and night, started by a Cloudflare timer (live 2026-11-27; GitHub's own slower timer is the backup).</li>
       <li>Build, QA lab and Design studio have no schedule. They work when you ask in a Lemma session.</li>
-      <li>Social planning runs Saturdays at 9 a.m. and sends next week's 7 daily posts as a pull request. The Lead runs Sun, Tue and Thu only, to save usage; Sunday's round catches Friday's research and Saturday's posts.</li>
+      <li>Social planning runs Saturdays at 9 a.m.: it researches competitors' best reels, then sends next week's posts as a pull request: at least 5, target 8, a day. The publisher renders each post's media about 3 hours before its time. The Lead runs Sun, Tue and Thu only, to save usage; Sunday's round catches Friday's research and Saturday's posts.</li>
     </ul>
   </section>
 
@@ -438,7 +444,7 @@ dd { margin: 0; min-width: 0; font-size: 14px; }
     { day: 6, h: 9, d: 1.2, c: 'var(--r-social)', t: 'Social: plans next week', when: '9:00' },
     
     { day: 2, h: 16.08, d: .9, c: 'var(--r-mail)', t: 'Challenge reel posts; email to pin', when: '4:05' },
-    { day: 4, h: 19.5, d: 1.2, c: 'var(--amber)', t: 'You post the launch reel (or Fri)', when: '7:30', you: 1 },
+    { day: 4, h: 19.5, d: 1.2, c: 'var(--amber)', t: 'Pick a date for the launch reel', when: '7:30', you: 1 },
     { day: 5, h: 19.5, d: 1.2, c: 'var(--amber)', t: 'You post the carousel (day after the reel)', when: '7:30', you: 1 },
     { day: 6, h: 20.08, d: .9, c: 'var(--r-mail)', t: 'Challenge reel posts; email to pin', when: '8:05' }
   );
@@ -473,3 +479,5 @@ dd { margin: 0; min-width: 0; font-size: 14px; }
   });
 })();
 </script>
+
+</body></html>

@@ -1,0 +1,277 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "pitch": "-4Hz",
+ "rate": "+0%",
+ "lines": [
+  {
+   "file": "01.mp3",
+   "text": "Can you solve this quant interview puzzle?",
+   "rate": "+0%",
+   "words": [
+    {
+     "w": "Can",
+     "start": 0.1,
+     "end": 0.263
+    },
+    {
+     "w": "you",
+     "start": 0.275,
+     "end": 0.388
+    },
+    {
+     "w": "solve",
+     "start": 0.4,
+     "end": 0.725
+    },
+    {
+     "w": "this",
+     "start": 0.738,
+     "end": 0.9
+    },
+    {
+     "w": "quant",
+     "start": 0.912,
+     "end": 1.238
+    },
+    {
+     "w": "interview",
+     "start": 1.25,
+     "end": 1.637
+    },
+    {
+     "w": "puzzle",
+     "start": 1.65,
+     "end": 2.112
+    }
+   ]
+  },
+  {
+   "file": "02.mp3",
+   "text": "You roll three fair dice and add them up.",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "You",
+     "start": 0.097,
+     "end": 0.274
+    },
+    {
+     "w": "roll",
+     "start": 0.286,
+     "end": 0.51
+    },
+    {
+     "w": "three",
+     "start": 0.522,
+     "end": 0.816
+    },
+    {
+     "w": "fair",
+     "start": 0.828,
+     "end": 1.123
+    },
+    {
+     "w": "dice",
+     "start": 1.135,
+     "end": 1.489
+    },
+    {
+     "w": "and",
+     "start": 1.5,
+     "end": 1.666
+    },
+    {
+     "w": "add",
+     "start": 1.677,
+     "end": 1.842
+    },
+    {
+     "w": "them",
+     "start": 1.854,
+     "end": 1.984
+    },
+    {
+     "w": "up",
+     "start": 1.996,
+     "end": 2.267
+    }
+   ]
+  },
+  {
+   "file": "03.mp3",
+   "text": "Nine and ten can each be made from six different combinations.",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "Nine",
+     "start": 0.097,
+     "end": 0.475
+    },
+    {
+     "w": "and",
+     "start": 0.486,
+     "end": 0.604
+    },
+    {
+     "w": "ten",
+     "start": 0.616,
+     "end": 0.934
+    },
+    {
+     "w": "can",
+     "start": 0.946,
+     "end": 1.088
+    },
+    {
+     "w": "each",
+     "start": 1.1,
+     "end": 1.324
+    },
+    {
+     "w": "be",
+     "start": 1.335,
+     "end": 1.453
+    },
+    {
+     "w": "made",
+     "start": 1.465,
+     "end": 1.736
+    },
+    {
+     "w": "from",
+     "start": 1.748,
+     "end": 1.901
+    },
+    {
+     "w": "six",
+     "start": 1.913,
+     "end": 2.232
+    },
+    {
+     "w": "different",
+     "start": 2.243,
+     "end": 2.538
+    },
+    {
+     "w": "combinations",
+     "start": 2.55,
+     "end": 3.387
+    }
+   ]
+  },
+  {
+   "file": "04.mp3",
+   "text": "So which total comes up more often: nine, or ten?",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "So",
+     "start": 0.097,
+     "end": 0.345
+    },
+    {
+     "w": "which",
+     "start": 0.357,
+     "end": 0.581
+    },
+    {
+     "w": "total",
+     "start": 0.592,
+     "end": 0.911
+    },
+    {
+     "w": "comes",
+     "start": 0.923,
+     "end": 1.17
+    },
+    {
+     "w": "up",
+     "start": 1.182,
+     "end": 1.276
+    },
+    {
+     "w": "more",
+     "start": 1.288,
+     "end": 1.512
+    },
+    {
+     "w": "often",
+     "start": 1.524,
+     "end": 1.901
+    },
+    {
+     "w": "nine",
+     "start": 2.184,
+     "end": 2.526
+    },
+    {
+     "w": "or",
+     "start": 2.739,
+     "end": 2.88
+    },
+    {
+     "w": "ten",
+     "start": 2.892,
+     "end": 3.293
+    }
+   ]
+  },
+  {
+   "file": "05.mp3",
+   "text": "Leave your answers below, and visit Lemma Math to practice.",
+   "rate": "+0%",
+   "words": [
+    {
+     "w": "Leave",
+     "start": 0.1,
+     "end": 0.338
+    },
+    {
+     "w": "your",
+     "start": 0.35,
+     "end": 0.525
+    },
+    {
+     "w": "answers",
+     "start": 0.537,
+     "end": 0.925
+    },
+    {
+     "w": "below",
+     "start": 0.938,
+     "end": 1.375
+    },
+    {
+     "w": "and",
+     "start": 1.625,
+     "end": 1.775
+    },
+    {
+     "w": "visit",
+     "start": 1.788,
+     "end": 2.138
+    },
+    {
+     "w": "Lemma",
+     "start": 2.15,
+     "end": 2.4
+    },
+    {
+     "w": "Math",
+     "start": 2.413,
+     "end": 2.738
+    },
+    {
+     "w": "to",
+     "start": 2.75,
+     "end": 2.85
+    },
+    {
+     "w": "practice",
+     "start": 2.862,
+     "end": 3.55
+    }
+   ]
+  }
+ ]
+}

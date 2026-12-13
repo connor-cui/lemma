@@ -1,0 +1,9 @@
+Voice: en-US-ChristopherNeural, pitch -4Hz, rate +0% (edge-tts)
+
+01  0.15s  Can you solve this quant interview puzzle?
+02  2.61s  You roll four fair dice.
+03  4.72s  You win if at least one of them shows a six.
+04  7.48s  Is this better than a coin flip? What are the odds?
+05  12.82s  Leave your answers in the comments below.
+
+Answer (pinned comment only): 671/1296, about 51.8%: just better than a coin flip. No six on four dice has probability (5/6)^4 = 625/1296, so at least one six is 671/1296. The tempting 4 x 1/6 = 2/3 counts rolls with several sixes more than once. This exact bet won the Chevalier de Méré money in the 1600s.

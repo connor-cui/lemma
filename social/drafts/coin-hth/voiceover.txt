@@ -1,0 +1,9 @@
+Voice: en-US-ChristopherNeural, pitch -4Hz, rate +0% (edge-tts)
+
+01  0.15s  Can you solve this quant interview puzzle?
+02  2.61s  You flip a fair coin, again and again.
+03  5.49s  You stop the moment you see heads, tails, heads.
+04  9.06s  On average, how many flips does that take?
+05  13.59s  Leave your answers below, and visit Lemma Math to practice.
+
+Answer (pinned comment only): 10. Track how much of H T H you have: nothing, H, or H T. From nothing, heads moves you to H. From H, tails moves you to H T (heads keeps you at H). From H T, heads finishes, but tails sends you all the way back to nothing. Writing the average wait from each state: E0 = 1 + E0/2 + E1/2, E1 = 1 + E1/2 + E2/2, E2 = 1 + E0/2. That gives E2 = 6, E1 = 8, E0 = 10. The tempting answer is 8, since any three flips match with chance 1/8, but a miss after H T throws the whole run away.

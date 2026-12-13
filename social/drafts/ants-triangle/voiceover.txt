@@ -1,0 +1,9 @@
+Voice: en-US-ChristopherNeural, pitch -4Hz, rate +0% (edge-tts)
+
+01  0.15s  Can you solve this quant interview puzzle?
+02  2.61s  Three ants sit on the corners of a triangle.
+03  5.46s  Each one picks a direction at random, and walks along an edge.
+04  9.47s  What is the probability that no two ants collide?
+05  14.14s  Leave your answers below, and visit Lemma Math to practice.
+
+Answer (pinned comment only): 1/4. Each ant picks one of 2 directions, so there are 2 x 2 x 2 = 8 equally likely outcomes. Nobody collides only if all three go the same way round: all clockwise or all counterclockwise. That is 2 of the 8, so 2/8 = 1/4. (1/8 forgets that there are two safe ways.)

@@ -1,0 +1,9 @@
+Voice: en-US-ChristopherNeural, pitch -4Hz, rate +0% (edge-tts)
+
+01  0.15s  Can you solve this quant interview puzzle?
+02  2.61s  You roll three fair dice and add them up.
+03  5.33s  Nine and ten can each be made from six different combinations.
+04  9.17s  So which total comes up more often: nine, or ten?
+05  14.46s  Leave your answers below, and visit Lemma Math to practice.
+
+Answer (pinned comment only): Ten. Count ordered rolls, not combinations: 10 comes up in 27 of the 216 rolls, 9 in only 25. A combination like 3+3+3 can be rolled one way, while 1+2+6 can be rolled six ways, and 10 has more of the many-way combinations. Gamblers noticed this at the table, and Galileo explained it around 1620.

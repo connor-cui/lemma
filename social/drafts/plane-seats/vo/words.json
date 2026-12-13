@@ -1,0 +1,354 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "pitch": "-4Hz",
+ "rate": "+0%",
+ "lines": [
+  {
+   "file": "01.mp3",
+   "text": "Can you solve this quant interview puzzle?",
+   "rate": "+0%",
+   "words": [
+    {
+     "w": "Can",
+     "start": 0.1,
+     "end": 0.263
+    },
+    {
+     "w": "you",
+     "start": 0.275,
+     "end": 0.388
+    },
+    {
+     "w": "solve",
+     "start": 0.4,
+     "end": 0.725
+    },
+    {
+     "w": "this",
+     "start": 0.738,
+     "end": 0.9
+    },
+    {
+     "w": "quant",
+     "start": 0.912,
+     "end": 1.238
+    },
+    {
+     "w": "interview",
+     "start": 1.25,
+     "end": 1.637
+    },
+    {
+     "w": "puzzle",
+     "start": 1.65,
+     "end": 2.112
+    }
+   ]
+  },
+  {
+   "file": "02.mp3",
+   "text": "A hundred people board a full plane, one at a time.",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "A",
+     "start": 0.097,
+     "end": 0.203
+    },
+    {
+     "w": "hundred",
+     "start": 0.215,
+     "end": 0.569
+    },
+    {
+     "w": "people",
+     "start": 0.581,
+     "end": 0.875
+    },
+    {
+     "w": "board",
+     "start": 0.887,
+     "end": 1.147
+    },
+    {
+     "w": "a",
+     "start": 1.159,
+     "end": 1.217
+    },
+    {
+     "w": "full",
+     "start": 1.229,
+     "end": 1.477
+    },
+    {
+     "w": "plane",
+     "start": 1.489,
+     "end": 1.878
+    },
+    {
+     "w": "one",
+     "start": 2.102,
+     "end": 2.279
+    },
+    {
+     "w": "at",
+     "start": 2.291,
+     "end": 2.373
+    },
+    {
+     "w": "a",
+     "start": 2.385,
+     "end": 2.432
+    },
+    {
+     "w": "time",
+     "start": 2.444,
+     "end": 2.88
+    }
+   ]
+  },
+  {
+   "file": "03.mp3",
+   "text": "The first lost their pass, and sits in a random seat.",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "The",
+     "start": 0.097,
+     "end": 0.239
+    },
+    {
+     "w": "first",
+     "start": 0.25,
+     "end": 0.592
+    },
+    {
+     "w": "lost",
+     "start": 0.604,
+     "end": 0.887
+    },
+    {
+     "w": "their",
+     "start": 0.899,
+     "end": 1.041
+    },
+    {
+     "w": "pass",
+     "start": 1.052,
+     "end": 1.524
+    },
+    {
+     "w": "and",
+     "start": 1.713,
+     "end": 1.878
+    },
+    {
+     "w": "sits",
+     "start": 1.89,
+     "end": 2.196
+    },
+    {
+     "w": "in",
+     "start": 2.208,
+     "end": 2.302
+    },
+    {
+     "w": "a",
+     "start": 2.314,
+     "end": 2.373
+    },
+    {
+     "w": "random",
+     "start": 2.385,
+     "end": 2.75
+    },
+    {
+     "w": "seat",
+     "start": 2.762,
+     "end": 3.175
+    }
+   ]
+  },
+  {
+   "file": "04.mp3",
+   "text": "Everyone else takes their own seat, or a random free one.",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "Everyone",
+     "start": 0.097,
+     "end": 0.51
+    },
+    {
+     "w": "else",
+     "start": 0.522,
+     "end": 0.769
+    },
+    {
+     "w": "takes",
+     "start": 0.781,
+     "end": 1.041
+    },
+    {
+     "w": "their",
+     "start": 1.052,
+     "end": 1.241
+    },
+    {
+     "w": "own",
+     "start": 1.253,
+     "end": 1.441
+    },
+    {
+     "w": "seat",
+     "start": 1.453,
+     "end": 1.819
+    },
+    {
+     "w": "or",
+     "start": 2.031,
+     "end": 2.173
+    },
+    {
+     "w": "a",
+     "start": 2.184,
+     "end": 2.243
+    },
+    {
+     "w": "random",
+     "start": 2.255,
+     "end": 2.644
+    },
+    {
+     "w": "free",
+     "start": 2.656,
+     "end": 2.904
+    },
+    {
+     "w": "one",
+     "start": 2.916,
+     "end": 3.293
+    }
+   ]
+  },
+  {
+   "file": "05.mp3",
+   "text": "What is the chance the last person gets their own seat?",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "What",
+     "start": 0.097,
+     "end": 0.298
+    },
+    {
+     "w": "is",
+     "start": 0.309,
+     "end": 0.427
+    },
+    {
+     "w": "the",
+     "start": 0.439,
+     "end": 0.522
+    },
+    {
+     "w": "chance",
+     "start": 0.533,
+     "end": 0.899
+    },
+    {
+     "w": "the",
+     "start": 0.911,
+     "end": 1.005
+    },
+    {
+     "w": "last",
+     "start": 1.017,
+     "end": 1.324
+    },
+    {
+     "w": "person",
+     "start": 1.335,
+     "end": 1.654
+    },
+    {
+     "w": "gets",
+     "start": 1.666,
+     "end": 1.878
+    },
+    {
+     "w": "their",
+     "start": 1.89,
+     "end": 2.055
+    },
+    {
+     "w": "own",
+     "start": 2.067,
+     "end": 2.243
+    },
+    {
+     "w": "seat",
+     "start": 2.255,
+     "end": 2.656
+    }
+   ]
+  },
+  {
+   "file": "06.mp3",
+   "text": "Leave your answers below, and visit Lemma Math to practice.",
+   "rate": "+0%",
+   "words": [
+    {
+     "w": "Leave",
+     "start": 0.1,
+     "end": 0.338
+    },
+    {
+     "w": "your",
+     "start": 0.35,
+     "end": 0.525
+    },
+    {
+     "w": "answers",
+     "start": 0.537,
+     "end": 0.925
+    },
+    {
+     "w": "below",
+     "start": 0.938,
+     "end": 1.375
+    },
+    {
+     "w": "and",
+     "start": 1.625,
+     "end": 1.775
+    },
+    {
+     "w": "visit",
+     "start": 1.788,
+     "end": 2.138
+    },
+    {
+     "w": "Lemma",
+     "start": 2.15,
+     "end": 2.4
+    },
+    {
+     "w": "Math",
+     "start": 2.413,
+     "end": 2.738
+    },
+    {
+     "w": "to",
+     "start": 2.75,
+     "end": 2.85
+    },
+    {
+     "w": "practice",
+     "start": 2.862,
+     "end": 3.55
+    }
+   ]
+  }
+ ]
+}

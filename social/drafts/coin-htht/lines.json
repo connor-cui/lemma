@@ -1,0 +1,16 @@
+[
+ "Can you solve this quant interview puzzle?",
+ {
+  "text": "You flip a fair coin, again and again.",
+  "rate": "+6%"
+ },
+ {
+  "text": "You stop the moment you see heads, tails, heads, tails.",
+  "rate": "+6%"
+ },
+ {
+  "text": "On average, how many flips does that take?",
+  "rate": "+6%"
+ },
+ "Leave your answers below, and visit Lemma Math to practice."
+]

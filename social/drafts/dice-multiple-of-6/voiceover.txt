@@ -1,0 +1,12 @@
+Voice: en-US-ChristopherNeural, pitch -4Hz, rate +0% (edge-tts)
+
+01  0.45s  Can you solve this quant interview puzzle?
+02  3.10s  You roll twelve dice.
+03  4.93s  These three land on six half the time.
+04  7.72s  These three land on one, three quarters of the time.
+05  11.20s  These three are fair.
+06  13.05s  And these three only ever land on two or five.
+07  16.43s  What is the probability that the total is a multiple of six?
+08  21.51s  Leave your answers in the comments below.
+
+Answer (pinned comment only): 1/6. Look at the total mod 6. Whatever the other eleven dice add up to, the fair die adds 1, 2, 3, 4, 5 or 6 with equal chance, and those hit every remainder mod 6 exactly once. So exactly 1 in 6 of its outcomes makes the total a multiple of 6, no matter how the rigged dice are loaded.

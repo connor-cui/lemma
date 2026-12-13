@@ -1,0 +1,9 @@
+Voice: en-US-ChristopherNeural, pitch -4Hz, rate +0% (edge-tts)
+
+01  0.15s  Can you solve this quant interview puzzle?
+02  2.61s  You roll two fair dice and add them.
+03  5.12s  You win if the sum is a prime number.
+04  7.45s  What is the probability that you win?
+05  11.22s  Leave your answers in the comments below.
+
+Answer (pinned comment only): 5/12. The prime sums are 2, 3, 5, 7 and 11. They come up in 1 + 2 + 4 + 6 + 2 = 15 of the 36 rolls: 15/36 = 5/12. Five of the eleven possible sums are prime, but the sums are not equally likely.
