@@ -28,7 +28,10 @@ Lemma HQ is the team's floor plan page: https://claude.ai/artifact/Q7EHwowd4CQhj
   (read it first if this conversation hasn't), and update `STATUS.md`.
 
 ## Reel formats
-- Quant puzzle reels (owner, 2026-12-11) follow `social/formats/quant-puzzle-reel.md`: firm-logo
-  intro, a puzzle that runs as a live animation, lime header, word-by-word captions with red key
-  words, deep AI voice, Lemma-logo end card saying "Leave your answers in the comments below".
+- Quant puzzle reels (owner, 2026-12-11; look updated 2026-12-12) follow `social/formats/quant-puzzle-reel.md`: serif
+  title + one firm logo (Jane Street or HRT) intro, pictogram people, a puzzle that runs as a live animation, lime header, word-by-word captions with red key
+  words, deep AI voice, Lemma-logo end card saying "Leave your answers below, and visit Lemma Math to practice" with the link.
   Read it before making one; renderer `social/scripts/quant-reel.mjs`, voice `social/scripts/tts.py`.
+- Instagram posts ONLY this format now (owner, 2026-12-12): no AMC challenge reels or carousels;
+  `fill-queue.mjs` is retired and the old AMC posts sit in `social/shelved/amc/`. More posts = more new puzzles.
+- Posting (owner, 2026-12-13): 4 posts a day at 9 am, 1 pm, 5 pm, 9 pm ET = 2 new hard puzzles a day, each as A and B.
