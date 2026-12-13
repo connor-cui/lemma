@@ -105,5 +105,22 @@ if (isMain) {
   console.log(
     `Budget: ≤ ${BUDGET / 1024} KB gzipped up front on /p/*, /exams/*, /shuffle, /diagnostic and /progress (§10.4, AT-M1-15; M2).`,
   );
-  if (over) process.exit(1);
+  if (over) {
+    // What each over-budget page loads, largest first, so a failing run shows where the bytes went.
+    const shown = new Set<string>();
+    for (const r of rows) {
+      const budgeted =
+        r.page.startsWith('/p/') ||
+        r.page.startsWith('/exams/') ||
+        ['/shuffle', '/diagnostic', '/progress'].includes(r.page.replace(/\/$/, ''));
+      const key = r.files.slice().sort().join('|');
+      if (!budgeted || r.initialGz + r.inlineGz <= BUDGET || shown.has(key)) continue;
+      shown.add(key);
+      console.log(`\n${r.page} loads:`);
+      const sized = r.files.map((f) => ({ f, kb: gz(readFileSync(join(root, f))) / 1024 }));
+      for (const { f, kb } of sized.sort((a, b) => b.kb - a.kb))
+        console.log(`  ${kb.toFixed(1).padStart(6)} KB  ${f}`);
+    }
+    process.exit(1);
+  }
 }

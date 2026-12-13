@@ -139,7 +139,7 @@ jobs:
             --cap-drop ALL --security-opt no-new-privileges \
             -e VITEST_CACHE_DIR=/tmp/vitest -v "$PWD:/work:ro" \
             --entrypoint node trainer-asy-sandbox \
-            node_modules/vitest/vitest.mjs run --root /work --dir tools/asy-sandbox/test --configLoader runner
+            node_modules/vitest/vitest.mjs run --root /work tools/asy-sandbox/test --configLoader runner
 
       - name: Documented render run (its self-check must pass; exit 0)
         run: |
