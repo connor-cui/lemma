@@ -26,3 +26,4 @@ Coverage log (update each run; diff numbers against these next time).
 
 **Why:** caller wants to build on prior work, not repeat it.
 **How to apply:** next social pass, re-check these counts and look in-app for TikTok #AMC10/#AIME creators. See [[research-access-limits]].
+- **2026-12-13 daily scan** (reports/2026-12-13_competitor-researcher_daily.md): no new view counts verifiable (WebFetch unavailable); 10 verified puzzle ideas; no Instagram algorithm change confirmed for Dec 2026.
