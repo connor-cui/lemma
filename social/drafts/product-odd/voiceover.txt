@@ -1,0 +1,9 @@
+Voice: en-US-ChristopherNeural, pitch -4Hz, rate +0% (edge-tts)
+
+01  0.15s  Can you solve this quant interview puzzle?
+02  2.61s  You roll two fair dice.
+03  4.67s  Then you multiply the two numbers.
+04  7.02s  What is the probability that the product is odd?
+05  11.31s  Leave your answers in the comments below.
+
+Answer (pinned comment only): 1/4. A product is odd only when both numbers are odd: 1/2 x 1/2 = 1/4. One even number anywhere makes the whole product even. (1/2 is the tempting guess.)

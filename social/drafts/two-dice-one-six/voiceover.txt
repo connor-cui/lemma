@@ -1,0 +1,9 @@
+Voice: en-US-ChristopherNeural, pitch -4Hz, rate +0% (edge-tts)
+
+01  0.15s  Can you solve this quant interview puzzle?
+02  2.61s  You roll two fair dice, and a friend peeks.
+03  5.77s  They tell you: at least one of them is a six.
+04  8.80s  What is the probability that both are sixes?
+05  13.17s  Leave your answers in the comments below.
+
+Answer (pinned comment only): 1/11. Of the 36 equally likely rolls, 11 have at least one six (six with the first die, six with the second, minus the double counted 6-6). Only one of those 11 is double six. So 1/11, not 1/6: knowing "at least one is a six" does not tell you which die it is.

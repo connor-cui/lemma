@@ -1,0 +1,16 @@
+[
+ "Can you solve this quant interview puzzle?",
+ {
+  "text": "You roll three fair dice and add them up.",
+  "rate": "+6%"
+ },
+ {
+  "text": "Nine and ten can each be made from six different combinations.",
+  "rate": "+6%"
+ },
+ {
+  "text": "So which total comes up more often: nine, or ten?",
+  "rate": "+6%"
+ },
+ "Leave your answers below, and visit Lemma Math to practice."
+]

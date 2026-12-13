@@ -1,0 +1,9 @@
+Voice: en-US-ChristopherNeural, pitch -4Hz, rate +0% (edge-tts)
+
+01  0.15s  Can you solve this quant interview puzzle?
+02  2.61s  You roll two fair dice, one after the other.
+03  5.70s  You win if the first number is strictly bigger.
+04  8.48s  What is the probability that you win?
+05  12.25s  Leave your answers in the comments below.
+
+Answer (pinned comment only): 5/12. Six of the 36 rolls are ties. The other 30 split evenly between "first bigger" and "second bigger", so the first die wins in 15 of 36 = 5/12. (1/2 forgets the ties.)

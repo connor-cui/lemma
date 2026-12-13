@@ -1,0 +1,9 @@
+Voice: en-US-ChristopherNeural, pitch -4Hz, rate +0% (edge-tts)
+
+01  0.15s  Can you solve this quant interview puzzle?
+02  2.61s  You flip a fair coin, again and again.
+03  5.49s  This time you stop the moment you see heads, then tails.
+04  9.12s  On average, how many flips does that take?
+05  13.64s  Leave your answers below, and visit Lemma Math to practice.
+
+Answer (pinned comment only): 4. Wait for the first heads: 2 flips on average. After that, any heads keeps you exactly where you are (you still have a heads to build on), so you just wait for the first tails: 2 more flips. 2 + 2 = 4. Heads, heads takes 6, because a tails there sends you all the way back to the start.

@@ -1,0 +1,277 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "pitch": "-4Hz",
+ "rate": "+0%",
+ "lines": [
+  {
+   "file": "01.mp3",
+   "text": "Can you solve this quant interview puzzle?",
+   "rate": "+0%",
+   "words": [
+    {
+     "w": "Can",
+     "start": 0.1,
+     "end": 0.263
+    },
+    {
+     "w": "you",
+     "start": 0.275,
+     "end": 0.388
+    },
+    {
+     "w": "solve",
+     "start": 0.4,
+     "end": 0.725
+    },
+    {
+     "w": "this",
+     "start": 0.738,
+     "end": 0.9
+    },
+    {
+     "w": "quant",
+     "start": 0.912,
+     "end": 1.238
+    },
+    {
+     "w": "interview",
+     "start": 1.25,
+     "end": 1.637
+    },
+    {
+     "w": "puzzle",
+     "start": 1.65,
+     "end": 2.112
+    }
+   ]
+  },
+  {
+   "file": "02.mp3",
+   "text": "Four ants sit on the corners of a square.",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "Four",
+     "start": 0.097,
+     "end": 0.357
+    },
+    {
+     "w": "ants",
+     "start": 0.368,
+     "end": 0.616
+    },
+    {
+     "w": "sit",
+     "start": 0.628,
+     "end": 0.816
+    },
+    {
+     "w": "on",
+     "start": 0.828,
+     "end": 0.934
+    },
+    {
+     "w": "the",
+     "start": 0.946,
+     "end": 1.017
+    },
+    {
+     "w": "corners",
+     "start": 1.029,
+     "end": 1.442
+    },
+    {
+     "w": "of",
+     "start": 1.453,
+     "end": 1.512
+    },
+    {
+     "w": "a",
+     "start": 1.524,
+     "end": 1.583
+    },
+    {
+     "w": "square",
+     "start": 1.595,
+     "end": 2.114
+    }
+   ]
+  },
+  {
+   "file": "03.mp3",
+   "text": "Each one picks a direction at random, and walks along an edge.",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "Each",
+     "start": 0.097,
+     "end": 0.345
+    },
+    {
+     "w": "one",
+     "start": 0.357,
+     "end": 0.616
+    },
+    {
+     "w": "picks",
+     "start": 0.628,
+     "end": 0.887
+    },
+    {
+     "w": "a",
+     "start": 0.899,
+     "end": 0.97
+    },
+    {
+     "w": "direction",
+     "start": 0.982,
+     "end": 1.453
+    },
+    {
+     "w": "at",
+     "start": 1.465,
+     "end": 1.607
+    },
+    {
+     "w": "random",
+     "start": 1.618,
+     "end": 1.984
+    },
+    {
+     "w": "and",
+     "start": 2.208,
+     "end": 2.326
+    },
+    {
+     "w": "walks",
+     "start": 2.338,
+     "end": 2.644
+    },
+    {
+     "w": "along",
+     "start": 2.656,
+     "end": 2.975
+    },
+    {
+     "w": "an",
+     "start": 2.986,
+     "end": 3.081
+    },
+    {
+     "w": "edge",
+     "start": 3.092,
+     "end": 3.564
+    }
+   ]
+  },
+  {
+   "file": "04.mp3",
+   "text": "What is the probability that no two ants collide?",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "What",
+     "start": 0.097,
+     "end": 0.298
+    },
+    {
+     "w": "is",
+     "start": 0.309,
+     "end": 0.416
+    },
+    {
+     "w": "the",
+     "start": 0.427,
+     "end": 0.522
+    },
+    {
+     "w": "probability",
+     "start": 0.533,
+     "end": 1.182
+    },
+    {
+     "w": "that",
+     "start": 1.194,
+     "end": 1.347
+    },
+    {
+     "w": "no",
+     "start": 1.359,
+     "end": 1.583
+    },
+    {
+     "w": "two",
+     "start": 1.595,
+     "end": 1.854
+    },
+    {
+     "w": "ants",
+     "start": 1.866,
+     "end": 2.114
+    },
+    {
+     "w": "collide",
+     "start": 2.125,
+     "end": 2.668
+    }
+   ]
+  },
+  {
+   "file": "05.mp3",
+   "text": "Leave your answers below, and visit Lemma Math to practice.",
+   "rate": "+0%",
+   "words": [
+    {
+     "w": "Leave",
+     "start": 0.1,
+     "end": 0.338
+    },
+    {
+     "w": "your",
+     "start": 0.35,
+     "end": 0.525
+    },
+    {
+     "w": "answers",
+     "start": 0.537,
+     "end": 0.925
+    },
+    {
+     "w": "below",
+     "start": 0.938,
+     "end": 1.375
+    },
+    {
+     "w": "and",
+     "start": 1.625,
+     "end": 1.775
+    },
+    {
+     "w": "visit",
+     "start": 1.788,
+     "end": 2.138
+    },
+    {
+     "w": "Lemma",
+     "start": 2.15,
+     "end": 2.4
+    },
+    {
+     "w": "Math",
+     "start": 2.413,
+     "end": 2.738
+    },
+    {
+     "w": "to",
+     "start": 2.75,
+     "end": 2.85
+    },
+    {
+     "w": "practice",
+     "start": 2.862,
+     "end": 3.55
+    }
+   ]
+  }
+ ]
+}

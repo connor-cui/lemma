@@ -1,0 +1,227 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "pitch": "-4Hz",
+ "rate": "+0%",
+ "lines": [
+  {
+   "file": "01.mp3",
+   "text": "Can you solve this quant interview puzzle?",
+   "rate": "+0%",
+   "words": [
+    {
+     "w": "Can",
+     "start": 0.1,
+     "end": 0.263
+    },
+    {
+     "w": "you",
+     "start": 0.275,
+     "end": 0.388
+    },
+    {
+     "w": "solve",
+     "start": 0.4,
+     "end": 0.725
+    },
+    {
+     "w": "this",
+     "start": 0.738,
+     "end": 0.9
+    },
+    {
+     "w": "quant",
+     "start": 0.912,
+     "end": 1.238
+    },
+    {
+     "w": "interview",
+     "start": 1.25,
+     "end": 1.637
+    },
+    {
+     "w": "puzzle",
+     "start": 1.65,
+     "end": 2.112
+    }
+   ]
+  },
+  {
+   "file": "02.mp3",
+   "text": "You roll two fair dice.",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "You",
+     "start": 0.097,
+     "end": 0.286
+    },
+    {
+     "w": "roll",
+     "start": 0.298,
+     "end": 0.545
+    },
+    {
+     "w": "two",
+     "start": 0.557,
+     "end": 0.805
+    },
+    {
+     "w": "fair",
+     "start": 0.817,
+     "end": 1.076
+    },
+    {
+     "w": "dice",
+     "start": 1.088,
+     "end": 1.607
+    }
+   ]
+  },
+  {
+   "file": "03.mp3",
+   "text": "You win if at least one of them shows a six.",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "You",
+     "start": 0.097,
+     "end": 0.262
+    },
+    {
+     "w": "win",
+     "start": 0.274,
+     "end": 0.474
+    },
+    {
+     "w": "if",
+     "start": 0.486,
+     "end": 0.604
+    },
+    {
+     "w": "at",
+     "start": 0.616,
+     "end": 0.722
+    },
+    {
+     "w": "least",
+     "start": 0.734,
+     "end": 0.97
+    },
+    {
+     "w": "one",
+     "start": 0.982,
+     "end": 1.111
+    },
+    {
+     "w": "of",
+     "start": 1.123,
+     "end": 1.194
+    },
+    {
+     "w": "them",
+     "start": 1.206,
+     "end": 1.383
+    },
+    {
+     "w": "shows",
+     "start": 1.394,
+     "end": 1.701
+    },
+    {
+     "w": "a",
+     "start": 1.713,
+     "end": 1.772
+    },
+    {
+     "w": "six",
+     "start": 1.784,
+     "end": 2.314
+    }
+   ]
+  },
+  {
+   "file": "04.mp3",
+   "text": "What is the probability that you win?",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "What",
+     "start": 0.097,
+     "end": 0.309
+    },
+    {
+     "w": "is",
+     "start": 0.321,
+     "end": 0.427
+    },
+    {
+     "w": "the",
+     "start": 0.439,
+     "end": 0.533
+    },
+    {
+     "w": "probability",
+     "start": 0.545,
+     "end": 1.182
+    },
+    {
+     "w": "that",
+     "start": 1.194,
+     "end": 1.324
+    },
+    {
+     "w": "you",
+     "start": 1.335,
+     "end": 1.442
+    },
+    {
+     "w": "win",
+     "start": 1.453,
+     "end": 1.772
+    }
+   ]
+  },
+  {
+   "file": "05.mp3",
+   "text": "Leave your answers in the comments below.",
+   "rate": "+0%",
+   "words": [
+    {
+     "w": "Leave",
+     "start": 0.1,
+     "end": 0.35
+    },
+    {
+     "w": "your",
+     "start": 0.362,
+     "end": 0.537
+    },
+    {
+     "w": "answers",
+     "start": 0.55,
+     "end": 0.963
+    },
+    {
+     "w": "in",
+     "start": 0.975,
+     "end": 1.038
+    },
+    {
+     "w": "the",
+     "start": 1.05,
+     "end": 1.125
+    },
+    {
+     "w": "comments",
+     "start": 1.137,
+     "end": 1.6
+    },
+    {
+     "w": "below",
+     "start": 1.613,
+     "end": 2.112
+    }
+   ]
+  }
+ ]
+}

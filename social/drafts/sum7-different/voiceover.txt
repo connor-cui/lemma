@@ -1,0 +1,9 @@
+Voice: en-US-ChristopherNeural, pitch -4Hz, rate +0% (edge-tts)
+
+01  0.15s  Can you solve this quant interview puzzle?
+02  2.61s  You roll two fair dice, and a friend peeks.
+03  5.77s  They tell you the dice show different numbers.
+04  8.42s  What is the probability that they add up to seven?
+05  12.83s  Leave your answers in the comments below.
+
+Answer (pinned comment only): 1/5. Of the 36 rolls, 6 are doubles, so 30 show different numbers. All 6 rolls that make seven (1-6, 2-5, 3-4 and the reverse) use different numbers, so the chance is 6/30 = 1/5. Ruling out doubles removes rolls that could never make seven, which pushes the odds up from 1/6.

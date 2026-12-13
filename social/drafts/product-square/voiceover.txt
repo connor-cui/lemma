@@ -1,0 +1,9 @@
+Voice: en-US-ChristopherNeural, pitch -4Hz, rate +0% (edge-tts)
+
+01  0.15s  Can you solve this quant interview puzzle?
+02  2.61s  You roll two fair dice.
+03  4.67s  Then you multiply the two numbers.
+04  7.02s  What is the probability that the product is a perfect square?
+05  11.90s  Leave your answers in the comments below.
+
+Answer (pinned comment only): 2/9. Doubles always make a square: that is 6 of the 36 rolls. But so do 1 x 4 and 4 x 1, which make 4. That is 8 of 36 = 2/9. (1/6 counts only the doubles.)

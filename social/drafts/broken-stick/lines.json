@@ -1,0 +1,16 @@
+[
+ "Can you solve this quant interview puzzle?",
+ {
+  "text": "You break a stick at two random points.",
+  "rate": "+6%"
+ },
+ {
+  "text": "Now you have three pieces.",
+  "rate": "+6%"
+ },
+ {
+  "text": "What is the probability that the three pieces can form a triangle?",
+  "rate": "+6%"
+ },
+ "Leave your answers below, and visit Lemma Math to practice."
+]

@@ -1,0 +1,9 @@
+Voice: en-US-ChristopherNeural, pitch -4Hz, rate +0% (edge-tts)
+
+01  0.15s  Can you solve this quant interview puzzle?
+02  2.61s  Four ants sit on the corners of a square.
+03  5.18s  Each one picks a direction at random, and walks along an edge.
+04  9.19s  What is the probability that no two ants collide?
+05  13.86s  Leave your answers below, and visit Lemma Math to practice.
+
+Answer (pinned comment only): 1/8. Each of the 4 ants has 2 choices: 2^4 = 16 equally likely outcomes. No collision only when all four go the same way round (all clockwise or all counterclockwise): 2 of 16 = 1/8. Same idea as the triangle, one more ant: n ants give 2/2^n.

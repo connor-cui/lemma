@@ -1,0 +1,9 @@
+Voice: en-US-ChristopherNeural, pitch -4Hz, rate +0% (edge-tts)
+
+01  0.15s  Can you solve this quant interview puzzle?
+02  2.61s  You break a stick at two random points.
+03  5.32s  Now you have three pieces.
+04  7.42s  What is the probability that the three pieces can form a triangle?
+05  12.62s  Leave your answers below, and visit Lemma Math to practice.
+
+Answer (pinned comment only): 1/4. Three lengths make a triangle exactly when each is shorter than the other two put together, which here means every piece is shorter than half the stick. Plot the two break points as a random point in a square: the region where no piece reaches half is 1/4 of the square. (1/2 is the tempting guess.)

@@ -1,0 +1,9 @@
+Voice: en-US-ChristopherNeural, pitch -4Hz, rate +0% (edge-tts)
+
+01  0.15s  Can you solve this quant interview puzzle?
+02  2.61s  You roll three fair dice.
+03  4.75s  You win if all three show the same number.
+04  7.39s  What is the probability that you win?
+05  11.16s  Leave your answers in the comments below.
+
+Answer (pinned comment only): 1/36. The first die can be anything. The second must match it (1/6) and so must the third (1/6): 1/36. The tempting 1/216 is the chance of three sixes, one particular triple, not any triple.

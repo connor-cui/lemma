@@ -1,0 +1,247 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "pitch": "-4Hz",
+ "rate": "+0%",
+ "lines": [
+  {
+   "file": "01.mp3",
+   "text": "Can you solve this quant interview puzzle?",
+   "rate": "+0%",
+   "words": [
+    {
+     "w": "Can",
+     "start": 0.1,
+     "end": 0.263
+    },
+    {
+     "w": "you",
+     "start": 0.275,
+     "end": 0.388
+    },
+    {
+     "w": "solve",
+     "start": 0.4,
+     "end": 0.725
+    },
+    {
+     "w": "this",
+     "start": 0.738,
+     "end": 0.9
+    },
+    {
+     "w": "quant",
+     "start": 0.912,
+     "end": 1.238
+    },
+    {
+     "w": "interview",
+     "start": 1.25,
+     "end": 1.637
+    },
+    {
+     "w": "puzzle",
+     "start": 1.65,
+     "end": 2.112
+    }
+   ]
+  },
+  {
+   "file": "02.mp3",
+   "text": "You roll two fair dice, and a friend peeks.",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "You",
+     "start": 0.097,
+     "end": 0.274
+    },
+    {
+     "w": "roll",
+     "start": 0.286,
+     "end": 0.533
+    },
+    {
+     "w": "two",
+     "start": 0.545,
+     "end": 0.793
+    },
+    {
+     "w": "fair",
+     "start": 0.805,
+     "end": 1.052
+    },
+    {
+     "w": "dice",
+     "start": 1.064,
+     "end": 1.5
+    },
+    {
+     "w": "and",
+     "start": 1.666,
+     "end": 1.807
+    },
+    {
+     "w": "a",
+     "start": 1.819,
+     "end": 1.878
+    },
+    {
+     "w": "friend",
+     "start": 1.89,
+     "end": 2.196
+    },
+    {
+     "w": "peeks",
+     "start": 2.208,
+     "end": 2.703
+    }
+   ]
+  },
+  {
+   "file": "03.mp3",
+   "text": "They tell you the dice show different numbers.",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "They",
+     "start": 0.097,
+     "end": 0.25
+    },
+    {
+     "w": "tell",
+     "start": 0.262,
+     "end": 0.498
+    },
+    {
+     "w": "you",
+     "start": 0.51,
+     "end": 0.616
+    },
+    {
+     "w": "the",
+     "start": 0.628,
+     "end": 0.746
+    },
+    {
+     "w": "dice",
+     "start": 0.758,
+     "end": 1.064
+    },
+    {
+     "w": "show",
+     "start": 1.076,
+     "end": 1.335
+    },
+    {
+     "w": "different",
+     "start": 1.347,
+     "end": 1.666
+    },
+    {
+     "w": "numbers",
+     "start": 1.677,
+     "end": 2.208
+    }
+   ]
+  },
+  {
+   "file": "04.mp3",
+   "text": "What is the probability that they add up to seven?",
+   "rate": "+6%",
+   "words": [
+    {
+     "w": "What",
+     "start": 0.097,
+     "end": 0.309
+    },
+    {
+     "w": "is",
+     "start": 0.321,
+     "end": 0.427
+    },
+    {
+     "w": "the",
+     "start": 0.439,
+     "end": 0.533
+    },
+    {
+     "w": "probability",
+     "start": 0.545,
+     "end": 1.206
+    },
+    {
+     "w": "that",
+     "start": 1.217,
+     "end": 1.359
+    },
+    {
+     "w": "they",
+     "start": 1.371,
+     "end": 1.512
+    },
+    {
+     "w": "add",
+     "start": 1.524,
+     "end": 1.724
+    },
+    {
+     "w": "up",
+     "start": 1.736,
+     "end": 1.866
+    },
+    {
+     "w": "to",
+     "start": 1.878,
+     "end": 1.949
+    },
+    {
+     "w": "seven",
+     "start": 1.96,
+     "end": 2.409
+    }
+   ]
+  },
+  {
+   "file": "05.mp3",
+   "text": "Leave your answers in the comments below.",
+   "rate": "+0%",
+   "words": [
+    {
+     "w": "Leave",
+     "start": 0.1,
+     "end": 0.35
+    },
+    {
+     "w": "your",
+     "start": 0.362,
+     "end": 0.537
+    },
+    {
+     "w": "answers",
+     "start": 0.55,
+     "end": 0.963
+    },
+    {
+     "w": "in",
+     "start": 0.975,
+     "end": 1.038
+    },
+    {
+     "w": "the",
+     "start": 1.05,
+     "end": 1.125
+    },
+    {
+     "w": "comments",
+     "start": 1.137,
+     "end": 1.6
+    },
+    {
+     "w": "below",
+     "start": 1.613,
+     "end": 2.112
+    }
+   ]
+  }
+ ]
+}
