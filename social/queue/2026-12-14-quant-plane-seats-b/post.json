@@ -7,7 +7,7 @@
   "puzzle": "plane-seats",
   "answer": "1/2",
   "tempting_wrong_answer": "1/100",
-  "scheduled": "2026-12-14T09:00:00-05:00",
+  "scheduled": "2026-12-14T13:00:00-05:00",
   "video": "reel.mp4",
   "cover": "cover.jpg",
   "alt_text": "Quant interview puzzle reel: white stick-figure passengers board a row of eight seats one by one; the first sits in a random seat, displaced passengers pick random free seats, and the last passenger lights up lime or red, with a running count. Asks the chance the last person gets their own seat. Ends on the Lemma Math logo and link.",

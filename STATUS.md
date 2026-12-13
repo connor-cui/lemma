@@ -1,6 +1,6 @@
 ---
 state: active
-updated: 2026-12-12
+updated: 2026-12-13
 waiting_on_me: "Record the launch reel voiceover (script and reel v4 in Gmail, 2026-12-03) and send it back; post the reel Thu Dec 3 or Fri Dec 4 7:30 pm ET; post the carousel the day after; pin the answer comment after each challenge reel; add the bio link"
 next: "Critics' fix list done; waiting on the owner for the next task"
 ---
@@ -26,3 +26,4 @@ next: "Critics' fix list done; waiting on the owner for the next task"
 - 2026-12-12: quant puzzles #16-#23 (A/B) rendered and queued: A today 2-11 pm ET, B Dec 13 7 am-4 pm ET (16 posts).
 - 2026-12-12 evening (owner): 5 posts a day (9/12/3/6/9 ET), hard animated quant puzzles only. 18 easy-dice posts moved to social/shelved/easy/; the 17 kept posts respaced through Dec 16 noon. Waiting on the owner's reference image for the intro look.
 - 2026-12-12 night (owner): new standard look: Computer Modern serif intro with ONE firm logo (Jane Street or HRT), pictogram-people scenes, Lemma Math end card with link, intro page as cover. New hard puzzle #24 (lost boarding pass, answer 1/2) in the people style; all 17 queued reels re-rendered in the new look; 5 a day through Dec 16 6 pm.
+- 2026-12-13 (owner): 4 posts a day at 9 am, 1 pm, 5 pm, 9 pm ET (2 new puzzles a day, A and B), same standard look. The 19 queued posts respaced through Dec 17 5 pm.

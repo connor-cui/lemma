@@ -7,7 +7,7 @@
   "puzzle": "coin-ht",
   "answer": "4",
   "tempting_wrong_answer": "6",
-  "scheduled": "2026-12-16T09:00:00-05:00",
+  "scheduled": "2026-12-16T21:00:00-05:00",
   "video": "reel.mp4",
   "cover": "cover.jpg",
   "alt_text": "Quant interview puzzle reel: coins flip one by one in a row until heads is followed by tails, which light up lime; then it starts again, with a list of how many flips each try took. Asks the average number of flips until heads then tails. Ends on the Lemma logo.",
