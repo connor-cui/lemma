@@ -1,27 +1,29 @@
-# Quant reel playbook (rewritten 2026-12-13 by Research; under 150 lines)
+# Quant reel playbook (rewritten 2026-12-14 by Research; under 150 lines)
 
-Evidence limits: view counts below were measured in earlier reports; the 2026-12-13 run could not verify any
-new reel (no fetch access, search returns no per-reel numbers). Details: `reports/2026-12-13_competitor-researcher_daily.md`.
+Evidence limits: instagram.com is not reachable from the research run and search gives no per-reel counts, so no new view
+count verified on 12-13 or 12-14. Numbers below are from `reports/2026-12-11_competitor-researcher_quant-reels.md`.
+Daily detail: `reports/2026-12-14_competitor-researcher_daily.md`.
 
-## What works (measured earlier)
+## What works
 - Puzzle runs live from frame 1: QuantProf elevators ~1M plays, 12-coin parity 372K, 3B1B Shorts 250K-840K.
 - One concrete object or character, one question, a one-number answer, a tempting wrong answer that splits comments.
-- 25-45 s; word-by-word captions in 2-4 word chunks with red key words; end on "leave your answers".
-- No "99% fail" bait hooks. Original puzzles only (April 2026 originality policy judges the account monthly).
+- 25-45 s; word-by-word captions, red key words; end on "leave your answers".
+- TikTok talking-head Jane Street clips look small (top ~4.5K likes on an aggregator page); animation is the edge.
+- No "99% fail" hooks. Original puzzles only (April 2026 originality policy).
 
 ## Our look
-See `social/formats/quant-puzzle-reel.md` (serif intro, one firm logo, pictogram people, lime header, Lemma end card).
+`social/formats/quant-puzzle-reel.md`.
 
 ## Puzzle filter
-Hard, surprising answer, tempting wrong answer, runs live, tally never shows the exact answer.
+Hard, surprising answer, tempting wrong answer, runs live, live tally never shows the exact answer.
 
 ## Pipeline
-- Used or queued: lost boarding pass, lily-pad frog, 100 prisoners, ticket queue (see `social/puzzle-backlog.md`).
-- Fresh ideas (2026-12-13, answers verified): hat toss 1/e, six-face coupon 14.7, red/black card 1/2, lions and sheep
-  (parity), drunk at the cliff 1/2, 100 candidates 37%, three hats 3/4, bus wait 10, five pirates 98-0-1-0-1,
-  ant on a stretching rope. Storyboards in the daily report.
+- Used or queued: lost boarding pass, lily-pad frog, 100 prisoners, ticket queue, dice/coins/ants/stick sets.
+- 12-13 ideas: hat toss, six-face coupon, red/black card, lions and sheep, drunk at cliff, 100 candidates, three hats, bus wait, pirates, stretching rope.
+- 12-14 ideas: obtuse triangle 3/4, coin pattern race (HHT vs HTH 2/3), spin or pull 1/3 vs 1/4, three-way duel, 100 bulbs, distinct picks 63.4, cards to first ace 9.6, hat-cycles 5.19.
+- Least new art: cards to first ace, pattern race, red/black card, hat toss.
 
 ## Open questions
-- Logo opener vs cold open: no data yet (`social/formats/ab-log.md` is empty).
-- Posting time: studies conflict; keep 9 am, 1 pm, 5 pm, 9 pm ET and read our own Insights.
-- No Instagram algorithm change confirmed for Dec 2026.
+- Logo opener vs cold open: no data (`social/formats/ab-log.md` empty).
+- Posting time: studies conflict; keep 9 am, 1 pm, 5 pm, 9 pm ET.
+- No confirmed Instagram algorithm change for December 2026.

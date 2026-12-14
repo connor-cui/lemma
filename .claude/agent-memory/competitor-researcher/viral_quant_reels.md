@@ -14,3 +14,4 @@ Verified numbers (from reports/2026-12-11_competitor-researcher_quant-reels.md; 
 - 2026-12-13 ideas list (verified answers) is in the daily report; do not repeat them.
 
 **How to apply:** start the next scan by diffing these; mark anything unseen as unverified.
+- 2026-12-14: instagram.com unreachable (network allowlist); still no new verified reel. TikTok aggregator shows QuantBrainteasers top clip ~4.5K likes. New ideas list (8) in reports/2026-12-14_competitor-researcher_daily.md; do not repeat.

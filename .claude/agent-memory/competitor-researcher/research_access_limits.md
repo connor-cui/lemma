@@ -19,3 +19,4 @@ As of 2026-11-25:
 
 **How to apply:** for social research, fetch IG profiles directly and use CreatorDB for YouTube; flag engagement data as unavailable. Related: [[competitors-covered]].
 - 2026-12-13: scheduled run had no WebFetch; WebSearch gives no per-reel view counts for the named quant accounts. Plan for it: lean on verified puzzle ideas and mark views unverified.
+- 2026-12-14: WebFetch to www.instagram.com fails (host not in session network allowlist; owner must allow it). WebSearch only.
