@@ -46,3 +46,52 @@ sim 0.091668 0.09090909090909091
 ```
 
 None of the three fits an existing scene exactly (dice, ants, stick, coins, plane), so none was added to quant-puzzles.mjs; each needs its new scene built first.
+
+## 2026-12-14
+
+Verified with code run 2026-12-14 (exact Fractions, Gaussian elimination on the absorbing chain / policy equations; simulations are sanity checks only). Not in quant-puzzles.mjs, shelved/ or earlier backlog entries. `prisoners-boxes` from 12-13 is still unbuilt.
+
+### 4. penney-thh: "Heads, heads, heads vs tails, heads, heads"
+- Voice: hook "Two penguins bet on one stream of coin flips." / setup "You pick heads, heads, heads. I pick tails, heads, heads." / twist "Whoever's pattern shows up first wins the fish." / question "How often do I beat you? Fair coin, nobody cheats."
+- Answer: 7/8 (I win seven times in eight).
+- Tempting wrong answer: 1/2 (every three-flip pattern is equally likely, so it is a fair race).
+- Pinned solution: HHH can only win if the very first three flips are H H H (probability 1/8). Any T that appears before that lets THH happen: once a T shows up, the next two heads complete THH before HHH could ever finish, because HHH needs three heads in a row with no T in front of them, and the T is already there. So HHH wins only on a start of HHH: 1/8; THH wins 7/8. In general the second player can always pick a pattern that beats the first (Penney's game).
+- Storyboard: two penguins on ice floes, left holds a "HHH" sign (white), right holds "THH". A conveyor of coins (H/T) streams across the middle; the last three coins are boxed; when the boxed three match a sign that penguin turns lime and gets a fish, the other gets a red X. Runs repeat, each ~3 s then faster. Counter: "left wins / right wins" would show the tally, so instead show only "flips this run: k" and a strip of small lime/red dots for the runs so far, one per run. seedOk: the visible dot strip must not read exactly 7:1 or 1:1 and must contain at least one HHH win and one THH win.
+- Scene: NEW `race` (two pattern signs, a flip conveyor with a sliding 3-coin window, win flash). Can reuse the `coins` coin glyphs.
+- Verification (exact absorbing chain on the last two flips, plus brute force and simulation):
+```
+P(THH before HHH)= 7/8
+P(HHT before HTH)= 2/3      # second example, same method
+brute n=16 THH wins 54150 HHH wins 8192 undecided 3194 ratio 0.8686   # truncated at 16 flips; undecided runs tend to 7/8 too
+sim 0.875786
+```
+
+### 5. revolver-spin: "Spin it or pull it"
+- Voice: hook "Six chambers, two bullets, side by side." / setup "You pull the trigger once. Click. You live." / twist "Now spin the cylinder first, or just pull again?" / question "Which gives you the better odds of living?"
+- Answer: just pull again. Spinning kills you 1/3 of the time; pulling again only 1/4.
+- Tempting wrong answer: "it makes no difference" (the chambers are the same either way, so 1/3 both ways).
+- Pinned solution: Spinning gives 2 bullets out of 6 chambers: 1/3. Not spinning: the two bullets sit together, so the chamber you just fired was empty and one of the 4 empty chambers; the chamber after it is a bullet only for the one empty chamber that sits right before the bullet pair. That is 1 empty chamber out of 4, so 1/4. Knowing you survived tells you where the empties are.
+- Storyboard: a large cylinder (white outline, 6 holes, two red bullets next to each other) shown twice, left and right. Left rotates fast (spin), right clicks one notch. A pictogram person next to each pulls: a bang flashes red or "click" turns the person lime. Runs repeat (cylinder re-randomised, first pull must be a click). Counter: per side only "survived this run" tick dots in a growing row, no ratio. seedOk: the final dot rows must not show equal death counts on both sides, and not death counts in the ratio 4:3 exactly; show k >= 5 runs with the pull side dying at least once.
+- Scene: NEW `revolver`. Spec: two cylinders on a split screen, six chambers on a circle, bullet-pair drawn at a random rotation each run, left spins with easing then lands, right advances one chamber; person icon (PERSON) below each; dots row of outcomes.
+- Verification (exact enumeration over the 6 rotations, plus simulation):
+```
+spin die 1/3 pull again die 1/4
+sim 0.24989731828334158
+```
+
+### 6. three-way-duel: "The weakest shooter should miss on purpose"
+- Voice: hook "Three duellists stand in a triangle." / setup "Hit chances: one third, two thirds, and always." / twist "The weakest shoots first, then it goes round." / question "Where should the weakest one aim his first shot?"
+- Answer: at nobody, fire into the air (he survives 25/63 ≈ 39.7%, versus 59/189 ≈ 31.2% shooting the best shot).
+- Tempting wrong answer: shoot the deadly one (Charlie, who never misses).
+- Pinned solution: If A (1/3) kills C, B (2/3) is left and shoots next: A has 1/3 chance to ever win. If A shoots into the air, B must shoot C, the most dangerous, and C shoots B if he survives. Then A shoots first against whoever is left: 2/3 of the time B kills C and A then duels B first (A wins 3/7); 1/3 of the time C survives, kills B, and A gets the first shot at C (1/3). A survives 2/3 x 3/7 + 1/3 x 1/3 = 25/63. Missing on purpose beats a hit.
+- Storyboard: three pictogram cowboys (A small and nervous, B, C tall) on a triangle; bullets as dashed lines; the shooter turns lime for the turn, the hit one gets a red X. The run plays round after round with A's first shot always going into the air (dashed line up, no target); survivor turns lime. Counter: only "last one standing: A/B/C" icons as a strip of the runs so far, no tally. seedOk: strip shows all three letters at least once and A does not appear as often as the most frequent winner.
+- Scene: NEW `duel`. Spec: triangle of three PERSON glyphs with accuracy labels under them (1/3, 2/3, 1), shooter order highlighted, a shot line drawn to the target or upward for a deliberate miss, a red X on the dead, winner turns lime; runs repeat from the twist line on, ~5 s each then faster; A's strategy is "first shot into the air" the whole time (the caption says so), then everyone shoots the best living rival.
+- Verification (exact, policy equations over all three shooters' target choices, B and C at the Nash best responses):
+```
+A None  B C C B -> A,B,C survive ['25/63', '8/21', '2/9'] [0.3968, 0.381, 0.2222]
+A B     B C C B -> A,B,C survive ['50/189', '16/63', '13/27'] [0.2646, 0.254, 0.4815]
+A C     B C C B -> A,B,C survive ['59/189', '34/63', '4/27'] [0.3122, 0.5397, 0.1481]
+sim A first shot at air {'A': 0.39699666666666666, 'B': 0.38128666666666666, 'C': 0.22171666666666667}
+```
+
+None of the three fits an existing scene exactly (dice, ants, stick, coins, plane, queue, pond), so none was added to quant-puzzles.mjs; each needs a new scene.
