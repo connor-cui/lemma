@@ -1,0 +1,18 @@
+{
+  "status": "approved",
+  "title": "Physics: the apple fork trend, with real physics",
+  "type": "reel",
+  "format": "physics-sim-reel",
+  "puzzle": "apple-fork-moon",
+  "answer": "about 1.4 m",
+  "scheduled": "2026-12-13T21:45:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "alt_text": "Physics simulation reel on an off-white page in serif type: an apple stuck with five plastic forks stands on a round table. A hand presses it down while live readouts show the hand's force, the stored energy and the speed, a graph of the forks' push fills in red, and the equations light up as each step is explained. Let go, the apple jumps 22 centimeters in slow motion. Ends on a white Lemma Math card: Leave your answers below, and visit Lemma Math to practice.",
+  "answer_shown_in_media": false,
+  "pinned_comment": "pinned_comment.txt",
+  "baked_audio": "The reel's own audio (owner's own account, engineering_magic0), then an AI voiceover on the end card (edge-tts en-US-ChristopherNeural, pitch -4Hz).",
+  "ai_label": "The end-card voice is AI. The caption says so; the owner turns on the AI label in the app after posting if Edit offers it.",
+  "approval": "Owner, 2026-12-13: emergency post, post right now. The reel is from the owner's other account (engineering_magic0), so its video is used as is; this post only: no quant intro, white Lemma end card in the reel's serif style.",
+  "source": "Owner's screen recording of their engineering_magic0 reel, cut to the clean 2.45-24.1 s (no app UI), cropped to the page and padded to 1080x1920; end card rendered with KaTeX_Main like the reel's text."
+}

@@ -1,0 +1,1 @@
+Answer: about 1.4 m. The forks give the apple the same launch speed, 2.1 m/s, but Moon gravity is only 1.62 m/s² instead of 9.81. So h = v²/2g = 2.1² / (2 × 1.62) ≈ 1.36 m, about 6 times higher than the 22 cm on Earth.
