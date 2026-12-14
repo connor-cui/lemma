@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "published",
   "title": "Physics: the apple fork trend, with real physics",
   "type": "reel",
   "format": "physics-sim-reel",
@@ -14,5 +14,10 @@
   "baked_audio": "The reel's own audio (owner's own account, engineering_magic0), then an AI voiceover on the end card (edge-tts en-US-ChristopherNeural, pitch -4Hz).",
   "ai_label": "The end-card voice is AI. The caption says so; the owner turns on the AI label in the app after posting if Edit offers it.",
   "approval": "Owner, 2026-12-13: emergency post, post right now. The reel is from the owner's other account (engineering_magic0), so its video is used as is; this post only: no quant intro, white Lemma end card in the reel's serif style.",
-  "source": "Owner's screen recording of their engineering_magic0 reel, cut to the clean 2.45-24.1 s (no app UI), cropped to the page and padded to 1080x1920; end card rendered with KaTeX_Main like the reel's text."
+  "source": "Owner's screen recording of their engineering_magic0 reel, cut to the clean 2.45-24.1 s (no app UI), cropped to the page and padded to 1080x1920; end card rendered with KaTeX_Main like the reel's text.",
+  "published_at": "2026-12-14T02:47:18+0000",
+  "media_id": "18223274410358215",
+  "permalink": "https://www.instagram.com/reel/Dg6agQ3I7FM/",
+  "comment_id": "18101726024404730",
+  "comment_pinned": false
 }
