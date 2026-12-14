@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "published",
   "title": "Quant puzzle #22: Four heads in a row (B (cold open))",
   "type": "reel",
   "format": "quant-puzzle-reel",
@@ -16,5 +16,10 @@
   "baked_audio": "AI voiceover (edge-tts en-US-ChristopherNeural, pitch -4Hz), original calm music from social/scripts/music.mjs, synthesized sound effects. No third-party audio.",
   "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
   "approval": "Merging this pull request approves it (owner, 2026-12-12: quant puzzle reels only, as often as possible).",
-  "source": "social/scripts/quant-reel.mjs coin-hhhh (scene: coins, puzzles in social/scripts/quant-puzzles.mjs)"
+  "source": "social/scripts/quant-reel.mjs coin-hhhh (scene: coins, puzzles in social/scripts/quant-puzzles.mjs)",
+  "published_at": "2026-12-14T02:06:15+0000",
+  "media_id": "18353338927284386",
+  "permalink": "https://www.instagram.com/reel/Dg6Vz2hBCWY/",
+  "comment_id": "17981130740934428",
+  "comment_pinned": false
 }
