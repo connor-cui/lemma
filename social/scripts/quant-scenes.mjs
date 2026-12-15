@@ -662,5 +662,223 @@ function scene(t){
   };
 }
 
-export const SCENES = { dice, ants, stick, coins, plane, queue, pond };
+// ---------------------------------------------------------------- a hundred prisoners and a hundred boxes
+// The crowd is on the left (prisoner i in row/column order), the boxes on the right. Each prisoner starts at
+// their own number and goes to the box named by what they find, so one chain settles everyone on it. A chain
+// longer than 50 boxes turns red and ends the run.
+function boxes(P, T, r) {
+  const N = 100,
+    LIMIT = 50;
+  const BX = 436,
+    BY = 418,
+    BP = 56;
+  const PX = 66,
+    PP = 35;
+  const t0 = simStart(P, T);
+  const runs = [];
+  const st = { n: 0, freed: 0, longest: [] };
+  let t = t0;
+  while (true) {
+    const step = st.n === 0 ? 0.045 : 0.028;
+    const inside = [...Array(N).keys()];
+    for (let i = N - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      [inside[i], inside[j]] = [inside[j], inside[i]];
+    }
+    const seen = new Set();
+    const chains = [];
+    let at = 0,
+      failed = false;
+    for (let p = 0; p < N && !failed; p++) {
+      if (seen.has(p)) continue;
+      const chain = [];
+      for (let b = p; !seen.has(b); b = inside[b]) {
+        seen.add(b);
+        chain.push(b);
+      }
+      failed = chain.length > LIMIT;
+      const opened = failed ? chain.slice(0, LIMIT) : chain;
+      chains.push({ at: r3(at), opened, failed });
+      at += opened.length * step + (failed ? 0 : 0.06);
+    }
+    if (t + at + 0.3 > simEnd(T) + 0.2) break;
+    st.n++;
+    if (!failed) st.freed++;
+    st.longest.push(Math.max(...chains.map((c) => c.opened.length)));
+    runs.push({ t0: r3(t), dur: r3(at), step, chains, failed, k: st.n, freed: st.freed });
+    t += at + 0.95;
+  }
+  const sfx = [];
+  for (const run of runs) {
+    for (const c of run.chains) {
+      for (let i = 0; i < c.opened.length; i += 10) sfx.push([run.t0 + c.at + i * run.step, 1300 + (i % 30) * 12, 0.022, 45]);
+    }
+    const e = run.t0 + run.dur;
+    if (run.failed) sfx.push([e, 160, 0.12, 9]);
+    else sfx.push([e, 1046.5, 0.08, 6], [e + 0.08, 1318.5, 0.06, 6]);
+  }
+  const xy = (i) => [BX + (i % 10) * BP + BP / 2, BY + Math.floor(i / 10) * BP + BP / 2];
+  const grid = [...Array(N)]
+    .map((_, i) => `<g class="bx" transform="translate(${xy(i)[0]} ${xy(i)[1]})"><rect x="-24" y="-24" width="48" height="48" rx="8"/><text y="8">${i + 1}</text></g>`)
+    .join('');
+  const crowd = [...Array(N)]
+    .map((_, i) => `<g transform="translate(${PX + (i % 10) * PP} ${BY + Math.floor(i / 10) * BP + BP / 2}) scale(.36)">${PERSON('', 'pr' + i)}</g>`)
+    .join('');
+  const crowdAt = T.cold ? -1 : T.popAt;
+  const gridAt = T.cold ? -1 : T.starts[P.gridLine ?? 2];
+  return {
+    html: `<svg class="boxes" viewBox="0 0 1080 1920" width="1080" height="1920">${crowd}${grid}<polyline id="trail" class="trail" points=""/></svg>`,
+    css: `.boxes{position:absolute;left:0;top:0;overflow:visible}
+.person{fill:#f4f4f4}
+.person.hit{fill:${LIME}}
+.person.bad{fill:${RED}}
+.person.cur{fill:#f0a640}
+.bx rect{fill:#1c1c1c;stroke:#6a6a6a;stroke-width:2.5}
+.bx text{fill:#bdbdbd;font:600 22px 'Segoe UI',system-ui,sans-serif;text-anchor:middle}
+.bx.open rect{fill:#5a3c12;stroke:#f0a640}
+.bx.open text{fill:#fff}
+.bx.hit rect{fill:#3f6214;stroke:${LIME}}
+.bx.hit text{fill:#fff}
+.bx.bad rect{fill:#5c1a1d;stroke:${RED}}
+.bx.bad text{fill:#fff}
+.trail{fill:none;stroke:#f0a640;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;opacity:.85}`,
+    js: `const RUNS=${JSON.stringify(runs)}, N=${N}, CROWD=${crowdAt.toFixed(3)}, GRID=${gridAt.toFixed(3)};
+const XY=${JSON.stringify([...Array(N)].map((_, i) => xy(i)))};
+const bxs=$('.bx'), prs=[...Array(N)].map((_,i)=>document.getElementById('pr'+i)), trail=document.getElementById('trail');
+function scene(t){
+  let run=null, done=null; for(const x of RUNS){ if(t>=x.t0) run=x; if(t>=x.t0+x.dur) done=x; }
+  const box=Array(N).fill(''), who=Array(N).fill(''); let path=[], found=0, col='#f0a640';
+  if(run) for(const c of run.chains){
+    const k=Math.floor((t-run.t0-c.at)/run.step)+1; if(k<=0) break;
+    const closed=k>c.opened.length;
+    const cls=!closed?'open':c.failed?'bad':'hit';
+    c.opened.slice(0,k).forEach(b=>{ box[b]=cls; if(closed) who[b]=cls; });
+    if(!closed) who[c.opened[0]]='cur';
+    if(closed && !c.failed) found+=c.opened.length;
+    path=c.opened.slice(0,k); if(closed && !c.failed) path=[...path,c.opened[0]];
+    col=cls==='bad'?'${RED}':cls==='hit'?'${LIME}':'#f0a640';
+  }
+  for(let i=0;i<N;i++){
+    const row=Math.floor(i/10)*0.04+(i%10)*0.015;
+    bxs[i].setAttribute('class','bx '+box[i]);
+    bxs[i].style.opacity = GRID<0 ? 1 : cl((t-GRID-0.15-row)/0.2);
+    prs[i].setAttribute('class','person '+who[i]);
+    prs[i].style.opacity = CROWD<0 ? 1 : cl((t-CROWD-0.15-row)/0.2);
+  }
+  trail.setAttribute('points', path.map(b=>XY[b].join(',')).join(' ')); trail.style.stroke=col;
+  if(run) setSim(true, done===run ? (run.failed?'<b class="bad">Someone failed</b>':'<b class="hit">All free</b>') : 'Found their name: <b>'+found+'</b>', false, '', done?'all free: '+done.freed+' of '+done.k+' runs':''); else setSim(false);
+}`,
+    sfx,
+    pops: T.cold ? [] : [crowdAt + 0.2, crowdAt + 0.4, gridAt + 0.2, gridAt + 0.4],
+    ticks: [],
+    ok: P.seedOk(st),
+    state: st,
+  };
+}
+
+// ---------------------------------------------------------------- two penguins racing for a coin pattern
+// One stream of flips slides past; the last three coins sit in the window. The first penguin whose pattern
+// fills the window gets the fish.
+function race(P, T, r) {
+  const [A, B] = P.patterns;
+  const len = A.length;
+  const t0 = simStart(P, T);
+  const runs = [];
+  const st = { wins: [], lens: [] };
+  let t = t0;
+  while (true) {
+    const flip = st.lens.length === 0 ? 0.34 : 0.24;
+    let seq = '';
+    while (!seq.endsWith(A) && !seq.endsWith(B)) seq += r() < 0.5 ? 'H' : 'T';
+    const end = t + seq.length * flip;
+    if (end + 0.3 > simEnd(T) + 0.2) break;
+    const win = seq.endsWith(A) ? 0 : 1;
+    st.wins.push(win);
+    st.lens.push(seq.length);
+    runs.push({ t0: r3(t), flip, seq, win, wins: [...st.wins] });
+    t = end + 0.95;
+  }
+  const sfx = [];
+  for (const run of runs) {
+    for (let i = 0; i < run.seq.length; i++) sfx.push([run.t0 + i * run.flip + 0.1, run.seq[i] === 'H' ? 1900 : 1500, 0.04, 30]);
+    const e = run.t0 + run.seq.length * run.flip;
+    sfx.push([e, 1046.5, 0.08, 6], [e + 0.08, 1318.5, 0.06, 6]);
+  }
+  const PX = [235, 845],
+    PY = 660,
+    CY = 890,
+    SP = 112,
+    WX = 540; // centre of the newest coin's slot is WX + SP
+  const coin = (c, x, y, s, cls = '') =>
+    `<g class="cn ${c} ${cls}" transform="translate(${x} ${y}) scale(${s})"><circle r="46"/><text y="17">${c}</text></g>`;
+  const penguin = (i) => `<g id="pg${i}"><ellipse class="floe" cx="0" cy="112" rx="120" ry="20"/><g class="penguin">
+<path class="body" d="M0 -100 C44 -100 54 -62 56 -20 C66 30 62 100 0 104 C-62 100 -66 30 -56 -20 C-54 -62 -44 -100 0 -100 Z"/>
+<path class="belly" d="M0 -42 C30 -42 42 10 38 52 C34 84 18 92 0 92 C-18 92 -34 84 -38 52 C-42 10 -30 -42 0 -42 Z"/>
+<path class="body" d="M-54 -22 Q-96 18 -78 58 Q-62 36 -56 18 Z M54 -22 Q96 18 78 58 Q62 36 56 18 Z"/>
+<circle class="eye" cx="-17" cy="-66" r="9"/><circle class="eye" cx="17" cy="-66" r="9"/><circle class="pupil" cx="-15" cy="-65" r="4"/><circle class="pupil" cx="15" cy="-65" r="4"/>
+<path class="beak" d="M-13 -54 L13 -54 L0 -36 Z"/><path class="beak" d="M-40 104 q18 -14 34 0 z M6 104 q18 -14 34 0 z"/></g></g>`;
+  const sign = (i, pat) =>
+    `<g class="sign" id="sg${i}"><rect x="${PX[i] - 150}" y="412" width="300" height="104" rx="20"/>${[...pat].map((c, k) => coin(c, PX[i] + (k - (len - 1) / 2) * 90, 464, 0.82)).join('')}</g>`;
+  const popAt = T.cold ? -1 : T.popAt;
+  const signAt = T.cold ? -1 : T.starts[P.signLine ?? 2];
+  return {
+    html: `<svg class="race" viewBox="0 0 1080 1920" width="1080" height="1920"><defs><clipPath id="belt"><rect x="60" y="820" width="960" height="140"/></clipPath>
+<radialGradient id="gold" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fbe7a6"/><stop offset="1" stop-color="#d9a93c"/></radialGradient>
+<radialGradient id="silver" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#eef1f5"/><stop offset="1" stop-color="#9aa3ae"/></radialGradient></defs>
+${sign(0, A)}${sign(1, B)}<g transform="translate(${PX[0]} ${PY})">${penguin(0)}</g><g transform="translate(${PX[1]} ${PY})">${penguin(1)}</g>
+<text class="who" x="${PX[0] + 108}" y="${PY - 40}">you</text><text class="who" x="${PX[1] - 108}" y="${PY - 40}">me</text>
+<g id="fish"><path d="M-46 0 C-24 -30 22 -30 44 0 C22 30 -24 30 -46 0 Z M36 0 L74 -26 L74 26 Z"/><circle cx="-26" cy="-5" r="5" fill="#111"/></g>
+<g clip-path="url(#belt)" id="flips"></g><rect id="win" class="win" x="${WX - SP * 1.5 + 2}" y="832" width="${SP * 3 - 4}" height="116" rx="24"/></svg>`,
+    css: `.race{position:absolute;left:0;top:0;overflow:visible}
+.cn.H circle{fill:url(#gold)}
+.cn.T circle{fill:url(#silver)}
+.cn text{font:800 46px 'Segoe UI',system-ui,sans-serif;text-anchor:middle;fill:#2a2213}
+.sign rect{fill:#161616;stroke:#6a6a6a;stroke-width:4}
+.sign.hit rect{stroke:${LIME};stroke-width:7}
+.body{fill:#f4f4f4}
+.belly{fill:#1a1a1a}
+.eye{fill:#111}
+.pupil{fill:#fff}
+.beak{fill:#f0a640}
+.hit .body{fill:${LIME}}
+.lost .body{fill:#777}
+.floe{fill:#17303f;stroke:#2f5a73;stroke-width:3}
+.who{fill:#bdbdbd;font:600 34px 'Segoe UI',system-ui,sans-serif;text-anchor:middle}
+#fish{fill:#7fc4e8}
+.win{fill:none;stroke:#8a8a8a;stroke-width:5}`,
+    js: `const RUNS=${JSON.stringify(runs)}, SP=${SP}, WX=${WX}, CY=${CY}, PX=${JSON.stringify(PX)}, PY=${PY}, POP=${popAt.toFixed(3)}, SIGN=${signAt.toFixed(3)}, SIGN_GAP=${P.signGap ?? 1.6};
+const pgs=[0,1].map(i=>document.getElementById('pg'+i)), sgs=[0,1].map(i=>document.getElementById('sg'+i)), whos=$('.who');
+const flips=document.getElementById('flips'), fish=document.getElementById('fish'), win=document.getElementById('win');
+function scene(t){
+  let run=null, done=null; for(const x of RUNS){ if(t>=x.t0) run=x; if(t>=x.t0+x.seq.length*x.flip) done=x; }
+  const fin=run && done===run, u=run?t-run.t0:0;
+  const e=fin?u-run.seq.length*run.flip:0;
+  for(let i=0;i<2;i++){
+    const p=POP<0?1:back((t-POP-0.2-i*0.15)/0.4), hop=fin&&run.win===i?Math.abs(Math.sin(e*9))*16*cl((0.85-e)/0.2):0;
+    pgs[i].setAttribute('transform','translate(0 '+(-hop).toFixed(1)+') scale('+Math.max(0,p).toFixed(3)+')');
+    pgs[i].setAttribute('class', fin?(run.win===i?'hit':'lost'):'');
+    const s=SIGN<0?1:cl((t-SIGN-(i?SIGN_GAP:0.2))/0.25);
+    sgs[i].style.opacity=s; whos[i].style.opacity=s; sgs[i].setAttribute('class','sign'+(fin&&run.win===i?' hit':''));
+  }
+  const g=fin?ease(e/0.35):0, fx=540+(run?PX[run.win]+(run.win?-165:140)-540:0)*g, fy=PY-10+40*g;
+  fish.setAttribute('transform','translate('+fx.toFixed(1)+' '+fy.toFixed(1)+') rotate('+(Math.sin(t*3)*6).toFixed(1)+')');
+  fish.style.opacity=POP<0?1:cl((t-POP-0.6)/0.2);
+  win.style.opacity=run?1:0; win.style.stroke=fin?'${LIME}':'#8a8a8a';
+  let h='';
+  if(run){ const n=Math.min(run.seq.length, Math.floor(u/run.flip)+1), f=n===run.seq.length&&fin?1:cl((u-(n-1)*run.flip)/0.16);
+    for(let i=Math.max(0,n-7);i<n;i++){ const c=run.seq[i], x=WX+SP*(i-n+3-ease(f)), op=i===n-1?f:i<n-3?0.35:1;
+      h+='<g class="cn '+c+'" style="opacity:'+op.toFixed(2)+'" transform="translate('+x.toFixed(1)+' '+CY+')"><circle r="46"/><text y="17">'+c+'</text></g>'; } }
+  flips.innerHTML=h;
+  const flipNo=run?Math.min(run.seq.length, Math.floor(u/run.flip)+1):0;
+  if(run) setSim(true, 'Flip <b class="'+(fin?'hit':'')+'">'+flipNo+'</b>', false, '', done?'winners: '+done.wins.map(w=>w?'me':'you').join(', '):''); else setSim(false);
+}`,
+    sfx,
+    pops: T.cold ? [] : [popAt + 0.2, popAt + 0.35],
+    ticks: T.cold ? [] : [signAt + 0.2, signAt + (P.signGap ?? 1.6)],
+    ok: P.seedOk(st),
+    state: st,
+  };
+}
+
+export const SCENES = { dice, ants, stick, coins, plane, queue, pond, boxes, race };
 export { esc };

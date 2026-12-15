@@ -1,0 +1,12 @@
+One prisoner misses, and nobody goes free.
+
+A hundred prisoners are numbered 1 to 100. A room has a hundred numbered boxes, with one prisoner's name shuffled into each. They go in one at a time, each opens up to fifty boxes, and the room is reset before the next one. They can agree on a plan first, but can't communicate once it starts. Everyone goes free only if all hundred find their own name. With the best plan, what is the chance?
+
+Comment your answer. It's in the pinned comment.
+Send this to the friend who'd say "basically zero".
+
+Quant puzzle #27, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover.
+
+Practice free at Lemma Math: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #quantinterview
