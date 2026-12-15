@@ -1,8 +1,8 @@
-# Quant reel playbook (rewritten 2026-12-14 by Research; under 150 lines)
+# Quant reel playbook (rewritten 2026-12-15 by Research; under 150 lines)
 
 Evidence limits: instagram.com is not reachable from the research run and search gives no per-reel counts, so no new view
 count verified on 12-13 or 12-14. Numbers below are from `reports/2026-12-11_competitor-researcher_quant-reels.md`.
-Daily detail: `reports/2026-12-14_competitor-researcher_daily.md`.
+Daily detail: `reports/2026-12-15_competitor-researcher_daily.md`.
 
 ## What works
 - Puzzle runs live from frame 1: QuantProf elevators ~1M plays, 12-coin parity 372K, 3B1B Shorts 250K-840K.
@@ -21,7 +21,8 @@ Hard, surprising answer, tempting wrong answer, runs live, live tally never show
 - Used or queued: lost boarding pass, lily-pad frog, 100 prisoners, ticket queue, dice/coins/ants/stick sets.
 - 12-13 ideas: hat toss, six-face coupon, red/black card, lions and sheep, drunk at cliff, 100 candidates, three hats, bus wait, pirates, stretching rope.
 - 12-14 ideas: obtuse triangle 3/4, coin pattern race (HHT vs HTH 2/3), spin or pull 1/3 vs 1/4, three-way duel, 100 bulbs, distinct picks 63.4, cards to first ace 9.6, hat-cycles 5.19.
-- Least new art: cards to first ace, pattern race, red/black card, hat toss.
+- 12-15 ideas: 100-flip gambler ($10 to $20), Tuesday boy 13/27, Polya urn uniform, meeting 7/16, Kelly 20%, even-only sixes 3/2, uniforms to pass 1 = e, semicircle 4 points 1/2. Least new art: evens-only sixes, uniforms to e, meeting.
+- Older least new art: cards to first ace, pattern race, red/black card, hat toss.
 
 ## Open questions
 - Logo opener vs cold open: no data (`social/formats/ab-log.md` empty).
