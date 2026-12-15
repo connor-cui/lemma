@@ -15,3 +15,4 @@ Verified numbers (from reports/2026-12-11_competitor-researcher_quant-reels.md; 
 
 **How to apply:** start the next scan by diffing these; mark anything unseen as unverified.
 - 2026-12-14: instagram.com unreachable (network allowlist); still no new verified reel. TikTok aggregator shows QuantBrainteasers top clip ~4.5K likes. New ideas list (8) in reports/2026-12-14_competitor-researcher_daily.md; do not repeat.
+- 2026-12-15: Instagram still unreachable; no new reel verified. Only fresh number: Deedy Das X post on a Jane Street date puzzle, 8.9M views (search snippet, X). 8 new ideas (gambler 100 flips, Tuesday boy, Polya urn, meeting 7/16, Kelly, even-only sixes, e from uniforms, semicircle) in reports/2026-12-15_competitor-researcher_daily.md; do not repeat.
