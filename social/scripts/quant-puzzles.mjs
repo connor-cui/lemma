@@ -701,4 +701,55 @@ export const PUZZLES = {
       'None: all eleven other pads are equally likely, 1/11 each. For a pad to be last, the frog first has to reach one of its two neighbours, then walk all the way round the long way to the other neighbour without touching it. That second walk succeeds with chance 1/11 whichever pad you pick, so distance from the start never matters. (The tempting answer is the pad straight across, number 7.)',
     wrong: 'the pad straight across (7)',
   },
+
+  'prisoners-boxes': {
+    number: 27,
+    name: 'A hundred prisoners',
+    scene: 'boxes',
+    topic: 'Probability',
+    lines: [
+      HOOK,
+      'A hundred prisoners enter a room, one at a time.',
+      'Inside, a hundred boxes hold their names, shuffled.',
+      'Each may open fifty boxes, and all must find their own name.',
+      'They can plan first, but never talk again.',
+      'With the best plan, what is the chance they all succeed?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['hundred', 'prisoners'], ['shuffled'], ['fifty', 'boxes'], ['plan', 'first'], ['best', 'plan'], []],
+    popLine: 1,
+    gridLine: 2,
+    simLine: 3,
+    seedOk: (st) => st.n >= 4 && st.freed * 5 >= st.n && st.freed * 2 < st.n && st.freed * 3 !== st.n,
+    answer:
+      'About 31% (0.3118). Each prisoner opens the box with their own number, then the box named by what they find, and so on. That walks round a cycle of the shuffle, so everyone succeeds exactly when no cycle is longer than 50. The chance of a longer one is 1/51 + 1/52 + ... + 1/100 = 0.688, which leaves 31.2%. (The tempting answer is (1/2)^100, basically zero: that is what random guessing gives.)',
+    wrong: 'basically zero',
+  },
+
+  'penney-thh': {
+    number: 28,
+    name: 'The penguin bet',
+    scene: 'race',
+    topic: 'Probability',
+    patterns: ['HHH', 'THH'],
+    lines: [
+      HOOK,
+      'Two penguins bet on one stream of fair coin flips.',
+      'You pick heads, heads, heads. I pick tails, heads, heads.',
+      'Whoever sees their pattern first wins the fish.',
+      'What is the chance that I beat you?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['two', 'penguins'], ['heads', 'tails'], ['first', 'wins'], ['i', 'beat', 'you'], []],
+    popLine: 1,
+    signLine: 2,
+    simLine: 3,
+    seedOk: (st) => {
+      const you = st.wins.filter((w) => w === 0).length;
+      return st.wins.length >= 3 && you === 1 && st.wins[0] === 1 && st.lens[0] >= 5 && st.wins.length !== 8 && Math.max(...st.lens) <= 14;
+    },
+    answer:
+      '7/8. You win only if the very first three flips are heads, heads, heads: 1/8. Otherwise a tails has already shown up, and to reach three heads in a row after it, the stream must first pass through tails, heads, heads, which is my pattern. So I win 7 times in 8. (1/2 is the tempting answer, since any three flips are equally likely to match either pattern.)',
+    wrong: '1/2',
+  },
 };

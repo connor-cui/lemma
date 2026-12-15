@@ -1,0 +1,1 @@
+Answer: 7/8. You win only if the first three flips are all heads: 1/8. Otherwise a tails has already shown up, and the first time two heads follow a tails, I have T H H, before you can get a third. So I win 7 times in 8. The trap: 1/2, because H H H and T H H are equally likely on any three flips. That is true, but this is a race.

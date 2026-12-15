@@ -1,0 +1,20 @@
+{
+  "status": "approved",
+  "title": "Quant puzzle #27: A hundred prisoners (B (cold open))",
+  "type": "reel",
+  "format": "quant-puzzle-reel",
+  "ab_version": "B (cold open)",
+  "puzzle": "prisoners-boxes",
+  "answer": "about 31%",
+  "tempting_wrong_answer": "basically zero",
+  "scheduled": "2026-12-19T13:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "alt_text": "Quant interview puzzle reel: a hundred small white stick figures beside a ten by ten grid of numbered boxes. Prisoners follow chains from box to box; a finished chain turns green, a chain that uses up fifty boxes turns red and ends the run, with a running count of runs where everyone succeeds. Asks the chance that all hundred succeed with the best plan. Ends on the Lemma Math logo and link.",
+  "answer_shown_in_media": false,
+  "pinned_comment": "pinned_comment.txt",
+  "baked_audio": "AI voiceover (edge-tts en-US-ChristopherNeural, pitch -4Hz), original calm music from social/scripts/music.mjs, synthesized sound effects. No third-party audio.",
+  "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
+  "approval": "Merged by the daily quant-reel run (owner rule 2026-12-12: automated flow, post both versions of every quant puzzle).",
+  "source": "quant-daily"
+}

@@ -1,0 +1,20 @@
+{
+  "status": "approved",
+  "title": "Quant puzzle #28: The penguin bet (B (cold open))",
+  "type": "reel",
+  "format": "quant-puzzle-reel",
+  "ab_version": "B (cold open)",
+  "puzzle": "penney-thh",
+  "answer": "7/8",
+  "tempting_wrong_answer": "1/2",
+  "scheduled": "2026-12-19T17:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "alt_text": "Quant interview puzzle reel: two white penguins with a fish between them, one under a sign reading H H H and one under T H H. A stream of coins slides through a three-coin window; the penguin whose pattern fills it first turns green and gets the fish, and the winners so far are listed. Asks the chance that T H H beats H H H. Ends on the Lemma Math logo and link.",
+  "answer_shown_in_media": false,
+  "pinned_comment": "pinned_comment.txt",
+  "baked_audio": "AI voiceover (edge-tts en-US-ChristopherNeural, pitch -4Hz), original calm music from social/scripts/music.mjs, synthesized sound effects. No third-party audio.",
+  "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
+  "approval": "Merged by the daily quant-reel run (owner rule 2026-12-12: automated flow, post both versions of every quant puzzle).",
+  "source": "quant-daily"
+}
