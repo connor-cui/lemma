@@ -95,3 +95,48 @@ sim A first shot at air {'A': 0.39699666666666666, 'B': 0.38128666666666666, 'C'
 ```
 
 None of the three fits an existing scene exactly (dice, ants, stick, coins, plane, queue, pond), so none was added to quant-puzzles.mjs; each needs a new scene.
+
+## 2026-12-15
+
+Verified with code run 2026-12-15 (exact Fractions: enumeration, Gaussian elimination, exact DP; simulations are sanity checks only). New: not in quant-puzzles.mjs, shelved/ or earlier backlog entries. None fits an existing scene exactly (dice, ants, stick, coins, plane, queue, pond, boxes, race), so none was added to quant-puzzles.mjs; each needs a new scene.
+
+### 7. tuesday-boy: "Born on a Tuesday"
+- Voice: hook "A mother says she has two children." / setup "At least one is a boy, born on a Tuesday." / twist "Surely the weekday can't change anything, right?" / question "What is the chance that both are boys?"
+- Answer: 13/27 (about 48.1%).
+- Tempting wrong answer: 1/3 (the classic "at least one boy" answer) or 1/2 (the day is irrelevant).
+- Pinned solution: List every (sex, weekday) pair for two kids: 14 x 14 = 196 equally likely families. Families with at least one Tuesday boy: 14 + 14 - 1 = 27. Of those, both are boys in 7 + 7 - 1 = 13 (first is a Tuesday boy with any boy second: 7; second is a Tuesday boy with any boy first: 7; minus the one counted twice). So 13/27. Without the weekday the same count gives 1/3; each extra detail pushes the answer toward 1/2.
+- Storyboard: two pictogram kids side by side (sex hidden, "?" above each) over a 14 x 14 grid of tiny cells (rows: first child, columns: second). Live: families are drawn at random, each pops as a pair of little pictograms with a weekday tag; families with a Tuesday boy fly to the right pile and the others fade. Counter shows only "families with a Tuesday boy: k" and a two-colour stack (lime = both boys, grey = not), no ratio. Never shows 13/27 or 1/3. seedOk: the pile after the shown runs is not within 2 families of 13:27 and not of 1:3 split.
+- Scene: NEW `family`. Spec: two PERSON glyphs, a grid of 196 cells that light up as families are sampled (~0.15 s each), a pile on the right split lime/grey, a weekday strip Mon-Sun with Tuesday ringed red; starts live from the twist line on.
+- Verification (exact enumeration of all 196 families, plus 1M-run simulation):
+```
+tuesday boy 13/27 0.48148148148148145 no day: 1/3
+sim 0.48286113140402015
+```
+
+### 8. gambler-100: "The hundred-flip gambler"
+- Voice: hook "A gambler starts with ten dollars." / setup "Fair coin, one dollar a flip, win or lose." / twist "He stops at twenty dollars, or at zero." / question "On average, how many flips does the game last?"
+- Answer: 100 flips (and he wins exactly half the time: 10 x 10).
+- Tempting wrong answer: 20 (he needs about ten steps either way, so "twenty flips").
+- Pinned solution: Let E(k) be the expected remaining flips with k dollars, E(0) = E(20) = 0 and E(k) = 1 + (E(k-1) + E(k+1))/2. The solution is E(k) = k(20 - k), so E(10) = 10 x 10 = 100. A walk needs about distance squared steps, not distance: a random walk wanders. He ends at 20 with probability exactly 1/2, but the game is five times longer than "twenty flips".
+- Storyboard: a vertical ladder of 21 rungs ($0 to $20) with a pictogram gambler on rung 10; each flip he steps up or down every ~0.1 s, a faint trail of his path draws behind him; at 0 a red X, at 20 lime. A run ends, the trail fades, a new run starts at 5x speed. Counter: "flips this run: n" and a strip of the finished run lengths (numbers). seedOk: no finished run has exactly 100 flips, and the running average of shown runs is not within 90-110 or 15-25; show 3-5 runs with a mix of short (under 40) and long (over 150).
+- Scene: NEW `ladder`. Spec: 21 rungs, PERSON glyph moving rung to rung with a short hop, trail polyline, lime/red end flash, finished-run strip along the bottom; runs repeat from the twist line on.
+- Verification (exact linear solve over the 21 states, plus 200K-run simulation):
+```
+gambler E10 100
+win prob 1/2
+sim mean 99.70714
+```
+
+### 9. polya-urn: "The urn that stays fair"
+- Voice: hook "An urn holds one red ball and one blue." / setup "Draw one, then return it with another of its colour." / twist "Repeat ninety-eight times, until a hundred balls." / question "What is the chance exactly fifty are red?"
+- Answer: 1/99 (about 1.01%). Every red count from 1 to 99 is equally likely.
+- Tempting wrong answer: about 8% (the count should pile up near 50, like a bell curve: a fair-coin binomial gives 8.04%).
+- Pinned solution: Take any one sequence of draws that ends with r reds and b blues. Its probability is (r-1)! x (b-1)! / 99! (the numerators count the red and blue draws, the denominator is 2 x 3 x ... x 99), which depends only on the counts, so every order is equally likely. Summing the C(98, r-1) orders for r reds gives exactly 1/99 for each r from 1 to 99. Early draws lock in the share: if the first few draws go red, red keeps getting more likely, and the final share is uniform, not centred on 1/2.
+- Storyboard: a glass jar with one red and one blue ball; a pictogram kid reaches in, a ball pops out and goes back with a twin; the jar fills up to 100 balls in ~6 s (sped up). Run ends, a ball-share bar (red/blue) is stamped onto a histogram of 99 columns (reds 1-99) and a new run starts at once. Counter: "reds in this jar: r" and the histogram of finished runs, never the exact 1/99. seedOk: shown runs have reds not at exactly 50 more than once, spread wide (at least one under 25 and one over 75).
+- Scene: NEW `urn`. Spec: jar with colour-coded balls (up to 100 drawn as dots, packed), PERSON glyph drawing, the twin ball splitting animation, histogram column strip below that grows with runs; runs repeat from the twist line on.
+- Verification (exact DP over the red count after each draw, 98 draws; plus 100K-run simulation):
+```
+polya {Fraction(1, 99)} 99 1 P(50 red) 1/99     # all 99 outcomes exactly 1/99, sums to 1
+binomial-style P(exactly 50 red) 0.08039316907795835
+sim P50 0.01041 0.010101010101010102
+```
