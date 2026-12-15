@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "published",
   "title": "Quant puzzle #7: Four ants on a square (A (logo opener))",
   "type": "reel",
   "format": "quant-puzzle-reel",
@@ -16,5 +16,10 @@
   "baked_audio": "AI voiceover (edge-tts en-US-ChristopherNeural, pitch -4Hz), original calm music from social/scripts/music.mjs, synthesized sound effects. No third-party audio.",
   "ai_label": "The voice is AI and the cover art is AI (ChatGPT object art with Claude text on top). The caption says AI voiceover and visuals; the owner turns on the AI label in the app after posting if Edit offers it.",
   "approval": "Merging this pull request approves it (owner rule: post both versions of every quant puzzle the same day).",
-  "source": "social/scripts/quant-reel.mjs ants-square (scene: ants, puzzles in social/scripts/quant-puzzles.mjs)"
+  "source": "social/scripts/quant-reel.mjs ants-square (scene: ants, puzzles in social/scripts/quant-puzzles.mjs)",
+  "published_at": "2026-12-15T14:06:19+0000",
+  "media_id": "18278627797306774",
+  "permalink": "https://www.instagram.com/reel/Dg-NAXcJ8UW/",
+  "comment_id": "18082669658424342",
+  "comment_pinned": false
 }
