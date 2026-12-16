@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "hold",
   "title": "Quant puzzle #23: Heads, tails, heads, tails (B (cold open))",
   "type": "reel",
   "format": "quant-puzzle-reel",
@@ -16,5 +16,6 @@
   "baked_audio": "AI voiceover (edge-tts en-US-ChristopherNeural, pitch -4Hz), original calm music from social/scripts/music.mjs, synthesized sound effects. No third-party audio.",
   "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
   "approval": "Merging this pull request approves it (owner, 2026-12-12: quant puzzle reels only, as often as possible).",
-  "source": "social/scripts/quant-reel.mjs coin-htht (scene: coins, puzzles in social/scripts/quant-puzzles.mjs)"
+  "source": "social/scripts/quant-reel.mjs coin-htht (scene: coins, puzzles in social/scripts/quant-puzzles.mjs)",
+  "hold_reason": "Two posts a day (owner, 2026-12-15): one version per puzzle. Spare cut, for a repeat if the first version does well."
 }

@@ -753,3 +753,21 @@ export const PUZZLES = {
     wrong: '1/2',
   },
 };
+
+// Refined repeats of the reels that got the most views: same puzzle and answer, a hook about the
+// puzzle itself, and the other firm's logo. The new id gives the run and the music a new seed.
+function repeat(id, hook, hookKeys) {
+  const p = PUZZLES[id];
+  PUZZLES[`${id}-r2`] = {
+    ...p,
+    firm: p.number % 2 ? 'jane-street' : 'hrt',
+    lines: [hook, ...p.lines.slice(1)],
+    keys: [hookKeys, ...p.keys.slice(1)],
+  };
+}
+
+repeat('plane-seats', 'Can one lost boarding pass ruin the whole flight?', ['lost', 'boarding', 'pass']);
+repeat('broken-stick', 'Can you build a triangle from a stick snapped twice?', ['snapped', 'twice']);
+repeat('coin-hhhh', 'How long until you flip four heads in a row?', ['how', 'long']);
+repeat('nine-or-ten', 'Would you bet on nine or ten with three dice?', ['nine', 'or', 'ten']);
+repeat('ants-square', 'Can four wandering ants avoid a crash?', ['four', 'wandering', 'ants']);

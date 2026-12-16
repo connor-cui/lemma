@@ -4,7 +4,7 @@
 > - Intro and cover: black; "Quant Interview Question" in Computer Modern serif (KaTeX_Main, bold) on two lines; ONE big white firm logo (Jane Street or HRT only, one per reel, alternating by puzzle number unless the puzzle sets `firm`); a serif topic line under it, e.g. "Probability #24" (`topic`, else by scene). Small "Not affiliated with or endorsed by <firm>." line.
 > - Puzzle: hard, genuinely interesting quant problems, drawn with white pictogram people or animals (the `PERSON` shape in quant-scenes.mjs), arrows and LaTeX-style math; lime header, word-by-word captions with red key words, live run and counter, AI voice: unchanged.
 > - End card: Lemma logo; the voice says "Leave your answers below, and visit Lemma Math to practice"; then "Lemma Math" and lemma.math-prep.workers.dev.
-> - Cover: the intro page (no captions), used for both A and B. 4 posts a day (9 am, 1 pm, 5 pm, 9 pm ET), hard puzzles only.
+> - Cover: the intro page (no captions), used for both A and B. 2 posts a day (9 am ET popular repeat, 9 pm ET experiment), hard puzzles only.
 > - Never repost another account's reel; copy the look and tell our own puzzle.
 
 > **Quant-only (owner, 2026-12-12):** Instagram posts ONLY this animated quant puzzle reel format (A and B). AMC challenge reels and carousels are ditched; the ones that were queued moved to social/shelved/amc/. Post volume comes from making more new quant puzzles every day.
@@ -88,8 +88,8 @@ QuantProf's proven hits are older: four elevators (reel/DY7JBsusPqo, ~1M plays, 
   header, red-key captions, live counter, Lemma end card, answer only in the pinned comment. The live
   run is chosen (`seedOk`) to look typical and never to show the answer outright (for example the
   coin run never shows a try of exactly 6 flips).
-- Volume (owner, 2026-12-13, latest): 4 posts a day at 9 am, 1 pm, 5 pm, 9 pm ET: two new hard puzzles
-  a day, each posted as A and B. No AMC posts. More volume comes from new puzzles, never more cuts of the same one.
+- Volume (owner, 2026-12-15, latest): 2 posts a day, 12 hours apart so each can collect impressions: 9 am ET
+  a refined repeat of a popular reel (see `social/repeats.md`), 9 pm ET an experiment. No AMC posts.
 - Every puzzle names its tempting wrong answer; the caption adds "Send this to the friend who'd say
   <wrong answer>." (sends are Meta's strongest signal for reaching non-followers).
 - Covers: ChatGPT makes the photoreal object art (social/formats/chatgpt-assist.md), Claude puts the
@@ -155,7 +155,7 @@ classic paradoxes retold as a story, geometry where the obvious shortcut fails.
 - A = logo opener (`node social/scripts/quant-reel.mjs <id>` → reel.mp4).
   B = cold open (`--cold` → reel-cold.mp4): no logos; the objects are on screen and moving from frame 0
   while the hook is spoken.
-- Owner's rule (2026-12-11, replaces "alternate by puzzle"): post BOTH versions of every puzzle, and
+- Retired 2026-12-15 (now one version per puzzle). Owner's rule (2026-12-11, replaces "alternate by puzzle"): post BOTH versions of every puzzle, and
   keep Lemma posting every day (at least one post a day). Whenever we're unsure between two versions
   (opener, hook, cover, length), post both on the same day, a few hours apart (first one at the day's
   slot or earlier, second at the next good slot), with different captions (the publisher skips an

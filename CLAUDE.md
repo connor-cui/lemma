@@ -34,4 +34,5 @@ Lemma HQ is the team's floor plan page: https://claude.ai/artifact/Q7EHwowd4CQhj
   Read it before making one; renderer `social/scripts/quant-reel.mjs`, voice `social/scripts/tts.py`.
 - Instagram posts ONLY this format now (owner, 2026-12-12): no AMC challenge reels or carousels;
   `fill-queue.mjs` is retired and the old AMC posts sit in `social/shelved/amc/`. More posts = more new puzzles.
-- Posting (owner, 2026-12-13): 4 posts a day at 9 am, 1 pm, 5 pm, 9 pm ET = 2 new hard puzzles a day, each as A and B.
+- Posting (owner, 2026-12-15): 2 posts a day. 9 am ET is a refined repeat of a popular reel, 9 pm ET is an experiment
+  (new puzzle, scene or hook). One version per puzzle. View counts and repeat rules: `social/repeats.md`. Keep token use low.

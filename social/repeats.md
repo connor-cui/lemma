@@ -1,0 +1,36 @@
+# Popular reels and repeats
+
+Two posts a day (owner, 2026-12-15): 9 am ET a refined repeat of a popular reel, 9 pm ET an experiment.
+A repeat keeps the puzzle and answer and changes the hook, the firm logo, the animation run and the
+caption. Leave at least 7 days between posts of the same puzzle once there are enough hits to rotate.
+
+## Views
+
+Read from the public profile on 2026-12-15 at 11:20 pm ET. Reels under a day old are still climbing.
+
+| Puzzle | A | B | Total | Last posted |
+|---|---|---|---|---|
+| plane-seats | 1,444 | 701 | 2,145 | Dec 14 |
+| ants-square | 354 | 1,659 (2 hours old) | 2,013 | Dec 15 |
+| broken-stick | 1,346 | 372 | 1,718 | Dec 14 |
+| coin-hhhh | not read | 1,380 | 1,380+ | Dec 13 |
+| nine-or-ten | 922 | 393 | 1,315 | Dec 15 |
+| coin-hth | 250 | 280 | 530 | Dec 15 |
+| apple-fork (physics, one-off) | 165 | | 165 | Dec 13 |
+
+Reels from Dec 12 and earlier, and the Dec 13 ants-triangle B, weren't readable (the signed-out profile shows 12 reels).
+
+## Repeats
+
+| Puzzle | Slot | New hook |
+|---|---|---|
+| coin-hhhh | Dec 16, 9 am | How long until you flip four heads in a row? |
+| broken-stick | Dec 17, 9 am | Can you build a triangle from a stick snapped twice? |
+| plane-seats | Dec 18, 9 am | Can one lost boarding pass ruin the whole flight? |
+| nine-or-ten | Dec 19, 9 am | Would you bet on nine or ten with three dice? |
+| ants-square | Dec 20, 9 am | Can four wandering ants avoid a crash? |
+
+## Experiments
+
+Dec 16 ticket-queue, Dec 17 prisoners-boxes, Dec 18 frog-last-pad, Dec 19 penney-thh, Dec 20 coin-hh,
+Dec 21 coin-ht, Dec 22 coin-hhh, all at 9 pm. Their B cuts sit in the queue on `hold` as ready-made repeats.
