@@ -36,3 +36,5 @@ Lemma HQ is the team's floor plan page: https://claude.ai/artifact/Q7EHwowd4CQhj
   `fill-queue.mjs` is retired and the old AMC posts sit in `social/shelved/amc/`. More posts = more new puzzles.
 - Posting (owner, 2026-12-15): 2 posts a day. 9 am ET is a refined repeat of a popular reel, 9 pm ET is an experiment
   (new puzzle, scene or hook). One version per puzzle. View counts and repeat rules: `social/repeats.md`. Keep token use low.
+  The cloud Social task queues them (Sundays and Wednesdays) and GitHub renders them in the PR: a post.json with
+  `"quant": "<puzzle id>"` and no reel.mp4. Nothing runs on the owner's PC.
