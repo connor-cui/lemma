@@ -1,0 +1,12 @@
+How long until you flip four heads in a row?
+
+You flip a fair coin again and again, and stop the moment you see four heads in a row. On average, how many flips does that take?
+
+Comment your answer. It's in the pinned comment.
+Send this to the friend who'd say 16.
+
+Quant puzzle #22, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover.
+
+Practice free at Lemma Math: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #quantinterview
