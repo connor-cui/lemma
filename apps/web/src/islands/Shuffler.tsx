@@ -45,7 +45,6 @@ import {
   serializeShuffle,
 } from '../lib/shuffle';
 import { isTextField } from '../lib/textfield';
-import { onZoomClick } from '../lib/zoom';
 import AnswerBox from './AnswerBox';
 import {
   LazyFreeAnswer as FreeAnswer,
@@ -231,6 +230,14 @@ export default function Shuffler({
   const cache = useRef(new Map<string, Loaded>());
   const headRef = useRef<HTMLHeadingElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  // The zoom handler loads right after mount rather than up front (keeps /shuffle under the 35 KB
+  // initial-JS budget, AT-M1-15); statements arrive by fetch later, so it is ready before any diagram.
+  const zoomRef = useRef<((e: Event) => void) | null>(null);
+  useEffect(() => {
+    void import('../lib/zoom').then((m) => {
+      zoomRef.current = m.onZoomClick;
+    });
+  }, []);
   const focusHead = useRef(false);
 
   const filtered = useMemo(() => applyShuffle(pool, f, topicBits), [pool, f, topicBits]);
@@ -658,7 +665,7 @@ export default function Shuffler({
             // biome-ignore lint/a11y/useKeyWithClickEvents: the keyboard reaches the buttons inside; zoom buttons of the fetched statement
             <div
               class="shuffle-statement"
-              onClick={onZoomClick}
+              onClick={(e) => zoomRef.current?.(e)}
               dangerouslySetInnerHTML={{ __html: loaded.statement }}
             />
           )}

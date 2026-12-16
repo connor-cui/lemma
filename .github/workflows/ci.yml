@@ -41,6 +41,11 @@ jobs:
       - name: Lint
         run: corepack pnpm lint
 
+      # Typecheck needs the generated data (apps/web/src/data/generated, keys.generated.ts),
+      # which only the content build writes; it is git-ignored, so make it first.
+      - name: Generate content
+        run: corepack pnpm content:topics && corepack pnpm content:build
+
       - name: Typecheck
         run: |
           for p in packages/* tools/* apps/web e2e; do
@@ -117,7 +122,9 @@ jobs:
       - name: Enable corepack (pnpm 10.20.0)
         run: corepack enable
 
-      # node_modules is mounted read-only into the container (the image has no package manager run).
+      # node_modules is mounted read-only into the container (the image has no package manager run),
+      # so the tests use `--configLoader runner`: the default loader writes the bundled config to
+      # node_modules/.vite-temp, which fails on a read-only mount.
       - name: Install
         run: corepack pnpm install --frozen-lockfile
 
@@ -125,14 +132,16 @@ jobs:
         run: docker build -t trainer-asy-sandbox -f tools/asy-sandbox/Dockerfile tools/asy-sandbox
 
       - name: Sandbox tests inside the container (no network, read-only root, 512 MB, 2 CPUs)
+        # main() writes its figures to build/asy, so that one folder is mounted writable, as in the render run.
         run: |
+          mkdir -p build/asy
           docker run --rm \
             --network none --read-only --tmpfs /tmp:rw,nosuid,size=256m \
             --memory 512m --memory-swap 512m --cpus 2 --pids-limit 256 \
             --cap-drop ALL --security-opt no-new-privileges \
-            -e VITEST_CACHE_DIR=/tmp/vitest -v "$PWD:/work:ro" \
+            -e VITEST_CACHE_DIR=/tmp/vitest -v "$PWD:/work:ro" -v "$PWD/build/asy:/work/build/asy:rw" \
             --entrypoint node trainer-asy-sandbox \
-            node_modules/vitest/vitest.mjs run --root /work --dir tools/asy-sandbox/test
+            node_modules/vitest/vitest.mjs run --root /work tools/asy-sandbox/test --configLoader runner
 
       - name: Documented render run (its self-check must pass; exit 0)
         run: |

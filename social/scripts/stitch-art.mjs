@@ -16,8 +16,20 @@ if (tiles.length !== 4) throw new Error('need 1 full frame or 4 tiles: tl tr bl 
 const meta = await sharp(tiles[0]).metadata();
 const TW = meta.width,
   TH = meta.height;
-const bufs = await Promise.all(tiles.map((t) => sharp(t).extract({ left: 2, top: 2, width: TW - 4, height: TH - 4 }).resize(TW, TH, { fit: 'fill' }).toBuffer()));
-const pos = [[0, 0], [TW, 0], [0, TH], [TW, TH]];
+const bufs = await Promise.all(
+  tiles.map((t) =>
+    sharp(t)
+      .extract({ left: 2, top: 2, width: TW - 4, height: TH - 4 })
+      .resize(TW, TH, { fit: 'fill' })
+      .toBuffer(),
+  ),
+);
+const pos = [
+  [0, 0],
+  [TW, 0],
+  [0, TH],
+  [TW, TH],
+];
 const joined = await sharp({ create: { width: 2 * TW, height: 2 * TH, channels: 3, background: '#000' } })
   .composite(bufs.map((input, i) => ({ input, left: pos[i][0], top: pos[i][1] })))
   .png()

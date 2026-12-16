@@ -228,152 +228,163 @@ try {
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   const tab = await ctx.newPage();
   for (const name of names) {
-   try {
-    const make = REELS[name] || fromPostJson(name);
-    if (!make) throw new Error(`unknown reel ${name} (not in REELS, no render spec in post.json)`);
-    const r = await make();
-    const outDir = join(OUT_ROOT, name);
-    mkdirSync(outDir, { recursive: true });
-    const tmp = scratch(`reel-${name}-`);
-    const f = join(tmp, 'page.html');
-    writeFileSync(f, pageHtml(r));
-    await tab.goto(url(f));
-    await tab.evaluate(() => document.fonts.ready);
+    try {
+      const make = REELS[name] || fromPostJson(name);
+      if (!make) throw new Error(`unknown reel ${name} (not in REELS, no render spec in post.json)`);
+      const r = await make();
+      const outDir = join(OUT_ROOT, name);
+      mkdirSync(outDir, { recursive: true });
+      const tmp = scratch(`reel-${name}-`);
+      const f = join(tmp, 'page.html');
+      writeFileSync(f, pageHtml(r));
+      await tab.goto(url(f));
+      await tab.evaluate(() => document.fonts.ready);
 
-    // long statements: shrink the statement (and the hook a little) until the stage fits the safe
-    // band, down to 44px statement text; the check below still fails anything that won't fit
-    for (let size = 56; size >= 44; size -= 4) {
-      const bottom = await tab.evaluate(() => document.getElementById('stage').getBoundingClientRect().bottom);
-      if (bottom <= SAFE_BOTTOM) break;
-      await tab.evaluate((s) => {
-        document.querySelector('.stmt').style.fontSize = `${s}px`;
-        document.querySelector('h1').style.fontSize = `${Math.round(s * 1.05)}px`;
-        for (const c of document.querySelectorAll('.chip')) c.style.fontSize = `${Math.min(52, s)}px`;
-      }, size);
-    }
+      // long statements: shrink the statement (and the hook a little) until the stage fits the safe
+      // band, down to 44px statement text; the check below still fails anything that won't fit
+      for (let size = 56; size >= 44; size -= 4) {
+        const bottom = await tab.evaluate(
+          () => document.getElementById('stage').getBoundingClientRect().bottom,
+        );
+        if (bottom <= SAFE_BOTTOM) break;
+        await tab.evaluate((s) => {
+          document.querySelector('.stmt').style.fontSize = `${s}px`;
+          document.querySelector('h1').style.fontSize = `${Math.round(s * 1.05)}px`;
+          for (const c of document.querySelectorAll('.chip')) c.style.fontSize = `${Math.min(52, s)}px`;
+        }, size);
+      }
 
-    // layout checks: nothing critical below the safe band; no answer markup in the page
-    const box = await tab.evaluate(() => {
-      const s = document.getElementById('stage').getBoundingClientRect();
-      const leak = document.querySelectorAll('.step,.right,.dim,.final').length > 0;
-      return { bottom: s.bottom, leak };
-    });
-    if (box.bottom > SAFE_BOTTOM)
-      throw new Error(`${name}: stage ends at ${box.bottom}px, past ${SAFE_BOTTOM}`);
-    if (box.leak) throw new Error(`${name}: answer markup found; challenge reels must not reveal the answer`);
-    if (CHECK) {
-      console.log(`ok ${name}`);
-      continue;
-    }
-
-    const n = Math.round(r.total * FPS);
-    for (let i = 0; i < n; i++) {
-      await tab.evaluate((t) => window.frame(t), i / FPS);
-      await tab.screenshot({
-        path: join(tmp, `f${String(i).padStart(5, '0')}.jpg`),
-        type: 'jpeg',
-        quality: 95,
+      // layout checks: nothing critical below the safe band; no answer markup in the page
+      const box = await tab.evaluate(() => {
+        const s = document.getElementById('stage').getBoundingClientRect();
+        const leak = document.querySelectorAll('.step,.right,.dim,.final').length > 0;
+        return { bottom: s.bottom, leak };
       });
-    }
-    // cover: the opening state with the timer full
-    await tab.evaluate(() => window.frame(0.5));
-    const png = await tab.screenshot({ type: 'png' });
-    await sharp(png)
-      .toColorspace('srgb')
-      .withMetadata({ icc: 'srgb' })
-      .jpeg({ quality: 92, chromaSubsampling: '4:4:4' })
-      .toFile(join(outDir, 'cover.jpg'));
-    for (const t of [0, 6, r.commentAt + 1, r.cta.at + 1.5, r.total - 1, r.total - 0.4, r.total - 0.05]) {
-      copyFileSync(
-        join(tmp, `f${String(Math.min(n - 1, Math.round(t * FPS))).padStart(5, '0')}.jpg`),
-        join(tmp, `check-${t}.jpg`),
-      );
-    }
+      if (box.bottom > SAFE_BOTTOM)
+        throw new Error(`${name}: stage ends at ${box.bottom}px, past ${SAFE_BOTTOM}`);
+      if (box.leak)
+        throw new Error(`${name}: answer markup found; challenge reels must not reveal the answer`);
+      if (CHECK) {
+        console.log(`ok ${name}`);
+        continue;
+      }
 
-    const expr = audioExpr(r).replace(/,/g, '\\,');
-    const musicWav = join(tmp, 'music.wav');
-    writeWav(musicWav, renderMusic({ seconds: r.total, mood: 'calm', seed: seedOf(name) }));
-    const mp4 = join(outDir, 'reel.mp4');
-    execFileSync(FFMPEG, [
-      '-y',
-      '-hide_banner',
-      '-loglevel',
-      'error',
-      '-framerate',
-      String(FPS),
-      '-i',
-      join(tmp, 'f%05d.jpg'),
-      '-f',
-      'lavfi',
-      '-i',
-      `aevalsrc=exprs=${expr}:s=48000:d=${r.total}`,
-      '-i',
-      musicWav,
-      '-filter_complex',
-      `[1:a]lowpass=f=9000,pan=stereo|c0=c0|c1=c0[fx];[2:a]volume=${MUSIC_GAIN}[m];` +
-        `[fx][m]amix=inputs=2:normalize=0:duration=first,afade=t=out:st=${r.total - 0.6}:d=0.6,alimiter=limit=0.8[a]`,
-      '-map',
-      '0:v',
-      '-map',
-      '[a]',
-      '-vf',
-      'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
-      '-c:v',
-      'libx264',
-      '-preset',
-      'slow',
-      '-crf',
-      '18',
-      '-profile:v',
-      'high',
-      '-level:v',
-      '4.1',
-      '-r',
-      String(FPS),
-      '-g',
-      String(FPS * 2),
-      '-colorspace',
-      'bt709',
-      '-color_primaries',
-      'bt709',
-      '-color_trc',
-      'bt709',
-      '-color_range',
-      'tv',
-      '-c:a',
-      'aac',
-      '-b:a',
-      '160k',
-      '-ar',
-      '48000',
-      '-ac',
-      '2',
-      '-shortest',
-      '-movflags',
-      '+faststart',
-      mp4,
-    ]);
-    const probe = JSON.parse(
-      execFileSync(FFPROBE, ['-v', 'error', '-show_format', '-show_streams', '-of', 'json', mp4]).toString(),
-    );
-    const v = probe.streams.find((s) => s.codec_type === 'video');
-    const a = probe.streams.find((s) => s.codec_type === 'audio');
-    const info = {
-      duration_s: Number(Number(probe.format.duration).toFixed(2)),
-      width: v.width,
-      height: v.height,
-      fps: v.r_frame_rate,
-      video_codec: `${v.codec_name} (${v.profile}), ${v.pix_fmt}`,
-      audio_codec: `${a.codec_name} (${a.profile}), ${a.sample_rate} Hz, ${a.channels} ch`,
-      size_mb: Number((statSync(mp4).size / 1048576).toFixed(2)),
-    };
-    writeFileSync(join(tmp, 'probe.json'), JSON.stringify(info, null, 2));
-    console.log(`wrote ${mp4}`, JSON.stringify(info), `\nscratch: ${tmp}`);
-    for (let i = 0; i < n; i++) rmSync(join(tmp, `f${String(i).padStart(5, '0')}.jpg`));
-   } catch (e) {
-    if (!CHECK) throw e;
-    console.log(`FAIL ${name}: ${e.message.split('\n')[0]}`);
-   }
+      const n = Math.round(r.total * FPS);
+      for (let i = 0; i < n; i++) {
+        await tab.evaluate((t) => window.frame(t), i / FPS);
+        await tab.screenshot({
+          path: join(tmp, `f${String(i).padStart(5, '0')}.jpg`),
+          type: 'jpeg',
+          quality: 95,
+        });
+      }
+      // cover: the opening state with the timer full
+      await tab.evaluate(() => window.frame(0.5));
+      const png = await tab.screenshot({ type: 'png' });
+      await sharp(png)
+        .toColorspace('srgb')
+        .withMetadata({ icc: 'srgb' })
+        .jpeg({ quality: 92, chromaSubsampling: '4:4:4' })
+        .toFile(join(outDir, 'cover.jpg'));
+      for (const t of [0, 6, r.commentAt + 1, r.cta.at + 1.5, r.total - 1, r.total - 0.4, r.total - 0.05]) {
+        copyFileSync(
+          join(tmp, `f${String(Math.min(n - 1, Math.round(t * FPS))).padStart(5, '0')}.jpg`),
+          join(tmp, `check-${t}.jpg`),
+        );
+      }
+
+      const expr = audioExpr(r).replace(/,/g, '\\,');
+      const musicWav = join(tmp, 'music.wav');
+      writeWav(musicWav, renderMusic({ seconds: r.total, mood: 'calm', seed: seedOf(name) }));
+      const mp4 = join(outDir, 'reel.mp4');
+      execFileSync(FFMPEG, [
+        '-y',
+        '-hide_banner',
+        '-loglevel',
+        'error',
+        '-framerate',
+        String(FPS),
+        '-i',
+        join(tmp, 'f%05d.jpg'),
+        '-f',
+        'lavfi',
+        '-i',
+        `aevalsrc=exprs=${expr}:s=48000:d=${r.total}`,
+        '-i',
+        musicWav,
+        '-filter_complex',
+        `[1:a]lowpass=f=9000,pan=stereo|c0=c0|c1=c0[fx];[2:a]volume=${MUSIC_GAIN}[m];` +
+          `[fx][m]amix=inputs=2:normalize=0:duration=first,afade=t=out:st=${r.total - 0.6}:d=0.6,alimiter=limit=0.8[a]`,
+        '-map',
+        '0:v',
+        '-map',
+        '[a]',
+        '-vf',
+        'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
+        '-c:v',
+        'libx264',
+        '-preset',
+        'slow',
+        '-crf',
+        '18',
+        '-profile:v',
+        'high',
+        '-level:v',
+        '4.1',
+        '-r',
+        String(FPS),
+        '-g',
+        String(FPS * 2),
+        '-colorspace',
+        'bt709',
+        '-color_primaries',
+        'bt709',
+        '-color_trc',
+        'bt709',
+        '-color_range',
+        'tv',
+        '-c:a',
+        'aac',
+        '-b:a',
+        '160k',
+        '-ar',
+        '48000',
+        '-ac',
+        '2',
+        '-shortest',
+        '-movflags',
+        '+faststart',
+        mp4,
+      ]);
+      const probe = JSON.parse(
+        execFileSync(FFPROBE, [
+          '-v',
+          'error',
+          '-show_format',
+          '-show_streams',
+          '-of',
+          'json',
+          mp4,
+        ]).toString(),
+      );
+      const v = probe.streams.find((s) => s.codec_type === 'video');
+      const a = probe.streams.find((s) => s.codec_type === 'audio');
+      const info = {
+        duration_s: Number(Number(probe.format.duration).toFixed(2)),
+        width: v.width,
+        height: v.height,
+        fps: v.r_frame_rate,
+        video_codec: `${v.codec_name} (${v.profile}), ${v.pix_fmt}`,
+        audio_codec: `${a.codec_name} (${a.profile}), ${a.sample_rate} Hz, ${a.channels} ch`,
+        size_mb: Number((statSync(mp4).size / 1048576).toFixed(2)),
+      };
+      writeFileSync(join(tmp, 'probe.json'), JSON.stringify(info, null, 2));
+      console.log(`wrote ${mp4}`, JSON.stringify(info), `\nscratch: ${tmp}`);
+      for (let i = 0; i < n; i++) rmSync(join(tmp, `f${String(i).padStart(5, '0')}.jpg`));
+    } catch (e) {
+      if (!CHECK) throw e;
+      console.log(`FAIL ${name}: ${e.message.split('\n')[0]}`);
+    }
   }
 } finally {
   await browser.close();

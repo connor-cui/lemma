@@ -43,74 +43,260 @@ const N: Subject = 'number_theory';
 const A: Subject = 'algebra';
 
 // "square" that is a shape: not "perfect square", "square root", "squares of", "sum of squares".
-const SHAPE_SQUARE = /(?<!perfect |sum of the |sum of |of the )\bsquares?\b(?! (?:root|of|free|number|integer|units?\b))/;
+const SHAPE_SQUARE =
+  /(?<!perfect |sum of the |sum of |of the )\bsquares?\b(?! (?:root|of|free|number|integer|units?\b))/;
 
 const RULES: Rule[] = [
   // ---- Geometry --------------------------------------------------------------------------------
   { re: /\\triangle|\btriangles?\b|triangular\b/, subject: G, topic: 'geo.triangles', w: 3 },
-  { re: /\bright triangle|hypotenuse|isosceles|equilateral|\baltitudes?\b|angle bisector|\bincenter|circumcenter|orthocenter|centroid|\blegs? of\b/, subject: G, topic: 'geo.triangles', w: 2 },
-  { re: /\bcircles?\b|\bradius\b|\bradii\b|\bdiameters?\b|\bchords?\b|\barcs?\b|circumference|semicircle|\bsectors?\b|circumscribed|inscribed|incircle|circumcircle|circumradius|inradius|\btangent (?:to|at|line|externally|internally)|externally tangent|internally tangent|\bannulus|\bdisks?\b|\\pi\b/, subject: G, topic: 'geo.circles', w: 3 },
-  { re: /\bpolygons?\b|\bpentagon|\bhexagon|\bheptagon|\boctagon|\bnonagon|\bdecagon|dodecagon|\bquadrilateral|parallelogram|trapezoid|rhomb|\bkite\b|\brectangles?\b|rectangular region|\b\d+-gon|\bn-gon|regular polygon|\bvertices\b/, subject: G, topic: 'geo.polygons', w: 2.5 },
+  {
+    re: /\bright triangle|hypotenuse|isosceles|equilateral|\baltitudes?\b|angle bisector|\bincenter|circumcenter|orthocenter|centroid|\blegs? of\b/,
+    subject: G,
+    topic: 'geo.triangles',
+    w: 2,
+  },
+  {
+    re: /\bcircles?\b|\bradius\b|\bradii\b|\bdiameters?\b|\bchords?\b|\barcs?\b|circumference|semicircle|\bsectors?\b|circumscribed|inscribed|incircle|circumcircle|circumradius|inradius|\btangent (?:to|at|line|externally|internally)|externally tangent|internally tangent|\bannulus|\bdisks?\b|\\pi\b/,
+    subject: G,
+    topic: 'geo.circles',
+    w: 3,
+  },
+  {
+    re: /\bpolygons?\b|\bpentagon|\bhexagon|\bheptagon|\boctagon|\bnonagon|\bdecagon|dodecagon|\bquadrilateral|parallelogram|trapezoid|rhomb|\bkite\b|\brectangles?\b|rectangular region|\b\d+-gon|\bn-gon|regular polygon|\bvertices\b/,
+    subject: G,
+    topic: 'geo.polygons',
+    w: 2.5,
+  },
   { re: SHAPE_SQUARE, subject: G, topic: 'geo.polygons', w: 1.5 },
-  { re: /\bareas?\b|square (?:units|inches|feet|meters|centimeters|cm|yards|miles)|shaded region|\bregion\b/, subject: G, topic: 'geo.area', w: 2.5 },
-  { re: /\barea of (?:the )?(?:region|figure|polygon|triangle|quadrilateral)|\bbounded by\b|\benclosed by\b/, subject: G, topic: 'geo.area', w: 2.5 },
+  {
+    re: /\bareas?\b|square (?:units|inches|feet|meters|centimeters|cm|yards|miles)|shaded region|\bregion\b/,
+    subject: G,
+    topic: 'geo.area',
+    w: 2.5,
+  },
+  {
+    re: /\barea of (?:the )?(?:region|figure|polygon|triangle|quadrilateral)|\bbounded by\b|\benclosed by\b/,
+    subject: G,
+    topic: 'geo.area',
+    w: 2.5,
+  },
   { re: /\bperimeters?\b/, subject: G, topic: 'geo.polygons', w: 2 },
   { re: /\\angle|\bangles?\b|\^\s*\{?\\circ|°|\bdegrees?\b/, subject: G, w: 2 },
-  { re: /\\sin|\\cos|\\tan|\\cot|\\sec|\\csc|\bsine\b|\bcosine\b|\barcsin|\barctan/, subject: G, topic: 'geo.trig', w: 3 },
-  { re: /coordinate plane|\bxy-plane|cartesian plane|\bx-axis|\by-axis|\bx-intercept|\by-intercept|\bslope\b|\blattice points?|coordinates?\b|\bline y\s*=|\blines?\b[^.?]{0,40}\by\s*=|equation of (?:the )?line|\bthe lines? (?:with equations?|y\s*=)/, subject: G, topic: 'geo.coordinate', w: 2 },
-  { re: /\(\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*\)/, subject: G, topic: 'geo.coordinate', w: 1, each: true, cap: 3 },
-  { re: /\bcubes?\b(?! root)|\bspheres?\b|\bcylind|\bcones?\b|\bprisms?\b|\bpyramid|tetrahed|octahed|\bvolume|surface area|\bfaces?\b|\bpolyhed|\bsolid\b|rectangular (?:box|solid|prism)|\bhemispher|\bcuboid|unit cubes|\bcubical/, subject: G, topic: 'geo.solid', w: 3 },
+  {
+    re: /\\sin|\\cos|\\tan|\\cot|\\sec|\\csc|\bsine\b|\bcosine\b|\barcsin|\barctan/,
+    subject: G,
+    topic: 'geo.trig',
+    w: 3,
+  },
+  {
+    re: /coordinate plane|\bxy-plane|cartesian plane|\bx-axis|\by-axis|\bx-intercept|\by-intercept|\bslope\b|\blattice points?|coordinates?\b|\bline y\s*=|\blines?\b[^.?]{0,40}\by\s*=|equation of (?:the )?line|\bthe lines? (?:with equations?|y\s*=)/,
+    subject: G,
+    topic: 'geo.coordinate',
+    w: 2,
+  },
+  {
+    re: /\(\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*\)/,
+    subject: G,
+    topic: 'geo.coordinate',
+    w: 1,
+    each: true,
+    cap: 3,
+  },
+  {
+    re: /\bcubes?\b(?! root)|\bspheres?\b|\bcylind|\bcones?\b|\bprisms?\b|\bpyramid|tetrahed|octahed|\bvolume|surface area|\bfaces?\b|\bpolyhed|\bsolid\b|rectangular (?:box|solid|prism)|\bhemispher|\bcuboid|unit cubes|\bcubical/,
+    subject: G,
+    topic: 'geo.solid',
+    w: 3,
+  },
   // A "box" is a solid only when it has dimensions (a box of chocolates is not geometry).
-  { re: /\bbox(?:es)?\b[^.?]{0,60}\b(?:high|wide|long|dimensions?|height|width|length|twice as)\b/, subject: G, topic: 'geo.solid', w: 3 },
-  { re: /\bsegments?\b|\\overline|perpendicular|\bparallel\b|\bmidpoints?\b|\bfoot of\b|\bcollinear|\bconcurrent|\bsimilar\b|\bcongruent|\bdiagonals?\b|reflect(?:ion|ed)|\brotat|\bdistance from (?:point|the point|\w to)|\bpoints? [A-Za-z]\b (?:is|lies|are)|\blies on\b|\bon side\b|\bsides?\b/, subject: G, w: 1.5 },
+  {
+    re: /\bbox(?:es)?\b[^.?]{0,60}\b(?:high|wide|long|dimensions?|height|width|length|twice as)\b/,
+    subject: G,
+    topic: 'geo.solid',
+    w: 3,
+  },
+  {
+    re: /\bsegments?\b|\\overline|perpendicular|\bparallel\b|\bmidpoints?\b|\bfoot of\b|\bcollinear|\bconcurrent|\bsimilar\b|\bcongruent|\bdiagonals?\b|reflect(?:ion|ed)|\brotat|\bdistance from (?:point|the point|\w to)|\bpoints? [A-Za-z]\b (?:is|lies|are)|\blies on\b|\bon side\b|\bsides?\b/,
+    subject: G,
+    w: 1.5,
+  },
   // Point names: AB, ABC, ABCD, P_1 (case-sensitive).
   { re: /(?<![A-Za-z\\])[A-Z]{2,4}(?![A-Za-z])/g, subject: G, w: 0.6, each: true, cap: 5, cs: true },
   { re: /\bgrid\b|\bfigure\b|\bshown\b|\bpictured\b/, subject: G, w: 0.5 },
 
   // ---- Combinatorics ---------------------------------------------------------------------------
-  { re: /\bprobabilit|\bat random\b|\brandomly\b|\bexpected (?:value|number)|\bfair (?:coin|die|six)|\bcoins? (?:is |are )?(?:flipped|tossed)|\bdice\b|\bdie\b|\bspinner|\bflip|\btoss|uniformly|\bodds\b|\blikely\b|\bchance\b/, subject: C, topic: 'comb.probability', w: 3.5 },
-  { re: /how many (?:different |distinct )?ways|number of (?:different |distinct )?ways|in how many|\barrangements?\b|\barrange|\bpermutations?\b|\bcombinations?\b|\\binom|\\dbinom|\\tbinom|\bcommittee|\bseat(?:ed|s|ing)?\b|(?:how many|number of|different|distinct|lattice|shortest) (?:\w+ )?(?:paths|routes)\b|\bcolou?r(?:s|ed|ing|ings)?\b|\bdistinguishable|\bsubsets?\b|\bordered (?:pairs|triples|quadruples)|\bstrings?\b|\bselect(?:ed|ion)?\b|\bchoose|\bchosen\b|\bschedul|\bhandshake|\bsequences of\b|\bwords?\b|\blicen[sc]e plates?/, subject: C, topic: 'comb.counting', w: 2.5 },
-  { re: /how many (?:different |distinct |possible )+|how many (?:colorings|arrangements|outcomes|orderings|sequences|subsets)/, subject: C, topic: 'comb.counting', w: 1.5 },
+  {
+    re: /\bprobabilit|\bat random\b|\brandomly\b|\bexpected (?:value|number)|\bfair (?:coin|die|six)|\bcoins? (?:is |are )?(?:flipped|tossed)|\bdice\b|\bdie\b|\bspinner|\bflip|\btoss|uniformly|\bodds\b|\blikely\b|\bchance\b/,
+    subject: C,
+    topic: 'comb.probability',
+    w: 3.5,
+  },
+  {
+    re: /how many (?:different |distinct )?ways|number of (?:different |distinct )?ways|in how many|\barrangements?\b|\barrange|\bpermutations?\b|\bcombinations?\b|\\binom|\\dbinom|\\tbinom|\bcommittee|\bseat(?:ed|s|ing)?\b|(?:how many|number of|different|distinct|lattice|shortest) (?:\w+ )?(?:paths|routes)\b|\bcolou?r(?:s|ed|ing|ings)?\b|\bdistinguishable|\bsubsets?\b|\bordered (?:pairs|triples|quadruples)|\bstrings?\b|\bselect(?:ed|ion)?\b|\bchoose|\bchosen\b|\bschedul|\bhandshake|\bsequences of\b|\bwords?\b|\blicen[sc]e plates?/,
+    subject: C,
+    topic: 'comb.counting',
+    w: 2.5,
+  },
+  {
+    re: /how many (?:different |distinct |possible )+|how many (?:colorings|arrangements|outcomes|orderings|sequences|subsets)/,
+    subject: C,
+    topic: 'comb.counting',
+    w: 1.5,
+  },
   { re: /\bstatements?\b[^.]*\b(?:true|false)\b|\b(?:lying|lies|liar|truth-teller)/, subject: C, w: 2 },
   // Formal logic (negation, converse, syllogisms) is filed with discrete mathematics.
-  { re: /\bnegation\b|\bconverse\b|\bcontrapositive\b|\bvalid conclusion|\bnecessary conclusion|\bwe can (?:then )?conclude\b|\bif p is true\b|\bsome \w+ are not\b|\ball \w+ are\b/, subject: C, w: 3 },
+  {
+    re: /\bnegation\b|\bconverse\b|\bcontrapositive\b|\bvalid conclusion|\bnecessary conclusion|\bwe can (?:then )?conclude\b|\bif p is true\b|\bsome \w+ are not\b|\ball \w+ are\b/,
+    subject: C,
+    w: 3,
+  },
   { re: /\bhow many\b|\bnumber of\b/, subject: C, topic: 'comb.counting', w: 0.8 },
-  { re: /how many (?:\w+ ){0,3}?(?:(?:\d+|two|three|four|five|six|seven|eight|nine|ten)-digit|digit)|how many (?:\w+ )?(?:numbers|integers|numerals)[^.?]*\b(?:digits?|as a digit)\b/, subject: C, topic: 'comb.counting', w: 3.5 },
-  { re: /\bteams?\b|\btournament|\bcoins?\b|\bgames?\b|\bplayers?\b|takes? turns|\bwins?\b|\bmoves?\b|\bliars?\b|\btruth|\bknights?\b|\bcards?\b|\bdeck\b|\bmarbles?\b|\bballs?\b|\burn\b|\bbags?\b|\bdraws?\b|\bdrawn\b/, subject: C, w: 1.2 },
+  {
+    re: /how many (?:\w+ ){0,3}?(?:(?:\d+|two|three|four|five|six|seven|eight|nine|ten)-digit|digit)|how many (?:\w+ )?(?:numbers|integers|numerals)[^.?]*\b(?:digits?|as a digit)\b/,
+    subject: C,
+    topic: 'comb.counting',
+    w: 3.5,
+  },
+  {
+    re: /\bteams?\b|\btournament|\bcoins?\b|\bgames?\b|\bplayers?\b|takes? turns|\bwins?\b|\bmoves?\b|\bliars?\b|\btruth|\bknights?\b|\bcards?\b|\bdeck\b|\bmarbles?\b|\bballs?\b|\burn\b|\bbags?\b|\bdraws?\b|\bdrawn\b/,
+    subject: C,
+    w: 1.2,
+  },
 
   // ---- Number theory ---------------------------------------------------------------------------
-  { re: /\bdivisib|\bdivides\b|\bdivisors?\b|\bfactors? of\b(?! (?:\(|the polynomial|the expression|[a-z]\^|[a-z] ?[+-]))|\bmultiples? of\b|\bgcd\b|\\gcd|\blcm\b|\\operatorname\{lcm|greatest common (?:divisor|factor)|least common multiple|\bperfect (?:square|cube|power)s?\b|\bsquare-free|\bfactorization|\btrailing zeros|ends? in \w+ zeros|\bproper divisors/, subject: N, topic: 'nt.divisibility', w: 3 },
-  { re: /\bremainders?\b|\bmod\b|\\pmod|\\bmod|\\mod|\bmodulo|\bcongruent to\b|\\equiv|\bunits?['’]? digit|\bone['’]?s digit|\blast (?:two |three )?digits?/, subject: N, topic: 'nt.modular', w: 3 },
-  { re: /(?<!relatively )\bprimes?\b|\bcomposite\b|prime factor|prime number/, subject: N, topic: 'nt.primes', w: 3 },
-  { re: /\bdigits?\b|\bbase[- ](?:\d+|ten|two|b|n|eight|\{)|\d_\{?\d+\}?|\bpalindrom|\bdecimal (?:representation|expansion)|\brepeating decimal|\bbinary\b/, subject: N, topic: 'nt.digits', w: 2.5 },
+  {
+    re: /\bdivisib|\bdivides\b|\bdivisors?\b|\bfactors? of\b(?! (?:\(|the polynomial|the expression|[a-z]\^|[a-z] ?[+-]))|\bmultiples? of\b|\bgcd\b|\\gcd|\blcm\b|\\operatorname\{lcm|greatest common (?:divisor|factor)|least common multiple|\bperfect (?:square|cube|power)s?\b|\bsquare-free|\bfactorization|\btrailing zeros|ends? in \w+ zeros|\bproper divisors/,
+    subject: N,
+    topic: 'nt.divisibility',
+    w: 3,
+  },
+  {
+    re: /\bremainders?\b|\bmod\b|\\pmod|\\bmod|\\mod|\bmodulo|\bcongruent to\b|\\equiv|\bunits?['’]? digit|\bone['’]?s digit|\blast (?:two |three )?digits?/,
+    subject: N,
+    topic: 'nt.modular',
+    w: 3,
+  },
+  {
+    re: /(?<!relatively )\bprimes?\b|\bcomposite\b|prime factor|prime number/,
+    subject: N,
+    topic: 'nt.primes',
+    w: 3,
+  },
+  {
+    re: /\bdigits?\b|\bbase[- ](?:\d+|ten|two|b|n|eight|\{)|\d_\{?\d+\}?|\bpalindrom|\bdecimal (?:representation|expansion)|\brepeating decimal|\bbinary\b/,
+    subject: N,
+    topic: 'nt.digits',
+    w: 2.5,
+  },
   { re: /\bintegers?\b|\bwhole numbers?\b|\bnatural numbers?\b/, subject: N, w: 0.7 },
   { re: /\bodd\b|\beven\b|\bintegral\b|\bfactorial/, subject: N, w: 0.6 },
-  { re: /(?:pairs|triples|quadruples|solutions)(?: \([^)]*\))? (?:of|in) (?:positive |nonnegative |non-negative )?integers|\binteger (?:solutions|values|pairs|roots)|\bis (?:also )?an integer|\bare (?:all )?integers|\binteger (?:leg|side) lengths/, subject: N, w: 3.5 },
+  {
+    re: /(?:pairs|triples|quadruples|solutions)(?: \([^)]*\))? (?:of|in) (?:positive |nonnegative |non-negative )?integers|\binteger (?:solutions|values|pairs|roots)|\bis (?:also )?an integer|\bare (?:all )?integers|\binteger (?:leg|side) lengths/,
+    subject: N,
+    w: 3.5,
+  },
   { re: /\bpositive integers?\b|\bpowers? of \d/, subject: N, w: 0.8 },
-  { re: /\b(?:squares|cubes) (?:that )?divides?\b|\bis (?:a|also a) (?:perfect )?(?:square|cube)\b|\bare (?:both )?(?:perfect )?(?:squares|cubes)\b/, subject: N, topic: 'nt.divisibility', w: 5 },
+  {
+    re: /\b(?:squares|cubes) (?:that )?divides?\b|\bis (?:a|also a) (?:perfect )?(?:square|cube)\b|\bare (?:both )?(?:perfect )?(?:squares|cubes)\b/,
+    subject: N,
+    topic: 'nt.divisibility',
+    w: 5,
+  },
   { re: /\bremthousand\b/, subject: N, w: 1 },
   { re: /\brelatively prime\b|\bcoprime/, subject: N, w: 0.3 },
 
   // ---- Algebra ---------------------------------------------------------------------------------
-  { re: /\bequations?\b|\bsolve\b|\bsolutions?\b|\bsystem of|\bvariables?\b|\breal numbers?\b|\breal solutions|\bsatisfies|\bsatisfy/, subject: A, w: 1.2 },
-  { re: /\bpolynomials?\b|\bcoefficients?\b|\broots?\b(?! of unity)|\bzeros of|\bmonic\b|\bdegree \d|\bcubic\b|\bvieta/, subject: A, topic: 'alg.polynomials', w: 3 },
+  {
+    re: /\bequations?\b|\bsolve\b|\bsolutions?\b|\bsystem of|\bvariables?\b|\breal numbers?\b|\breal solutions|\bsatisfies|\bsatisfy/,
+    subject: A,
+    w: 1.2,
+  },
+  {
+    re: /\bpolynomials?\b|\bcoefficients?\b|\broots?\b(?! of unity)|\bzeros of|\bmonic\b|\bdegree \d|\bcubic\b|\bvieta/,
+    subject: A,
+    topic: 'alg.polynomials',
+    w: 3,
+  },
   // Division by a linear binomial is the remainder/factor theorem, not number theory.
-  { re: /divi(?:ded|sible) by \(?[a-z] ?[+-] ?\d|\(?[a-z] ?[+-] ?\d+\)? is a factor of|\bremainder theorem/, subject: A, topic: 'alg.polynomials', w: 4.5 },
+  {
+    re: /divi(?:ded|sible) by \(?[a-z] ?[+-] ?\d|\(?[a-z] ?[+-] ?\d+\)? is a factor of|\bremainder theorem/,
+    subject: A,
+    topic: 'alg.polynomials',
+    w: 4.5,
+  },
   // Clock-hand problems are rate problems.
-  { re: /o['’]clock|\bhands? of (?:a|the|his|her) (?:clock|watch)|\bhour hand|\bminute hand/, subject: A, topic: 'alg.linear', w: 3.5 },
-  { re: /\bquadratic|x\^2|\^\{?2\}?\s*[+-]\s*\d*\s*[a-z]\b|\bparabola|\bvertex of the parabola|\bdiscriminant|completing the square/, subject: A, topic: 'alg.quadratics', w: 2 },
-  { re: /\bfunctions?\b|\bf\s*\(|\bg\s*\(|\bdomain\b|\brange of\b|\binverse\b|\bcompos|\bfloor|\\lfloor|\\lceil|\bgraphs? of\b/, subject: A, topic: 'alg.functions', w: 2.5 },
-  { re: /\bsequences?\b|\barithmetic (?:sequence|progression|series)|geometric (?:sequence|progression|series)|\bseries\b|\bterms?\b|a_\{?n|a_\{?1|\brecursi|\\sum|\\prod|\bsum of the first|\binfinite sum|\btelescop|\\cdots|\\ldots|\\dots/, subject: A, topic: 'alg.sequences', w: 2 },
-  { re: /\binequalit|\\le\b|\\leq|\\ge\b|\\geq|\bmaximum\b|\bminimum\b|\blargest possible|\bsmallest possible|\bgreatest possible|\bleast possible|\bmaximize|\bminimize|\bam-gm|\babsolute value|\|x/, subject: A, topic: 'alg.inequalities', w: 1.2 },
-  { re: /\\log|\blogarithm|\\ln\b|\bexponent|\^\{?[a-z]\}?\b|\\sqrt\[/, subject: A, topic: 'alg.logs', w: 2.5 },
+  {
+    re: /o['’]clock|\bhands? of (?:a|the|his|her) (?:clock|watch)|\bhour hand|\bminute hand/,
+    subject: A,
+    topic: 'alg.linear',
+    w: 3.5,
+  },
+  {
+    re: /\bquadratic|x\^2|\^\{?2\}?\s*[+-]\s*\d*\s*[a-z]\b|\bparabola|\bvertex of the parabola|\bdiscriminant|completing the square/,
+    subject: A,
+    topic: 'alg.quadratics',
+    w: 2,
+  },
+  {
+    re: /\bfunctions?\b|\bf\s*\(|\bg\s*\(|\bdomain\b|\brange of\b|\binverse\b|\bcompos|\bfloor|\\lfloor|\\lceil|\bgraphs? of\b/,
+    subject: A,
+    topic: 'alg.functions',
+    w: 2.5,
+  },
+  {
+    re: /\bsequences?\b|\barithmetic (?:sequence|progression|series)|geometric (?:sequence|progression|series)|\bseries\b|\bterms?\b|a_\{?n|a_\{?1|\brecursi|\\sum|\\prod|\bsum of the first|\binfinite sum|\btelescop|\\cdots|\\ldots|\\dots/,
+    subject: A,
+    topic: 'alg.sequences',
+    w: 2,
+  },
+  {
+    re: /\binequalit|\\le\b|\\leq|\\ge\b|\\geq|\bmaximum\b|\bminimum\b|\blargest possible|\bsmallest possible|\bgreatest possible|\bleast possible|\bmaximize|\bminimize|\bam-gm|\babsolute value|\|x/,
+    subject: A,
+    topic: 'alg.inequalities',
+    w: 1.2,
+  },
+  {
+    re: /\\log|\blogarithm|\\ln\b|\bexponent|\^\{?[a-z]\}?\b|\\sqrt\[/,
+    subject: A,
+    topic: 'alg.logs',
+    w: 2.5,
+  },
   // Large numeric exponents appear in exponent algebra and in remainder problems alike: weak cue.
   { re: /\^\{?\d{2,}/, subject: A, topic: 'alg.logs', w: 1 },
-  { re: /\bcomplex numbers?|\bimaginary|\bi\^2|\bi\s*=\s*\\sqrt\{-1\}|\\sqrt\{-1\}|\broots? of unity|\b[a-z]\s*\+\s*[a-z]?i\b|\|z|\bz\^|\\overline\{z|\bz_\d|\bargument\b|\\operatorname\{Re|\\text\{Re|\bconjugate/, subject: A, topic: 'alg.complex', w: 3.5 },
-  { re: /\bmiles? per|\bmph\b|\bspeed|\brates?\b|\bper (?:hour|minute|second|day|week)|\bkm\/h|\btravel|\bdrives?\b|\bwalks?\b|\bruns?\b|\bhours?\b|\bminutes?\b|\btrains?\b|\bmeets?\b/, subject: A, topic: 'alg.linear', w: 1.5 },
-  { re: /\bdollars?\b|\bcents?\b|\\\$|\bcosts?\b|\bprice|\bpercent|\\%|\bdiscount|\binterest\b|\bprofit|\bsalary|\bbuys?\b|\bsold\b|\bpaid\b|\bpays?\b|\bwage/, subject: A, topic: 'alg.linear', w: 1.5 },
-  { re: /\baverage|\barithmetic mean|\bmean\b|\bmedian\b(?! (?:of|to|from) (?:the )?(?:triangle|side))|\bmode\b|\bscores?\b/, subject: A, w: 1.5 },
-  { re: /\bratio\b|\bproportion|\btimes as\b|\bfraction of\b|\bhalf as\b|\bages?\b|\byears old\b|\bolder\b|\byounger\b/, subject: A, topic: 'alg.linear', w: 1 },
-  { re: /\blinear\b|\bsimplif|\bexpression|\bevaluate|\bvalue of\b|\bx\s*=|\by\s*=|\bwhich of the following is equal/, subject: A, w: 0.8 },
+  {
+    re: /\bcomplex numbers?|\bimaginary|\bi\^2|\bi\s*=\s*\\sqrt\{-1\}|\\sqrt\{-1\}|\broots? of unity|\b[a-z]\s*\+\s*[a-z]?i\b|\|z|\bz\^|\\overline\{z|\bz_\d|\bargument\b|\\operatorname\{Re|\\text\{Re|\bconjugate/,
+    subject: A,
+    topic: 'alg.complex',
+    w: 3.5,
+  },
+  {
+    re: /\bmiles? per|\bmph\b|\bspeed|\brates?\b|\bper (?:hour|minute|second|day|week)|\bkm\/h|\btravel|\bdrives?\b|\bwalks?\b|\bruns?\b|\bhours?\b|\bminutes?\b|\btrains?\b|\bmeets?\b/,
+    subject: A,
+    topic: 'alg.linear',
+    w: 1.5,
+  },
+  {
+    re: /\bdollars?\b|\bcents?\b|\\\$|\bcosts?\b|\bprice|\bpercent|\\%|\bdiscount|\binterest\b|\bprofit|\bsalary|\bbuys?\b|\bsold\b|\bpaid\b|\bpays?\b|\bwage/,
+    subject: A,
+    topic: 'alg.linear',
+    w: 1.5,
+  },
+  {
+    re: /\baverage|\barithmetic mean|\bmean\b|\bmedian\b(?! (?:of|to|from) (?:the )?(?:triangle|side))|\bmode\b|\bscores?\b/,
+    subject: A,
+    w: 1.5,
+  },
+  {
+    re: /\bratio\b|\bproportion|\btimes as\b|\bfraction of\b|\bhalf as\b|\bages?\b|\byears old\b|\bolder\b|\byounger\b/,
+    subject: A,
+    topic: 'alg.linear',
+    w: 1,
+  },
+  {
+    re: /\blinear\b|\bsimplif|\bexpression|\bevaluate|\bvalue of\b|\bx\s*=|\by\s*=|\bwhich of the following is equal/,
+    subject: A,
+    w: 0.8,
+  },
   { re: /\\frac\{\d+\}\{\d+\}\s*[+\-\\]|\bcompute\b|\bestimate|\bclosest to\b/, subject: A, w: 0.5 },
 ];
 
@@ -187,7 +373,9 @@ export function classify(input: ClassifyInput): Classification {
   // Interactions: a count of integers with a divisibility/digit condition is number theory, not
   // counting; "how many" over geometric objects stays with geometry unless counting words dominate.
   const ntCore =
-    (topicScores['nt.divisibility'] ?? 0) + (topicScores['nt.modular'] ?? 0) + (topicScores['nt.primes'] ?? 0);
+    (topicScores['nt.divisibility'] ?? 0) +
+    (topicScores['nt.modular'] ?? 0) +
+    (topicScores['nt.primes'] ?? 0);
   if (ntCore >= 3 && (topicScores['comb.counting'] ?? 0) <= 3.3 && !topicScores['comb.probability'])
     scores.combinatorics *= 0.5;
   // Probability is combinatorics even on a geometric stage unless the geometry is heavy.

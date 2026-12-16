@@ -16,6 +16,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
+import { isRaster } from '../apps/web/src/lib/figure';
 import { runC20, runC20Figure } from '../packages/render/src/checks/diagrams';
 import { PLATE_CHROME_PX } from '../packages/render/src/limits';
 import { inspectSvg } from '../packages/render/src/svg';
@@ -129,7 +130,8 @@ for (const [w, h] of [
             const img = el.querySelector('img') as HTMLImageElement;
             const label = el.closest('label.choice') as HTMLElement | null;
             let column: number;
-            // The statement height cap, resolved to px (Infinity when off, as on phones).
+            // The statement height cap, resolved to px (Infinity when off). Phones have one too since
+            // design batch 3 (--fig-cap: min(40svh, 18rem)).
             let capWidth = Number.POSITIVE_INFINITY;
             if (label && getComputedStyle(label).flexDirection === 'column') {
               // A figure-choice tile (layout spec §2): the letter sits above the figure, so the figure
@@ -186,7 +188,6 @@ for (const [w, h] of [
         expect(plates.length).toBe(p.diagrams.length);
         for (const x of plates) {
           const want = Math.min(x.column - PLATE_CHROME_PX, 2 * x.natural, x.capWidth);
-          if (w === 375) expect(x.capWidth, 'no height cap on phones').toBe(Number.POSITIVE_INFINITY);
           expect(Math.abs(x.img - want), JSON.stringify(x)).toBeLessThanOrEqual(1);
           expect(Math.abs(x.plate - x.img - PLATE_CHROME_PX)).toBeLessThanOrEqual(1);
           if (w === 375) expect(x.column).toBeLessThanOrEqual(343);
@@ -211,7 +212,8 @@ for (const [w, h] of [
           const zoom = dialog.getByTestId('zoom-plate');
           // MD-R01: a raster opens at fit; its toggle (shown when the figure can grow) gives the old size.
           const grow = dialog.locator('[data-zoom-toggle]');
-          if ((await grow.count()) > 0 && (await grow.isVisible())) await grow.click();
+          const grew = (await grow.count()) > 0 && (await grow.isVisible());
+          if (grew) await grow.click();
           const zoomed = await zoom.locator('img').evaluate((el) => el.getBoundingClientRect().width);
           expect(zoomed, `${p.slug} figure ${i}: zoom ${zoomed} vs inline ${inline}`).toBeGreaterThanOrEqual(
             Math.max(2 * d.width, 1.5 * inline) - 1,
@@ -220,9 +222,12 @@ for (const [w, h] of [
           const label = labelPx(d.url);
           if (label !== null)
             expect((label * zoomed) / d.width, `${p.slug} figure ${i} label`).toBeGreaterThanOrEqual(11);
-          // The bar states the real factor and mentions scrolling only when the pan region scrolls.
+          // The bar states the real factor and mentions scrolling only when the pan region scrolls. A raster
+          // that could not grow stays at fit, where the bar says "Whole figure." (MD-R01, zoom.ts).
           const bar = (await dialog.locator('[data-zoom-text]').textContent()) ?? '';
-          expect(bar).toMatch(/^Shown at \d+(\.\d)?× the size on the page\./);
+          expect(bar).toMatch(
+            isRaster(d.url) && !grew ? /^Whole figure\./ : /^Shown at \d+(\.\d)?× the size on the page\./,
+          );
           const scrolls = await zoom.evaluate(
             (el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1,
           );

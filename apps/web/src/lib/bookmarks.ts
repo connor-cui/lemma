@@ -30,9 +30,7 @@ export async function readBookmarks(): Promise<Bookmark[]> {
 
 export function setSaved(id: string, on: boolean): Promise<void> {
   window.dispatchEvent(new CustomEvent(EVT, { detail: { id, on } }));
-  return enqueue({ op: 'bookmark', id, on, at: Date.now() }).then(() =>
-    tellTabs({ kind: 'bookmark', id }),
-  );
+  return enqueue({ op: 'bookmark', id, on, at: Date.now() }).then(() => tellTabs({ kind: 'bookmark', id }));
 }
 
 /** Calls `fn` when a problem's saved state changes here (with the new state) or in another tab (null:

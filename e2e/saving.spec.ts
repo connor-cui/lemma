@@ -177,7 +177,7 @@ test.describe('storage blocked (TEC-07)', () => {
 
   test('the exam page does not promise saving; a practice answer says it is not saved', async ({ page }) => {
     await page.goto(EXAM);
-    await expect(page.getByTestId('save-promise')).toContainText("isn’t letting the site store data");
+    await expect(page.getByTestId('save-promise')).toContainText('isn’t letting the site store data');
     await expect(page.getByTestId('save-promise')).not.toContainText('save on this device');
     await page.goto('/p/o-0001');
     await page.getByRole('radio', { name: /^\(A\)/ }).check();
@@ -190,7 +190,7 @@ test.describe('storage blocked (TEC-07)', () => {
     await page.goto('/settings');
     await page.getByRole('button', { name: 'Make a transfer code' }).click();
     await expect(
-      page.getByTestId('move-progress').getByText("This browser isn’t letting the site store data"),
+      page.getByTestId('move-progress').getByText('This browser isn’t letting the site store data'),
     ).toBeVisible();
     await expect(page.getByText('This could not be read')).toHaveCount(0);
   });

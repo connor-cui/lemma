@@ -10,7 +10,9 @@ import { CONTEST_LABEL, CONTEST_ORDER, type ContestId, examPath, isInline } from
 import { fmtCount, plural } from '../../lib/site';
 
 export function getStaticPaths() {
-  return CONTEST_ORDER.filter((c) => EXAMS.some((e) => e.contest === c)).map((c) => ({ params: { contest: c } }));
+  return CONTEST_ORDER.filter((c) => EXAMS.some((e) => e.contest === c)).map((c) => ({
+    params: { contest: c },
+  }));
 }
 
 const contest = Astro.params.contest as ContestId;
@@ -20,7 +22,10 @@ const exams: Exam[] = EXAMS.filter((e) => e.contest === contest).sort(
   (a, b) => b.year - a.year || a.variant.localeCompare(b.variant) || a.label.localeCompare(b.label),
 );
 const maxN = Math.max(...exams.map((e) => e.problems.length));
-const withText = exams.reduce((k, e) => k + e.problems.filter((p) => TEXT_PROBLEMS.has(p.problem_id)).length, 0);
+const withText = exams.reduce(
+  (k, e) => k + e.problems.filter((p) => TEXT_PROBLEMS.has(p.problem_id)).length,
+  0,
+);
 const ys = exams.map((e) => e.year);
 const span = Math.min(...ys) === Math.max(...ys) ? String(ys[0]) : `${Math.min(...ys)}–${Math.max(...ys)}`;
 
@@ -42,7 +47,13 @@ function cells(e: Exam): Cell[] {
     const t = TEXT_PROBLEMS.get(p.problem_id);
     const d = p.difficulty?.d;
     const diff = typeof d === 'number' ? ` · D≈${d.toFixed(1)}` : '';
-    if (!t) return { n: p.n, href: null, pid: p.problem_id, title: `${e.label} #${p.n} · statement not on this site` };
+    if (!t)
+      return {
+        n: p.n,
+        href: null,
+        pid: p.problem_id,
+        title: `${e.label} #${p.n} · statement not on this site`,
+      };
     return {
       n: p.n,
       href: inline ? `${examPath(e.exam_id)}#iq-${p.n}` : `/p/${p.problem_id}`,
@@ -60,7 +71,10 @@ else {
   for (const e of exams) {
     const key = String(Math.floor(e.year / 10) * 10);
     let g = groups.find((x) => x.key === key);
-    if (!g) groups.push((g = { key, label: '', exams: [] }));
+    if (!g) {
+      g = { key, label: '', exams: [] };
+      groups.push(g);
+    }
     g.exams.push(e);
   }
   for (const g of groups) {

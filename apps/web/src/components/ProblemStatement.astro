@@ -29,7 +29,8 @@ const anchored = new Set(
 );
 const trailing = statementDiagrams.filter((d) => !anchored.has(d.n));
 const onlyElements = parts.every(
-  (p) => p.kind !== 'html' || parseHtml(p.html).children.every((c) => typeof c !== 'string' || c.trim() === ''),
+  (p) =>
+    p.kind !== 'html' || parseHtml(p.html).children.every((c) => typeof c !== 'string' || c.trim() === ''),
 );
 const hoist = figureFirst && statementDiagrams.length === 1 && anchored.size === 1 && onlyElements;
 ---

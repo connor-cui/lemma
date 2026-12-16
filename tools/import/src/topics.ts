@@ -53,7 +53,8 @@ function loadOverrides(): Record<string, Override> {
   if (!existsSync(OVERRIDES_FILE)) return {};
   const raw = JSON.parse(readFileSync(OVERRIDES_FILE, 'utf8')) as { problems: Record<string, Override> };
   for (const [id, o] of Object.entries(raw.problems)) {
-    if (!SUBJECTS.includes(o.subject)) throw new Error(`${OVERRIDES_FILE}: ${id} has unknown subject ${o.subject}`);
+    if (!SUBJECTS.includes(o.subject))
+      throw new Error(`${OVERRIDES_FILE}: ${id} has unknown subject ${o.subject}`);
     for (const t of o.topics ?? [])
       if (subjectOfTopic(t) !== o.subject)
         throw new Error(`${OVERRIDES_FILE}: ${id} topic ${t} is not a ${o.subject} topic`);
@@ -151,7 +152,10 @@ if (isMain) {
     table.set(fam, row);
   }
   console.log(`wrote ${out}: ${entries.length} problems`);
-  for (const [fam, row] of table) console.log(fam.padEnd(7), SUBJECTS.map((s) => `${s}=${row[s] ?? 0}`).join(' '));
+  for (const [fam, row] of table)
+    console.log(fam.padEnd(7), SUBJECTS.map((s) => `${s}=${row[s] ?? 0}`).join(' '));
   const hand = entries.filter(([, e]) => e.source === 'hand' && !e.inherited_from).length;
-  console.log(`hand-decided: ${hand}; without a subtopic: ${entries.filter(([, e]) => !e.topics.length).length}`);
+  console.log(
+    `hand-decided: ${hand}; without a subtopic: ${entries.filter(([, e]) => !e.topics.length).length}`,
+  );
 }

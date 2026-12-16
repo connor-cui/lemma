@@ -193,10 +193,7 @@ export function buildTierC(
  */
 const TopicMapSchema = z.object({
   version: z.number().int().positive(),
-  problems: z.record(
-    z.string(),
-    z.looseObject({ subject: SubjectSchema, topics: z.array(z.string()) }),
-  ),
+  problems: z.record(z.string(), z.looseObject({ subject: SubjectSchema, topics: z.array(z.string()) })),
 });
 type TopicMap = Map<string, { subject: Subject; topics: string[] }>;
 

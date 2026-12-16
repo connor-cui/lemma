@@ -263,11 +263,17 @@ test('graded split exam: Rework mistakes and Review skipped problems open just t
   await page.keyboard.press('ArrowLeft');
   await expect(page.getByTestId('q-title')).toHaveText(/Question 3/);
   // Answer #3 right in the question view, then grade.
-  await page.locator('.q-panel:not([hidden])').locator(`input[value="${key(3)}"]`).locator('xpath=ancestor::label').click();
+  await page
+    .locator('.q-panel:not([hidden])')
+    .locator(`input[value="${key(3)}"]`)
+    .locator('xpath=ancestor::label')
+    .click();
   await review.getByRole('button', { name: 'Grade answers' }).click();
   await expect(page.getByTestId('results')).toBeVisible();
   await expect(page.getByTestId('results-status')).toContainText('Reworked: 1 of 1 fixed');
-  await expect(page.getByTestId('score')).toContainText(String(officialScore('amc10', [true, null, false, null, false, ...Array(20).fill(null)])));
+  await expect(page.getByTestId('score')).toContainText(
+    String(officialScore('amc10', [true, null, false, null, false, ...Array(20).fill(null)])),
+  );
 
   // Review skipped problems: the 22 blanks, the same way.
   await page.getByRole('button', { name: 'Review skipped problems (22)' }).click();

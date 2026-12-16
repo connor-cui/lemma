@@ -47,7 +47,14 @@ export default function SaveToggle({ problemId, name }: Props) {
         onClick={toggle}
         data-testid="save-toggle"
       >
-        <svg class="save-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+        <svg
+          class="save-icon"
+          viewBox="0 0 16 16"
+          width="16"
+          height="16"
+          aria-hidden="true"
+          focusable="false"
+        >
           <path d="M4 1.75h8a.75.75 0 0 1 .75.75v11.6L8 11.1l-4.75 3V2.5A.75.75 0 0 1 4 1.75Z" />
         </svg>
         <span>{on ? 'Saved' : 'Save'}</span>

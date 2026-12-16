@@ -215,7 +215,11 @@ test.describe('specimen (§8.7-30)', () => {
       expect(new Set(looks).size).toBe(1);
       expect(key?.answer).toMatch(/^[A-E]$/);
       // No graded state before an answer.
-      expect(await s.locator('.choices [class*="correct"], .choices [class*="wrong"], .choices [class*="tried"]').count()).toBe(0);
+      expect(
+        await s
+          .locator('.choices [class*="correct"], .choices [class*="wrong"], .choices [class*="tried"]')
+          .count(),
+      ).toBe(0);
       // Its real statement and figure, on the light plate.
       await expect(s.locator('.statement')).toContainText('Square');
       const plate = await s.locator('.plate').evaluate((e) => ({
@@ -511,7 +515,7 @@ test.describe('placeholder signals (§8.6-25, -26)', () => {
 });
 
 test.describe('footer (§3.14)', () => {
-  test('mark + name, the promise, three links and the disclaimer', async ({ page }) => {
+  test('mark + name, the promise, five links and the disclaimer', async ({ page }) => {
     await page.goto('/');
     const f = page.locator('footer.footer');
     await expect(f.locator('svg.mark')).toHaveCount(1);
@@ -519,7 +523,10 @@ test.describe('footer (§3.14)', () => {
     await expect(f).toContainText(
       'Free contest math practice. No account; your answers stay on this device.',
     );
+    // Your progress and Diagnostic joined the footer in design batch 3 (344e149).
     await expect(f.getByRole('link')).toHaveText([
+      'Your progress',
+      'Diagnostic',
       'How difficulty works',
       'Where the problems come from',
       'Settings',

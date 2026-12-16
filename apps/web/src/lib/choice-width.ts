@@ -12,7 +12,8 @@ const BIN = new Set(['+', '-', '−', '±', '∓', '×', '÷', '·', '⋅', '∗
 
 function chars(s: string, perChar: number): number {
   let w = 0;
-  for (const ch of s) w += ch === ' ' ? 0.25 : /[.,;:'!|]/.test(ch) ? 0.28 : /[A-Z]/.test(ch) ? perChar * 1.35 : perChar;
+  for (const ch of s)
+    w += ch === ' ' ? 0.25 : /[.,;:'!|]/.test(ch) ? 0.28 : /[A-Z]/.test(ch) ? perChar * 1.35 : perChar;
   return w;
 }
 

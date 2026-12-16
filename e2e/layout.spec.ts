@@ -85,7 +85,23 @@ test.describe('/p at 390×844', () => {
       expect(await page.evaluate(() => window.scrollY)).toBe(0);
       const bar = await box(page, '.answer-bar');
       const vh = await page.evaluate(() => window.innerHeight);
-      expect(Math.abs(bar.bottom - vh), 'the bar sits on the bottom edge').toBeLessThanOrEqual(1);
+      // Sticky at bottom: 0, so the bar is on the bottom edge whenever the content above it is taller than
+      // the screen. When it all fits (o-0004 since figures are capped on phones), the bar stays where the
+      // page puts it, wholly on screen, and has nothing to stick to.
+      const inFlowBottom = await page.locator('.answer-bar').evaluate((e) => {
+        const el = e as HTMLElement;
+        el.style.position = 'static';
+        const b = el.getBoundingClientRect().bottom;
+        el.style.position = '';
+        return b;
+      });
+      if (inFlowBottom >= vh) {
+        expect(Math.abs(bar.bottom - vh), 'the bar sits on the bottom edge').toBeLessThanOrEqual(1);
+      } else {
+        expect(Math.abs(bar.bottom - inFlowBottom), 'the bar sits where the page ends').toBeLessThanOrEqual(
+          1,
+        );
+      }
       expect(bar.height).toBeGreaterThanOrEqual(56);
       // "Choose an answer" brings the choices into view and focuses the first one.
       await page.getByTestId('choose-answer').click();

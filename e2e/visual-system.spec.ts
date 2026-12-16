@@ -459,7 +459,6 @@ test.describe('§8.4 layout', () => {
     expect(m.figureLeft).toBeGreaterThanOrEqual(m.textRight);
     await expect(page.getByRole('button', { name: 'Submit', exact: true })).toBeInViewport({ ratio: 1 });
   });
-
 });
 
 test.describe('§8.5 components', () => {
