@@ -7,6 +7,15 @@ on:
   push:
     branches: [main]
   pull_request:
+    # Reels, reports and notes never touch the site, so they skip the site tests.
+    paths-ignore:
+      - "social/**"
+      - "reports/**"
+      - "ops/**"
+      - ".claude/**"
+      - "STATUS.md"
+      - "CLAUDE.md"
+      - ".github/workflows/instagram-*.yml"
 
 permissions:
   contents: read

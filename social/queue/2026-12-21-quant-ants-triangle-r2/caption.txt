@@ -1,0 +1,12 @@
+Can three ants walk without bumping into each other?
+
+Three ants sit on the corners of a triangle. Each picks a direction at random and walks along an edge. What is the probability that no two ants collide?
+
+Comment your answer. It's in the pinned comment.
+Send this to the friend who'd say 1/8.
+
+Quant puzzle #2, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover.
+
+Practice free at Lemma Math: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #quantinterview

@@ -29,6 +29,7 @@ Reels from Dec 12 and earlier, and the Dec 13 ants-triangle B, weren't readable 
 | plane-seats | Dec 18, 9 am | Can one lost boarding pass ruin the whole flight? |
 | nine-or-ten | Dec 19, 9 am | Would you bet on nine or ten with three dice? |
 | ants-square | Dec 20, 9 am | Can four wandering ants avoid a crash? |
+| ants-triangle | Dec 21, 9 am | Can three ants walk without bumping into each other? |
 
 ## Experiments
 
