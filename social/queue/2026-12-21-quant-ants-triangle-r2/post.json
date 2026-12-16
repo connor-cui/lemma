@@ -1,0 +1,22 @@
+{
+  "status": "approved",
+  "title": "Quant puzzle #2: Three ants on a triangle (refined repeat)",
+  "type": "reel",
+  "format": "quant-puzzle-reel",
+  "slot": "popular",
+  "ab_version": "r2 (refined repeat)",
+  "puzzle": "ants-triangle",
+  "answer": "1/4",
+  "tempting_wrong_answer": "1/8",
+  "scheduled": "2026-12-21T09:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "alt_text": "Quant interview puzzle reel: three white ants walk the edges of a triangle, and a red ring marks each collision. Ends on the Lemma Math logo and link.",
+  "answer_shown_in_media": false,
+  "pinned_comment": "pinned_comment.txt",
+  "baked_audio": "AI voiceover (edge-tts en-US-ChristopherNeural, pitch -4Hz), original calm music from social/scripts/music.mjs, synthesized sound effects. No third-party audio.",
+  "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
+  "approval": "Owner, 2026-12-15: two posts a day, one a refined repeat of a popular reel, one an experiment.",
+  "source": "popular-repeat",
+  "quant": "ants-triangle-r2"
+}

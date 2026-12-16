@@ -1,0 +1,1 @@
+Answer: 1/4. Each ant picks one of 2 directions, so there are 2 x 2 x 2 = 8 equally likely outcomes. Nobody collides only if all three go the same way round: all clockwise or all counterclockwise. That is 2 of the 8, so 2/8 = 1/4. (1/8 forgets that there are two safe ways.)

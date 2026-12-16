@@ -17,11 +17,7 @@
       "!**/*.generated.ts",
       "!.claude",
       "!ops/hq",
-      "!social/publish",
-      "!social/queue",
-      "!social/shelved",
-      "!social/published",
-      "!social/drafts",
+      "!social",
       "!fixtures/content/topics.json",
       "!tools/import/data/topic-overrides.json"
     ]

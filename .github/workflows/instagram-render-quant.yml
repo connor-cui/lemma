@@ -1,0 +1,68 @@
+# Renders quant reels inside the pull request, so nothing depends on the owner's PC. When a
+# claude/instagram-* PR queues a post whose post.json has "quant": "<puzzle id>" and no reel.mp4,
+# this makes the voice, video, cover and a contact sheet (check.jpg) and commits them to the branch.
+# Windows, because the reels use Segoe UI. No Instagram access; nothing is published here.
+name: Instagram render (quant)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "social/queue/**"
+
+permissions:
+  contents: write # commit the rendered media to the PR branch
+
+concurrency:
+  group: instagram-render-quant-${{ github.head_ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'claude/instagram')
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      BRANCH: ${{ github.head_ref }}
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BRANCH }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Find reels to render
+        id: due
+        run: |
+          list="$(node social/scripts/render-quant-due.mjs --list)"
+          echo "${list:-nothing to render}"
+          { echo 'names<<EOF'; echo "$list"; echo 'EOF'; } >> "$GITHUB_OUTPUT"
+
+      - name: Install render tools
+        if: steps.due.outputs.names != ''
+        run: |
+          corepack enable
+          corepack pnpm install --frozen-lockfile
+          python -m pip install --quiet edge-tts
+
+      - name: Render and commit to the PR branch
+        if: steps.due.outputs.names != ''
+        run: |
+          status=0
+          node social/scripts/render-quant-due.mjs || status=$?
+          git add -- social/queue
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -q -m "Render quant reels"
+            git pull -q --rebase origin "$BRANCH"
+            git push -q origin "HEAD:$BRANCH"
+          fi
+          exit $status

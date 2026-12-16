@@ -887,3 +887,4 @@ repeat('broken-stick', 'Can you build a triangle from a stick snapped twice?', [
 repeat('coin-hhhh', 'How long until you flip four heads in a row?', ['how', 'long']);
 repeat('nine-or-ten', 'Would you bet on nine or ten with three dice?', ['nine', 'or', 'ten']);
 repeat('ants-square', 'Can four wandering ants avoid a crash?', ['four', 'wandering', 'ants']);
+repeat('ants-triangle', 'Can three ants walk without bumping into each other?', ['three', 'ants']);
