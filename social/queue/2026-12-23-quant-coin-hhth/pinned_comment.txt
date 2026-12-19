@@ -1,0 +1,1 @@
+Answer: 18. H H T H ends with the same H it starts with, so a near miss can keep a head already in hand. The average wait is the sum of 2^k over each length k where the pattern's end matches its start: 2^4 + 2^1 = 18. H H T T has no such overlap and takes exactly 16. (16 is the tempting answer: four flips match with chance 1 in 16.)

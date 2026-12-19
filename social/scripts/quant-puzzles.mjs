@@ -868,15 +868,93 @@ export const PUZZLES = {
       '7/8. You win only if the very first three flips are heads, heads, heads: 1/8. Otherwise a tails has already shown up, and to reach three heads in a row after it, the stream must first pass through tails, heads, heads, which is my pattern. So I win 7 times in 8. (1/2 is the tempting answer, since any three flips are equally likely to match either pattern.)',
     wrong: '1/2',
   },
+
+  'coin-hhth': {
+    number: 29,
+    name: 'Heads, heads, tails, heads',
+    scene: 'coins',
+    pattern: 'HHTH',
+    lines: [
+      HOOK,
+      'You flip a fair coin, again and again.',
+      'You stop the moment you see heads, heads, tails, heads.',
+      'On average, how many flips does that take?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['fair', 'coin'], ['heads', 'heads', 'tails', 'heads'], ['on', 'average'], []],
+    popLine: 1,
+    simLine: 2,
+    seedOk: (st) => st.lens.length >= 1 && st.maxLen <= 26 && !st.lens.includes(18) && !st.lens.includes(16),
+    answer:
+      '18. H H T H ends with the same H it starts with, so a near miss can keep a head already in hand. The average wait is the sum of 2^k over each length k where the pattern\'s end matches its start: 2^4 + 2^1 = 18. H H T T has no such overlap and takes exactly 16. (16 is the tempting answer: four flips match with chance 1 in 16.)',
+    wrong: '16',
+  },
+
+  'penney-hth': {
+    number: 30,
+    name: 'The penguin bet, round two',
+    scene: 'race',
+    topic: 'Probability',
+    patterns: ['HTH', 'HHT'],
+    lines: [
+      HOOK,
+      'Two penguins bet on one stream of fair coin flips.',
+      'You pick heads, tails, heads. I pick heads, heads, tails.',
+      'Whoever sees their pattern first wins the fish.',
+      'What is the chance that I beat you?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['two', 'penguins'], ['heads', 'tails'], ['first', 'wins'], ['i', 'beat', 'you'], []],
+    popLine: 1,
+    signLine: 2,
+    simLine: 3,
+    seedOk: (st) => {
+      const me = st.wins.filter((w) => w === 1).length;
+      const n = st.wins.length;
+      return n >= 3 && me >= 1 && n - me >= 1 && me * 3 !== 2 * n && me * 2 !== n && st.lens[0] >= 4 && Math.max(...st.lens) <= 14;
+    },
+    answer:
+      '2/3. Wait for the first heads. If the next flip is heads too, I have already won: H H just keeps going until a tails, and that tails completes my H H T before your H T H can appear. If the next flip is tails instead, you win on a heads (half the time), and otherwise we start over. Solving it: I win 2 times in 3. (1/2 is the tempting answer, since any three flips are equally likely to match either pattern.)',
+    wrong: '1/2',
+  },
+
+  'penney-hht': {
+    number: 31,
+    name: 'The penguin bet, round three',
+    scene: 'race',
+    topic: 'Probability',
+    patterns: ['HHT', 'THH'],
+    lines: [
+      HOOK,
+      'Two penguins bet on one stream of fair coin flips.',
+      'You pick heads, heads, tails. I pick tails, heads, heads.',
+      'Whoever sees their pattern first wins the fish.',
+      'What is the chance that I beat you?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['two', 'penguins'], ['heads', 'tails'], ['first', 'wins'], ['i', 'beat', 'you'], []],
+    popLine: 1,
+    signLine: 2,
+    simLine: 3,
+    seedOk: (st) => {
+      const me = st.wins.filter((w) => w === 1).length;
+      const n = st.wins.length;
+      return n >= 3 && me >= 1 && n - me >= 1 && me * 4 !== 3 * n && me * 2 !== n && st.lens[0] >= 4 && Math.max(...st.lens) <= 14;
+    },
+    answer:
+      '3/4. You win only if the stream opens with heads, heads: then it keeps going until a tails, and that completes your H H T. 1 start in 4 is H H. Any other start puts a tails in front of the first double heads, and that is exactly my T H H, so I win. That makes it 3 in 4 for me. (1/2 is the tempting answer, since any three flips are equally likely to match either pattern.)',
+    wrong: '1/2',
+  },
 };
 
 // Refined repeats of the reels that got the most views: same puzzle and answer, a hook about the
 // puzzle itself, and the other firm's logo. The new id gives the run and the music a new seed.
-function repeat(id, hook, hookKeys) {
+function repeat(id, hook, hookKeys, suffix = 'r2') {
   const p = PUZZLES[id];
-  PUZZLES[`${id}-r2`] = {
+  const jane = suffix === 'r2' ? p.number % 2 : !(p.number % 2);
+  PUZZLES[`${id}-${suffix}`] = {
     ...p,
-    firm: p.number % 2 ? 'jane-street' : 'hrt',
+    firm: jane ? 'jane-street' : 'hrt',
     lines: [hook, ...p.lines.slice(1)],
     keys: [hookKeys, ...p.keys.slice(1)],
   };
@@ -888,3 +966,7 @@ repeat('coin-hhhh', 'How long until you flip four heads in a row?', ['how', 'lon
 repeat('nine-or-ten', 'Would you bet on nine or ten with three dice?', ['nine', 'or', 'ten']);
 repeat('ants-square', 'Can four wandering ants avoid a crash?', ['four', 'wandering', 'ants']);
 repeat('ants-triangle', 'Can three ants walk without bumping into each other?', ['three', 'ants']);
+repeat('broken-stick', 'Snap a stick in two places and the pieces might form a triangle.', ['snap', 'stick', 'triangle'], 'r3');
+repeat('coin-hhhh', 'Can you guess the wait for four heads in a row?', ['guess', 'wait'], 'r3');
+repeat('coin-hth', 'Heads, tails, heads: how long is the wait?', ['heads', 'tails', 'heads']);
+repeat('plane-seats', 'Would the last passenger on a full plane find their own seat?', ['last', 'passenger'], 'r3');
