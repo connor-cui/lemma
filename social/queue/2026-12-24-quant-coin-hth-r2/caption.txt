@@ -1,0 +1,12 @@
+Same coin, three flips. Why does the wait feel so long?
+
+You flip a fair coin until you see heads, tails, heads. On average, how many flips does that take?
+
+Comment your answer. It's in the pinned comment.
+Send this to the friend who'd say 8.
+
+Quant puzzle #10, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover.
+
+Practice free at Lemma Math: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #quantinterview

@@ -30,8 +30,20 @@ Reels from Dec 12 and earlier, and the Dec 13 ants-triangle B, weren't readable 
 | nine-or-ten | Dec 19, 9 am | Would you bet on nine or ten with three dice? |
 | ants-square | Dec 20, 9 am | Can four wandering ants avoid a crash? |
 | ants-triangle | Dec 21, 9 am | Can three ants walk without bumping into each other? |
+| broken-stick (r3) | Dec 22, 9 am | Snap a stick in two places and the pieces might form a triangle. |
+| coin-hhhh (r3) | Dec 23, 9 am | Can you guess the wait for four heads in a row? |
+| coin-hth (r2) | Dec 24, 9 am | Heads, tails, heads: how long is the wait? |
+| plane-seats (r3) | Dec 25, 9 am | Would the last passenger on a full plane find their own seat? |
+
+Picked from the Dec 15 table: the most viewed puzzles whose last post is 7+ days before the slot. Views were not
+re-read on 2026-12-19 (no profile fetch in the cloud run), so the table above is unchanged.
 
 ## Experiments
 
 Dec 16 ticket-queue, Dec 17 prisoners-boxes, Dec 18 frog-last-pad, Dec 19 penney-thh, Dec 20 coin-hh,
 Dec 21 coin-ht, Dec 22 coin-hhh, all at 9 pm. Their B cuts sit in the queue on `hold` as ready-made repeats.
+
+Added 2026-12-19, all at 9 pm, no new scene needed:
+- Dec 23 coin-hhth (#29): a coins puzzle whose pattern overlaps itself once. Tests whether a familiar format with a new, small twist (answer 18, not 16) still pulls.
+- Dec 24 penney-hth (#30): a second penguin bet, answer 2/3, a milder edge than 7/8. Tests whether the penguin race scene works with a less lopsided answer.
+- Dec 25 penney-hht (#31): a third penguin bet, answer 3/4. Together with #30 tests how many penguin bets in a week the audience takes.
