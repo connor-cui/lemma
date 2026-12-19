@@ -911,7 +911,7 @@ export const PUZZLES = {
     seedOk: (st) => {
       const me = st.wins.filter((w) => w === 1).length;
       const n = st.wins.length;
-      return n >= 4 && me >= 2 && n - me >= 1 && me * 3 !== 2 * n && me * 2 !== n && st.wins[0] === 1 && st.lens[0] >= 4 && Math.max(...st.lens) <= 14;
+      return n >= 3 && me >= 1 && n - me >= 1 && me * 3 !== 2 * n && me * 2 !== n && st.lens[0] >= 4 && Math.max(...st.lens) <= 14;
     },
     answer:
       '2/3. Wait for the first heads. If the next flip is heads too, I have already won: H H just keeps going until a tails, and that tails completes my H H T before your H T H can appear. If the next flip is tails instead, you win on a heads (half the time), and otherwise we start over. Solving it: I win 2 times in 3. (1/2 is the tempting answer, since any three flips are equally likely to match either pattern.)',
@@ -939,7 +939,7 @@ export const PUZZLES = {
     seedOk: (st) => {
       const me = st.wins.filter((w) => w === 1).length;
       const n = st.wins.length;
-      return n >= 4 && me >= 2 && n - me >= 1 && me * 4 !== 3 * n && me * 2 !== n && st.wins[0] === 1 && st.lens[0] >= 4 && Math.max(...st.lens) <= 14;
+      return n >= 3 && me >= 1 && n - me >= 1 && me * 4 !== 3 * n && me * 2 !== n && st.lens[0] >= 4 && Math.max(...st.lens) <= 14;
     },
     answer:
       '3/4. You win only if the stream opens with heads, heads: then it keeps going until a tails, and that completes your H H T. 1 start in 4 is H H. Any other start puts a tails in front of the first double heads, and that is exactly my T H H, so I win. That makes it 3 in 4 for me. (1/2 is the tempting answer, since any three flips are equally likely to match either pattern.)',
