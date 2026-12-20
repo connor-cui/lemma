@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "published",
   "title": "Quant puzzle #7: Four ants on a square (refined repeat)",
   "type": "reel",
   "format": "quant-puzzle-reel",
@@ -17,5 +17,10 @@
   "baked_audio": "AI voiceover (edge-tts en-US-ChristopherNeural, pitch -4Hz), original calm music from social/scripts/music.mjs, synthesized sound effects. No third-party audio.",
   "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
   "approval": "Owner, 2026-12-15: two posts a day, one a refined repeat of a popular reel, one an experiment.",
-  "source": "popular-repeat"
+  "source": "popular-repeat",
+  "published_at": "2026-12-20T17:06:25+0000",
+  "media_id": "17987307003140117",
+  "permalink": "https://www.instagram.com/reel/DhLZl5ZBxSR/",
+  "comment_id": "18409219735203707",
+  "comment_pinned": false
 }
