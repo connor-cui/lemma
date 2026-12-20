@@ -1,0 +1,1 @@
+Answer: 100 flips. Let E(k) be the average flips left with k dollars: E(0) = E(20) = 0 and E(k) = 1 + (E(k-1) + E(k+1))/2, which solves to E(k) = k(20 - k), so E(10) = 10 x 10 = 100. A random walk needs about distance squared steps, not distance. He also wins exactly half the time. (20 is the tempting answer: he is ten dollars from either end.)

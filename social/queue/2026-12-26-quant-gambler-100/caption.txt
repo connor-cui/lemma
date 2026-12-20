@@ -1,0 +1,12 @@
+A gambler, ten dollars, and a fair coin.
+
+He wins or loses a dollar a flip and stops at twenty dollars or at zero. On average, how many flips does the game last?
+
+Comment your answer. It's in the pinned comment.
+Send this to the friend who'd say 20.
+
+Quant puzzle #32, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover.
+
+Practice free at Lemma Math: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #quantinterview

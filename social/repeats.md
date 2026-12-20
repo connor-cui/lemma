@@ -34,6 +34,7 @@ Reels from Dec 12 and earlier, and the Dec 13 ants-triangle B, weren't readable 
 | coin-hhhh (r3) | Dec 23, 9 am | Can you guess the wait for four heads in a row? |
 | coin-hth (r2) | Dec 24, 9 am | Heads, tails, heads: how long is the wait? |
 | plane-seats (r3) | Dec 25, 9 am | Would the last passenger on a full plane find their own seat? |
+| nine-or-ten (r3) | Dec 26, 9 am | Three dice add up to nine or ten, but which is likelier? |
 
 Picked from the Dec 15 table: the most viewed puzzles whose last post is 7+ days before the slot. Views were not
 re-read on 2026-12-19 (no profile fetch in the cloud run), so the table above is unchanged.
@@ -47,3 +48,7 @@ Added 2026-12-19, all at 9 pm, no new scene needed:
 - Dec 23 coin-hhth (#29): a coins puzzle whose pattern overlaps itself once. Tests whether a familiar format with a new, small twist (answer 18, not 16) still pulls.
 - Dec 24 penney-hth (#30): a second penguin bet, answer 2/3, a milder edge than 7/8. Tests whether the penguin race scene works with a less lopsided answer.
 - Dec 25 penney-hht (#31): a third penguin bet, answer 3/4. Together with #30 tests how many penguin bets in a week the audience takes.
+
+Added 2026-12-20 (Social cloud run; the Instagram profile could not be fetched, so the view table is unchanged): Dec 26 only, since Dec 20-25 were full.
+- Dec 26, 9 am repeat nine-or-ten-r3: the only top-8 puzzle with its last post (Dec 19) 7+ days before the slot.
+- Dec 26, 9 pm experiment gambler-100 (#32), NEW scene `ladder`: a gambler's money drawn as a live line chart between $0 and $20. Answer 100 flips (E(k) = k(20-k), checked with exact Fractions). Tests whether a random-walk chart with a long, wandering run holds attention, and a "how many on average" question with a 20 temptation.
