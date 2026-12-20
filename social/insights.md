@@ -1,6 +1,6 @@
-# Quant reel playbook (rewritten 2026-12-15 by Research; under 150 lines)
+# Quant reel playbook (rewritten 2026-12-20 by Research; under 100 lines)
 
-Evidence limits: instagram.com is not reachable from the research run and search gives no per-reel counts, so no new view
+Evidence limits: no new competitor counts found 12-20. instagram.com is not reachable from the research run and search gives no per-reel counts, so no new view
 count verified on 12-13 or 12-14. Numbers below are from `reports/2026-12-11_competitor-researcher_quant-reels.md`.
 Daily detail: `reports/2026-12-15_competitor-researcher_daily.md`.
 
@@ -23,6 +23,12 @@ Hard, surprising answer, tempting wrong answer, runs live, live tally never show
 - 12-14 ideas: obtuse triangle 3/4, coin pattern race (HHT vs HTH 2/3), spin or pull 1/3 vs 1/4, three-way duel, 100 bulbs, distinct picks 63.4, cards to first ace 9.6, hat-cycles 5.19.
 - 12-15 ideas: 100-flip gambler ($10 to $20), Tuesday boy 13/27, Polya urn uniform, meeting 7/16, Kelly 20%, even-only sixes 3/2, uniforms to pass 1 = e, semicircle 4 points 1/2. Least new art: evens-only sixes, uniforms to e, meeting.
 - Older least new art: cards to first ace, pattern race, red/black card, hat toss.
+
+- 12-20 ideas (new): ballot 60-40 = 1/5, birthday line peaks at 20, longest streak in 100 flips = 6.0, St Petersburg capped at 2^30 = $16, 3D walk return 34%, Bertrand chord 1/3-1/2-1/4. Detail: `reports/2026-12-20_competitor-researcher_weekly.md`.
+
+## Evidence this week (12-20)
+- No new view counts verifiable; own counts in `social/repeats.md` still from 12-15.
+- Wording for repeats is in the 12-20 report, section (c).
 
 ## Open questions
 - Logo opener vs cold open: no data (`social/formats/ab-log.md` empty).
