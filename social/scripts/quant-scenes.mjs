@@ -930,5 +930,73 @@ function scene(t){
   };
 }
 
-export const SCENES = { dice, ants, stick, coins, plane, queue, pond, boxes, race };
+// ---------------------------------------------------------------- a gambler's walk between $0 and $20
+// He starts with $10 and wins or loses $1 on each fair flip; the run ends at $0 (red) or $20 (lime). The path is
+// drawn live as a line chart (the time axis stretches as the run grows), then it fades and a new run starts.
+function ladder(P, T, r) {
+  const START = P.start ?? 10,
+    TOP = P.top ?? 20;
+  const X0 = 150,
+    X1 = 960,
+    Y0 = 955,
+    Y1 = 425;
+  const yOf = (v) => r3(Y0 - ((Y0 - Y1) * v) / TOP);
+  const t0 = simStart(P, T);
+  const runs = [];
+  const st = { n: 0, lens: [], ends: [] };
+  let t = t0;
+  while (true) {
+    const path = [START];
+    while (path.at(-1) > 0 && path.at(-1) < TOP && path.length < 900) path.push(path.at(-1) + (r() < 0.5 ? 1 : -1));
+    const steps = path.length - 1;
+    const dur = Math.min(st.n === 0 ? 2.4 : 2.0, Math.max(st.n === 0 ? 1.6 : 0.8, steps * 0.03));
+    const end = t + dur;
+    if (end + 0.5 > simEnd(T) + 0.2) break;
+    st.n++;
+    st.lens.push(steps);
+    st.ends.push(path.at(-1));
+    runs.push({ t0: r3(t), dur: r3(dur), path, steps, k: st.n, lens: [...st.lens] });
+    t = end + 0.6;
+  }
+  const sfx = [];
+  for (const run of runs) {
+    for (let i = 1; i <= run.steps; i += Math.max(1, Math.round(run.steps / 24))) sfx.push([run.t0 + (run.dur * i) / run.steps, 1500 + (run.path[i] % 5) * 90, 0.02, 40]);
+    const e = run.t0 + run.dur;
+    sfx.push(run.path.at(-1) === 0 ? [e, 196, 0.09, 8] : [e, 1046.5, 0.08, 6], [e + 0.08, run.path.at(-1) === 0 ? 147 : 1318.5, 0.06, 6]);
+  }
+  const grid = [0, 5, 10, 15, 20].map((v) => `<line class="gl${v === 0 ? ' z' : v === TOP ? ' w' : v === START ? ' s' : ''}" x1="${X0}" x2="${X1}" y1="${yOf(v)}" y2="${yOf(v)}"/><text class="gt" x="${X0 - 18}" y="${yOf(v) + 11}">$${v}</text>`).join('');
+  const popAt = T.cold ? -1 : T.popAt;
+  return {
+    html: `<svg class="lad" viewBox="0 0 1080 1920" width="1080" height="1920">${grid}<polyline id="trail" class="trail" points=""/><circle id="who" class="who" r="15" cx="${X0}" cy="${yOf(START)}"/><circle id="ring" class="ring" r="30" cx="0" cy="0"/></svg>`,
+    css: `.lad{position:absolute;left:0;top:0;overflow:visible}
+.gl{stroke:#2c2c2c;stroke-width:3}.gl.z{stroke:${RED};stroke-width:5}.gl.w{stroke:${LIME};stroke-width:5}.gl.s{stroke:#777;stroke-dasharray:10 10}
+.gt{fill:#9a9a9a;font:600 32px 'Segoe UI',system-ui,sans-serif;text-anchor:end}
+.trail{fill:none;stroke:#f4f4f4;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.who{fill:#f4f4f4}.ring{fill:none;stroke:${LIME};stroke-width:8;opacity:0}`,
+    js: `const RUNS=${JSON.stringify(runs)}, X0=${X0}, X1=${X1}, Y0=${Y0}, Y1=${Y1}, TOP=${TOP}, POP=${popAt.toFixed(3)};
+const trail=document.getElementById('trail'), who=document.getElementById('who'), ring=document.getElementById('ring');
+function scene(t){
+  let run=RUNS[0], done=null; for(const x of RUNS){ if(t>=x.t0) run=x; if(t>=x.t0+x.dur) done=x; }
+  const u=t-run.t0, fin=u>=run.dur, S=run.steps, s=u<0?0:Math.min(S,S*u/run.dur), k=Math.floor(s), f=s-k;
+  const xm=Math.max(60,Math.ceil(s)), X=i=>X0+(X1-X0)*i/xm, Y=v=>Y0-(Y0-Y1)*v/TOP;
+  const pts=[]; const step=Math.max(1,Math.floor(k/400)); for(let i=0;i<=k;i+=step) pts.push(X(i).toFixed(1)+','+Y(run.path[i]).toFixed(1));
+  const a=run.path[Math.min(k,S)], b=run.path[Math.min(k+1,S)], v=a+(b-a)*f;
+  pts.push(X(Math.min(S,s)).toFixed(1)+','+Y(v).toFixed(1));
+  const live = t>=run.t0-0.05 && !(fin && u>run.dur+0.7);
+  trail.setAttribute('points', live?pts.join(' '):''); trail.style.opacity = fin ? cl(1-(u-run.dur-0.35)/0.35) : 1;
+  const pop = POP<0 ? 1 : cl((t-POP-0.3)/0.3);
+  who.setAttribute('cx',X(Math.min(S,s)).toFixed(1)); who.setAttribute('cy',Y(v).toFixed(1)); who.style.opacity = live ? pop*(fin?cl(1-(u-run.dur-0.35)/0.35):1) : 0;
+  who.style.fill = fin ? (run.path[S]===0 ? '${RED}' : '${LIME}') : '#f4f4f4';
+  if(fin && u<run.dur+0.7){ ring.setAttribute('cx',X(S).toFixed(1)); ring.setAttribute('cy',Y(run.path[S]).toFixed(1)); ring.style.stroke = run.path[S]===0 ? '${RED}' : '${LIME}'; ring.style.opacity=cl((u-run.dur)/0.1)*cl(1-(u-run.dur-0.4)/0.3); } else ring.style.opacity=0;
+  if(t>=run.t0-0.05) setSim(true, 'Flips this run: <b class="bad">'+(fin?S:k)+'</b>', false, '', done&&!(run===done&&u<0.2) ? 'finished runs: '+done.lens.join(', ') : ''); else setSim(false);
+}`,
+    sfx,
+    pops: [],
+    ticks: [],
+    ok: P.seedOk(st),
+    state: st,
+  };
+}
+
+export const SCENES = { dice, ants, stick, coins, plane, queue, pond, boxes, race, ladder };
 export { esc };

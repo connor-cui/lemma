@@ -945,6 +945,34 @@ export const PUZZLES = {
       '3/4. You win only if the stream opens with heads, heads: then it keeps going until a tails, and that completes your H H T. 1 start in 4 is H H. Any other start puts a tails in front of the first double heads, and that is exactly my T H H, so I win. That makes it 3 in 4 for me. (1/2 is the tempting answer, since any three flips are equally likely to match either pattern.)',
     wrong: '1/2',
   },
+
+  // A random walk: a gambler between $0 and $20.
+  'gambler-100': {
+    number: 32,
+    name: 'The hundred-flip gambler',
+    scene: 'ladder',
+    topic: 'Probability',
+    start: 10,
+    top: 20,
+    lines: [
+      HOOK,
+      'A gambler starts with ten dollars.',
+      'Fair coin, one dollar a flip, win or lose.',
+      'He stops at twenty dollars, or at zero.',
+      'On average, how many flips does the game last?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['ten', 'dollars'], ['fair', 'coin'], ['twenty', 'zero'], ['how', 'many', 'flips'], []],
+    popLine: 1,
+    simLine: 2,
+    seedOk: (st) => {
+      const avg = st.lens.reduce((a, b) => a + b, 0) / st.lens.length;
+      return st.n >= 3 && st.n <= 5 && !st.lens.includes(100) && !st.lens.includes(20) && st.lens.some((x) => x < 40) && st.lens.some((x) => x > 150) && !(avg >= 90 && avg <= 110) && !(avg >= 15 && avg <= 25) && st.ends.includes(0) && st.ends.includes(20);
+    },
+    answer:
+      '100 flips. Let E(k) be the average flips left with k dollars: E(0) = E(20) = 0 and E(k) = 1 + (E(k-1) + E(k+1))/2, which solves to E(k) = k(20 - k). So E(10) = 10 x 10 = 100. A random walk needs about distance squared steps, not distance. (20 is the tempting answer: he is ten dollars from either end. He wins exactly half the time.)',
+    wrong: '20',
+  },
 };
 
 // Refined repeats of the reels that got the most views: same puzzle and answer, a hook about the
@@ -970,3 +998,4 @@ repeat('broken-stick', 'Snap a stick in two places and the pieces might form a t
 repeat('coin-hhhh', 'Can you guess the wait for four heads in a row?', ['guess', 'wait'], 'r3');
 repeat('coin-hth', 'Heads, tails, heads: how long is the wait?', ['heads', 'tails', 'heads']);
 repeat('plane-seats', 'Would the last passenger on a full plane find their own seat?', ['last', 'passenger'], 'r3');
+repeat('nine-or-ten', 'Three dice add up to nine or ten, but which is likelier?', ['nine', 'ten', 'likelier'], 'r3');

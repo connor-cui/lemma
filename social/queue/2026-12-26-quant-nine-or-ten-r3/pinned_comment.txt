@@ -1,0 +1,1 @@
+Answer: 10. Count ordered rolls, not combinations: 10 comes up in 27 of the 216 rolls, 9 in only 25. A combination like 3+3+3 can be rolled one way, while 1+2+6 can be rolled six ways, and 10 has more of the many-way combinations. (Equally likely is the tempting answer, since both have six combinations.)
