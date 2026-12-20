@@ -1,26 +1,57 @@
-# AMC Problem Trainer
+# Lemma
 
-A free, ad-free training site for AMC 8, AMC 10, AMC 12 and AIME students, planned to extend to USAJMO/USAMO. It works without an account, runs on Cloudflare's free tier, and is built around explainable adaptive training: every recommendation shows the evidence behind it, and students can override it.
+A free practice site for the AMC 8, AMC 10, AMC 12 and AIME math competitions, designed and built by Connor Cui.
 
-**Status: blueprint complete, implementation not started.** The build waits for approval of the final blueprint.
+**Try it:** [lemma.math-prep.workers.dev](https://lemma.math-prep.workers.dev)
 
-## What's here
+Good competition practice is often expensive or scattered across old PDFs. Lemma puts it in one free place, with no ads and no account.
 
-| Path | What it is |
+## What it does
+
+- **More than 16,000 past problems** from the AMC, AIME, USAJMO, USAMO and IMO, plus college tournaments such as HMMT and PUMaC.
+- **Practice your way:** one problem at a time, or a full timed exam.
+- **Recommendations that explain themselves.** A short diagnostic finds your level, and every suggested problem says why it was picked.
+- **A problem map** for choosing by topic yourself.
+- A problem of the day, a shuffle mode and a progress page.
+- Works offline. Progress stays in your browser, and a transfer code moves it to another device.
+
+## How it's built
+
+| Part | Tools |
 |---|---|
-| `START_HERE.md` | Reading order and next steps |
-| `docs/blueprint/final_blueprint.md` | **The final recommended blueprint (Version 2).** Self-contained, so a coding agent can build from it |
-| `docs/blueprint/initial_proposal.md` | Version 0, the first full proposal |
-| `docs/blueprint/refinement_1.md` | Round 1 technical and scientific critique (45 findings), with dispositions |
-| `docs/blueprint/version_1.md` | Version 1, revised after Round 1 |
-| `docs/blueprint/refinement_2.md` | Round 2 product and UX critique (24 findings), with dispositions |
-| `reports/Competition math trainer research.md` | Research report combining all eight research tracks |
-| `research_notes/Competition math trainer research/` | Cited research notes, one file per track |
+| Site | Astro, Preact islands, TypeScript |
+| Server and data | One Cloudflare Worker with a D1 database |
+| Math | KaTeX, rendered at build time |
+| Tests | Vitest, Playwright, Lighthouse CI |
 
-## Key constraint
+## Repository layout
 
-The MAA owns the text of AMC and AIME problems. Until it grants written permission, the site doesn't host MAA or AoPS problem text. Students read problems from their own copy (paper, their own PDF, LIVE or the AoPS wiki). The site provides the answer sheet, grading, pacing, review, difficulty ratings and adaptive sets. Full on-screen problems are limited to originals we write. See §5 of the final blueprint. Nothing here is legal advice.
+| Path | What it holds |
+|---|---|
+| `apps/web/` | The site |
+| `packages/` | Shared code: content schema, core logic, database, rendering and the problem viewer |
+| `e2e/`, `fixtures/` | End-to-end tests and test data |
+| `docs/blueprint/` | The design blueprint and its two rounds of critique (`final_blueprint.md` is the current one) |
+| `reports/`, `research_notes/` | Research behind the design, and reviews of the live site |
+| `social/` | Math-puzzle reels for the [@lemma_math_prep](https://www.instagram.com/lemma_math_prep/) Instagram account |
+| `ops/` | Scheduling and publishing helpers |
 
-## Planned stack
+## Run it locally
 
-Astro (static) + Preact islands + TypeScript, one Cloudflare Worker, D1, build-time KaTeX with DOMPurify, and offline Python for difficulty calibration. Setup commands are in §18 of the final blueprint and will be added here once the first milestone exists.
+Needs Node.js and pnpm.
+
+```
+pnpm install
+pnpm dev        # build the content and start the site
+pnpm test       # unit tests
+pnpm e2e        # browser tests
+pnpm lint
+```
+
+## Problem text
+
+Contest problems belong to their original publishers. The MAA owns the text of AMC and AIME problems.
+
+## AI use
+
+AI agents help with testing, visual review and drafts. Connor approves every deployment and public post.
