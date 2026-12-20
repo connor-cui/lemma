@@ -6,6 +6,16 @@ A free practice site for the AMC 8, AMC 10, AMC 12 and AIME math competitions, d
 
 Good competition practice is often expensive or scattered across old PDFs. Lemma puts it in one free place, with no ads and no account.
 
+## Highlights
+
+- **Live and free.** Designed, built and shipped end to end by one student, with no ads and no account.
+- **More than 16,000 problems,** from AMC 8 through the IMO plus college tournaments, in one library.
+- **Adaptive training that explains itself.** A diagnostic places each student, and every recommendation shows the
+  reason it was chosen.
+- **Its own content engine.** Animated math-puzzle reels are rendered on GitHub Actions and published to Instagram on
+  a schedule.
+- **Tested like production software:** unit tests, browser tests and Lighthouse CI on every pull request.
+
 ## What it does
 
 - **More than 16,000 past problems** from the AMC, AIME, USAJMO, USAMO and IMO, plus college tournaments such as HMMT and PUMaC.
