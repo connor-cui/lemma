@@ -938,8 +938,8 @@ function ladder(P, T, r) {
     TOP = P.top ?? 20;
   const X0 = 150,
     X1 = 960,
-    Y0 = 1000,
-    Y1 = 440;
+    Y0 = 955,
+    Y1 = 425;
   const yOf = (v) => r3(Y0 - ((Y0 - Y1) * v) / TOP);
   const t0 = simStart(P, T);
   const runs = [];
