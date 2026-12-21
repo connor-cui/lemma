@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "published",
   "title": "Quant puzzle #5: Waiting for heads, heads (A (logo opener))",
   "type": "reel",
   "format": "quant-puzzle-reel",
@@ -17,5 +17,10 @@
   "ai_label": "The voice is AI and the cover art is AI (ChatGPT object art with Claude text on top). The caption says AI voiceover and visuals; the owner turns on the AI label in the app after posting if Edit offers it.",
   "approval": "Merging this pull request approves it (owner rule: post both versions of every quant puzzle the same day).",
   "source": "social/scripts/quant-reel.mjs coin-hh (scene: coins, puzzles in social/scripts/quant-puzzles.mjs)",
-  "slot": "experiment"
+  "slot": "experiment",
+  "published_at": "2026-12-21T04:06:24+0000",
+  "media_id": "18137991787684401",
+  "permalink": "https://www.instagram.com/reel/DhMlHWzhQEJ/",
+  "comment_id": "18183257998478372",
+  "comment_pinned": false
 }
