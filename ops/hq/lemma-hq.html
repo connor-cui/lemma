@@ -191,22 +191,22 @@ dd { margin: 0; min-width: 0; font-size: 14px; }
       <h1>Lemma HQ</h1>
       <p class="sub">The robot workshop behind Lemma. One lead robot hands out jobs; each station has robots with one job each. Typing robots are working, sleeping ones are idle, and a robot waving a sign needs you.</p>
     </div>
-    <div class="meta">Updated 2026-12-06<br><a href="https://lemma.math-prep.workers.dev" target="_blank" rel="noopener">lemma.math-prep.workers.dev</a></div>
+    <div class="meta">Updated 2026-12-22<br><a href="https://lemma.math-prep.workers.dev" target="_blank" rel="noopener">lemma.math-prep.workers.dev</a></div>
   </header>
 
   <div class="top">
     <section class="panel waiting" aria-labelledby="needs-h">
       <div class="label" id="needs-h">Waiting on you · 9</div>
       <ol>
-        <li><strong>Merge PR #2, Lead: daily status</strong> (7 days old).</li>
-        <li><strong>Merge PR #5, Research: weekly scan</strong> (6 days old). It has merge conflicts with the default branch; resolve or ask the Lead to rebase it.</li>
-        <li><strong>PR #10, Instagram posts for Dec 7-13</strong> (5 days old; planned every other day, now needs 7 daily posts): not ready to merge, no media were rendered. Blocked until <code>lemma.math-prep.workers.dev</code> is on the environment's allowed hosts.</li>
-        <li><strong>Record the launch reel voiceover</strong> and send it back. The launch reel missed Nov 29; v4 (hook, minis, leaderboard with made-up names, no music) and the script are in your Gmail (2026-12-03). Then post it Thu Dec 3 or Fri Dec 4 at 7:30 p.m. ET.</li>
-        <li><strong>Pin the answer comment</strong> on the Dec 1 challenge reel (it posted on its own) and on the Sat Dec 5 reel.</li>
-        <li><strong>Post the carousel by hand</strong> the day after the launch reel, not the same evening. The Sat Dec 5 reel posts on its own at 8 p.m. ET.</li>
-        <li><strong>Add the website link</strong> to @lemma_math_prep's bio in the Instagram app (Edit profile, then Links).</li>
-        <li><strong>Confirm the minis database is live:</strong> run <code>wrangler d1 migrations apply trainer --remote</code> if migration 0002 isn't applied, and set the <code>MINI_SALT</code> secret.</li>
-        <li><strong>Blocked: QA can't reach the live site</strong> from cloud runs (checked again 2026-12-03). Allow <code>lemma.math-prep.workers.dev</code> and add a setup script that installs dependencies; the 2026-11-28 design and type changes are untested.</li>
+        <li><strong>Merge PR #2, Lead: daily status</strong> (26 days old; refreshed each round).</li>
+        <li><strong>PR #5, Research 2026-11-27</strong> (25 days): merge conflicts; merge or close.</li>
+        <li><strong>PR #10, Instagram Dec 7-13</strong> (24 days): stale, no media rendered; close it.</li>
+        <li><strong>Merge PR #14, Research 2026-12-04</strong> (18 days).</li>
+        <li><strong>Merge PR #16, Research 2026-12-11</strong> (11 days).</li>
+        <li><strong>PR #22, ChatGPT reel assist</strong> (10 days): merge conflicts; rebase or close.</li>
+        <li><strong>PR #45, Sync local work</strong> (9 days): merge conflicts, 689 files; review or close.</li>
+        <li><strong>Instagram within 48 hours:</strong> everything queued (through Dec 26 9 pm ET) is already merged. Pin each answer comment.</li>
+        <li><strong>Blocked:</strong> QA can't reach the live site from cloud runs (allow <code>lemma.math-prep.workers.dev</code>); minis D1 migration 0002 and <code>MINI_SALT</code> unconfirmed; launch voiceover and bio link still open; if publishing fails see social/SETUP-META.md.</li>
       </ol>
     </section>
     <section class="panel live" aria-labelledby="live-h">
