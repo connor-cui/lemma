@@ -1,0 +1,12 @@
+A five-flip pattern that overlaps itself twice.
+
+Flip a fair coin until you see heads, tails, heads, tails, heads in a row. On average, how many flips does it take?
+
+Comment your answer. It's in the pinned comment.
+Send this to the friend who'd say 32.
+
+Quant puzzle #33, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover.
+
+Practice free at Lemma Math: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #quantinterview

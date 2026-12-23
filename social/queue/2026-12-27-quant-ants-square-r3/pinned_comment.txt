@@ -1,0 +1,1 @@
+Answer: 1/8. Each ant has 2 choices, so there are 2^4 = 16 equally likely outcomes. Nobody collides only if all four walk clockwise or all four walk anticlockwise: 2 outcomes out of 16, so 1/8. (1/16 is the tempting answer.)
