@@ -1,0 +1,12 @@
+Penguins again, with a bet that looks fair.
+
+You pick tails, heads, tails. I pick tails, tails, heads. First pattern in a stream of fair flips wins the fish. What is the chance that I beat you?
+
+Comment your answer. It's in the pinned comment.
+Send this to the friend who'd say 1/2.
+
+Quant puzzle #35, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover.
+
+Practice free at Lemma Math: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #quantinterview

@@ -1,0 +1,1 @@
+Answer: 42. H T H T H overlaps itself at lengths 1, 3 and 5, so the average wait is 2^1 + 2^3 + 2^5 = 2 + 8 + 32 = 42 flips. A pattern with no overlap, like H H H H T, would take only 32. (32 is the tempting answer.)

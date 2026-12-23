@@ -973,13 +973,89 @@ export const PUZZLES = {
       '100 flips. Let E(k) be the average flips left with k dollars: E(0) = E(20) = 0 and E(k) = 1 + (E(k-1) + E(k+1))/2, which solves to E(k) = k(20 - k). So E(10) = 10 x 10 = 100. A random walk needs about distance squared steps, not distance. (20 is the tempting answer: he is ten dollars from either end. He wins exactly half the time.)',
     wrong: '20',
   },
+  'coin-hthth': {
+    number: 33,
+    name: 'Heads, tails, heads, tails, heads',
+    scene: 'coins',
+    pattern: 'HTHTH',
+    lines: [
+      HOOK,
+      'You flip a fair coin, again and again.',
+      'You stop at heads, tails, heads, tails, heads.',
+      'On average, how many flips does that take?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['fair', 'coin'], ['heads', 'tails', 'heads', 'tails', 'heads'], ['on', 'average'], []],
+    popLine: 1,
+    simLine: 2,
+    seedOk: (st) => st.lens.length >= 1 && st.maxLen <= 40 && !st.lens.includes(42) && !st.lens.includes(32),
+    answer:
+      '42. H T H T H overlaps itself at lengths 1, 3 and 5, so the average wait is 2^1 + 2^3 + 2^5 = 2 + 8 + 32 = 42 flips (checked with exact fractions). H H H H T has no overlap and would take only 32. (32 is the tempting answer: five flips match with chance 1 in 32.)',
+    wrong: '32',
+  },
+
+  // A random walk between $0 and $20, starting at $5.
+  'gambler-quarter': {
+    number: 34,
+    name: 'The five-dollar gambler',
+    scene: 'ladder',
+    topic: 'Probability',
+    start: 5,
+    top: 20,
+    lines: [
+      HOOK,
+      'A gambler starts with five dollars.',
+      'Fair coin, one dollar a flip, win or lose.',
+      'He quits at twenty dollars, or when he is broke.',
+      'What is the chance he reaches twenty?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['five', 'dollars'], ['fair', 'coin'], ['twenty', 'broke'], ['chance', 'twenty'], []],
+    popLine: 1,
+    simLine: 2,
+    seedOk: (st) => {
+      const up = st.ends.filter((e) => e === 20).length;
+      return st.n >= 3 && st.n <= 5 && up >= 1 && up < st.n && up * 4 !== st.n && up * 2 !== st.n && st.lens.some((x) => x < 40) && st.lens.some((x) => x > 100);
+    },
+    answer:
+      '1/4. In a fair game his average money never changes, so $5 = (chance of reaching $20) x $20, which gives 5/20 = 1/4. (1/2 is the tempting answer: heads and tails are equally likely, but he is four times closer to broke than to twenty.)',
+    wrong: '1/2',
+  },
+
+  'penney-tht': {
+    number: 35,
+    name: 'The penguin bet, round four',
+    scene: 'race',
+    topic: 'Probability',
+    patterns: ['THT', 'TTH'],
+    lines: [
+      HOOK,
+      'Two penguins bet on one stream of fair coin flips.',
+      'You pick tails, heads, tails. I pick tails, tails, heads.',
+      'Whoever sees their pattern first wins the fish.',
+      'What is the chance that I beat you?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['two', 'penguins'], ['tails', 'heads'], ['first', 'wins'], ['i', 'beat', 'you'], []],
+    popLine: 1,
+    signLine: 2,
+    simLine: 3,
+    seedOk: (st) => {
+      const me = st.wins.filter((w) => w === 1).length;
+      const n = st.wins.length;
+      return n >= 3 && me >= 1 && n - me >= 1 && me * 3 !== 2 * n && me * 2 !== n && st.lens[0] >= 4 && Math.max(...st.lens) <= 14;
+    },
+    answer:
+      '2/3. Once the first tails shows up, a second tails makes my T T H a sure thing: tails just keeps going until a heads, and that heads completes my pattern before yours can appear. If instead the next flip is heads, you are at T H and win on a tails (half the time); on a heads we are back to the start. Solving it (checked with exact fractions): I win 2 times in 3. (1/2 is the tempting answer, since any three flips are equally likely to match either pattern.)',
+    wrong: '1/2',
+  },
 };
 
 // Refined repeats of the reels that got the most views: same puzzle and answer, a hook about the
 // puzzle itself, and the other firm's logo. The new id gives the run and the music a new seed.
 function repeat(id, hook, hookKeys, suffix = 'r2') {
   const p = PUZZLES[id];
-  const jane = suffix === 'r2' ? p.number % 2 : !(p.number % 2);
+  const jane = suffix === 'r2' || suffix === 'r4' ? p.number % 2 : !(p.number % 2);
   PUZZLES[`${id}-${suffix}`] = {
     ...p,
     firm: jane ? 'jane-street' : 'hrt',
@@ -999,3 +1075,6 @@ repeat('coin-hhhh', 'Can you guess the wait for four heads in a row?', ['guess',
 repeat('coin-hth', 'Heads, tails, heads: how long is the wait?', ['heads', 'tails', 'heads']);
 repeat('plane-seats', 'Would the last passenger on a full plane find their own seat?', ['last', 'passenger'], 'r3');
 repeat('nine-or-ten', 'Three dice add up to nine or ten, but which is likelier?', ['nine', 'ten', 'likelier'], 'r3');
+repeat('ants-square', 'Four ants on four corners: will any two of them meet?', ['four', 'ants', 'meet'], 'r3');
+repeat('ants-triangle', 'Three ants on a triangle pick a direction at random, so what are the odds?', ['three', 'ants', 'odds'], 'r3');
+repeat('broken-stick', 'Break a stick at two random spots and hope for a triangle.', ['break', 'stick', 'triangle'], 'r4');

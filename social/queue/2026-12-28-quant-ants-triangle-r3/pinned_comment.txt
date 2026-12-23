@@ -1,0 +1,1 @@
+Answer: 1/4. Each ant picks one of 2 directions, so there are 2 x 2 x 2 = 8 equally likely outcomes. Nobody meets only if all three go clockwise or all three go anticlockwise: 2 out of 8, so 1/4. (1/8 is the tempting answer.)

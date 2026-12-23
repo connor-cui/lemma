@@ -35,6 +35,9 @@ Reels from Dec 12 and earlier, and the Dec 13 ants-triangle B, weren't readable 
 | coin-hth (r2) | Dec 24, 9 am | Heads, tails, heads: how long is the wait? |
 | plane-seats (r3) | Dec 25, 9 am | Would the last passenger on a full plane find their own seat? |
 | nine-or-ten (r3) | Dec 26, 9 am | Three dice add up to nine or ten, but which is likelier? |
+| ants-square (r3) | Dec 27, 9 am | Four ants on four corners: will any two of them meet? |
+| ants-triangle (r3) | Dec 28, 9 am | Three ants on a triangle pick a direction at random, so what are the odds? |
+| broken-stick (r4) | Dec 29, 9 am | Break a stick at two random spots and hope for a triangle. |
 
 Picked from the Dec 15 table: the most viewed puzzles whose last post is 7+ days before the slot. Views were not
 re-read on 2026-12-19 (no profile fetch in the cloud run), so the table above is unchanged.
@@ -52,3 +55,8 @@ Added 2026-12-19, all at 9 pm, no new scene needed:
 Added 2026-12-20 (Social cloud run; the Instagram profile could not be fetched, so the view table is unchanged): Dec 26 only, since Dec 20-25 were full.
 - Dec 26, 9 am repeat nine-or-ten-r3: the only top-8 puzzle with its last post (Dec 19) 7+ days before the slot.
 - Dec 26, 9 pm experiment gambler-100 (#32), NEW scene `ladder`: a gambler's money drawn as a live line chart between $0 and $20. Answer 100 flips (E(k) = k(20-k), checked with exact Fractions). Tests whether a random-walk chart with a long, wandering run holds attention, and a "how many on average" question with a 20 temptation.
+
+Added 2026-12-23 (Social cloud run; instagram.com was not reachable, so the view table is unchanged). Dec 27-29, all three repeats are the top-8 puzzles whose last post is 7+ days before the slot. No backlog puzzle fits an existing scene and only one new scene is allowed per run, so the three experiments are new puzzles on existing scenes (answers checked with exact Fractions):
+- Dec 27 coin-hthth (#33): five-flip pattern, answer 42 (not 32). Tests whether a longer, twice-overlapping coin pattern still pulls.
+- Dec 28 gambler-quarter (#34), scene ladder: start $5, chance of reaching $20 = 1/4 (not 1/2). Tests the ladder chart with a probability question instead of a flip count.
+- Dec 29 penney-tht (#35): THT vs TTH, answer 2/3. Tests a fourth penguin bet after #30 and #31.

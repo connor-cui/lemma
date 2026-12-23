@@ -1,0 +1,12 @@
+Four ants, four corners, one random choice each.
+
+Each ant picks a direction along the edge at random. What is the chance that no two of them ever collide?
+
+Comment your answer. It's in the pinned comment.
+Send this to the friend who'd say 1/16.
+
+Quant puzzle #7, in the style of quant interview questions (original; not affiliated with any firm). AI voiceover.
+
+Practice free at Lemma Math: link in bio.
+
+#probability #quant #mathpuzzle #brainteaser #quantinterview
