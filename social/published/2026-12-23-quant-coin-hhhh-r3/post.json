@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "published",
   "title": "Quant puzzle #22: Four heads in a row (refined repeat)",
   "type": "reel",
   "format": "quant-puzzle-reel",
@@ -18,5 +18,10 @@
   "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
   "approval": "Owner, 2026-12-15: two posts a day, one a refined repeat of a popular reel, one an experiment.",
   "source": "popular-repeat",
-  "quant": "coin-hhhh-r3"
+  "quant": "coin-hhhh-r3",
+  "published_at": "2026-12-23T16:06:39+0000",
+  "media_id": "17922846768514883",
+  "permalink": "https://www.instagram.com/reel/DhTBJfZhwIv/",
+  "comment_id": "17943429582123983",
+  "comment_pinned": false
 }
