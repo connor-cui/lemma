@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "published",
   "title": "Quant puzzle #10: Heads, tails, heads (refined repeat)",
   "type": "reel",
   "format": "quant-puzzle-reel",
@@ -18,5 +18,10 @@
   "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
   "approval": "Owner, 2026-12-15: two posts a day, one a refined repeat of a popular reel, one an experiment.",
   "source": "popular-repeat",
-  "quant": "coin-hth-r2"
+  "quant": "coin-hth-r2",
+  "published_at": "2026-12-24T14:06:13+0000",
+  "media_id": "18163999987516070",
+  "permalink": "https://www.instagram.com/reel/DhVYKXaucEv/",
+  "comment_id": "18006668513813910",
+  "comment_pinned": false
 }
