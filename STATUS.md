@@ -1,8 +1,8 @@
 ---
 state: active
-updated: 2026-12-22
-waiting_on_me: "Merge or close PRs #2, #5, #10, #14, #16, #22, #45 (oldest 26 days); pin answer comments; allow the live site for cloud QA; launch voiceover and bio link"
-next: "No app change since Dec 13, QA skipped; Social queue merged through Dec 26 9 pm ET"
+updated: 2026-12-24
+waiting_on_me: "Merge or close PRs #2, #5, #10, #14, #16, #22, #45 (oldest 28 days); pin answer comments; allow the live site for cloud QA; launch voiceover and bio link"
+next: "No app change since Dec 13, QA skipped; Social queue merged through Dec 29 9 pm ET"
 ---
 
 # Lemma status
