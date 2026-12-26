@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "hold",
   "title": "Quant puzzle #6: Nine or ten (refined repeat)",
   "type": "reel",
   "format": "quant-puzzle-reel",
@@ -18,5 +18,6 @@
   "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
   "approval": "Owner, 2026-12-15: two posts a day, one a refined repeat of a popular reel, one an experiment.",
   "source": "popular-repeat",
-  "quant": "nine-or-ten-r3"
+  "quant": "nine-or-ten-r3",
+  "hold_reason": "Shelved 2026-12-26: dice-sum repeat whose last run (r2, Dec 19) drew 5 likes; frog-last-pad-b takes the slot."
 }
