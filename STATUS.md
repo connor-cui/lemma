@@ -1,8 +1,8 @@
 ---
 state: active
-updated: 2026-12-13
-waiting_on_me: "Record the launch reel voiceover (script and reel v4 in Gmail, 2026-12-03) and send it back; post the reel Thu Dec 3 or Fri Dec 4 7:30 pm ET; post the carousel the day after; pin the answer comment after each challenge reel; add the bio link"
-next: "Critics' fix list done; waiting on the owner for the next task"
+updated: 2026-12-26
+waiting_on_me: "Merge PR #104 (reel fix: shelves six weak reels, proven spare cuts for the 9 am slots, new reel rules); in the Instagram app check Settings > Account Status for reels that can't be recommended; pin each answer comment; add the bio link"
+next: "Sunday Social run fills Dec 27-29 at 9 pm with new character puzzles under the new rules in social/repeats.md; re-read views on Dec 28"
 ---
 
 # Lemma status
@@ -35,3 +35,4 @@ next: "Critics' fix list done; waiting on the owner for the next task"
 - 2026-12-19 (Social cloud run): queued Dec 22-25, 9 am repeats broken-stick-r3, coin-hhhh-r3, coin-hth-r2, plane-seats-r3 and 9 pm experiments coin-hhth (#29), penney-hth (#30), penney-hht (#31); no new scene. Queue runs through Dec 25 9 pm ET.
 - 2026-12-20 (Social cloud run): queued Dec 26, 9 am repeat nine-or-ten-r3 and 9 pm experiment gambler-100 (#32, new scene ladder). Queue runs through Dec 26 9 pm ET.
 - 2026-12-23 (Social cloud run): queued Dec 27-29, 9 am repeats ants-square-r3, ants-triangle-r3, broken-stick-r4 and 9 pm experiments coin-hthth (#33), gambler-quarter (#34), penney-tht (#35); no new scene. Queue runs through Dec 29 9 pm ET.
+- 2026-12-26 (Lead, owner asked why reels slumped): from Dec 20 every 9 pm experiment was a coin-pattern or penguin-bet variant and all six stalled at 37-177 views; third runs of broken-stick and coin-hhhh stalled too; only repeats of character puzzles broke out (ants-square r2 1,272, plane-seats r3 1,229, coin-hth r2 803). PR #104: frog-last-pad B (Dec 26), prisoners-boxes B (Dec 28) and ticket-queue B (Dec 29) take the 9 am slots; six weak reels moved to social/shelved/quant-held/; new rules in social/repeats.md and the format spec (character puzzles, hooks a stranger understands, stricter repeats). Merge blocked by auto mode, so it waits on the owner. Dec 27-29 9 pm are open for the Sunday Social run.
