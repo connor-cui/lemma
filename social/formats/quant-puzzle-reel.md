@@ -90,6 +90,10 @@ QuantProf's proven hits are older: four elevators (reel/DY7JBsusPqo, ~1M plays, 
   coin run never shows a try of exactly 6 flips).
 - Volume (owner, 2026-12-15, latest): 2 posts a day, 12 hours apart so each can collect impressions: 9 am ET
   a refined repeat of a popular reel (see `social/repeats.md`), 9 pm ET an experiment. No AMC posts.
+- Puzzle choice and hooks (2026-12-26, after six coin and penguin variants in a row stalled near 150
+  views): experiments need characters on screen acting out a story with stakes (people boarding or
+  queueing, ants, a frog), at most one coin, dice or penguin-pattern puzzle a week, and a first line a
+  stranger understands without having seen an earlier reel. Full rules in `social/repeats.md`.
 - Every puzzle names its tempting wrong answer; the caption adds "Send this to the friend who'd say
   <wrong answer>." (sends are Meta's strongest signal for reaching non-followers).
 - Covers: ChatGPT makes the photoreal object art (social/formats/chatgpt-assist.md), Claude puts the
@@ -110,6 +114,9 @@ recommended until it is labeled, and repeat offenders can lose recommendations f
 The label itself is not penalized; clearly stylized animation needs no label. Our animation is fine;
 the edge-tts voice needs the label. Turn on the AI label every time (in the app; for the API publisher,
 confirm the field before relying on it), or have the owner record the voice.
+Checked 2026-12-26: plane-seats r3 (a hit), broken-stick r3 and penney-hht show no "AI info" on their
+public pages.
+Account Status in the app ("Content that can't be recommended") shows whether any reel was held back.
 
 ## What Instagram promotes (from Meta's own ranking pages; reports/2026-12-11_competitor-researcher_reel-growth.md)
 Scored: skips within the first 2 s, watch-through compared with same-length reels, sends/shares, comments,
