@@ -94,6 +94,63 @@ function cycleRow(base, vals, hitIdx) {
 // ---------- the posts ----------
 
 const POSTS = {
+  // Solution carousel, 7 slides. Answer (A) 0, checked by hand and against the site's answer:
+  // 7^2024 + 7^2025 + 7^2026 = 7^2024 (1 + 7 + 49) = 57 * 7^2024 = 19 * 3 * 7^2024, divisible by 19.
+  '2026-12-09-carousel-amc10-2024b-7': async () => {
+    const p = await loadProblem('amc10-2024b-7');
+    expectAnswer(p, 'A');
+    const tag = p.short;
+    const n = 7;
+    const pg = (i) => `${i}/${n}`;
+    return [
+      page({
+        tag,
+        pageNo: pg(1),
+        body: `<div class="hook">Three giant powers of 7.<br>No calculator. Can you spot the shortcut?</div>
+<div class="stmt">${tex(p.statement)}</div>${chips(p, false)}<div class="swipe">Comment A&ndash;E, then swipe for the trick &rarr;</div>`,
+      }),
+      page({
+        tag,
+        pageNo: pg(2),
+        body: `<h2>Step 1</h2><h1>Do not compute the powers. Factor.</h1>
+<p>${tex('The three terms share \\(7^{2024}\\):')}</p>
+<div class="big">${tex('\\(7^{2024}(1 + 7 + 7^2)\\)')}</div>`,
+      }),
+      page({
+        tag,
+        pageNo: pg(3),
+        body: `<h2>Step 2</h2><h1>The bracket is small.</h1>
+<div class="big">${tex('\\(1 + 7 + 49 = 57\\)')}</div>
+<p>So the whole sum is ${tex('\\(57\\cdot 7^{2024}\\)')}.</p>`,
+      }),
+      page({
+        tag,
+        pageNo: pg(4),
+        body: `<h2>Step 3</h2><h1>Look at 57.</h1>
+<div class="big">${tex('\\(57 = 3\\cdot 19\\)')}</div>
+<p>The factor 19 is exactly the number we divide by.</p>`,
+      }),
+      page({
+        tag,
+        pageNo: pg(5),
+        body: `<h2>Step 4</h2><h1>So the remainder is 0.</h1>
+<p>${tex('\\(19\\) divides \\(57\\cdot 7^{2024}\\), so nothing is left over.')}</p>
+<div class="ans">Answer: (A) 0</div>${chips(p, true)}`,
+      }),
+      page({
+        tag,
+        pageNo: pg(6),
+        body: `<h2>The pattern</h2><h1>Sums of consecutive powers factor.</h1>
+<div class="warn"><b>Habit:</b> ${tex('when you see \\(a^n + a^{n+1} + a^{n+2}\\), pull out the smallest power first.')} The big exponent disappears into one factor.</div>`,
+      }),
+      page({
+        tag: 'Your turn',
+        pageNo: pg(7),
+        body: `<h1>Send this to your AMC partner.</h1>
+<p>More AMC 10, AMC 12 and AIME problems, free, with answer checking: link in bio.</p>`,
+      }),
+    ];
+  },
   // Solution carousel, 9 slides. Answer (A) 7, checked against content/keys/amc10-2023b.yaml:
   // units digit of 2^2023: cycle 2,4,8,6 and 2023 = 4*505 + 3 -> 8;
   // units digit of 3^2022: cycle 3,9,7,1 and 2022 = 4*505 + 2 -> 9; 8 + 9 = 17 -> 7.

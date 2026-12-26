@@ -37,7 +37,26 @@ v1 (a "meet Lemma" product post, a static problem image and a 4-slide solution) 
 | 3 | Fri 12-04 19:30 | Carousel, 9 slides | `amc10-2023b-8` | A (7) | "Units digit of 2022^2023 + 2023^2022: the 2023 AMC 10B trick in 9 slides." | drafted (+ pinned comment) |
 | 4 | Sun 12-06 20:00 | Reel, 16 s, solve in 10 s, no reveal | `amc10-2024a-5` | D (23) | "2024 AMC 10A Problem 5: the smallest n with n! divisible by 2024. 10 seconds." | drafted (+ pinned comment) |
 
-Next up (every other day from Tue 12-08; not drafted yet): carousel `amc10-2024b-7` (A, 0), reel
+## Week 2 (2026-12-07 to 2026-12-13), planned 2026-11-28, NOT RENDERED
+
+The cloud session could not reach lemma.math-prep.workers.dev (proxy 403, host not on the environment
+allowlist), so no media were rendered and the problem statements and answers could not be checked
+against the site. Copy is drafted in `social/drafts/` (not the queue, so nothing can publish). To finish:
+allow the host, run `node social/scripts/reel.mjs 2026-12-07-reel-amc10-2024b-1 2026-12-11-reel-amc10-2022b-7`
+and `node social/scripts/render.mjs 2026-12-09-carousel-amc10-2024b-7` (the scripts verify answers), view the
+frames, then move each folder to `social/queue/` and set `"status": "draft"`.
+Rhythm continues from the Sat Dec 5 reel (Dec 7, 9, 11; the next post would be Sun Dec 13).
+
+| # | Date (ET) | Format | Problem id | Key (pinned comment only) |
+|---|-----------|--------|------------|-----|
+| 5 | Mon 12-07 16:00 | Reel, 16 s | `amc10-2024b-1` | B (2022) |
+| 6 | Wed 12-09 19:30 | Carousel, 7 slides | `amc10-2024b-7` | A (0) |
+| 7 | Fri 12-11 16:00 | Reel, 16 s | `amc10-2022b-7` | B (8) |
+
+Problem 2022b-7 moved from the earlier "problem-of-the-day image" idea to a reel. Answer letters B, A, B;
+the Dec 9 carousel repeats A from earlier weeks, swap in another problem if it should vary.
+
+Earlier "Next up" list (superseded by the table above for 2024b-7, 2024b-1, 2022b-7): carousel `amc10-2024b-7` (A, 0), reel
 `amc10-2024b-1` (B, 2022), problem-of-the-day image + Story poll `amc10-2022b-7` (B, 8) followed by its
 solution carousel two days later.
 

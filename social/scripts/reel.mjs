@@ -67,6 +67,30 @@ const REELS = {
       cta: { at: 12.5 },
     };
   },
+  '2026-12-07-reel-amc10-2024b-1': async () => {
+    const p = await loadProblem('amc10-2024b-1');
+    expectAnswer(p, 'B'); // 1012 people to the left, 1009 to the right, plus the person: 2022
+    return {
+      p,
+      hook: 'AMC 10 Problem 1.<br>Count carefully. 10 seconds.',
+      total: 16,
+      countdown: { t0: 1, dur: 10 },
+      commentAt: 11,
+      cta: { at: 12.5 },
+    };
+  },
+  '2026-12-11-reel-amc10-2022b-7': async () => {
+    const p = await loadProblem('amc10-2022b-7');
+    expectAnswer(p, 'B'); // rs = 36, r != s integers: 4 positive + 4 negative pairs, 8 values of k
+    return {
+      p,
+      hook: 'AMC 10 Problem 7.<br>How many values of k? 10 seconds.',
+      total: 16,
+      countdown: { t0: 1, dur: 10 },
+      commentAt: 11,
+      cta: { at: 12.5 },
+    };
+  },
   '2026-12-06-reel-amc10-2024a-5': async () => {
     const p = await loadProblem('amc10-2024a-5');
     expectAnswer(p, 'D'); // 2024 = 2^3 * 11 * 23, so n! needs 23: n = 23

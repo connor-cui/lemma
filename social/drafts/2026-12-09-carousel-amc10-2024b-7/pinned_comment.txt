@@ -1,0 +1,4 @@
+Answer: (A) 0
+Factor out the smallest power: 7^2024 (1 + 7 + 49) = 57 * 7^2024.
+57 = 3 * 19, so the sum is a multiple of 19 and the remainder is 0.
+Did you get it? More like this: link in bio
