@@ -1,8 +1,8 @@
 ---
 state: active
-updated: 2026-12-13
-waiting_on_me: "Record the launch reel voiceover (script and reel v4 in Gmail, 2026-12-03) and send it back; post the reel Thu Dec 3 or Fri Dec 4 7:30 pm ET; post the carousel the day after; pin the answer comment after each challenge reel; add the bio link"
-next: "Critics' fix list done; waiting on the owner for the next task"
+updated: 2026-12-24
+waiting_on_me: "Merge or close PRs #2, #5, #10, #14, #16, #22, #45 (oldest 28 days); pin answer comments; allow the live site for cloud QA; launch voiceover and bio link"
+next: "No app change since Dec 13, QA skipped; Social queue merged through Dec 29 9 pm ET"
 ---
 
 # Lemma status
