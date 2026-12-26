@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "published",
   "title": "Quant puzzle #26: The last lily pad (B (cold open))",
   "type": "reel",
   "format": "quant-puzzle-reel",
@@ -18,5 +18,10 @@
   "approval": "Owner, 2026-12-26: fix the drop in views since Dec 20.",
   "source": "quant-daily",
   "slot": "repeat",
-  "repeat_of": "frog-last-pad A, Dec 18: 25 likes, the most of any reel Dec 16-25"
+  "repeat_of": "frog-last-pad A, Dec 18: 25 likes, the most of any reel Dec 16-25",
+  "published_at": "2026-12-26T14:06:28+0000",
+  "media_id": "18497185795116489",
+  "permalink": "https://www.instagram.com/reel/DhahxDyOgiV/",
+  "comment_id": "18452002948182506",
+  "comment_pinned": false
 }
