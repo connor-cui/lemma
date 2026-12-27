@@ -978,6 +978,7 @@ export const PUZZLES = {
     number: 36,
     name: 'The weakest duellist',
     scene: 'duel',
+    step: 0.4,
     topic: 'Probability',
     lines: [
       'Three duellists stand in a triangle, and only one walks away.',
@@ -991,7 +992,7 @@ export const PUZZLES = {
     simLine: 2,
     seedOk: (st) => {
       const c = [0, 1, 2].map((i) => st.winners.filter((w) => w === i).length);
-      return st.n >= 4 && st.n <= 8 && c.every((x) => x >= 1) && c[0] < Math.max(...c) && st.winners[0] !== 0;
+      return st.n >= 3 && st.n <= 8 && new Set(st.winners).size >= 2 && c[0] < Math.max(...c) && st.winners[0] !== 0;
     },
     answer:
       'At nobody: fire into the air, and he survives 25/63 (about 40%) of the time. If he shoots at C and hits, B shoots next and A gets one shot in three against a better shot. If he shoots B, C is left, and C never misses. If he misses on purpose, B has to shoot C, the most dangerous rival, and A gets the first shot against whoever is left. Exactly: 2/3 x 3/7 + 1/3 x 1/3 = 25/63 (shooting C first gives 59/189, about 31%). (Shooting the deadliest one is the tempting answer.)',
