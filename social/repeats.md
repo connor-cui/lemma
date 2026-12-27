@@ -64,6 +64,14 @@ Dec 15 read (first runs, A and B cuts): plane-seats 1,444 / 701, ants-square 354
 | Dec 27 | ants-square r3 | open: new character puzzle |
 | Dec 28 | prisoners-boxes B (spare cut) | open: new character puzzle |
 | Dec 29 | ticket-queue B (spare cut) | open: new character puzzle |
+| Dec 30 | none passes the rules | open: new character puzzle |
+| Dec 31 | coin-hth r3 (803 views on Dec 24) | open: new character puzzle |
+| Jan 1 | plane-seats r4 (1,229 views on Dec 25) | open: new character puzzle |
+
+Queued 2026-12-27 (cloud task): Dec 27 9 pm `three-way-duel`, a new `duel` scene (three duellists with hit
+chances 1/3, 2/3, 1; tests characters with real stakes; one new scene a run, so only one new experiment fit
+this week). Dec 28 to Jan 1 9 pm experiments stay open until the next run finds new character puzzles that fit
+an existing scene (backlog left: revolver-spin, tuesday-boy, polya-urn each need their own scene).
 
 Shelved on 2026-12-26 to `social/shelved/quant-held/` (not posted, no reminder email): nine-or-ten-r3,
 coin-hthth, ants-triangle-r3, gambler-quarter (back only if gambler-100 clears 500 views),

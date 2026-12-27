@@ -1,0 +1,1 @@
+Answer: 1/2. Watch the first time anyone sits in seat 1 or seat 100. Every random pick until then is equally likely to land on either one. If seat 1 goes first, everyone after, including the last person, gets their own seat; if seat 100 goes first, the last person cannot. So it is a coin flip: 1/2, for 100 seats or for 8. (1/100 is the tempting answer.)
