@@ -30,6 +30,10 @@ const LIME = '#b8f03a',
 // Puzzles live in social/scripts/quant-puzzles.mjs; their scenes (dice, ants, stick, coins) in
 // social/scripts/quant-scenes.mjs.
 
+// The logo intro is fully drawn by 0.45 s: Instagram uses the 0.5 s frame as the grid thumbnail of
+// an API-posted reel, and a half-written title there made every tile read "Quant In / Ques".
+const LOGO_AT = 0.2;
+
 // ---------- timeline from the voice ----------
 
 function timeline(P, voDir, cold) {
@@ -154,10 +158,10 @@ ${S.css}
 </defs></svg>
 
 <div class="scene" id="intro" data-in="0" data-out="${T.INTRO}">
-  <div class="ititle write" data-write="0.1" data-dur="0.75">Quant Interview<br>Question</div>
+  <div class="ititle write" data-write="0" data-dur="0.25">Quant Interview<br>Question</div>
   <div class="ilogo" id="c1">${FIRM.svg}</div>
-  <div class="itopic write" data-write="1.35" data-dur="0.6">${esc(TOPIC)} #${P.number}</div>
-  <div class="tag b" data-in="1.6" data-out="99">Not affiliated with or endorsed by ${FIRM.name}.</div>
+  <div class="itopic write" data-write="0.25" data-dur="0.2">${esc(TOPIC)} #${P.number}</div>
+  <div class="tag b" data-in="0.15" data-out="99">Not affiliated with or endorsed by ${FIRM.name}.</div>
 </div>
 
 <div class="scene" data-in="${T.INTRO}" data-out="${T.endAt}">
@@ -191,10 +195,11 @@ const tile=document.getElementById('tile');
 const c1=document.getElementById('c1'),intro=document.getElementById('intro');
 // logo intro (owner, 2026-12-12): serif title writes on, one firm logo pops in the middle, topic line writes on
 function introAt(t){
-  const p1=back((t-0.65)/0.5);
-  c1.style.opacity=cl((t-0.65)/0.2); c1.style.transform='scale('+(0.55+0.45*p1).toFixed(3)+')';
+  const p1=back((t-${LOGO_AT})/0.25);
+  c1.style.opacity=cl((t-${LOGO_AT})/0.1); c1.style.transform='scale('+(0.55+0.45*p1).toFixed(3)+')';
   const out=ease((t-(INTRO-0.35))/0.35);
-  intro.style.opacity=1-out; intro.style.transform='scale('+(1+out*0.12).toFixed(3)+')';
+  const push=0.04*ease(t/(INTRO-0.35));
+  intro.style.opacity=1-out; intro.style.transform='scale('+(1+push+out*0.12).toFixed(3)+')';
 }
 const sim=document.getElementById('sim'), simL=document.getElementById('simL'), okEl=document.getElementById('ok'), runsEl=document.getElementById('runs');
 function setSim(on,l,hit,ok,r){ sim.style.opacity=on?1:0; if(!on) return; simL.innerHTML=l; okEl.textContent=ok||''; runsEl.innerHTML=r||''; }
@@ -225,7 +230,7 @@ function sfxExpr(P, T) {
   const sweep = (a, f0, f1, d, amp) =>
     `gte(t,${a})*lt(t,${a + d})*${amp}*sin(2*PI*(${f0}*(t-${a})+${(f1 - f0) / (2 * d)}*(t-${a})*(t-${a})))*sin(PI*(t-${a})/${d})`;
   if (!T.cold) {
-    terms.push(tone(0.65, 220, 0.12, 7), tone(0.65, 440, 0.05, 9)); // logo hit
+    terms.push(tone(LOGO_AT, 220, 0.12, 7), tone(LOGO_AT, 440, 0.05, 9)); // logo hit
     terms.push(sweep(T.INTRO - 0.35, 1400, 250, 0.4, 0.05));
   }
   const S = T.scene;
