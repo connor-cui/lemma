@@ -1,0 +1,22 @@
+{
+  "status": "approved",
+  "title": "The lost boarding pass (refined repeat)",
+  "type": "reel",
+  "format": "quant-puzzle-reel",
+  "slot": "popular",
+  "ab_version": "refined repeat",
+  "puzzle": "plane-seats",
+  "answer": "1/2",
+  "tempting_wrong_answer": "1/100",
+  "scheduled": "2027-01-01T09:00:00-05:00",
+  "video": "reel.mp4",
+  "cover": "cover.jpg",
+  "alt_text": "Quant interview puzzle reel: little white passengers board a full plane, the first one has lost their boarding pass and sits in a random seat, with a tally of runs. Ends on the Lemma Math logo and link.",
+  "answer_shown_in_media": false,
+  "pinned_comment": "pinned_comment.txt",
+  "baked_audio": "AI voiceover (edge-tts en-US-ChristopherNeural, pitch -4Hz), original calm music from social/scripts/music.mjs, synthesized sound effects. No third-party audio.",
+  "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
+  "approval": "Owner, 2026-12-15: two posts a day, one a refined repeat of a popular reel, one an experiment.",
+  "source": "popular-repeat",
+  "quant": "plane-seats-r4"
+}

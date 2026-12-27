@@ -998,5 +998,104 @@ function scene(t){
   };
 }
 
-export const SCENES = { dice, ants, stick, coins, plane, queue, pond, boxes, race, ladder };
+// ---------------------------------------------------------------- a three-way duel
+// Three pictogram duellists (hit chances 1/3, 2/3, 1) shoot in turn, A first. A's very first shot is drawn as a
+// bare muzzle flash with no line (so the animation never shows where it went); after that everyone shoots
+// the most accurate rival still alive. The run ends with one survivor (lime); the winners so far are listed.
+function duel(P, T, r) {
+  const ACC = [1 / 3, 2 / 3, 1],
+    NAME = ['A', 'B', 'C'],
+    LAB = ['1/3', '2/3', 'always'];
+  const POS = [
+    [540, 560],
+    [250, 1010],
+    [830, 1010],
+  ];
+  const STEP = P.step ?? 0.55;
+  const t0 = simStart(P, T);
+  const runs = [];
+  const st = { n: 0, winners: [] };
+  let t = t0;
+  while (true) {
+    const alive = [true, true, true];
+    const shots = [];
+    let turn = 0,
+      first = true;
+    while (alive.filter(Boolean).length > 1 && shots.length < 40) {
+      if (alive[turn]) {
+        let tg = -1,
+          hit = false;
+        if (!(turn === 0 && first)) {
+          tg = [0, 1, 2].filter((j) => j !== turn && alive[j]).sort((a, b) => ACC[b] - ACC[a])[0];
+          hit = r() < ACC[turn];
+          if (hit) alive[tg] = false;
+        }
+        first = false;
+        shots.push([turn, tg, hit ? 1 : 0]);
+      }
+      turn = (turn + 1) % 3;
+    }
+    if (alive.filter(Boolean).length > 1) continue;
+    const w = alive.indexOf(true);
+    const dur = shots.length * STEP + 0.5;
+    if (t + dur + 0.3 > simEnd(T) + 0.2) break;
+    st.n++;
+    st.winners.push(w);
+    runs.push({ t0: r3(t), shots, w, k: st.n, ws: [...st.winners] });
+    t += dur + 0.5;
+  }
+  const sfx = [];
+  for (const run of runs)
+    run.shots.forEach((sh, i) => {
+      const e = run.t0 + i * STEP + 0.1;
+      sfx.push([e, sh[1] < 0 ? 600 : 220, 0.07, 18]);
+      if (sh[2]) sfx.push([e + 0.18, 110, 0.1, 10]);
+    });
+  const people = [0, 1, 2].map((i) => PERSON('', 'd' + i)).join('');
+  const labels = [0, 1, 2]
+    .map((i) => `<text class="dl" id="dl${i}" x="${POS[i][0]}" y="${POS[i][1] + 112}">${NAME[i]}: ${LAB[i]}</text>`)
+    .join('');
+  const popAt = T.cold ? -1 : T.popAt;
+  return {
+    html: `<svg class="duel" viewBox="0 0 1080 1920" width="1080" height="1920"><line id="shot" class="shot" x1="0" y1="0" x2="0" y2="0"/><circle id="flash" class="flash" r="26" cx="0" cy="0"/>${people}${labels}</svg>`,
+    css: `.duel{position:absolute;left:0;top:0;overflow:visible}
+.person{fill:#f4f4f4}.person.cur{fill:#fff}.person.dead{fill:${RED}}.person.win{fill:${LIME}}
+.dl{fill:#d8d8d8;font:700 40px 'Segoe UI',system-ui,sans-serif;text-anchor:middle}
+.shot{stroke:#f4f4f4;stroke-width:6;stroke-linecap:round;opacity:0}
+.flash{fill:#f0a640;opacity:0}`,
+    js: `const RUNS=${JSON.stringify(runs)}, POS=${JSON.stringify(POS)}, STEP=${STEP}, POP=${popAt.toFixed(3)};
+const dp=[0,1,2].map(i=>document.getElementById('d'+i)), dl=[0,1,2].map(i=>document.getElementById('dl'+i));
+const shot=document.getElementById('shot'), flash=document.getElementById('flash');
+function scene(t){
+  let run=RUNS[0], done=null; for(const x of RUNS){ if(t>=x.t0) run=x; if(t>=x.t0+x.shots.length*STEP+0.5) done=x; }
+  const u=t-run.t0, S=run.shots.length, k=u<0?-1:Math.min(S,Math.floor(u/STEP)), ph=u<0?0:(u-k*STEP)/STEP;
+  const alive=[1,1,1];
+  for(let i=0;i<S;i++){ const sh=run.shots[i]; if(sh[2] && (i<k || (i===k && ph>0.45))) alive[sh[1]]=0; }
+  const fin = k>=S;
+  for(let i=0;i<3;i++){
+    const pop = POP<0 ? 1 : back((t-POP-0.2-i*0.12)/0.35);
+    const cur = !fin && k>=0 && run.shots[k][0]===i && alive[i];
+    const cls = !alive[i] ? 'dead' : (fin && run.w===i ? 'win' : (cur ? 'cur' : ''));
+    const sc = (cur ? 0.98 : 0.85)*Math.max(0,pop);
+    dp[i].setAttribute('transform','translate('+POS[i][0]+' '+(POS[i][1]+(alive[i]?0:30))+') scale('+sc.toFixed(3)+')'+(alive[i]?'':' rotate(0)'));
+    dp[i].style.opacity = (POP<0 ? 1 : cl((t-POP-0.2-i*0.12)/0.15)) * (alive[i]?1:0.55);
+    dp[i].setAttribute('class','person '+cls); dl[i].style.opacity = POP<0 ? 1 : cl((t-POP-0.5)/0.3);
+  }
+  shot.style.opacity=0; flash.style.opacity=0;
+  if(!fin && k>=0){ const sh=run.shots[k], a=POS[sh[0]];
+    if(ph>0.1 && ph<0.6){
+      if(sh[1]<0){ flash.setAttribute('cx',a[0]); flash.setAttribute('cy',a[1]-110); flash.style.opacity=cl(1-(ph-0.1)/0.5); }
+      else { const b=POS[sh[1]], m=sh[2]?0:70; shot.setAttribute('x1',a[0]); shot.setAttribute('y1',a[1]-20); shot.setAttribute('x2',b[0]+m); shot.setAttribute('y2',b[1]-20-m); shot.style.strokeDasharray=sh[2]?'none':'14 12'; shot.style.stroke=sh[2]?'${RED}':'#f4f4f4'; shot.style.opacity=cl(1-(ph-0.35)/0.25); }
+    } }
+  if(t>=run.t0-0.05) setSim(true, 'Last one standing: <b class="hit">'+(fin?'ABC'[run.w]:'?')+'</b>', fin, '', done&&!(run===done&&u<0.2) ? 'winners so far: '+done.ws.map(w=>'ABC'[w]).join(' ') : ''); else setSim(false);
+}`,
+    sfx,
+    pops: T.cold ? [] : [0, 1, 2].map((i) => T.popAt + 0.2 + i * 0.12),
+    ticks: [],
+    ok: P.seedOk(st),
+    state: st,
+  };
+}
+
+export const SCENES = { dice, ants, stick, coins, plane, queue, pond, boxes, race, ladder, duel };
 export { esc };

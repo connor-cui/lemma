@@ -973,6 +973,30 @@ export const PUZZLES = {
       '100 flips. Let E(k) be the average flips left with k dollars: E(0) = E(20) = 0 and E(k) = 1 + (E(k-1) + E(k+1))/2, which solves to E(k) = k(20 - k). So E(10) = 10 x 10 = 100. A random walk needs about distance squared steps, not distance. (20 is the tempting answer: he is ten dollars from either end. He wins exactly half the time.)',
     wrong: '20',
   },
+  // Characters with stakes: three duellists, the weakest shoots first. A's first shot is never drawn (no giveaway).
+  'three-way-duel': {
+    number: 36,
+    name: 'The weakest duellist',
+    scene: 'duel',
+    topic: 'Probability',
+    lines: [
+      'Three duellists stand in a triangle, and only one walks away.',
+      'Their hit chances are one third, two thirds, and always.',
+      'The weakest shoots first, then it goes round.',
+      'Where should the weakest one aim his first shot?',
+      BYE,
+    ],
+    keys: [['three', 'duellists', 'one'], ['one', 'third', 'two', 'thirds', 'always'], ['weakest', 'first'], ['where', 'aim'], []],
+    popLine: 1,
+    simLine: 2,
+    seedOk: (st) => {
+      const c = [0, 1, 2].map((i) => st.winners.filter((w) => w === i).length);
+      return st.n >= 4 && st.n <= 8 && c.every((x) => x >= 1) && c[0] < Math.max(...c) && st.winners[0] !== 0;
+    },
+    answer:
+      'At nobody: fire into the air, and he survives 25/63 (about 40%) of the time. If he shoots at C and hits, B shoots next and A gets one shot in three against a better shot. If he shoots B, C is left, and C never misses. If he misses on purpose, B has to shoot C, the most dangerous rival, and A gets the first shot against whoever is left. Exactly: 2/3 x 3/7 + 1/3 x 1/3 = 25/63 (shooting C first gives 59/189, about 31%). (Shooting the deadliest one is the tempting answer.)',
+    wrong: 'shoot C',
+  },
   'coin-hthth': {
     number: 33,
     name: 'Heads, tails, heads, tails, heads',
@@ -1078,3 +1102,5 @@ repeat('nine-or-ten', 'Three dice add up to nine or ten, but which is likelier?'
 repeat('ants-square', 'Four ants on four corners: will any two of them meet?', ['four', 'ants', 'meet'], 'r3');
 repeat('ants-triangle', 'Three ants on a triangle pick a direction at random, so what are the odds?', ['three', 'ants', 'odds'], 'r3');
 repeat('broken-stick', 'Break a stick at two random spots and hope for a triangle.', ['break', 'stick', 'triangle'], 'r4');
+repeat('coin-hth', 'Flip a coin until you see heads, tails, heads: how many flips will it take?', ['how', 'many', 'flips'], 'r3');
+repeat('plane-seats', 'A full flight and one lost boarding pass: who ends up in the wrong seat?', ['full', 'flight', 'wrong', 'seat'], 'r4');
