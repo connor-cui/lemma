@@ -1,36 +1,26 @@
-# Quant reel playbook (rewritten 2026-12-20 by Research; under 100 lines)
+# Quant reel playbook (rewritten 2026-12-27 by Research; under 100 lines)
 
-Evidence limits: no new competitor counts found 12-20. instagram.com is not reachable from the research run and search gives no per-reel counts, so no new view
-count verified on 12-13 or 12-14. Numbers below are from `reports/2026-12-11_competitor-researcher_quant-reels.md`.
-Daily detail: `reports/2026-12-15_competitor-researcher_daily.md`.
+Evidence limits: instagram.com is not reachable from research runs and search gives no per-reel counts. Competitor numbers are from `reports/2026-12-11_competitor-researcher_quant-reels.md` and not re-verified. Own counts: `social/repeats.md`.
+Latest scan: `reports/2026-12-27_competitor-researcher_weekly.md`.
 
-## What works
-- Puzzle runs live from frame 1: QuantProf elevators ~1M plays, 12-coin parity 372K, 3B1B Shorts 250K-840K.
-- One concrete object or character, one question, a one-number answer, a tempting wrong answer that splits comments.
+## What works (our own data)
+- Characters acting out a small story with stakes: plane passengers (1,229 / 1,444), ants (1,272 / 1,659), earlier frog, prisoners, ticket queue.
+- Coin-pattern and penguin-bet variants stall at 37-177 views. At most one coin/dice/penguin puzzle a week.
+- The first spoken line and caption must make sense to a stranger.
 - 25-45 s; word-by-word captions, red key words; end on "leave your answers".
-- TikTok talking-head Jane Street clips look small (top ~4.5K likes on an aggregator page); animation is the edge.
-- No "99% fail" hooks. Original puzzles only (April 2026 originality policy).
+- Puzzle runs live from frame 1; hard, one-number answer, tempting wrong answer, tally never shows the exact answer.
+- Competitors (older, unverified here): QuantProf elevators ~1M plays, 12-coin parity 372K, 3B1B Shorts 250K-840K. No "99% fail" hooks. Original puzzles only (April 2026 originality policy).
 
 ## Our look
 `social/formats/quant-puzzle-reel.md`.
 
-## Puzzle filter
-Hard, surprising answer, tempting wrong answer, runs live, live tally never shows the exact answer.
-
 ## Pipeline
-- Used or queued: lost boarding pass, lily-pad frog, 100 prisoners, ticket queue, dice/coins/ants/stick sets.
-- 12-13 ideas: hat toss, six-face coupon, red/black card, lions and sheep, drunk at cliff, 100 candidates, three hats, bus wait, pirates, stretching rope.
-- 12-14 ideas: obtuse triangle 3/4, coin pattern race (HHT vs HTH 2/3), spin or pull 1/3 vs 1/4, three-way duel, 100 bulbs, distinct picks 63.4, cards to first ace 9.6, hat-cycles 5.19.
-- 12-15 ideas: 100-flip gambler ($10 to $20), Tuesday boy 13/27, Polya urn uniform, meeting 7/16, Kelly 20%, even-only sixes 3/2, uniforms to pass 1 = e, semicircle 4 points 1/2. Least new art: evens-only sixes, uniforms to e, meeting.
-- Older least new art: cards to first ace, pattern race, red/black card, hat toss.
-
-- 12-20 ideas (new): ballot 60-40 = 1/5, birthday line peaks at 20, longest streak in 100 flips = 6.0, St Petersburg capped at 2^30 = $16, 3D walk return 34%, Bertrand chord 1/3-1/2-1/4. Detail: `reports/2026-12-20_competitor-researcher_weekly.md`.
-
-## Evidence this week (12-20)
-- No new view counts verifiable; own counts in `social/repeats.md` still from 12-15.
-- Wording for repeats is in the 12-20 report, section (c).
+- Used or queued: boarding pass, frog, prisoners, ticket queue, ants, stick, dice and coin sets, penguin bets, gambler.
+- Earlier idea lists (12-13, 12-14, 12-15, 12-20) are in the backlog and older reports.
+- 12-27 ideas (characters with stakes): poisoned bottles and 10 mice, blue-eyed villagers day 100, Secret Santa 37%, chameleons, hats in a line (99 saved), two envelopes. Detail in the 12-27 report.
+- Hooks for repeating plane-seats, ants-square, coin-hth: same report, section (c).
 
 ## Open questions
 - Logo opener vs cold open: no data (`social/formats/ab-log.md` empty).
-- Posting time: studies conflict; keep 9 am, 1 pm, 5 pm, 9 pm ET.
+- Posting time: studies conflict; keep 9 am / 9 pm ET.
 - No confirmed Instagram algorithm change for December 2026.
