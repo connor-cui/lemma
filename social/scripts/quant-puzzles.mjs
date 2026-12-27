@@ -978,21 +978,22 @@ export const PUZZLES = {
     number: 36,
     name: 'The weakest duellist',
     scene: 'duel',
-    step: 0.4,
+    step: 0.3,
     topic: 'Probability',
     lines: [
       'Three duellists stand in a triangle, and only one walks away.',
       'Their hit chances are one third, two thirds, and always.',
       'The weakest shoots first, then it goes round.',
+      'Everyone aims at the deadliest rival still standing.',
       'Where should the weakest one aim his first shot?',
       BYE,
     ],
-    keys: [['three', 'duellists', 'one'], ['one', 'third', 'two', 'thirds', 'always'], ['weakest', 'first'], ['where', 'aim'], []],
+    keys: [['three', 'duellists', 'one'], ['one', 'third', 'two', 'thirds', 'always'], ['weakest', 'first'], ['deadliest', 'rival'], ['where', 'aim'], []],
     popLine: 1,
     simLine: 2,
     seedOk: (st) => {
       const c = [0, 1, 2].map((i) => st.winners.filter((w) => w === i).length);
-      return st.n >= 3 && st.n <= 8 && new Set(st.winners).size >= 2 && c[0] < Math.max(...c) && st.winners[0] !== 0;
+      return st.n >= 2 && st.n <= 8 && new Set(st.winners).size >= 2 && c[0] < Math.max(...c) && st.winners[0] !== 0;
     },
     answer:
       'At nobody: fire into the air, and he survives 25/63 (about 40%) of the time. If he shoots at C and hits, B shoots next and A gets one shot in three against a better shot. If he shoots B, C is left, and C never misses. If he misses on purpose, B has to shoot C, the most dangerous rival, and A gets the first shot against whoever is left. Exactly: 2/3 x 3/7 + 1/3 x 1/3 = 25/63 (shooting C first gives 59/189, about 31%). (Shooting the deadliest one is the tempting answer.)',
