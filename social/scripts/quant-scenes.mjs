@@ -1007,9 +1007,9 @@ function duel(P, T, r) {
     NAME = ['A', 'B', 'C'],
     LAB = ['1/3', '2/3', 'always'];
   const POS = [
-    [540, 560],
-    [250, 1010],
-    [830, 1010],
+    [540, 500],
+    [250, 790],
+    [830, 790],
   ];
   const STEP = P.step ?? 0.55;
   const t0 = simStart(P, T);
@@ -1053,7 +1053,7 @@ function duel(P, T, r) {
     });
   const people = [0, 1, 2].map((i) => PERSON('', 'd' + i)).join('');
   const labels = [0, 1, 2]
-    .map((i) => `<text class="dl" id="dl${i}" x="${POS[i][0]}" y="${POS[i][1] + 112}">${NAME[i]}: ${LAB[i]}</text>`)
+    .map((i) => `<text class="dl" id="dl${i}" x="${POS[i][0]}" y="${POS[i][1] + 100}">${NAME[i]}: ${LAB[i]}</text>`)
     .join('');
   const popAt = T.cold ? -1 : T.popAt;
   return {
