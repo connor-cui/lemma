@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "hold",
   "title": "Quant puzzle #32: The hundred-flip gambler (experiment: new puzzle, new scene)",
   "type": "reel",
   "format": "quant-puzzle-reel",
@@ -18,5 +18,6 @@
   "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
   "approval": "Owner, 2026-12-15: two posts a day, one a refined repeat of a popular reel, one an experiment.",
   "source": "experiment",
-  "quant": "gambler-100"
+  "quant": "gambler-100",
+  "hold_reason": "Shelved 2026-12-27: Instagram rejected the video upload every hour from Dec 26 9 pm ET (HTTP 400 ProcessingFailedError, not retriable), and as the oldest due post it blocked the queue."
 }
