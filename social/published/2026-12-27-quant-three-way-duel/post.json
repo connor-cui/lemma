@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "published",
   "title": "Three duellists, the weakest shoots first (new)",
   "type": "reel",
   "format": "quant-puzzle-reel",
@@ -18,5 +18,10 @@
   "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
   "approval": "Owner, 2026-12-15: two posts a day, one a refined repeat of a popular reel, one an experiment. Owner, 2026-12-26: experiments need characters with stakes.",
   "source": "experiment",
-  "quant": "three-way-duel"
+  "quant": "three-way-duel",
+  "published_at": "2026-12-29T01:00:58+0000",
+  "media_id": "17962444776299430",
+  "permalink": "https://www.instagram.com/reel/Dhg2Q1Kg7Re/",
+  "comment_id": "18025890026961340",
+  "comment_pinned": false
 }
