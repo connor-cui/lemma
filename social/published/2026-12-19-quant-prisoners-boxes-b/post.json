@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "published",
   "title": "Quant puzzle #27: A hundred prisoners (B (cold open))",
   "type": "reel",
   "format": "quant-puzzle-reel",
@@ -18,5 +18,10 @@
   "approval": "Owner, 2026-12-26: fix the drop in views since Dec 20.",
   "source": "quant-daily",
   "slot": "repeat",
-  "repeat_of": "prisoners-boxes A, Dec 17: 17 likes"
+  "repeat_of": "prisoners-boxes A, Dec 17: 17 likes",
+  "published_at": "2026-12-29T08:12:22+0000",
+  "media_id": "18185950306439144",
+  "permalink": "https://www.instagram.com/reel/Dhhnnuchk1D/",
+  "comment_id": "17934712332179692",
+  "comment_pinned": false
 }
