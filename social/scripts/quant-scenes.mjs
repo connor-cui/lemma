@@ -1097,5 +1097,74 @@ function scene(t){
   };
 }
 
-export const SCENES = { dice, ants, stick, coins, plane, queue, pond, boxes, race, ladder, duel };
+// ---------------------------------------------------------------- a jar of red and blue balls (Polya urn)
+// A kid pictogram draws a ball from the jar, and it goes back with a twin of its colour; the jar fills from
+// 2 to 100 balls. Each finished run is stamped as a red/blue share bar. The count 50 and the bar scale
+// are never labelled with the answer; only "red balls in this jar" is shown.
+function urn(P, T, r) {
+  const TOTAL = P.total ?? 100,
+    COLS = 10,
+    SPN = 36,
+    JX = 360,
+    JB = 822;
+  const slot = (k) => [JX + 18 + (k % COLS) * SPN, JB - 18 - Math.floor(k / COLS) * SPN];
+  const t0 = simStart(P, T);
+  const runs = [];
+  const st = { n: 0, reds: [] };
+  let t = t0;
+  while (true) {
+    const col = [0, 1];
+    for (let k = 2; k < TOTAL; k++) col.push(col[Math.floor(r() * k)]);
+    const rc = [];
+    let a = 0;
+    for (let k = 0; k < TOTAL; k++) {
+      a += col[k] === 0 ? 1 : 0;
+      rc.push(a);
+    }
+    const dur = st.n === 0 ? 3.2 : 2.2;
+    const end = t + dur;
+    if (end + 0.5 > simEnd(T) + 0.2) break;
+    st.n++;
+    st.reds.push(a);
+    runs.push({ t0: r3(t), dur, col, rc, k: st.n, reds: [...st.reds] });
+    t = end + 0.7;
+  }
+  const sfx = [];
+  for (const run of runs) {
+    for (let i = 0; i < 14; i++) sfx.push([run.t0 + (run.dur * i) / 14, 900 + i * 40, 0.02, 40]);
+    const e = run.t0 + run.dur;
+    sfx.push([e, 1046.5, 0.07, 6], [e + 0.08, 1318.5, 0.05, 6]);
+  }
+  const balls = [...Array(TOTAL)].map((_, k) => `<circle class="ub" id="ub${k}" r="15" cx="${slot(k)[0]}" cy="${slot(k)[1]}"/>`).join('');
+  const bars = [...Array(6)].map((_, i) => `<g id="bar${i}" opacity="0"><rect class="ured" id="br${i}" x="240" y="${885 + i * 24}" width="0" height="16" rx="4"/><rect class="ublue" id="bb${i}" x="240" y="${885 + i * 24}" width="0" height="16" rx="4"/></g>`).join('');
+  const popAt = T.cold ? -1 : T.popAt;
+  return {
+    html: `<svg class="urn" viewBox="0 0 1080 1920" width="1080" height="1920"><g id="kid" transform="translate(190 720) scale(1.05)">${PERSON('', 'kidp')}</g>
+<path class="jar" d="M ${JX - 10} 470 L ${JX - 10} ${JB + 10} L ${JX + 380} ${JB + 10} L ${JX + 380} 400"/>${balls}${bars}</svg>`,
+    css: `.urn{position:absolute;left:0;top:0;overflow:visible}
+.person{fill:#f4f4f4}
+.jar{fill:none;stroke:#8a8a8a;stroke-width:6;stroke-linejoin:round}
+.ub{fill:${RED}}.ub.b{fill:#4d8dff}
+.ured{fill:${RED}}.ublue{fill:#4d8dff}`,
+    js: `const RUNS=${JSON.stringify(runs)}, TOTAL=${TOTAL}, POP=${popAt.toFixed(3)};
+const ubs=[...Array(TOTAL)].map((_,k)=>document.getElementById('ub'+k)), kid=document.getElementById('kid');
+function scene(t){
+  let run=RUNS[0]; for(const x of RUNS){ if(t>=x.t0) run=x; }
+  const u=t-run.t0, fin=u>=run.dur, pop=POP<0?1:cl((t-POP-0.2)/0.4);
+  const m = u<0 ? 2 : Math.min(TOTAL, 2+Math.floor((TOTAL-2)*u/run.dur));
+  for(let k=0;k<TOTAL;k++){ const e=ubs[k]; const born = k<2 ? 0 : (k<m ? 1 : 0); e.style.opacity = (k<2||k<m ? 1 : 0)*(u<-0.0&&run!==RUNS[0]?0:1)*pop; e.setAttribute('class','ub'+(run.col[k]?' b':'')); }
+  kid.style.opacity=pop;
+  let c=0; for(let i=0;i<RUNS.length;i++){ const x=RUNS[i]; const dn=t>=x.t0+x.dur; const b=document.getElementById('bar'+i); if(!b) continue; const show=dn && t<RUNS[RUNS.length-1].t0+RUNS[RUNS.length-1].dur+9; b.setAttribute('opacity', show?1:0); const w=600*x.reds[x.reds.length-1]/100; document.getElementById('br'+i).setAttribute('width',w.toFixed(1)); const bb=document.getElementById('bb'+i); bb.setAttribute('x',(240+w).toFixed(1)); bb.setAttribute('width',(600-w).toFixed(1)); }
+  const reds = run.rc[Math.max(0,m-1)];
+  if(t>=run.t0-0.05) setSim(true, 'Red balls in the jar: <b class="bad">'+reds+'</b> of '+m, false, '', run.k>1||fin ? 'finished jars: '+run.reds.slice(0, fin?run.k:run.k-1).join(', ') : ''); else setSim(false);
+}`,
+    sfx,
+    pops: [],
+    ticks: [],
+    ok: P.seedOk(st),
+    state: st,
+  };
+}
+
+export const SCENES = { dice, ants, stick, coins, plane, queue, pond, boxes, race, ladder, duel, urn };
 export { esc };
