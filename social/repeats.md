@@ -64,7 +64,7 @@ Dec 15 read (first runs, A and B cuts): plane-seats 1,444 / 701, ants-square 354
 | Dec 27 | ants-square r3 | open: new character puzzle |
 | Dec 28 | prisoners-boxes B (spare cut) | open: new character puzzle |
 | Dec 29 | ticket-queue B (spare cut) | open: new character puzzle |
-| Dec 30 | none passes the rules | open: new character puzzle |
+| Dec 30 | none passes the rules | `urn-fifty` (new `urn` scene) |
 | Dec 31 | coin-hth r3 (803 views on Dec 24) | open: new character puzzle |
 | Jan 1 | plane-seats r4 (1,229 views on Dec 25) | open: new character puzzle |
 
@@ -79,3 +79,9 @@ broken-stick-r4, penney-tht.
 
 Next repeats that pass the rules: plane-seats (from Jan 1), coin-hth (from Dec 31), ants-square after
 its Dec 27 run if it clears 500. Retired until mid-January: broken-stick, coin-hhhh, ants-triangle.
+
+Queued 2026-12-30 (cloud task): Dec 30 9 pm `urn-fifty` (#37, a kid fills a jar by copying balls until there are
+a hundred; answer 1/99, tempting wrong answer about 8%). Tests a character puzzle on a new scene whose answer is
+flat rather than bell-shaped. Views could not be read (instagram.com blocked from the cloud), so no repeat was
+added beyond coin-hth r3 (Dec 31) and plane-seats r4 (Jan 1). Open from Dec 31 9 pm to Jan 5: experiments
+(backlog left: revolver-spin, tuesday-boy, each needs its own scene) and repeats once views are readable.

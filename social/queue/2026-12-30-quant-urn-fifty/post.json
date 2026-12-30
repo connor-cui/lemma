@@ -1,0 +1,20 @@
+{
+  "status": "approved",
+  "title": "The jar that copies itself",
+  "type": "reel",
+  "format": "quant-puzzle-reel",
+  "slot": "experiment",
+  "ab_version": "experiment",
+  "puzzle": "urn-fifty",
+  "answer": "1/99",
+  "tempting_wrong_answer": "about 8%",
+  "scheduled": "2026-12-30T21:00:00-05:00",
+  "alt_text": "Quant interview puzzle reel: a kid draws balls from a jar and puts each back with a twin of its colour until the jar holds a hundred balls; finished jars show very different red and blue shares. Ends on the Lemma Math logo and link.",
+  "answer_shown_in_media": false,
+  "pinned_comment": "pinned_comment.txt",
+  "baked_audio": "AI voiceover (edge-tts en-US-ChristopherNeural, pitch -4Hz), original calm music from social/scripts/music.mjs, synthesized sound effects. No third-party audio.",
+  "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
+  "approval": "Owner, 2026-12-15: two posts a day, one a refined repeat of a popular reel, one an experiment. Cloud task, 2026-12-30.",
+  "source": "cloud-experiment",
+  "quant": "urn-fifty"
+}

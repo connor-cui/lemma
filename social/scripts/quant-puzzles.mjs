@@ -1075,6 +1075,31 @@ export const PUZZLES = {
       '2/3. Once the first tails shows up, a second tails makes my T T H a sure thing: tails just keeps going until a heads, and that heads completes my pattern before yours can appear. If instead the next flip is heads, you are at T H and win on a tails (half the time); on a heads we are back to the start. Solving it (checked with exact fractions): I win 2 times in 3. (1/2 is the tempting answer, since any three flips are equally likely to match either pattern.)',
     wrong: '1/2',
   },
+  // Characters with a story: a kid fills a jar by copying balls (Polya urn). Never shows the count 50 as a label.
+  'urn-fifty': {
+    number: 37,
+    name: 'The jar that copies itself',
+    scene: 'urn',
+    topic: 'Probability',
+    total: 100,
+    lines: [
+      HOOK,
+      'A kid drops one red ball and one blue ball into a jar.',
+      'Draw one at random, then put it back with a twin of its colour.',
+      'Keep going until the jar holds a hundred balls.',
+      'What is the chance that exactly fifty are red?',
+      BYE,
+    ],
+    keys: [HOOK_KEYS, ['red', 'blue', 'jar'], ['twin', 'colour'], ['hundred', 'balls'], ['exactly', 'fifty', 'red'], []],
+    popLine: 1,
+    simLine: 2,
+    seedOk: (st) =>
+      st.n >= 3 && st.n <= 6 && !st.reds.includes(50) && st.reds.every((x) => Math.abs(x - 50) >= 6) && st.reds.some((x) => x <= 25) && st.reds.some((x) => x >= 75),
+    answer:
+      '1/99 (about 1%). Every red count from 1 to 99 is equally likely. Any one order of draws that ends with r reds and b blues has probability (r-1)! x (b-1)! / 99!, which depends only on the counts, and there are C(98, r-1) such orders, so each count gets exactly 1/99. Early draws lock in the share (a red start makes more reds), so the final split is spread out flat, not piled up near 50. (About 8% is the tempting answer: the bell curve of fair coin flips.)',
+    wrong: 'about 8%',
+  },
+
 };
 
 // Refined repeats of the reels that got the most views: same puzzle and answer, a hook about the
