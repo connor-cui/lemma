@@ -1106,7 +1106,7 @@ function urn(P, T, r) {
     COLS = 10,
     SPN = 36,
     JX = 360,
-    JB = 892;
+    JB = 822;
   const slot = (k) => [JX + 18 + (k % COLS) * SPN, JB - 18 - Math.floor(k / COLS) * SPN];
   const t0 = simStart(P, T);
   const runs = [];
@@ -1136,11 +1136,11 @@ function urn(P, T, r) {
     sfx.push([e, 1046.5, 0.07, 6], [e + 0.08, 1318.5, 0.05, 6]);
   }
   const balls = [...Array(TOTAL)].map((_, k) => `<circle class="ub" id="ub${k}" r="15" cx="${slot(k)[0]}" cy="${slot(k)[1]}"/>`).join('');
-  const bars = [...Array(6)].map((_, i) => `<g id="bar${i}" opacity="0"><rect class="ured" id="br${i}" x="240" y="${1010 + i * 56}" width="0" height="34" rx="6"/><rect class="ublue" id="bb${i}" x="240" y="${1010 + i * 56}" width="0" height="34" rx="6"/></g>`).join('');
+  const bars = [...Array(6)].map((_, i) => `<g id="bar${i}" opacity="0"><rect class="ured" id="br${i}" x="240" y="${885 + i * 24}" width="0" height="16" rx="4"/><rect class="ublue" id="bb${i}" x="240" y="${885 + i * 24}" width="0" height="16" rx="4"/></g>`).join('');
   const popAt = T.cold ? -1 : T.popAt;
   return {
-    html: `<svg class="urn" viewBox="0 0 1080 1920" width="1080" height="1920"><g id="kid" transform="translate(190 790) scale(1.05)">${PERSON('', 'kidp')}</g>
-<path class="jar" d="M ${JX - 10} 470 L ${JX - 10} ${JB + 10} L ${JX + 380} ${JB + 10} L ${JX + 380} 470"/>${balls}${bars}</svg>`,
+    html: `<svg class="urn" viewBox="0 0 1080 1920" width="1080" height="1920"><g id="kid" transform="translate(190 720) scale(1.05)">${PERSON('', 'kidp')}</g>
+<path class="jar" d="M ${JX - 10} 470 L ${JX - 10} ${JB + 10} L ${JX + 380} ${JB + 10} L ${JX + 380} 400"/>${balls}${bars}</svg>`,
     css: `.urn{position:absolute;left:0;top:0;overflow:visible}
 .person{fill:#f4f4f4}
 .jar{fill:none;stroke:#8a8a8a;stroke-width:6;stroke-linejoin:round}
