@@ -1121,13 +1121,13 @@ function urn(P, T, r) {
       a += col[k] === 0 ? 1 : 0;
       rc.push(a);
     }
-    const dur = st.n === 0 ? 4.2 : 2.6;
+    const dur = st.n === 0 ? 3.2 : 2.2;
     const end = t + dur;
-    if (end + 0.9 > simEnd(T) + 0.2) break;
+    if (end + 0.5 > simEnd(T) + 0.2) break;
     st.n++;
     st.reds.push(a);
     runs.push({ t0: r3(t), dur, col, rc, k: st.n, reds: [...st.reds] });
-    t = end + 0.9;
+    t = end + 0.7;
   }
   const sfx = [];
   for (const run of runs) {

@@ -1094,7 +1094,7 @@ export const PUZZLES = {
     popLine: 1,
     simLine: 2,
     seedOk: (st) =>
-      st.n >= 3 && st.n <= 6 && !st.reds.includes(50) && st.reds.every((x) => Math.abs(x - 50) >= 6) && st.reds.some((x) => x <= 25) && st.reds.some((x) => x >= 75),
+      st.n >= 1 && st.n <= 6 && st.reds.every((x) => Math.abs(x - 50) >= 8) && (st.n === 1 || Math.max(...st.reds) - Math.min(...st.reds) >= 30),
     answer:
       '1/99 (about 1%). Every red count from 1 to 99 is equally likely. Any one order of draws that ends with r reds and b blues has probability (r-1)! x (b-1)! / 99!, which depends only on the counts, and there are C(98, r-1) such orders, so each count gets exactly 1/99. Early draws lock in the share (a red start makes more reds), so the final split is spread out flat, not piled up near 50. (About 8% is the tempting answer: the bell curve of fair coin flips.)',
     wrong: 'about 8%',
