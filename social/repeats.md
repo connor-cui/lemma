@@ -127,3 +127,11 @@ probability stories with people on screen and a hook that raises a question a st
 read (instagram.com is not reachable from the cloud). No new repeat fits: plane-seats r4 (Jan 1) and coin-hth r3 (Dec 31)
 are already queued, and the 7-day gap keeps them out until Jan 7-8; ants-square r3 and the B cuts have no readable result,
 so the 500-view rule cannot pass. Jan 2-5: 9 am and 9 pm are open (backlog left: revolver-spin, which needs its own scene).
+
+Queued 2026-12-31 (cloud task, second run): Jan 2 9 pm `revolver-spin` (#40, new `revolver` scene: spin the cylinder or pull
+again after one click; answer pull again, 1/4 vs 1/3, tempting no difference), Jan 3 9 pm `monty-hundred` (#41, new `doors`
+scene: a hundred doors, host opens 98, switching wins 99/100, tempting fifty fifty), and Jan 5 9 am `prisoners-boxes-r2`
+(its cold-open run drew 10 likes on Dec 29, the only repeat that passes the 10-like rule; 7-day gap met). Both experiments put a
+person on screen with something at stake and cover the "bets and game theory" family. Views could not be read (instagram.com
+is not reachable from the cloud). Open for lack of qualifying puzzles: Jan 2 9 am, Jan 3 9 am, Jan 4 both, Jan 5 9 pm, Jan 6 both
+(backlog is empty; the next run needs new character puzzles).

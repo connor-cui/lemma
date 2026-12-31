@@ -1,0 +1,1 @@
+Answer: about 31% (0.3118). Each prisoner opens the box with their own number, then the box named by what they find, and so on. That walks round a cycle of the shuffle, so everyone succeeds exactly when no cycle is longer than 50. The chance of a longer one is 1/51 + ... + 1/100 = 0.688, leaving 31.2%. (Basically zero, what random guessing gives, is the tempting answer.)

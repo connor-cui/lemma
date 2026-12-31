@@ -1,0 +1,1 @@
+Answer: 99/100. Your first pick is right only 1 time in 100, and opening empty doors never changes that, because the host always leaves a car door closed unless you already hold it. So the other closed door holds the car in the other 99 cases out of 100. (Fifty fifty is the tempting answer.)

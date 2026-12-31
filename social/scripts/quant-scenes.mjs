@@ -1306,5 +1306,133 @@ function scene(t){
   };
 }
 
-export const SCENES = { dice, ants, stick, coins, plane, queue, pond, boxes, race, ladder, duel, urn, family, birthday };
+// ---------------------------------------------------------------- revolver: spin it, or pull again
+// Two cylinders side by side with the same two neighbouring bullets. The first pull was an empty click.
+// Left: spin, then pull. Right: turn one notch, then pull. Each finished run adds a dot (lime lived, red not).
+function revolver(P, T, r) {
+  const t0 = simStart(P, T),
+    DUR = 3.3;
+  const runs = [];
+  const st = { k: 0, dl: 0, dr: 0 };
+  let t = t0;
+  while (t + DUR < simEnd(T) + 0.3 && runs.length < 9) {
+    const b = 1 + Math.floor(r() * 4),
+      s = Math.floor(r() * 6);
+    const dieL = s === b || s === (b + 1) % 6 ? 1 : 0,
+      dieR = b === 1 ? 1 : 0;
+    st.k++;
+    st.dl += dieL;
+    st.dr += dieR;
+    runs.push({ t0: r3(t), b, s, dieL, dieR, k: st.k });
+    t += DUR;
+  }
+  const sfx = [];
+  for (const run of runs) {
+    sfx.push([run.t0 + 0.1, 900, 0.05, 30]);
+    for (let i = 0; i < 9; i++) sfx.push([run.t0 + 0.6 + i * 0.1, 500 + i * 15, 0.02, 40]);
+    sfx.push([run.t0 + 1.9, run.dieL ? 140 : 880, run.dieL ? 0.1 : 0.05, run.dieL ? 6 : 30]);
+    sfx.push([run.t0 + 2.0, run.dieR ? 140 : 880, run.dieR ? 0.1 : 0.05, run.dieR ? 6 : 30]);
+  }
+  const cyl = (cx, id) => {
+    const holes = [...Array(6)]
+      .map((_, i) => {
+        const a = (i * Math.PI) / 3;
+        return `<circle class="rh" id="rh${id}${i}" cx="${(Math.sin(a) * 100).toFixed(1)}" cy="${(-Math.cos(a) * 100).toFixed(1)}" r="38"/>`;
+      })
+      .join('');
+    return `<g transform="translate(${cx} 640)"><circle r="160" class="rc"/><g id="rg${id}">${holes}</g><polygon class="rm" points="-18,-186 18,-186 0,-160"/></g>
+<g transform="translate(${cx} 880) scale(0.5)">${PERSON('', 'rp' + id)}</g><text class="rl" x="${cx}" y="470" text-anchor="middle">${id ? 'PULL AGAIN' : 'SPIN FIRST'}</text><text class="rt" id="rt${id}" x="${cx}" y="660" text-anchor="middle"></text>`;
+  };
+  return {
+    html: `<svg class="rev" viewBox="0 0 1080 1920" width="1080" height="1920">${cyl(270, 0)}${cyl(810, 1)}<g id="rdots"></g></svg>`,
+    css: `.rev{position:absolute;left:0;top:0;overflow:visible}
+.person{fill:#f4f4f4}.person.hot{fill:${RED}}.person.ok{fill:${LIME}}
+.rc{fill:#161616;stroke:#777;stroke-width:8}.rh{fill:#050505;stroke:#bdbdbd;stroke-width:5}.rh.bul{fill:${RED}}
+.rm{fill:${LIME}}.rl{fill:#f4f4f4;font:800 44px sans-serif}.rt{font:900 64px sans-serif;stroke:#000;stroke-width:8px;paint-order:stroke}.rt.bad{fill:${RED}}.rt.good{fill:${LIME}}`,
+    js: `const RUNS=${JSON.stringify(runs)}, DUR=${DUR};
+const rg=[0,1].map(i=>document.getElementById('rg'+i)), rt=[0,1].map(i=>document.getElementById('rt'+i)), rp=[0,1].map(i=>document.getElementById('rp'+i));
+const rh=[0,1].map(i=>[...Array(6)].map((_,j)=>document.getElementById('rh'+i+j))), rdots=document.getElementById('rdots');
+const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+function scene(t){
+  let run=RUNS[0]; for(const x of RUNS){ if(t>=x.t0) run=x; }
+  const u=t-run.t0, fin=u>=1.9, fin2=u>=2.0;
+  const ang=[ -(720+60*run.s)*ease((u-0.6)/1.1), -60*ease((u-0.6)/0.4) ];
+  const die=[run.dieL,run.dieR];
+  [0,1].forEach(i=>{ rg[i].setAttribute('transform','rotate('+ang[i]+')');
+    for(let j=0;j<6;j++) rh[i][j].setAttribute('class','rh'+((j===run.b||j===(run.b+1)%6)?' bul':''));
+    const show=i?fin2:fin; rt[i].textContent=show?(die[i]?'BANG':'click'):(u<0.5?'click':''); rt[i].setAttribute('class','rt '+(show?(die[i]?'bad':'good'):'good'));
+    rp[i].setAttribute('class','person'+(show?(die[i]?' hot':' ok'):'')); });
+  let d='';
+  [0,1].forEach(i=>{ const n=run.k-1+(fin2?1:0); for(let q=0;q<n;q++){ const x=(i?810:270)+(q-4)*38, dd=RUNS[q]['die'+(i?'R':'L')]; d+='<circle cx="'+x+'" cy="948" r="12" fill="'+(dd?'${RED}':'${LIME}')+'"/>'; } });
+  rdots.innerHTML=d;
+  if(u>=-0.05) setSim(true,'Round <b class="bad">'+run.k+'</b>',false,'',''); else setSim(false);
+}`,
+    sfx,
+    pops: [],
+    ticks: [],
+    ok: P.seedOk(st),
+    state: st,
+  };
+}
+
+// ---------------------------------------------------------------- a hundred doors (Monty Hall)
+// A hundred doors in a grid. The player picks one (lime ring); the host opens ninety-eight empty doors; the car
+// is revealed. Each run shows which of the last two doors held it; no tally is kept.
+function doors(P, T, r) {
+  const t0 = simStart(P, T),
+    N = 100,
+    COLS = 20;
+  const runs = [];
+  const st = { k: 0 };
+  let t = t0,
+    dur = 3.6;
+  while (t + dur < simEnd(T) + 0.3 && runs.length < 6) {
+    const c = Math.floor(r() * N),
+      p = Math.floor(r() * N);
+    let q = c;
+    if (p === c) do q = Math.floor(r() * N); while (q === p);
+    const order = [...Array(N).keys()].filter((i) => i !== p && i !== q);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    st.k++;
+    runs.push({ t0: r3(t), c, p, q, order, win: q === c ? 1 : 0, k: st.k });
+    t += dur;
+    dur = 3.1;
+  }
+  const sfx = [];
+  for (const run of runs) {
+    sfx.push([run.t0 + 0.1, 700, 0.05, 20]);
+    for (let i = 0; i < 12; i++) sfx.push([run.t0 + 0.6 + i * 0.1, 400 + i * 20, 0.015, 40]);
+    sfx.push([run.t0 + 2.4, 1046.5, 0.07, 6], [run.t0 + 2.5, 1318.5, 0.05, 6]);
+  }
+  const ds = [...Array(N)]
+    .map((_, i) => `<rect class="dr" id="dr${i}" x="${44 + (i % COLS) * 50}" y="${500 + Math.floor(i / COLS) * 82}" width="40" height="64" rx="6"/>`)
+    .join('');
+  return {
+    html: `<svg class="drs" viewBox="0 0 1080 1920" width="1080" height="1920">${ds}<g transform="translate(540 960) scale(0.45)">${PERSON('', 'dp')}</g></svg>`,
+    css: `.drs{position:absolute;left:0;top:0;overflow:visible}
+.person{fill:#f4f4f4}.dr{fill:#7a5a2c;stroke:#2a1d0c;stroke-width:3}.dr.open{fill:#1a1a1a;stroke:#2a2a2a}
+.dr.pick{stroke:${LIME};stroke-width:7;fill:#9b7a40}.dr.other{stroke:#f4f4f4;stroke-width:7;fill:#9b7a40}.dr.car{fill:${LIME};stroke:${LIME}}`,
+    js: `const RUNS=${JSON.stringify(runs)}, N=${N};
+const drs=[...Array(N)].map((_,i)=>document.getElementById('dr'+i));
+function scene(t){
+  let run=RUNS[0]; for(const x of RUNS){ if(t>=x.t0) run=x; }
+  const u=t-run.t0, opened=Math.max(0,Math.min(98,Math.floor((u-0.6)/0.0116))), rev=u>=2.4;
+  const op=new Set(run.order.slice(0,opened));
+  for(let i=0;i<N;i++){ let c='dr';
+    if(op.has(i)) c+=' open'; else if(u>=0.3&&i===run.p) c+=' pick'; else if(opened>=98&&i===run.q) c+=' other';
+    if(rev&&i===run.c) c+=' car'; drs[i].setAttribute('class',c); }
+  if(u>=-0.05) setSim(true, rev?(run.win?'Switching wins the car':'Staying wins the car'):'Doors opened: <b class="bad">'+opened+'</b>', rev&&run.win, '', ''); else setSim(false);
+}`,
+    sfx,
+    pops: [],
+    ticks: [],
+    ok: P.seedOk(st),
+    state: st,
+  };
+}
+
+export const SCENES = { dice, ants, stick, coins, plane, queue, pond, boxes, race, ladder, duel, urn, family, birthday, revolver, doors };
 export { esc };

@@ -1,0 +1,20 @@
+{
+  "status": "approved",
+  "title": "A hundred prisoners (refined repeat)",
+  "type": "reel",
+  "format": "quant-puzzle-reel",
+  "slot": "popular",
+  "ab_version": "refined repeat (cold open)",
+  "puzzle": "prisoners-boxes",
+  "answer": "about 31%",
+  "tempting_wrong_answer": "basically zero",
+  "scheduled": "2027-01-05T09:00:00-05:00",
+  "alt_text": "Quant interview puzzle reel: a hundred numbered boxes and a queue of prisoners, one following a chain of boxes to find their own number, run after run. Ends on the Lemma Math logo and link.",
+  "answer_shown_in_media": false,
+  "pinned_comment": "pinned_comment.txt",
+  "baked_audio": "AI voiceover (edge-tts en-US-ChristopherNeural, pitch -4Hz), original calm music from social/scripts/music.mjs, synthesized sound effects. No third-party audio.",
+  "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
+  "approval": "Owner, 2026-12-15: two posts a day, one a refined repeat of a popular reel, one an experiment. Cloud task, 2026-12-31.",
+  "source": "popular-repeat",
+  "quant": "prisoners-boxes-r2"
+}
