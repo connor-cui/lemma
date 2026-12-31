@@ -1,0 +1,1 @@
+Answer: 13/27 (about 48%). Two children, each a boy or girl born on one of 7 weekdays, give 14 x 14 = 196 equally likely families. Families with at least one Tuesday boy: 14 + 14 - 1 = 27. Of those, both are boys in 7 + 7 - 1 = 13. So 13/27. Without the weekday the same count gives 1/3, and every extra detail pushes the answer toward 1/2. (1/3 and 1/2 are the tempting answers.)

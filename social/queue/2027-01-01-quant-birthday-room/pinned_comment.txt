@@ -1,0 +1,1 @@
+Answer: 23 people (the chance of a match is 50.7% with 23, and 47.6% with 22). Count the ways to avoid a match instead: the chance that n people all have different birthdays is 365/365 x 364/365 x ... x (365-n+1)/365. At n = 23 that falls to 49.3%. The reason is that 23 people form 253 pairs, and each pair is a chance for a match. (About 183, half of 365, is the tempting answer.)
