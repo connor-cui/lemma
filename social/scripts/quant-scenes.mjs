@@ -1194,14 +1194,14 @@ function family(P, T, r) {
   }
   const sfx = fams.filter((f) => f.hit).map((f, i) => [f.t, 760 + (i % 6) * 70, 0.04, 28]);
   const blocks = [...Array(MAXH)]
-    .map((_, j) => `<rect class="fb" id="fb${j}" x="${150 + (j % 13) * 64}" y="${980 + Math.floor(j / 13) * 64}" width="54" height="54" rx="10" opacity="0"/>`)
+    .map((_, j) => `<rect class="fb" id="fb${j}" x="${150 + (j % 13) * 64}" y="${830 + Math.floor(j / 13) * 58}" width="50" height="50" rx="10" opacity="0"/>`)
     .join('');
   const tag = (x, id) =>
-    `<rect class="ftag" id="ft${id}" x="${x}" y="760" width="330" height="130" rx="26"/><text class="ftxt" id="fx${id}" x="${x + 165}" y="842" text-anchor="middle">Boy Tue</text>`;
+    `<rect class="ftag" id="ft${id}" x="${x}" y="665" width="330" height="130" rx="26"/><text class="ftxt" id="fx${id}" x="${x + 165}" y="747" text-anchor="middle">Boy Tue</text>`;
   return {
     html: `<svg class="fam" viewBox="0 0 1080 1920" width="1080" height="1920">
-<g transform="translate(330 610) scale(1.1)">${PERSON()}</g><g transform="translate(750 610) scale(1.1)">${PERSON()}</g>
-<text class="fq" x="330" y="500" text-anchor="middle">?</text><text class="fq" x="750" y="500" text-anchor="middle">?</text>
+<g transform="translate(330 520) scale(1.1)">${PERSON()}</g><g transform="translate(750 520) scale(1.1)">${PERSON()}</g>
+<text class="fq" x="330" y="410" text-anchor="middle">?</text><text class="fq" x="750" y="410" text-anchor="middle">?</text>
 ${tag(150, 0)}${tag(600, 1)}${blocks}</svg>`,
     css: `.fam{position:absolute;left:0;top:0;overflow:visible}
 .person{fill:#f4f4f4}.fq{fill:#8a8a8a;font:700 64px sans-serif}
