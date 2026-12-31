@@ -110,3 +110,11 @@ a hundred; answer 1/99, tempting wrong answer about 8%). Tests a character puzzl
 flat rather than bell-shaped. Views could not be read (instagram.com blocked from the cloud), so no repeat was
 added beyond coin-hth r3 (Dec 31) and plane-seats r4 (Jan 1). Open from Dec 31 9 pm to Jan 5: experiments
 (backlog left: revolver-spin, tuesday-boy, each needs its own scene) and repeats once views are readable.
+
+Queued 2026-12-31 (cloud task): Dec 31 9 pm `tuesday-boy` (#38, new `family` scene: a mother of two says one is a boy
+born on a Tuesday; answer 13/27, tempting 1/3 or 1/2) and Jan 1 9 pm `birthday-room` (#39, new `birthday` scene:
+strangers walk in one at a time until two share a birthday; answer 23, tempting about 183). Both test classic
+probability stories with people on screen and a hook that raises a question a stranger can follow. Views could not be
+read (instagram.com is not reachable from the cloud). No new repeat fits: plane-seats r4 (Jan 1) and coin-hth r3 (Dec 31)
+are already queued, and the 7-day gap keeps them out until Jan 7-8; ants-square r3 and the B cuts have no readable result,
+so the 500-view rule cannot pass. Jan 2-5: 9 am and 9 pm are open (backlog left: revolver-spin, which needs its own scene).

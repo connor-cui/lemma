@@ -1166,5 +1166,145 @@ function scene(t){
   };
 }
 
-export const SCENES = { dice, ants, stick, coins, plane, queue, pond, boxes, race, ladder, duel, urn };
+// ---------------------------------------------------------------- a mother of two, one boy born on a Tuesday
+// Two pictogram children stay hidden behind "?". Families (two children, each a boy or girl born on a random
+// weekday) flash past; a family with at least one Tuesday boy lands in the pile (lime block if both are boys,
+// grey if not). The pile and the number of families checked are shown, never the share.
+function family(P, T, r) {
+  const t0 = simStart(P, T),
+    STEP = 0.12,
+    MAXH = 26;
+  const fams = [];
+  const st = { n: 0, k: 0, b: 0 };
+  const hits = [];
+  let t = t0;
+  while (t + STEP < simEnd(T) && hits.length < MAXH) {
+    const a = [r() < 0.5 ? 1 : 0, Math.floor(r() * 7)],
+      c = [r() < 0.5 ? 1 : 0, Math.floor(r() * 7)];
+    const hit = (a[0] && a[1] === 1) || (c[0] && c[1] === 1) ? 1 : 0;
+    const both = a[0] && c[0] ? 1 : 0;
+    st.n++;
+    if (hit) {
+      hits.push(fams.length);
+      st.k++;
+      st.b += both;
+    }
+    fams.push({ t: r3(t), a, c, hit, both });
+    t += STEP;
+  }
+  const sfx = fams.filter((f) => f.hit).map((f, i) => [f.t, 760 + (i % 6) * 70, 0.04, 28]);
+  const blocks = [...Array(MAXH)]
+    .map((_, j) => `<rect class="fb" id="fb${j}" x="${150 + (j % 13) * 64}" y="${980 + Math.floor(j / 13) * 64}" width="54" height="54" rx="10" opacity="0"/>`)
+    .join('');
+  const tag = (x, id) =>
+    `<rect class="ftag" id="ft${id}" x="${x}" y="760" width="330" height="130" rx="26"/><text class="ftxt" id="fx${id}" x="${x + 165}" y="842" text-anchor="middle">Boy Tue</text>`;
+  return {
+    html: `<svg class="fam" viewBox="0 0 1080 1920" width="1080" height="1920">
+<g transform="translate(330 610) scale(1.1)">${PERSON()}</g><g transform="translate(750 610) scale(1.1)">${PERSON()}</g>
+<text class="fq" x="330" y="500" text-anchor="middle">?</text><text class="fq" x="750" y="500" text-anchor="middle">?</text>
+${tag(150, 0)}${tag(600, 1)}${blocks}</svg>`,
+    css: `.fam{position:absolute;left:0;top:0;overflow:visible}
+.person{fill:#f4f4f4}.fq{fill:#8a8a8a;font:700 64px sans-serif}
+.ftag{fill:#161616;stroke:#444;stroke-width:5}.ftxt{font:700 54px sans-serif;fill:#f4f4f4}
+.fb{fill:#6b6b6b}.fb.lime{fill:${LIME}}`,
+    js: `const FAMS=${JSON.stringify(fams)}, HITS=${JSON.stringify(hits)}, DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const fts=[0,1].map(i=>document.getElementById('ft'+i)), fxs=[0,1].map(i=>document.getElementById('fx'+i));
+const fbs=[...Array(${MAXH})].map((_,j)=>document.getElementById('fb'+j));
+function scene(t){
+  const i=Math.floor((t-FAMS[0].t)/${STEP}), idx=Math.max(0,Math.min(FAMS.length-1,i)), f=FAMS[idx], on=i>=0;
+  [f.a,f.c].forEach((k,j)=>{ const tue=k[0]&&k[1]===1; fxs[j].textContent=(k[0]?'Boy ':'Girl ')+DAYS[k[1]]; fxs[j].style.fill=tue?'${LIME}':(k[0]?'#4d8dff':'#ff7ab8'); fts[j].style.stroke=tue?'${LIME}':'#444'; fts[j].style.opacity=on?1:0; fxs[j].style.opacity=on?1:0; });
+  let k=0; HITS.forEach((h,j)=>{ const shown=i>=h; if(shown) k++; fbs[j].setAttribute('opacity',shown?1:0); fbs[j].setAttribute('class','fb'+(FAMS[h].both?' lime':'')); });
+  if(on) setSim(true, 'Families with a Tuesday boy: <b class="bad">'+k+'</b>', false, '', 'families checked: '+Math.min(idx+1,FAMS.length)); else setSim(false);
+}`,
+    sfx,
+    pops: [],
+    ticks: [],
+    ok: P.seedOk(st),
+    state: st,
+  };
+}
+
+// ---------------------------------------------------------------- strangers walking into a room (birthday match)
+// People enter a room one at a time, each wearing a random birthday. The run stops at the first two who share
+// a day (both turn red); the room empties and a new one starts. Only the room sizes so far are listed.
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MDAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const dayLabel = (d) => {
+  let m = 0;
+  while (d >= MDAYS[m]) d -= MDAYS[m++];
+  return MONTHS[m] + ' ' + (d + 1);
+};
+function birthday(P, T, r) {
+  const MAXN = 48,
+    COLS = 8,
+    CW = 120,
+    L = 60,
+    TOP = 450,
+    RH = 108;
+  const pos = (i) => [L + CW / 2 + (i % COLS) * CW, TOP + Math.floor(i / COLS) * RH];
+  const t0 = simStart(P, T);
+  const runs = [];
+  const st = { n: 0, lens: [] };
+  let t = t0;
+  while (true) {
+    let days, first, last;
+    do {
+      days = [];
+      const seen = new Map();
+      first = -1;
+      for (let i = 0; i < MAXN && first < 0; i++) {
+        const d = Math.floor(r() * 365);
+        days.push(d);
+        if (seen.has(d)) {
+          first = seen.get(d);
+          last = i;
+        } else seen.set(d, i);
+      }
+    } while (first < 0);
+    const step = runs.length === 0 ? 0.2 : 0.14,
+      len = last + 1,
+      dur = len * step + 1.1;
+    if (t + dur > simEnd(T) + 0.2) break;
+    st.n++;
+    st.lens.push(len);
+    runs.push({ t0: r3(t), step, len, dur: r3(dur), first, last, days: days.map(dayLabel), k: st.n, lens: [...st.lens] });
+    t += dur + 0.2;
+  }
+  const sfx = [];
+  for (const run of runs) {
+    for (let i = 0; i < run.len; i++) sfx.push([run.t0 + i * run.step, 620 + (i % 8) * 25, 0.018, 40]);
+    const e = run.t0 + run.len * run.step;
+    sfx.push([e, 1046.5, 0.07, 6], [e + 0.08, 1318.5, 0.05, 6]);
+  }
+  const ppl = [...Array(MAXN)]
+    .map((_, i) => {
+      const [x, y] = pos(i);
+      return `<g transform="translate(${x} ${y}) scale(0.6)">${PERSON("", "bp" + i)}</g><text class="btx" id="bt${i}" x="${x}" y="${y + 56}" text-anchor="middle"></text>`;
+    })
+    .join('');
+  return {
+    html: `<svg class="bday" viewBox="0 0 1080 1920" width="1080" height="1920">${ppl}</svg>`,
+    css: `.bday{position:absolute;left:0;top:0;overflow:visible}
+.person{fill:#f4f4f4}.person.hot{fill:${RED}}
+.btx{font:600 22px sans-serif;fill:#bdbdbd}.btx.hot{fill:${RED};font-weight:800}`,
+    js: `const RUNS=${JSON.stringify(runs)}, MAXN=${MAXN};
+const bps=[...Array(MAXN)].map((_,i)=>document.getElementById('bp'+i)), bts=[...Array(MAXN)].map((_,i)=>document.getElementById('bt'+i));
+function scene(t){
+  let run=RUNS[0]; for(const x of RUNS){ if(t>=x.t0) run=x; }
+  const u=t-run.t0, shown=u<0?0:Math.min(run.len,Math.floor(u/run.step)+1), fin=u>=(run.len-1)*run.step+0.25;
+  for(let i=0;i<MAXN;i++){ const on=i<shown; const e=bps[i], tx=bts[i];
+    const pop=on?back((u-i*run.step)/0.2):0; e.style.opacity=on?1:0; e.style.transform='scale('+(0.6+0.4*Math.min(1,pop))+')';
+    const hot=fin&&(i===run.first||i===run.last); e.setAttribute('class','person'+(hot?' hot':'')); tx.textContent=on?run.days[i]:''; tx.setAttribute('class','btx'+(hot?' hot':'')); }
+  const prior=run.lens.slice(0,fin?run.k:run.k-1);
+  if(u>=-0.05) setSim(true, fin?'First match at person <b class="hit">'+run.len+'</b>':'People in the room: <b class="bad">'+shown+'</b>', fin, '', prior.length?'earlier rooms: '+prior.join(', '):''); else setSim(false);
+}`,
+    sfx,
+    pops: [],
+    ticks: [],
+    ok: P.seedOk(st),
+    state: st,
+  };
+}
+
+export const SCENES = { dice, ants, stick, coins, plane, queue, pond, boxes, race, ladder, duel, urn, family, birthday };
 export { esc };

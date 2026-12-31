@@ -1100,6 +1100,48 @@ export const PUZZLES = {
       '1/99 (about 1%). Every red count from 1 to 99 is equally likely. Any one order of draws that ends with r reds and b blues has probability (r-1)! x (b-1)! / 99!, which depends only on the counts, and there are C(98, r-1) such orders, so each count gets exactly 1/99. Early draws lock in the share (a red start makes more reds), so the final split is spread out flat, not piled up near 50. (About 8% is the tempting answer: the bell curve of fair coin flips.)',
     wrong: 'about 8%',
   },
+  'tuesday-boy': {
+    number: 38,
+    name: 'Born on a Tuesday',
+    scene: 'family',
+    topic: 'Probability',
+    lines: [
+      'Why would the weekday a boy was born change his sibling\'s odds?',
+      'A mother has two children, and says one is a boy born on a Tuesday.',
+      'Every family is equally likely, boy or girl, any weekday.',
+      'Most people say one third, or one half.',
+      'What is the chance that both children are boys?',
+      BYE,
+    ],
+    keys: [['weekday', 'boy', 'born'], ['boy', 'born', 'Tuesday'], ['equally', 'likely'], ['one', 'third', 'one', 'half'], ['both', 'boys'], []],
+    popLine: 1,
+    simLine: 2,
+    seedOk: (st) => st.k >= 8 && st.b !== Math.round((st.k * 13) / 27) && st.b !== Math.round(st.k / 3) && st.b !== Math.round(st.k / 2),
+    answer:
+      '13/27 (about 48%). Two children, each a boy or girl born on one of 7 weekdays, give 14 x 14 = 196 equally likely families. Families with at least one Tuesday boy: 14 + 14 - 1 = 27. Of those, both are boys in 7 + 7 - 1 = 13. So 13/27. Without the weekday the same count gives 1/3, and every extra detail pushes the answer toward 1/2. (1/3 and 1/2 are the tempting answers.)',
+    wrong: '1/3 or 1/2',
+  },
+  'birthday-room': {
+    number: 39,
+    name: 'The birthday room',
+    scene: 'birthday',
+    topic: 'Probability',
+    lines: [
+      'How many strangers must walk into a room before two share a birthday?',
+      'People walk in one at a time and call out their birthday.',
+      'Ignore leap years, and every day is equally likely.',
+      'Most people say about a hundred and eighty.',
+      'What is the smallest crowd that makes a match more likely than not?',
+      BYE,
+    ],
+    keys: [['strangers', 'share', 'birthday'], ['one', 'at', 'a', 'time'], ['equally', 'likely'], ['hundred', 'eighty'], ['smallest', 'crowd'], []],
+    popLine: 1,
+    simLine: 2,
+    seedOk: (st) => st.n >= 2 && st.lens.every((l) => l < 21 || l > 25) && Math.min(...st.lens) < 20,
+    answer:
+      '23 people (the chance of a match is 50.7% with 23, and 47.6% with 22). Count the ways to avoid a match instead: the chance that n people all have different birthdays is 365/365 x 364/365 x ... x (365-n+1)/365. At n = 23 that falls to 49.3%. The reason is that 23 people form 253 pairs, and each pair is a chance for a match. (About 183, half of 365, is the tempting answer.)',
+    wrong: 'about 183',
+  },
 
 };
 
