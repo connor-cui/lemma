@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "published",
   "title": "The jar that copies itself",
   "type": "reel",
   "format": "quant-puzzle-reel",
@@ -16,5 +16,10 @@
   "ai_label": "The voice is AI. The caption says AI voiceover; the owner turns on the AI label in the app after posting if Edit offers it.",
   "approval": "Owner, 2026-12-15: two posts a day, one a refined repeat of a popular reel, one an experiment. Cloud task, 2026-12-30.",
   "source": "cloud-experiment",
-  "quant": "urn-fifty"
+  "quant": "urn-fifty",
+  "published_at": "2026-12-31T23:28:43+0000",
+  "media_id": "18138264481701110",
+  "permalink": "https://www.instagram.com/reel/DhoaEwsBsG8/",
+  "comment_id": "18125645014984050",
+  "comment_pinned": false
 }
