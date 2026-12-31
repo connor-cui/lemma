@@ -1,0 +1,1 @@
+Answer: pull again. Spinning is fatal 1/3 of the time (2 loaded chambers out of 6), pulling again only 1/4. Your first click showed that chamber was empty, so the two side-by-side bullets sit in the other 5 slots: 4 equally likely positions, and only one puts a bullet in the very next chamber. (No difference, 1/3 each way, is the tempting answer.)

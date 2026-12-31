@@ -1143,6 +1143,49 @@ export const PUZZLES = {
     wrong: 'about 183',
   },
 
+  'revolver-spin': {
+    number: 40,
+    name: 'Spin it or pull it',
+    scene: 'revolver',
+    topic: 'Probability',
+    lines: [
+      'You just survived one click of a two-bullet revolver, so what now?',
+      'It has six chambers, and the two bullets sit side by side.',
+      'Do you spin the cylinder first, or just pull the trigger again?',
+      'Most people say it makes no difference.',
+      'Which choice gives you better odds of living?',
+      BYE,
+    ],
+    keys: [['survived', 'revolver'], ['six', 'chambers', 'two', 'bullets'], ['spin', 'pull', 'again'], ['no', 'difference'], ['better', 'odds']  , []],
+    popLine: 1,
+    simLine: 2,
+    seedOk: (st) => st.k >= 5 && st.dr >= 1 && st.dl !== st.dr && st.dl * 3 !== st.dr * 4,
+    answer:
+      'Just pull again: spinning is fatal 1/3 of the time, pulling again only 1/4. A spin lands on any of 6 chambers, 2 of them loaded: 1/3. But your first click showed that chamber was empty, so the loaded pair sits somewhere in the other 5 slots, side by side. That leaves 4 equally likely positions, and only one of them puts a bullet in the very next chamber: 1/4. (No difference, 1/3 each way, is the tempting answer.)',
+    wrong: 'no difference',
+  },
+  'monty-hundred': {
+    number: 41,
+    name: 'A hundred doors',
+    scene: 'doors',
+    topic: 'Probability',
+    lines: [
+      'Would you swap doors after a host opens ninety-eight of them?',
+      'A hundred doors hide one car, and you pick one door.',
+      'The host knows where it is, and opens ninety-eight empty doors.',
+      'Most people say it is fifty fifty now.',
+      'What is the chance that switching wins the car?',
+      BYE,
+    ],
+    keys: [['swap', 'doors', 'ninety-eight'], ['hundred', 'doors', 'car'], ['host', 'knows', 'empty'], ['fifty', 'fifty'], ['switching', 'wins']  , []],
+    popLine: 1,
+    simLine: 2,
+    seedOk: (st) => st.k >= 2,
+    answer:
+      '99/100. Your first pick is right only 1 time in 100, and that never changes, because the host always leaves a car door closed unless you already hold it. So the other closed door holds the car in the other 99 cases out of 100. Switching wins 99% of the time. (Fifty fifty is the tempting answer.)',
+    wrong: 'fifty fifty',
+  },
+
 };
 
 // Refined repeats of the reels that got the most views: same puzzle and answer, a hook about the
@@ -1174,3 +1217,4 @@ repeat('ants-triangle', 'Three ants on a triangle pick a direction at random, so
 repeat('broken-stick', 'Break a stick at two random spots and hope for a triangle.', ['break', 'stick', 'triangle'], 'r4');
 repeat('coin-hth', 'Flip a coin until you see heads, tails, heads: how many flips will it take?', ['how', 'many', 'flips'], 'r3');
 repeat('plane-seats', 'A full flight and one lost boarding pass: who ends up in the wrong seat?', ['full', 'flight', 'wrong', 'seat'], 'r4');
+repeat('prisoners-boxes', 'Can a hundred prisoners all escape if they only get fifty boxes each?', ['hundred', 'prisoners', 'escape']);
