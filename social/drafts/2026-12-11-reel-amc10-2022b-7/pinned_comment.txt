@@ -1,0 +1,5 @@
+Answer: (B) 8
+The roots r and s are distinct integers with r*s = 36.
+Unordered pairs: (1,36), (2,18), (3,12), (4,9) and the same four negated; (6,6) is out because the roots must differ.
+Each pair gives a different k = -(r+s), so there are 8 values.
+Did you get it? More like this: link in bio
