@@ -130,7 +130,8 @@ body{position:relative;font-family:KaTeX_Main,serif}
 .sim b{color:#fff;font-size:44px;font-variant-numeric:tabular-nums;min-width:56px}
 .sim b.hit{color:${LIME}}
 .sim i{font-style:normal;color:${LIME};font-weight:700}
-.sim .r{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sim .r{margin-left:auto;font-variant-numeric:tabular-nums}
+.sim span{white-space:nowrap}
 .sim b.bad{color:${RED}}
 .sim .dim{color:#8a8a8a}
 ${S.css}
@@ -203,7 +204,7 @@ function introAt(t){
 }
 const sim=document.getElementById('sim'), simL=document.getElementById('simL'), okEl=document.getElementById('ok'), runsEl=document.getElementById('runs');
 // The cold open runs the puzzle from frame 0, so run lists get long: keep the last three on one line.
-function lastRuns(r){ const i=r.indexOf(': '); if(i<0) return r; const xs=r.slice(i+2).split(', '); return xs.length>3 ? r.slice(0,i+2)+'&hellip; '+xs.slice(-3).join(', ') : r; }
+function lastRuns(r){ const i=r.indexOf(': '); if(i<0) return r; const xs=r.slice(i+2).split(', '); return xs.length>3 ? r.slice(0,i+2)+xs.slice(-3).join(', ') : r; }
 function setSim(on,l,hit,ok,r){ sim.style.opacity=on?1:0; if(!on) return; simL.innerHTML=l; okEl.textContent=ok||''; runsEl.innerHTML=lastRuns(r||''); }
 ${S.js}
 window.frame=(t)=>{
