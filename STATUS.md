@@ -1,8 +1,8 @@
 ---
 state: active
-updated: 2026-12-26
-waiting_on_me: "In the Instagram app: check Settings > Account Status for reels that can't be recommended, turn on the AI label where Edit offers it, pin each answer comment"
-next: "Sunday Social run fills Dec 27-29 at 9 pm with new character puzzles under the new rules in social/repeats.md; re-read views on Dec 28"
+updated: 2026-12-31
+waiting_on_me: "Run ops/publisher-trigger/renew-token.ps1 and paste a new GitHub token (the hourly post trigger's token expired Dec 27, so posts go out every 6-10 hours at random times); in the Instagram app: Account Status check, AI label, pin answers, update the stale bio"
+next: "Social routine fills the empty slots under the hook, cover and format rules; compare cold-open and logo-intro reels once views are readable"
 ---
 
 # Lemma status
@@ -38,3 +38,4 @@ next: "Sunday Social run fills Dec 27-29 at 9 pm with new character puzzles unde
 - 2026-12-26 (Lead, owner asked why reels slumped): from Dec 20 every 9 pm experiment was a coin-pattern or penguin-bet variant and all six stalled at 37-177 views; third runs of broken-stick and coin-hhhh stalled too; only repeats of character puzzles broke out (ants-square r2 1,272, plane-seats r3 1,229, coin-hth r2 803). PR #104: frog-last-pad B (Dec 26), prisoners-boxes B (Dec 28) and ticket-queue B (Dec 29) take the 9 am slots; six weak reels moved to social/shelved/quant-held/; new rules in social/repeats.md and the format spec (character puzzles, hooks a stranger understands, stricter repeats). Merged 8:07 am ET with the owner's OK; the Sunday Social routine's prompt now points at the new rules. Dec 27-29 9 pm are open for the Sunday Social run.
 - 2026-12-27 (Social cloud run): queued Dec 27 9 pm experiment three-way-duel (#36, new scene duel) and 9 am repeats coin-hth-r3 (Dec 31), plane-seats-r4 (Jan 1). Dec 30 9 am and Jan 2 have no repeat that passes the 500-view and 7-day rules; Dec 28-Jan 1 9 pm experiments are open (no more existing-scene character puzzles). Queue has gaps, runs through Jan 1 9 am ET.
 - 2026-12-30 (Social cloud run): queued Dec 30 9 pm experiment urn-fifty (#37, new scene urn, a kid fills a jar by copying balls; tests a character puzzle with a flat 1/99 answer). Instagram views unreadable from the cloud (host blocked), so no new repeat was added: none qualifies (plane-seats r4 Jan 1 and coin-hth r3 Dec 31 are already queued; ants-square r3 views unknown). Dec 31-Jan 5 9 pm experiments and Jan 2-5 9 am repeats stay open (no existing-scene character puzzle left; one new scene per run).
+- 2026-12-31 (Lead, owner's hook/cover/format guidelines): new reels open cold (puzzle moving from frame 0) with a puzzle-specific hook, a mid-reel line naming the tempting wrong answer, 20-35 s, and an end card pointing at tomorrow's puzzle; rules in social/repeats.md, routine prompt updated (two new scenes a run). urn-fifty re-rendered that way. Found the hourly publish trigger dead since Dec 27 (expired token): renew-token.ps1 for the owner.
