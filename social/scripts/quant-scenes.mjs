@@ -1349,22 +1349,22 @@ function revolver(P, T, r) {
 .person{fill:#f4f4f4}.person.hot{fill:${RED}}.person.ok{fill:${LIME}}
 .rc{fill:#161616;stroke:#777;stroke-width:8}.rh{fill:#050505;stroke:#bdbdbd;stroke-width:5}.rh.bul{fill:${RED}}
 .rm{fill:${LIME}}.rl{fill:#f4f4f4;font:800 44px sans-serif}.rt{font:900 64px sans-serif;stroke:#000;stroke-width:8px;paint-order:stroke}.rt.bad{fill:${RED}}.rt.good{fill:${LIME}}`,
-    js: `const RUNS=${JSON.stringify(runs)}, DUR=${DUR};
-const rg=[0,1].map(i=>document.getElementById('rg'+i)), rt=[0,1].map(i=>document.getElementById('rt'+i)), rp=[0,1].map(i=>document.getElementById('rp'+i));
-const rh=[0,1].map(i=>[...Array(6)].map((_,j)=>document.getElementById('rh'+i+j))), rdots=document.getElementById('rdots');
-const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+    js: `const RVR=${JSON.stringify(runs)}, RVD=${DUR};
+const rvg=[0,1].map(i=>document.getElementById('rg'+i)), rvt=[0,1].map(i=>document.getElementById('rt'+i)), rvp=[0,1].map(i=>document.getElementById('rp'+i));
+const rvh=[0,1].map(i=>[...Array(6)].map((_,j)=>document.getElementById('rh'+i+j))), rvdots=document.getElementById('rdots');
+const rvease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
 function scene(t){
-  let run=RUNS[0]; for(const x of RUNS){ if(t>=x.t0) run=x; }
+  let run=RVR[0]; for(const x of RVR){ if(t>=x.t0) run=x; }
   const u=t-run.t0, fin=u>=1.9, fin2=u>=2.0;
-  const ang=[ -(720+60*run.s)*ease((u-0.6)/1.1), -60*ease((u-0.6)/0.4) ];
+  const ang=[ -(720+60*run.s)*rvease((u-0.6)/1.1), -60*rvease((u-0.6)/0.4) ];
   const die=[run.dieL,run.dieR];
-  [0,1].forEach(i=>{ rg[i].setAttribute('transform','rotate('+ang[i]+')');
-    for(let j=0;j<6;j++) rh[i][j].setAttribute('class','rh'+((j===run.b||j===(run.b+1)%6)?' bul':''));
-    const show=i?fin2:fin; rt[i].textContent=show?(die[i]?'BANG':'click'):(u<0.5?'click':''); rt[i].setAttribute('class','rt '+(show?(die[i]?'bad':'good'):'good'));
-    rp[i].setAttribute('class','person'+(show?(die[i]?' hot':' ok'):'')); });
+  [0,1].forEach(i=>{ rvg[i].setAttribute('transform','rotate('+ang[i]+')');
+    for(let j=0;j<6;j++) rvh[i][j].setAttribute('class','rh'+((j===run.b||j===(run.b+1)%6)?' bul':''));
+    const show=i?fin2:fin; rvt[i].textContent=show?(die[i]?'BANG':'click'):(u<0.5?'click':''); rvt[i].setAttribute('class','rt '+(show?(die[i]?'bad':'good'):'good'));
+    rvp[i].setAttribute('class','person'+(show?(die[i]?' hot':' ok'):'')); });
   let d='';
-  [0,1].forEach(i=>{ const n=run.k-1+(fin2?1:0); for(let q=0;q<n;q++){ const x=(i?810:270)+(q-4)*38, dd=RUNS[q]['die'+(i?'R':'L')]; d+='<circle cx="'+x+'" cy="948" r="12" fill="'+(dd?'${RED}':'${LIME}')+'"/>'; } });
-  rdots.innerHTML=d;
+  [0,1].forEach(i=>{ const n=run.k-1+(fin2?1:0); for(let q=0;q<n;q++){ const x=(i?810:270)+(q-4)*38, dd=RVR[q]['die'+(i?'R':'L')]; d+='<circle cx="'+x+'" cy="948" r="12" fill="'+(dd?'${RED}':'${LIME}')+'"/>'; } });
+  rvdots.innerHTML=d;
   if(u>=-0.05) setSim(true,'Round <b class="bad">'+run.k+'</b>',false,'',''); else setSim(false);
 }`,
     sfx,
