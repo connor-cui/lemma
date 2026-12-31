@@ -26,6 +26,31 @@ Repeats (9 am):
 - A repeat that stalls under 300 views retires that puzzle for 21 days.
 - Use the spare B cuts (cold open) of puzzles that did well before rendering a new cut.
 
+## Hook, cover and format (owner's guidelines, 2026-12-31)
+
+The owner sent a creator's checklist (hook and cover, retention skeleton, niche) to use where it fits.
+What fits our reels:
+- The stop. Every reel opens cold: the puzzle's characters already moving at frame 0 under the lime
+  header, and the first spoken line is a hook written for this puzzle, a curiosity gap a stranger can't
+  close without watching. Never the generic "Can you solve this quant interview puzzle?" (HOOK). The
+  render step opens cold unless post.json has "opening": "logo".
+- Vary the hook's mechanism through the week: a question with stakes, a bold claim, a number that sounds
+  wrong, a bet between characters. A hook never hints at the answer.
+- Cover. Instagram uses the 0.5 s frame, which is now the scene: one subject big and central from frame 0
+  (the plane, the jar, the frog), nothing competing with it.
+- Re-hook. Around the middle, one short line naming the tempting wrong answer ("Most people say half.")
+  so viewers stay for the live run. Numbers in words for the voice.
+- Ending. The owner's closing line stays; the end card now reads "Follow @lemma_math_prep for tomorrow's
+  puzzle".
+- Length 20-35 s. Cut setup lines before cutting the live run.
+- Pages like ours stall when the puzzles start to look alike (Dec 20-25). Rotate families through the
+  week: probability stories, bets and game theory, logic, geometry, expected value.
+- Skipped from the checklist: niche picking (ours is set) and AI visuals (our animation is drawn in code).
+
+Data behind the cold-open default: the Dec 26-29 cold-open spare cuts drew 8, 10 and 1 likes; the
+logo-intro reels of the same days drew 0 and 1. Every breakout of Dec 20-25 had a puzzle-specific hook
+(repeats); every experiment with the generic hook stalled.
+
 ## Views
 
 Read from the public profile on 2026-12-26 at 7 am ET (the newest 12 reels). Likes come from each

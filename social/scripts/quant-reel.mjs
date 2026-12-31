@@ -131,6 +131,7 @@ body{position:relative;font-family:KaTeX_Main,serif}
 .sim b.hit{color:${LIME}}
 .sim i{font-style:normal;color:${LIME};font-weight:700}
 .sim .r{margin-left:auto;font-variant-numeric:tabular-nums}
+.sim span{white-space:nowrap}
 .sim b.bad{color:${RED}}
 .sim .dim{color:#8a8a8a}
 ${S.css}
@@ -182,7 +183,7 @@ ${captions(P, T)}
     .join('')}</div>
   <div class="lm"><span class="w" data-at="${(T.starts.at(-1) + lmAt(T)).toFixed(3)}">Lemma Math</span></div>
   <div class="url"><span class="w" data-at="${(T.starts.at(-1) + lmAt(T) + 0.3).toFixed(3)}">lemma.math-prep.workers.dev</span></div>
-  <div class="b">Follow <b>@lemma_math_prep</b> for more</div></div>
+  <div class="b">Follow <b>@lemma_math_prep</b> for tomorrow's puzzle</div></div>
 </div>
 <script>
 const INTRO=${T.INTRO};
@@ -202,7 +203,9 @@ function introAt(t){
   intro.style.opacity=1-out; intro.style.transform='scale('+(1+push+out*0.12).toFixed(3)+')';
 }
 const sim=document.getElementById('sim'), simL=document.getElementById('simL'), okEl=document.getElementById('ok'), runsEl=document.getElementById('runs');
-function setSim(on,l,hit,ok,r){ sim.style.opacity=on?1:0; if(!on) return; simL.innerHTML=l; okEl.textContent=ok||''; runsEl.innerHTML=r||''; }
+// The cold open runs the puzzle from frame 0, so run lists get long: keep the last three on one line.
+function lastRuns(r){ const i=r.indexOf(': '); if(i<0) return r; const xs=r.slice(i+2).split(', '); return xs.length>3 ? r.slice(0,i+2)+xs.slice(-3).join(', ') : r; }
+function setSim(on,l,hit,ok,r){ sim.style.opacity=on?1:0; if(!on) return; simL.innerHTML=l; okEl.textContent=ok||''; runsEl.innerHTML=lastRuns(r||''); }
 ${S.js}
 window.frame=(t)=>{
   scene(t);

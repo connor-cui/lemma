@@ -94,6 +94,9 @@ QuantProf's proven hits are older: four elevators (reel/DY7JBsusPqo, ~1M plays, 
   views): experiments need characters on screen acting out a story with stakes (people boarding or
   queueing, ants, a frog), at most one coin, dice or penguin-pattern puzzle a week, and a first line a
   stranger understands without having seen an earlier reel. Full rules in `social/repeats.md`.
+- Opening (2026-12-31, owner's hook and format guidelines): new reels open cold with a hook written
+  for the puzzle, a mid-reel line naming the tempting wrong answer, 20-35 s. The logo intro is now
+  opt-in (`"opening": "logo"` in post.json). Details in `social/repeats.md`.
 - Every puzzle names its tempting wrong answer; the caption adds "Send this to the friend who'd say
   <wrong answer>." (sends are Meta's strongest signal for reaching non-followers).
 - Covers: ChatGPT makes the photoreal object art (social/formats/chatgpt-assist.md), Claude puts the

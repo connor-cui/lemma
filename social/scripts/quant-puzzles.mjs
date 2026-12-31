@@ -2,8 +2,9 @@
 // social/scripts/quant-scenes.mjs. Rules (social/formats/quant-puzzle-reel.md): original puzzle, one
 // trick, a one-number answer, a tempting wrong answer that splits the comments, runs live on screen.
 //
-// lines: what the voice says. Line 0 is the hook (over the logo intro, or over the moving puzzle in the
-//   cold open); the second-to-last line is the question; the last plays over the end card.
+// lines: what the voice says. Line 0 is the hook (over the moving puzzle in the cold open, or over the
+//   logo intro); the second-to-last line is the question; the last plays over the end card. New puzzles
+//   get their own one-sentence hook naming the characters and the stakes; HOOK is only for old entries.
 // keys: words to box in red, per line (consecutive key words share one box).
 // popLine: the line during which the objects pop in. simLine: when the live runs start (not cold).
 // seedOk(state): accept a random run only if it looks typical and doesn't give the answer away.
@@ -1083,14 +1084,14 @@ export const PUZZLES = {
     topic: 'Probability',
     total: 100,
     lines: [
-      HOOK,
+      'A kid keeps copying balls into a jar, so how likely is an even split?',
       'A kid drops one red ball and one blue ball into a jar.',
       'Draw one at random, then put it back with a twin of its colour.',
       'Keep going until the jar holds a hundred balls.',
       'What is the chance that exactly fifty are red?',
       BYE,
     ],
-    keys: [HOOK_KEYS, ['red', 'blue', 'jar'], ['twin', 'colour'], ['hundred', 'balls'], ['exactly', 'fifty', 'red'], []],
+    keys: [['even', 'split'], ['red', 'blue', 'jar'], ['twin', 'colour'], ['hundred', 'balls'], ['exactly', 'fifty', 'red'], []],
     popLine: 1,
     simLine: 2,
     seedOk: (st) =>
