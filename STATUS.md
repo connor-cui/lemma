@@ -1,7 +1,7 @@
 ---
 state: active
 updated: 2026-12-31
-waiting_on_me: "Run ops/publisher-trigger/renew-token.ps1 and paste a new GitHub token (the hourly post trigger's token expired Dec 27, so posts go out every 6-10 hours at random times); in the Instagram app: Account Status check, AI label, pin answers, update the stale bio"
+waiting_on_me: "Renew the publish trigger token (ops/publisher-trigger/renew-token.ps1): nothing has posted since Dec 29; close or merge 7 stale PRs (#2 oldest, 35 days); Instagram app to-dos; allow the live site for QA"
 next: "Social routine fills the empty slots under the hook, cover and format rules; compare cold-open and logo-intro reels once views are readable"
 ---
 
