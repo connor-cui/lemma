@@ -4,6 +4,7 @@
 // Usage: node social/scripts/render-quant-due.mjs [--list]
 // Needs python with edge-tts. Writes reel.mp4, cover.jpg and check.jpg (a contact sheet to review)
 // into the post folder. Never publishes.
+// Reels open cold (the puzzle moving from frame 0) unless post.json has "opening": "logo".
 
 import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
@@ -15,8 +16,8 @@ const QUEUE = join(ROOT, 'social', 'queue');
 const due = readdirSync(QUEUE).flatMap((name) => {
   const file = join(QUEUE, name, 'post.json');
   if (!existsSync(file) || existsSync(join(QUEUE, name, 'reel.mp4'))) return [];
-  const { quant } = JSON.parse(readFileSync(file, 'utf8'));
-  return quant ? [{ name, id: quant }] : [];
+  const { quant, opening } = JSON.parse(readFileSync(file, 'utf8'));
+  return quant ? [{ name, id: quant, cold: opening !== 'logo' }] : [];
 });
 
 if (process.argv.includes('--list')) {
@@ -27,16 +28,18 @@ if (process.argv.includes('--list')) {
 const { findFfmpeg } = await import('./lib.mjs');
 const { PUZZLES } = await import('./quant-puzzles.mjs');
 
-function render(id) {
+function render(id, cold) {
   if (!PUZZLES[id]) throw new Error(`unknown puzzle ${id}`);
   const draft = join(ROOT, 'social', 'drafts', id);
+  const flags = cold ? ['--cold'] : [];
   const run = (cmd, ...args) => execFileSync(cmd, args, { cwd: ROOT, stdio: 'inherit' });
   rmSync(join(draft, 'vo'), { recursive: true, force: true });
   // The first pass only writes lines.json: it stops there because the voice doesn't exist yet.
-  spawnSync('node', ['social/scripts/quant-reel.mjs', id, '--preview'], { cwd: ROOT, stdio: 'ignore' });
+  spawnSync('node', ['social/scripts/quant-reel.mjs', id, '--preview', ...flags], { cwd: ROOT, stdio: 'ignore' });
   run('python', 'social/scripts/tts.py', join(draft, 'lines.json'), join(draft, 'vo'));
-  run('node', 'social/scripts/quant-reel.mjs', id);
-  return draft;
+  run('node', 'social/scripts/quant-reel.mjs', id, ...flags);
+  const suffix = cold ? '-cold' : '';
+  return { video: join(draft, `reel${suffix}.mp4`), cover: join(draft, `cover${suffix}.jpg`) };
 }
 
 function contactSheet(video, out) {
@@ -48,14 +51,14 @@ function contactSheet(video, out) {
 }
 
 let failed = 0;
-for (const { name, id } of due) {
+for (const { name, id, cold } of due) {
   const dir = join(QUEUE, name);
   try {
-    const draft = render(id);
-    contactSheet(join(draft, 'reel.mp4'), join(dir, 'check.jpg'));
-    copyFileSync(join(draft, 'cover.jpg'), join(dir, 'cover.jpg'));
-    copyFileSync(join(draft, 'reel.mp4'), join(dir, 'reel.mp4'));
-    console.log(`rendered ${name}`);
+    const { video, cover } = render(id, cold);
+    contactSheet(video, join(dir, 'check.jpg'));
+    copyFileSync(cover, join(dir, 'cover.jpg'));
+    copyFileSync(video, join(dir, 'reel.mp4'));
+    console.log(`rendered ${name}${cold ? ' (cold open)' : ''}`);
   } catch (e) {
     failed++;
     console.error(`${name}: ${e.message}`);

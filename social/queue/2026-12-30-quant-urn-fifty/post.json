@@ -4,7 +4,7 @@
   "type": "reel",
   "format": "quant-puzzle-reel",
   "slot": "experiment",
-  "ab_version": "experiment",
+  "ab_version": "B (cold open), re-rendered 2026-12-31 with a puzzle-specific hook",
   "puzzle": "urn-fifty",
   "answer": "1/99",
   "tempting_wrong_answer": "about 8%",

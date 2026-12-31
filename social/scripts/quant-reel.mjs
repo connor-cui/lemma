@@ -182,7 +182,7 @@ ${captions(P, T)}
     .join('')}</div>
   <div class="lm"><span class="w" data-at="${(T.starts.at(-1) + lmAt(T)).toFixed(3)}">Lemma Math</span></div>
   <div class="url"><span class="w" data-at="${(T.starts.at(-1) + lmAt(T) + 0.3).toFixed(3)}">lemma.math-prep.workers.dev</span></div>
-  <div class="b">Follow <b>@lemma_math_prep</b> for more</div></div>
+  <div class="b">Follow <b>@lemma_math_prep</b> for tomorrow's puzzle</div></div>
 </div>
 <script>
 const INTRO=${T.INTRO};
