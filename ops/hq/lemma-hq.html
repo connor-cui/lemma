@@ -196,17 +196,12 @@ dd { margin: 0; min-width: 0; font-size: 14px; }
 
   <div class="top">
     <section class="panel waiting" aria-labelledby="needs-h">
-      <div class="label" id="needs-h">Waiting on you · 9</div>
+      <div class="label" id="needs-h">Waiting on you · 4</div>
       <ol>
-        <li><strong>Merge PR #2, Lead: daily status</strong> (7 days old).</li>
-        <li><strong>Merge PR #5, Research: weekly scan</strong> (6 days old). It has merge conflicts with the default branch; resolve or ask the Lead to rebase it.</li>
-        <li><strong>PR #10, Instagram posts for Dec 7-13</strong> (5 days old; planned every other day, now needs 7 daily posts): not ready to merge, no media were rendered. Blocked until <code>lemma.math-prep.workers.dev</code> is on the environment's allowed hosts.</li>
-        <li><strong>Record the launch reel voiceover</strong> and send it back. The launch reel missed Nov 29; v4 (hook, minis, leaderboard with made-up names, no music) and the script are in your Gmail (2026-12-03). Then post it Thu Dec 3 or Fri Dec 4 at 7:30 p.m. ET.</li>
-        <li><strong>Pin the answer comment</strong> on the Dec 1 challenge reel (it posted on its own) and on the Sat Dec 5 reel.</li>
-        <li><strong>Post the carousel by hand</strong> the day after the launch reel, not the same evening. The Sat Dec 5 reel posts on its own at 8 p.m. ET.</li>
-        <li><strong>Add the website link</strong> to @lemma_math_prep's bio in the Instagram app (Edit profile, then Links).</li>
-        <li><strong>Confirm the minis database is live:</strong> run <code>wrangler d1 migrations apply trainer --remote</code> if migration 0002 isn't applied, and set the <code>MINI_SALT</code> secret.</li>
-        <li><strong>Blocked: QA can't reach the live site</strong> from cloud runs (checked again 2026-12-03). Allow <code>lemma.math-prep.workers.dev</code> and add a setup script that installs dependencies; the 2026-11-28 design and type changes are untested.</li>
+        <li><strong>Publishing is stalled:</strong> the hourly trigger's GitHub token expired Dec 27 and the last post went out Dec 29. Run <code>ops/publisher-trigger/renew-token.ps1</code> and paste a new token. Due and unpublished now: urn-fifty (Dec 30 9 pm), coin-hth-r3 (Dec 31 9 am); next, tuesday-boy tonight 9 pm and plane-seats-r4 Jan 1 9 am (all already merged).</li>
+        <li><strong>Open PRs, oldest first:</strong> #2 Lead: daily status (35 days, replaced by this round's update), #5 Research scan 11-27 (34), #10 Instagram Dec 7-13 plan, no media (33), #14 Research scan 12-04 (27), #16 Research scan 12-11 (20), #22 ChatGPT reel assist (19, conflicts), #45 Sync local work (18, conflicts). Close or merge.</li>
+        <li><strong>Instagram app to-dos:</strong> Settings > Account Status check for reels that can't be recommended, AI label, pin each answer comment, update the stale bio with the website link.</li>
+        <li><strong>Blocked: QA can't reach the live site</strong> from cloud runs. Allow <code>lemma.math-prep.workers.dev</code>; design and type changes since 2026-11-28 are untested. Also confirm the minis database is live (<code>wrangler d1 migrations apply trainer --remote</code>, <code>MINI_SALT</code> secret).</li>
       </ol>
     </section>
     <section class="panel live" aria-labelledby="live-h">
