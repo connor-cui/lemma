@@ -25,6 +25,8 @@ Repeats (9 am):
 - Repeat only a puzzle whose latest run cleared 500 views (if views can't be read, 10+ likes).
 - A repeat that stalls under 300 views retires that puzzle for 21 days.
 - Use the spare B cuts (cold open) of puzzles that did well before rendering a new cut.
+- If no repeat qualifies for a 9 am slot, fill it with another new puzzle rather than leaving it empty
+  (owner wants two posts a day). ants-square is retired until Jan 17 (r3 drew 0 likes).
 
 ## Hook, cover and format (owner's guidelines, 2026-12-31)
 
@@ -55,9 +57,16 @@ logo-intro reels of the same days drew 0 and 1. Every breakout of Dec 20-25 had 
 
 Read from the public profile on 2026-12-26 at 7 am ET (the newest 12 reels). Likes come from each
 reel's page, for reels too old to show views.
+Dec 26-29 rows: likes read 2026-12-31 from each reel's page (the cloud can't reach Instagram, so the Lead
+adds these from the owner's PC). Late = posted off-schedule while the hourly trigger was down.
 
 | Date (ET) | Slot | Puzzle | Views | Likes |
 |---|---|---|---|---|
+| Dec 29 12 pm (late) | repeat | ticket-queue B (cold open) | | 1 |
+| Dec 29 3 am (late) | repeat | prisoners-boxes B (cold open) | | 10 |
+| Dec 28 8 pm (late) | experiment | three-way-duel | | 1 |
+| Dec 27 9 am | repeat | ants-square r3 | | 0 |
+| Dec 26 9 am | repeat | frog-last-pad B (cold open) | | 8 |
 | Dec 25 9 pm | experiment | penney-hht (third penguin bet) | 143 | |
 | Dec 25 9 am | repeat | plane-seats r3 | 1,229 | |
 | Dec 24 9 pm | experiment | penney-hth (second penguin bet) | 37 | |
